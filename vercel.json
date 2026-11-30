@@ -113,8 +113,14 @@
     { "source": "/travel-of-vapers/", "destination": "/travel-of-vapers/index.html" },
     { "source": "/TravelOfVapers", "destination": "/travel-of-vapers/index.html" },
     { "source": "/TravelOfVapers/", "destination": "/travel-of-vapers/index.html" },
-
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/just-enjoy", "destination": "/just-enjoy/index.html" },
+    { "source": "/just-enjoy/", "destination": "/just-enjoy/index.html" },
+    { "source": "/iberdata", "destination": "/iberdata/index.html" },
+    { "source": "/iberdata/", "destination": "/iberdata/index.html" },
+    { "source": "/torre-z", "destination": "/torre-z/index.html" },
+    { "source": "/torre-z/", "destination": "/torre-z/index.html" },
+    { "source": "/ccse-test", "destination": "/ccse-test/index.html" },
+    { "source": "/ccse-test/", "destination": "/ccse-test/index.html" }
   ],
   "headers": [
     {
