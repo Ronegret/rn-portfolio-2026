@@ -186,3 +186,39 @@
     });
   });
 })();
+
+// Cierre de cada caso de estudio: quien llega al final tiene a mano cómo contactar (antes era un callejón sin salida).
+// Se salta en los casos que ya enlazan al contacto, como Capsule Corp.
+(() => {
+  const add = () => {
+    if (document.querySelector('a[href="/#contacto"], .rn-cta')) return;
+    let en = false;
+    try { en = localStorage.getItem('rn-lang') === 'en'; } catch (e) { /* modo privado */ }
+    const t = en
+      ? { h: 'Does this way of working fit your team?', p: 'I’m looking for my next role as an AI Product Designer. If this case is the kind of work you need, let’s talk.', a: 'Let’s talk', cv: 'View CV' }
+      : { h: '¿Te encaja cómo trabajo?', p: 'Busco mi próximo reto como AI Product Designer. Si este caso es el tipo de trabajo que necesitas, hablemos.', a: 'Hablemos', cv: 'Ver CV' };
+    const st = document.createElement('style');
+    st.textContent = '.rn-cta{max-width:920px;margin:72px auto 96px;padding:40px clamp(20px,5vw,48px);border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:20px;text-align:center;color:inherit;font:inherit;box-sizing:border-box;width:calc(100% - 32px)}'
+      + '.rn-cta h2{font-size:clamp(1.4rem,3vw,2rem);line-height:1.2;margin:0 0 10px}'
+      + '.rn-cta p{opacity:.78;margin:0 auto 24px;max-width:34rem;line-height:1.6}'
+      + '.rn-cta div{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}'
+      + '.rn-cta a{padding:12px 22px;border-radius:999px;border:1px solid currentColor;color:inherit;text-decoration:none;transition:opacity .2s}'
+      + '.rn-cta a:first-child{font-weight:700;border-width:2px}.rn-cta a:hover,.rn-cta a:focus-visible{opacity:.7}';
+    const sec = document.createElement('section');
+    sec.className = 'rn-cta';
+    sec.setAttribute('aria-labelledby', 'rn-cta-h');
+    sec.innerHTML = '<h2 id="rn-cta-h"></h2><p></p><div>'
+      + '<a class="rn-cta-btn" href="/#contacto"></a>'
+      + '<a class="rn-cta-btn" href="/cv/"></a>'
+      + '<a class="rn-cta-btn" href="https://www.linkedin.com/in/rodrigonegretearos/" target="_blank" rel="noopener">LinkedIn ↗</a></div>';
+    sec.querySelector('h2').textContent = t.h;
+    sec.querySelector('p').textContent = t.p;
+    const [a, cv] = sec.querySelectorAll('a');
+    a.textContent = t.a; cv.textContent = t.cv;
+    document.head.append(st);
+    const main = document.querySelector('main');
+    const foot = document.querySelector('body > footer');
+    if (main) main.append(sec); else if (foot) foot.before(sec); else document.body.append(sec);
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add();
+})();

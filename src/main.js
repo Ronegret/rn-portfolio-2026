@@ -115,6 +115,7 @@ document.addEventListener('click',e=>{
   if(b){
     e.preventDefault();
     const l = b.dataset.lang;
+    try { localStorage.setItem('rn-lang', l); } catch (err) { /* modo privado */ }
     if(l !== LANG) playLangCurtain(l);
     else applyLang(l);
   }
@@ -136,7 +137,18 @@ document.addEventListener('click', e => {
   history.pushState(null, '', hash);
 });
 
-applyLang(LANG);
+// Idioma inicial: ?lang= (enlaces del CV en inglés) > lo que eligió el visitante > el idioma del navegador.
+// Así un reclutador con el navegador en inglés no aterriza en español.
+function pickLang(){
+  const ok = l => (l && T[l]) ? l : null;
+  try { const q = ok(new URLSearchParams(location.search).get('lang')); if (q) return q; } catch (e) { /* URL rara */ }
+  try { const s = ok(localStorage.getItem('rn-lang')); if (s) return s; } catch (e) { /* modo privado */ }
+  const nav = ((navigator.languages && navigator.languages[0]) || navigator.language || '').toLowerCase();
+  if (nav.startsWith('es')) return 'es';
+  if (nav.startsWith('ca')) return 'ca';
+  return nav ? 'en' : 'es';
+}
+applyLang(pickLang());
 
 /* ═══════════════════════════════════════
    CURSOR SWITCH — Fluido (por defecto) / Normal / Mira / Target
