@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Copeteo | Caso UX/UI: la coctelería de bolsillo en español</title>
+<meta name="description" content="Caso de estudio de Copeteo: una PWA de coctelería en español que te dice qué cócteles puedes preparar con lo que tienes en casa. Competencia, público, identidad, 694 fotos IA revisadas, laboratorio con copa simulada y aprendizajes.">
+<link rel="canonical" href="https://rodrigonegrete.es/copeteo/">
+<meta name="theme-color" content="#0b090a">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Copeteo | ¿Qué cóctel puedes preparar hoy?">
+<meta property="og:description" content="Una coctelería de bolsillo en español: marcas lo que tienes en casa y te dice qué puedes servir esta noche. 1.254 recetas, laboratorio de mezclas y 694 fotos IA revisadas una a una.">
+<meta property="og:image" content="https://rodrigonegrete.es/assets/og/copeteo.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Copeteo: la insignia con la coctelera sobre fondo negro y dorado, junto al titular ¿Qué cóctel puedes preparar hoy?">
+<meta property="og:url" content="https://rodrigonegrete.es/copeteo/">
+<meta property="og:site_name" content="Rodrigo Negrete">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Copeteo | ¿Qué cóctel puedes preparar hoy?">
+<meta name="twitter:description" content="Coctelería de bolsillo en español: lo que tienes en casa, lo que puedes preparar y cómo hacerlo bien.">
+<meta name="twitter:image" content="https://rodrigonegrete.es/assets/og/copeteo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&amp;family=Playfair+Display:ital,wght@0,400..800;1,400..800&amp;family=Space+Mono:wght@400;700&amp;display=swap">
+<link rel="preload" as="image" href="/assets/copeteo/marca/insignia.webp" fetchpriority="high">
+<link rel="stylesheet" href="/src/case-type.css">
+<link rel="stylesheet" href="/src/case-bar.css">
+<link rel="stylesheet" href="/src/case-transitions.css">
+<link rel="stylesheet" href="/src/copeteo.css">
+<script src="/src/case-transitions.js" async blocking="render"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='800' text-anchor='middle' fill='%23fff'%3ERN%3C/text%3E%3Ccircle cx='51' cy='13' r='5' fill='%23ff2d2d'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Copeteo: caso de estudio UX/UI de una coctelería de bolsillo en español","inLanguage":"es","datePublished":"2026-11-30","image":"https://rodrigonegrete.es/assets/og/copeteo.jpg","url":"https://rodrigonegrete.es/copeteo/","author":{"@id":"https://rodrigonegrete.es/#person"},"about":{"@type":"WebApplication","name":"Copeteo","url":"https://copeteo.rodd.es","applicationCategory":"LifestyleApplication","inLanguage":"es","operatingSystem":"Web"}}</script>
+<script>document.documentElement.classList.add('js')</script>
+<script src="/src/copeteo.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#carta">Saltar al índice</a>
+<nav class="top" aria-label="Caso">
+  <a href="/#proyectos">Volver al portfolio</a>
+  <a href="https://copeteo.rodd.es" target="_blank" rel="noopener" class="visit">Abrir copeteo.rodd.es ↗</a>
+</nav>
+
+<header class="hero" data-vt-hero>
+  <video class="hero-v" autoplay muted loop playsinline preload="metadata" poster="/assets/copeteo/video/bartender-poster.webp" aria-hidden="true" disablepictureinpicture>
+    <source src="/assets/copeteo/video/bartender.webm" type="video/webm">
+    <source src="/assets/copeteo/video/bartender.mp4" type="video/mp4">
+  </video>
+  <div class="lamp" aria-hidden="true"></div>
+  <canvas class="motes" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kick">Caso de estudio · UX/UI · PWA · IA generativa · 2026</p>
+      <h1 data-split>Copeteo</h1>
+      <p class="tag">¿Qué cóctel puedes preparar <em>hoy</em>?</p>
+      <p class="lead">Una coctelería de bolsillo en español. Marcas lo que tienes en casa y te dice qué puedes servir esta noche, qué te falta para el siguiente y cómo prepararlo bien, paso a paso.</p>
+      <div class="acts">
+        <a href="#carta" class="btn btn-gold">Ver la carta del caso ↓</a>
+        <a href="https://copeteo.rodd.es" target="_blank" rel="noopener" class="btn btn-ghost">Probar Copeteo ↗</a>
+      </div>
+    </div>
+    <figure class="badge">
+      <img src="/assets/copeteo/marca/insignia.webp" width="560" height="650" alt="Insignia de Copeteo: escudo negro y dorado con una coctelera de la que salta la bebida y las palabras Crea y Mezcla" fetchpriority="high" decoding="async">
+      <figcaption>Crea y mezcla</figcaption>
+    </figure>
+  </div>
+  <a href="#carta" class="cue" aria-hidden="true" tabindex="-1">Desliza</a>
+  <dl class="ticket">
+    <div><dt>Recetas en español</dt><dd data-count="1254">1.254</dd></div>
+    <div><dt>Ingredientes</dt><dd data-count="439">439</dd></div>
+    <div><dt>Copas modeladas</dt><dd data-count="25">25</dd></div>
+    <div><dt>Fotos IA revisadas</dt><dd data-count="694">694</dd></div>
+  </dl>
+</header>
+
+<main id="main">
+  <nav class="menu rv" id="carta" aria-labelledby="carta-h">
+    <p class="kick">La casa recomienda</p>
+    <h2 id="carta-h">La carta del caso</h2>
+    <span class="deco c"></span>
+    <ol>
+      <li><a href="#pregunta"><span>La pregunta</span><small>§01</small></a></li>
+      <li><a href="#competencia"><span>Lo que ya había en la barra</span><small>§02</small></a></li>
+      <li><a href="#publico"><span>Para quién</span><small>§03</small></a></li>
+      <li><a href="#arquitectura"><span>Un bar con sus sitios</span><small>§04</small></a></li>
+      <li><a href="#mi-barra"><span>Mi Barra: pruébala aquí</span><small>§05</small></a></li>
+      <li><a href="#receta"><span>La receta como manual</span><small>§06</small></a></li>
+      <li><a href="#laboratorio"><span>El laboratorio</span><small>§07</small></a></li>
+      <li><a href="#identidad"><span>Speakeasy de bolsillo</span><small>§08</small></a></li>
+      <li><a href="#fotos"><span>694 fotos, una sola sesión</span><small>§09</small></a></li>
+      <li><a href="#movimiento"><span>Cada animación sirve una copa</span><small>§10</small></a></li>
+      <li><a href="#confianza"><span>Lo que no se ve</span><small>§11</small></a></li>
+      <li><a href="#resultados"><span>La cuenta y la siguiente ronda</span><small>§12</small></a></li>
+    </ol>
+    <p class="note mut">Unos 9 minutos de lectura. La copa de la esquina se llena mientras bajas.</p>
+  </nav>
+
+  <!-- §01 -->
+  <section class="sec" id="pregunta" data-tone="#d9b36c" aria-labelledby="pregunta-h">
+    <div class="wrap grid2">
+      <div class="rv">
+        <p class="kick"><b>§01</b> · La pregunta</p>
+        <h2 id="pregunta-h" class="sr-only">La pregunta</h2>
+        <p class="big">Todos tenemos media botella de <em>algo</em>.</p>
+        <p class="lead">Un ron de la última fiesta, un vermut abierto, limas en la nevera. Las webs de recetas empiezan por el cóctel y dan por hecho que vas a salir a comprar. Yo quería empezar por el otro lado: por lo que ya hay en casa.</p>
+        <p class="mut">Copeteo es un producto propio: lo pensé, lo diseñé y lo construí de principio a fin. La idea cabe en una pregunta, y cada pantalla tenía que ayudar a responderla.</p>
+      </div>
+      <aside class="card rv" aria-label="Ficha del proyecto">
+        <dl class="facts">
+          <div><dt>Rol</dt><dd>Producto, UX/UI, identidad, textos de la interfaz, dirección de IA y front-end</dd></div>
+          <div><dt>Equipo</dt><dd>Yo, con Claude Code: yo decido producto y diseño y reviso cada entrega; los agentes implementan</dd></div>
+          <div><dt>Cuándo</dt><dd>Noviembre de 2026 · dos días, 13 entregas</dd></div>
+          <div><dt>Hecho con</dt><dd>Next.js 16 · React 19 · Tailwind 4 · Framer Motion · WebGL · Supabase (preparado) · PWA instalable</dd></div>
+          <div><dt>En vivo</dt><dd><a href="https://copeteo.rodd.es" target="_blank" rel="noopener">copeteo.rodd.es ↗</a></dd></div>
+        </dl>
+      </aside>
+    </div>
+    <div class="wrap pains grid3">
+      <article class="card rv"><span class="num">01</span><h3>Empiezan por el cóctel</h3><p class="mut">Buscas un mojito y descubres que te falta la mitad. Nadie te dice qué sí puedes hacer con lo que tienes delante.</p></article>
+      <article class="card rv"><span class="num">02</span><h3>En inglés y en onzas</h3><p class="mut">Muchas apps y recetarios piensan en otro mercado: nombres en inglés, medidas en oz y técnicas sin explicar.</p></article>
+      <article class="card rv"><span class="num">03</span><h3>Una lista no es un manual</h3><p class="mut">«Agita y cuela» no sirve si es tu primera vez. Falta saber con qué copa, cuánto tiempo y en qué orden.</p></article>
+    </div>
+    <div class="wrap" style="margin-top:clamp(40px,6vw,72px)">
+      <blockquote class="q rv"><p>«No me falta una receta. Me falta saber qué hago con lo que ya tengo.»</p><cite>La pregunta de partida, que reescribí en cada decisión</cite></blockquote>
+    </div>
+  </section>
+
+  <!-- §02 -->
+  <section class="sec" id="competencia" data-tone="#8a2440" aria-labelledby="competencia-h">
+    <div class="wrap">
+      <header class="sec-h rv">
+        <p class="kick"><b>§02</b> · Competencia</p>
+        <h2 id="competencia-h">Lo que ya había <em>en la barra</em></h2>
+        <span class="deco"></span>
+        <p class="lead">La idea de «marca tus botellas y te digo qué preparar» existe y funciona. Revisé las apps que mejor la resuelven para ver qué copiar, qué evitar y dónde había hueco.</p>
+      </header>
+      <div class="rivals">
+        <article class="card rival rv"><span class="kind">App iOS</span><h3>Cocktail Party</h3><dl><dt>Lo hace bien</dt><dd>Marcas lo que tienes y ves al momento lo que puedes preparar, y también lo que tienes a un solo ingrediente.</dd><dt class="no">Eché en falta</dt><dd>Partir sin instalar nada, y en español con medidas en ml.</dd></dl></article>
+        <article class="card rival rv"><span class="kind">App iOS</span><h3>Mixel</h3><dl><dt>Lo hace bien</dt><dd>Una barra virtual dentro de la app: añades tus ingredientes y te enseña los cócteles que salen.</dd><dt class="no">Eché en falta</dt><dd>Aprender la técnica, y un sitio para inventar tu propia mezcla.</dd></dl></article>
+        <article class="card rival rv"><span class="kind">App iOS</span><h3>MyBar</h3><dl><dt>Lo hace bien</dt><dd>Está pensada solo para eso, e incluso propone un cóctel al azar entre los que puedes hacer.</dd><dt class="no">Eché en falta</dt><dd>Ayuda para el anfitrión: cuántas botellas comprar para una fiesta.</dd></dl></article>
+        <article class="card rival rv"><span class="kind">Webs y blogs</span><h3>Recetarios en español</h3><dl><dt>Lo hacen bien</dt><dd>Están en español, con medidas en ml y buen contenido para quien ya sabe qué quiere preparar.</dd><dt class="no">Eché en falta</dt><dd>Que partan de tu barra y no del cóctel. Son artículos, no herramientas.</dd></dl></article>
+      </div>
+      <div class="tbl-wrap rv" role="region" aria-labelledby="tbl-cap" tabindex="0">
+        <table>
+          <caption id="tbl-cap" class="sr-only">Comparativa de funciones entre Cocktail Party, Mixel, MyBar, recetarios web en español y Copeteo</caption>
+          <thead><tr><th scope="col">Qué ofrece</th><th scope="col">Cocktail Party</th><th scope="col">Mixel</th><th scope="col">MyBar</th><th scope="col">Recetarios web</th><th scope="col" class="us">Copeteo</th></tr></thead>
+          <tbody>
+            <tr><td>Parte de lo que tienes en casa</td><td><span class="y" aria-label="Sí">✓</span></td><td><span class="y" aria-label="Sí">✓</span></td><td><span class="y" aria-label="Sí">✓</span></td><td><span class="n" aria-label="No lo encontré">—</span></td><td class="us"><span class="y" aria-label="Sí">✓</span></td></tr>
+            <tr><td>Te dice qué te falta para el siguiente</td><td><span class="y" aria-label="Sí">✓</span></td><td><span class="n" aria-label="No lo encontré">—</span></td><td><span class="n" aria-label="No lo encontré">—</span></td><td><span class="n" aria-label="No lo encontré">—</span></td><td class="us"><span class="y" aria-label="Sí">✓</span></td></tr>
+            <tr><td>Funciona sin instalar nada</td><td><span class="n" aria-label="No">—</span></td><td><span class="n" aria-label="No">—</span></td><td><span class="n" aria-label="No">—</span></td><td><span class="y" aria-label="Sí">✓</span></td><td class="us"><span class="y" aria-label="Sí">✓</span></td></tr>
+            <tr><td>En español y con medidas en ml</td><td><span class="n" aria-label="No lo encontré">—</span></td><td><span class="n" aria-label="No lo encontré">—</span></td><td><span class="n" aria-label="No lo encontré">—</span></td><td><span class="y" aria-label="Sí">✓</span></td><td class="us"><span class="y" aria-label="Sí">✓</span></td></tr>
+            <tr><td>Manual paso a paso con cronómetro</td><td><span class="n" aria-label="No lo encontré">—</span></td><td><span class="n" aria-label="No lo encontré">—</span></td><td><span class="n" aria-label="No lo encontré">—</span></td><td><span class="n" aria-label="No lo encontré">—</span></td><td class="us"><span class="y" aria-label="Sí">✓</span></td></tr>
+            <tr><td>Laboratorio para inventar tu mezcla</td><td><span class="n" aria-label="No lo encontré">—</span></td><td><span class="n" aria-label="No lo encontré">—</span></td><td><span class="n" aria-label="No lo encontré">—</span></td><td><span class="n" aria-label="No lo encontré">—</span></td><td class="us"><span class="y" aria-label="Sí">✓</span></td></tr>
+            <tr><td>Lista de la compra para una fiesta</td><td><span class="n" aria-label="No lo encontré">—</span></td><td><span class="n" aria-label="No lo encontré">—</span></td><td><span class="n" aria-label="No lo encontré">—</span></td><td><span class="n" aria-label="No lo encontré">—</span></td><td class="us"><span class="y" aria-label="Sí">✓</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="foot rv">Revisado en sus fichas de la App Store en noviembre de 2026: <a href="https://apps.apple.com/us/app/id928904094" target="_blank" rel="noopener">Cocktail Party</a>, <a href="https://apps.apple.com/ar/app/mixel-cocktail-recipes/id1280464759" target="_blank" rel="noopener">Mixel</a> y <a href="https://apps.apple.com/us/app/mybar-make-mixed-drinks-based-on-your-ingredients/id1072859338" target="_blank" rel="noopener">MyBar</a>. «—» quiere decir que no lo encontré en su ficha, no que no exista.</p>
+      <div class="gap rv">
+        <img src="/assets/copeteo/marca/coctelera.webp" width="384" height="384" alt="" loading="lazy" decoding="async">
+        <div>
+          <h3>El hueco: <em>de lo que tienes</em> a la copa servida, en español</h3>
+          <p class="mut">No hacía falta inventar el «qué puedo preparar». Hacía falta llevarlo hasta el final: en español y en ml, en el navegador sin instalar nada, con la técnica explicada y con ayuda para cuando tienes invitados.</p>
+        </div>
+      </div>
+      <p class="better rv">Lo que ellas hacen mejor: son apps nativas con años de recorrido y reseñas reales. Copeteo acaba de salir y todavía no tiene usuarios medidos.</p>
+    </div>
+  </section>
+
+  <!-- §03 -->
+  <section class="sec" id="publico" data-tone="#f3dfae" aria-labelledby="publico-h">
+    <div class="wrap">
+      <header class="sec-h rv">
+        <p class="kick"><b>§03</b> · Público objetivo</p>
+        <h2 id="publico-h">Tres clientes <em>de barra</em></h2>
+        <span class="deco"></span>
+        <p class="lead">Partí de tres perfiles que veo a mi alrededor. Son hipótesis de partida, todavía sin entrevistas: me sirvieron para decidir qué entraba y qué no.</p>
+      </header>
+      <div class="grid3">
+        <article class="card persona rv">
+          <p class="who">La anfitriona del viernes</p>
+          <p class="quote">«Vienen ocho a casa. ¿Qué compro y cuánto?»</p>
+          <ul><li>Organiza, no improvisa</li><li>Quiere quedar bien sin gastar de más</li><li>Comparte la lista con quien va a comprar</li></ul>
+          <span class="to">→ Modo Fiesta</span>
+        </article>
+        <article class="card persona rv">
+          <p class="who">El curioso de la barra</p>
+          <p class="quote">«Quiero aprender a hacerlo bien, no solo copiar una receta.»</p>
+          <ul><li>Ha visto vídeos de bartenders</li><li>Le motiva subir de nivel</li><li>Le gusta inventar y enseñar lo que crea</li></ul>
+          <span class="to">→ Escuela · Laboratorio · Retos</span>
+        </article>
+        <article class="card persona rv">
+          <p class="who">La de las botellas a medias</p>
+          <p class="quote">«Tengo ginebra, Campari y limas. ¿Qué me sale?»</p>
+          <ul><li>Abre la app en el sofá, con el móvil</li><li>No quiere crear una cuenta para empezar</li><li>Decide en segundos o se va</li></ul>
+          <span class="to">→ Mi Barra</span>
+        </article>
+      </div>
+      <div class="jtbd rv">
+        <p>«Cuando tengo gente en casa, quiero saber qué puedo servir con lo que hay, para no salir a comprar ni improvisar mal.»</p>
+        <small>El trabajo que Copeteo tiene que hacer</small>
+      </div>
+      <ol class="rules">
+        <li class="rv"><b>Partir de lo que hay</b>Primero lo que ya puedes hacer; lo que falta, después y en positivo: «a un paso».</li>
+        <li class="rv"><b>Hablar como en una barra</b>«¡Crear la Mejor Combinación!», «El Veredicto», «Entrar y Brindar». Nada de jerga técnica.</li>
+        <li class="rv"><b>Sin cuenta para empezar</b>Tu barra, tus favoritos y tus inventos se guardan en tu dispositivo.</li>
+        <li class="rv"><b>Que entre por los ojos</b>La foto vende la copa: cada receta enseña cómo debe quedar antes de empezar.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- §04 -->
+  <section class="sec" id="arquitectura" data-tone="#49e0c8" aria-labelledby="arq-h">
+    <div class="wrap">
+      <header class="sec-h rv">
+        <p class="kick"><b>§04</b> · Arquitectura y flujo</p>
+        <h2 id="arq-h">Un bar <em>con sus sitios</em></h2>
+        <span class="deco"></span>
+        <p class="lead">El recorrido principal cabe en cuatro pasos. Todo lo demás son sitios de un bar, con nombres de bar: así nadie necesita un manual para saber dónde está cada cosa.</p>
+      </header>
+      <ol class="loop">
+        <li class="rv"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><b>Marco lo que tengo</b><p>Botellas, frutas y básicos. Hielo y agua ya vienen marcados.</p></li>
+        <li class="rv"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 22h8M12 11v11M3 3h18l-9 9z"/></svg></span><b>Veo qué sale</b><p>Listos para preparar y «a un paso», con lo que falta.</p></li>
+        <li class="rv"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg></span><b>Lo preparo bien</b><p>La receta como manual: copa, técnica, pasos y cronómetro.</p></li>
+        <li class="rv"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></span><b>Vuelvo</b><p>Opino, cumplo retos de la semana y lo comparto con mis amigos.</p></li>
+      </ol>
+      <div class="signs">
+        <a class="sign rv" href="https://copeteo.rodd.es/barra" target="_blank" rel="noopener"><i>La carta completa</i><b>La Barra</b><span>1.254 cócteles con buscador y filtros</span></a>
+        <a class="sign rv" href="https://copeteo.rodd.es/mi-barra" target="_blank" rel="noopener"><i>Lo que tengo en casa</i><b>Mi Barra</b><span>Qué puedes preparar ya</span></a>
+        <a class="sign rv" href="https://copeteo.rodd.es/laboratorio" target="_blank" rel="noopener"><i>Crea tu trago</i><b>Laboratorio</b><span>Mezcla, agita y bautiza tu invento</span></a>
+        <a class="sign rv" href="https://copeteo.rodd.es/escuela" target="_blank" rel="noopener"><i>Técnicas animadas</i><b>Escuela</b><span>8 técnicas de bartender paso a paso</span></a>
+        <a class="sign rv" href="https://copeteo.rodd.es/reto" target="_blank" rel="noopener"><i>Cada lunes, tres nuevos</i><b>El Reto del Barman</b><span>Retos semanales, niveles y medallas</span></a>
+        <a class="sign rv" href="https://copeteo.rodd.es/fiesta" target="_blank" rel="noopener"><i>Para el anfitrión</i><b>Modo Fiesta</b><span>Invitados y cócteles: la compra sale sola</span></a>
+        <a class="sign rv" href="https://copeteo.rodd.es/comunidad" target="_blank" rel="noopener"><i>Con tu gente</i><b>La Ronda</b><span>Amigos y recetas por WhatsApp</span></a>
+        <a class="sign rv" href="https://copeteo.rodd.es/perfil" target="_blank" rel="noopener"><i>Salud, Invitado</i><b>Perfil</b><span>Favoritos, inventos y lo preparado</span></a>
+        <a class="sign rv" href="https://copeteo.rodd.es/trastienda" target="_blank" rel="noopener"><i>Ajustes</i><b>La Trastienda</b><span>Tema de día o de noche, unidades y sonido</span></a>
+      </div>
+      <ul class="words rv" aria-label="Ejemplos de textos de la interfaz">
+        <li>«¿Qué hay en tu barra?»</li><li>«A un paso»</li><li>«¡Así de bien queda!»</li><li>«Manos a la obra»</li><li>«El Veredicto»</li><li>«Tira a ácido: un poco de sirope lo redondea»</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- §05 -->
+  <section class="sec" id="mi-barra" data-tone="#d9b36c" aria-labelledby="mb-h">
+    <div class="wrap">
+      <header class="sec-h rv">
+        <p class="kick"><b>§05</b> · El corazón del producto</p>
+        <h2 id="mb-h">Mi Barra: <em>pruébala aquí</em></h2>
+        <span class="deco"></span>
+        <p class="lead">Esta es la lógica real de Copeteo, recortada a 16 básicos de casa. Marca lo que tendrías y mira qué sale.</p>
+      </header>
+      <div class="demo">
+        <div class="card bar-ui rv" id="demo">
+          <div class="bar-top"><h3>¿Qué hay en tu barra?</h3><span class="mut mono" style="font-size:.75rem">Hielo y agua ya están</span></div>
+          <ul class="chips" id="chips" aria-label="Ingredientes"><li class="mut" style="grid-column:1/-1">Cargando la barra…</li></ul>
+          <div class="counts">
+            <div class="count"><b id="n-ready">0</b><span>Listos para preparar</span></div>
+            <div class="count al"><b id="n-almost">0</b><span>A un paso</span></div>
+          </div>
+          <p class="sr-only" role="status" aria-live="polite" id="demo-status"></p>
+          <div class="tabs" role="group" aria-label="Qué lista ver"><button type="button" aria-pressed="true" data-tab="ready">Listos</button><button type="button" aria-pressed="false" data-tab="almost">A un paso</button></div>
+          <ul class="res" id="res"><li class="empty">Marca dos o tres ingredientes para empezar.</li></ul>
+          <div class="bar-foot"><span>Cada receta abre en copeteo.rodd.es</span><button type="button" id="demo-reset">Vaciar la barra</button></div>
+          <noscript><p class="mut">La demo necesita JavaScript. Puedes probarla en <a href="https://copeteo.rodd.es/mi-barra">copeteo.rodd.es/mi-barra</a>.</p></noscript>
+        </div>
+        <div class="side">
+          <figure class="phone rv">
+            <video muted loop playsinline preload="none" data-auto poster="/assets/copeteo/video/mibarra-mob-poster.webp" width="390" height="844" aria-label="Mi Barra en el móvil: se marcan ginebra, Campari, vermut, vodka, ron, lima, limón, menta, soda y tónica, y aparecen los cócteles listos">
+              <source src="/assets/copeteo/video/mibarra-mob.webm" type="video/webm"><source src="/assets/copeteo/video/mibarra-mob.mp4" type="video/mp4">
+            </video>
+          </figure>
+          <ul class="rules-mini">
+            <li><b>El genérico vale para el específico.</b> Si tienes Ron Blanco, también sirven las recetas que piden «ron».</li>
+            <li><b>Al revés, no.</b> Tener «ron» no garantiza un ron añejo: mejor un resultado de menos que una receta que luego no sale.</li>
+            <li><b>De la fruta sale todo.</b> Una lima te da su zumo y su piel; el azúcar, el sirope.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- §06 -->
+  <section class="sec" id="receta" data-tone="#8a2440" aria-labelledby="rc-h">
+    <div class="wrap">
+      <header class="sec-h rv">
+        <p class="kick"><b>§06</b> · La receta</p>
+        <h2 id="rc-h">Una receta que se lee <em>como un manual</em></h2>
+        <span class="deco"></span>
+        <p class="lead">Una lista de ingredientes no enseña a preparar un cóctel. Ordené cada receta en tres paradas, como lo haría un bartender que te enseña en su barra.</p>
+      </header>
+      <div class="recipe">
+        <figure class="phone rv">
+          <video muted loop playsinline preload="none" data-auto poster="/assets/copeteo/video/receta-mob-poster.webp" width="390" height="844" aria-label="La receta del Negroni en el móvil: ingredientes con sus medidas, la foto de cómo queda, la ficha Antes de empezar y los pasos">
+            <source src="/assets/copeteo/video/receta-mob.webm" type="video/webm"><source src="/assets/copeteo/video/receta-mob.mp4" type="video/mp4">
+          </video>
+        </figure>
+        <ol class="steps">
+          <li class="rv"><span class="n">1</span><div><b>Primero, reúne todo</b><p>Los ingredientes con su medida y si ya están en tu barra. En ml, oz o partes, como prefieras.</p></div></li>
+          <li class="rv"><span class="n">2</span><div><b>Mira qué pinta</b><p>«¡Así de bien queda!»: la foto del trago servido. Ese es tu objetivo.</p></div></li>
+          <li class="rv"><span class="n">3</span><div><b>Manos a la obra</b><p>Una ficha «Antes de empezar» con la copa y la técnica, y cada paso con lo que entra en él al lado.</p></div></li>
+          <li class="rv"><span class="n">⏱</span><div><b>Preparación guiada con cronómetro</b><p>Para agitar o remover, un cronómetro con un pitido corto que se genera en el navegador, sin archivos de audio. Cuenta con la hora de fin, así no se atrasa aunque el móvil ralentice la pestaña.</p></div></li>
+        </ol>
+      </div>
+      <figure class="laptop shot rv">
+        <img src="/assets/copeteo/pantallas/receta-desk-pasos.webp" width="1280" height="800" loading="lazy" decoding="async" alt="La receta del Negroni en escritorio: la ficha Antes de empezar con el vaso Old Fashioned y la técnica Removido, los pasos con sus ingredientes y la foto del cóctel servido">
+      </figure>
+    </div>
+  </section>
+
+  <!-- §07 -->
+  <section class="sec" id="laboratorio" data-tone="#ff4f7b" aria-labelledby="lab-h">
+    <div class="wrap">
+      <header class="sec-h rv">
+        <p class="kick"><b>§07</b> · Laboratorio</p>
+        <h2 id="lab-h">Echa, agita y <em>mira cómo reacciona la copa</em></h2>
+        <span class="deco"></span>
+        <p class="lead">El sitio para el curioso: inventar sin miedo a desperdiciar botellas. Cada líquido cae con su color, se coloca según su densidad y la copa te dice si la mezcla está equilibrada.</p>
+      </header>
+      <figure class="laptop rv">
+        <video muted loop playsinline preload="none" data-auto poster="/assets/copeteo/video/lab-desk-poster.webp" width="1280" height="800" aria-label="El laboratorio: caen tequila, zumo de naranja y granadina en un vaso alto, la granadina se va al fondo por capas y después aparece la coctelera para agitar">
+          <source src="/assets/copeteo/video/lab-desk.webm" type="video/webm"><source src="/assets/copeteo/video/lab-desk.mp4" type="video/mp4">
+        </video>
+      </figure>
+      <div class="lab-feats">
+        <article class="card rv"><span class="tagline">Copa simulada</span><h3>Vidrio con refracción</h3><p>La copa se pinta con WebGL a partir de su silueta, y solo vuelve a pintarse mientras algo se mueve. Si el navegador no puede, queda un dibujo en SVG.</p></article>
+        <article class="card rv"><span class="tagline">Física de barra</span><h3>Capas por densidad</h3><p>La granadina se va al fondo y el zumo se queda arriba. Al agitar o remover, los colores se mezclan en uno.</p></article>
+        <article class="card rv"><span class="tagline">Gesto real</span><h3>Agita el móvil</h3><p>En pantallas táctiles la mezcla la haces tú, agitando el teléfono o tocando. En iPhone el permiso del movimiento se pide desde un toque, como exige iOS.</p></article>
+        <article class="card rv"><span class="tagline">Consejo</span><h3>Medidor de equilibrio</h3><p>Dulzor, acidez y graduación orientativos, contando que agitar o servir con hielo agua la mezcla en torno a un 20 %. Y un consejo en voz de bartender.</p></article>
+        <article class="card rv"><span class="tagline">Tu firma</span><h3>Bautiza tu invento</h3><p>Le pones nombre, lo guardas en «Mi Alquimia» y puedes publicarlo en la Barra.</p></article>
+        <article class="card rv"><span class="tagline">Escuela</span><h3>La misma copa enseña</h3><p>Las 8 técnicas de la Escuela usan esta copa y la coctelera animada. Cada técnica aprendida suma 50 XP a tu perfil.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- §08 -->
+  <section class="sec" id="identidad" data-tone="#d9b36c" aria-labelledby="id-h">
+    <div class="wrap">
+      <header class="sec-h rv">
+        <p class="kick"><b>§08</b> · Identidad visual</p>
+        <h2 id="id-h">Un speakeasy <em>de bolsillo</em></h2>
+        <span class="deco"></span>
+        <p class="lead">Quería que abrir Copeteo se sintiera como entrar en una coctelería escondida: lámpara ámbar, terciopelo burdeos, filetes art déco y un brillo de neón al fondo. Nada de la app de recetas de siempre, blanca y con fotos de stock.</p>
+      </header>
+      <div class="palette">
+        <div class="sw rv"><i style="--c:#0b090a;box-shadow:inset 0 0 0 1px var(--line)" data-k="17,2:1"></i><div><b>Noche</b><code>#0B090A</code><span>El fondo de la barra. El texto crema sobre él da 17,2:1.</span></div></div>
+        <div class="sw rv"><i style="--c:#d9b36c" data-k="10,0:1"></i><div><b>Oro</b><code>#D9B36C</code><span>Acciones, filetes y la insignia. 10:1 sobre el fondo.</span></div></div>
+        <div class="sw rv"><i style="--c:#f3dfae" data-k="15,1:1"></i><div><b>Crema</b><code>#F3DFAE</code><span>Titulares y rótulos, con el brillo de un letrero.</span></div></div>
+        <div class="sw rv"><i style="--c:#8a2440" data-k="ambiente"></i><div><b>Terciopelo</b><code>#8A2440</code><span>Solo luz de ambiente en el fondo, nunca texto.</span></div></div>
+        <div class="sw rv"><i style="--c:#151114;box-shadow:inset 0 0 0 1px var(--line)" data-k="superficie"></i><div><b>Madera</b><code>#151114</code><span>Tarjetas y fichas de ingredientes, con relieve suave.</span></div></div>
+        <div class="sw rv"><i style="--c:#b3a897" data-k="8,5:1"></i><div><b>Tinta suave</b><code>#B3A897</code><span>Textos secundarios que siguen leyéndose bien.</span></div></div>
+        <div class="sw rv"><i style="--c:#ff4f7b" data-k="6,3:1"></i><div><b>Neón</b><code>#FF4F7B</code><span>Avisos y «te falta». Un letrero rosa de barra.</span></div></div>
+        <div class="sw rv"><i style="--c:#49e0c8" data-k="12,1:1"></i><div><b>Menta</b><code>#49E0C8</code><span>Lo positivo: «tienes todo», el medidor de acidez.</span></div></div>
+      </div>
+      <div class="daynight rv">
+        <div class="dn-n"><span class="k">De noche · por defecto</span><h3>La barra está abierta</h3><p>El oro brilla sobre el negro con contraste de sobra.</p><span class="ratio">#D9B36C · 10,0:1</span></div>
+        <div class="dn-d"><span class="k">De día · en la Trastienda</span><h3>El mismo bar, con luz</h3><p>Ese oro sobre papel crema se queda en 1,7:1 y no se lee. En el tema de día el oro se oscurece hasta #765418.</p><span class="ratio bad">#D9B36C · 1,7:1</span> <span class="ratio">#765418 · 6,0:1</span></div>
+      </div>
+      <div class="type">
+        <div class="spec rv"><b>Titulares</b><span class="aa f1">Aa</span><h3 class="f1">Playfair Display</h3><p>Serifa de contraste alto, como la carta de un hotel de los años 20. La cursiva es el gesto: el nombre de cada cóctel y las palabras que quiero que se oigan.</p></div>
+        <div class="spec rv"><b>Texto</b><span class="aa f2">Aa</span><h3 class="f2" style="font-family:var(--f-s)">Outfit</h3><p>Geométrica y limpia, para leer pasos en el móvil con la coctelera en la otra mano.</p></div>
+        <div class="spec rv"><b>Etiquetas y medidas</b><span class="aa f3">30ml</span><h3 class="f3" style="font-family:var(--f-m);font-size:1.2rem">Space Mono</h3><p>Monoespaciada, como un ticket de barra: cantidades, graduación y etiquetas que se alinean solas.</p></div>
+      </div>
+      <div class="logos">
+        <article class="logo old rv"><div class="pic"><img src="/assets/copeteo/marca/logo-v1.webp" width="480" height="643" loading="lazy" decoding="async" alt="Primer logo de Copeteo: emblema art déco con una coctelera y una copa de martini dentro de un marco circular y la cinta Crea y mezcla"></div><span class="st">Versión 1 · descartada</span><h3>El emblema</h3><p>Muy bonito en grande, pero con dos objetos compitiendo, marcos y cinta. En un icono de 48 px se convertía en una mancha dorada.</p></article>
+        <article class="logo now rv"><div class="pic"><img src="/assets/copeteo/marca/insignia.webp" width="560" height="650" loading="lazy" decoding="async" alt="Insignia actual de Copeteo: escudo con la coctelera en el centro y Crea y Mezcla en los laterales"></div><span class="st">Versión 2 · la insignia</span><h3>Un escudo, un objeto</h3><p>La coctelera sola, con la bebida saltando: el «crea y mezcla» hecho dibujo. Vive en la portada, el pie y la imagen al compartir.</p></article>
+        <article class="logo now rv"><div class="pic"><img src="/assets/copeteo/marca/icono.webp" width="256" height="256" loading="lazy" decoding="async" alt="Icono de la app de Copeteo: la coctelera dorada dentro de un cuadrado redondeado con borde dorado" style="width:180px"></div><span class="st">El símbolo · icono y menú</span><h3>Solo la coctelera</h3><p>Fuera del escudo, la coctelera basta para el menú, el favicon y el icono al instalar la app en el móvil.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- §09 -->
+  <section class="sec" id="fotos" data-tone="#f3dfae" aria-labelledby="ft-h">
+    <div class="wrap">
+      <header class="sec-h rv">
+        <p class="kick"><b>§09</b> · Fotografía con IA</p>
+        <h2 id="ft-h">694 fotos, <em>una sola sesión</em></h2>
+        <span class="deco"></span>
+        <p class="lead">Muchas recetas no tenían foto, o tenían una que no daba la talla. Las generé con IA en mi ordenador, pero con una regla: que parecieran hechas el mismo día, en la misma barra, con la misma luz. Y que ninguna mintiera sobre la receta.</p>
+      </header>
+      <div class="stats">
+        <div class="stat rv"><b data-count="694">694</b><span>fotos IA publicadas, con su marca «IA» en la app</span></div>
+        <div class="stat rv"><b data-count="307">307</b><span>descartadas al revisarlas una a una contra su receta</span></div>
+        <div class="stat rv"><b data-count="183">183</b><span>fotos de la base de datos original que no llegaban al nivel y sustituí</span></div>
+        <div class="stat rv"><b>0 €</b><span>en generación: un modelo local en una tarjeta de 8 GB, sin conexión</span></div>
+      </div>
+      <ol class="pipe">
+        <li class="rv"><i>01</i><b>El prompt sale de la receta</b>La copa, el color de la mezcla y la decoración se leen de los datos. Si la receta no lleva decoración, se pide expresamente que no haya.</li>
+        <li class="rv"><i>02</i><b>Un mismo estudio</b>Siempre la barra de nogal, el fondo de speakeasy desenfocado y la luz ámbar. Así 694 fotos parecen una sola sesión.</li>
+        <li class="rv"><i>03</i><b>Generación local</b>Z-Image-Turbo en mi equipo, con semillas fijas para poder repetir cualquier foto. Entre 23 y 42 segundos cada una.</li>
+        <li class="rv"><i>04</i><b>Revisión humana</b>Cada foto se compara con su receta: vaso, color, capas, hielo y decoración. Si no cuadra, se descarta y se repite.</li>
+      </ol>
+      <pre class="prompt rv" aria-label="Ejemplo de prompt generado a partir de una receta">Professional advertising photograph of one single cocktail: a <mark>slightly cloudy pale straw-gold cocktail</mark> in a small stemmed <mark>Nick and Nora glass</mark>, the liquid is perfectly smooth, still and uniform up to a clean flat surface, <mark class="r">no garnish, nothing on the rim</mark>. Fresh condensation droplets on the chilled glass. The whole glass is centred and fully visible with space around it, <mark class="g">standing on a polished dark walnut bar counter. Elegant moody speakeasy bar background, softly blurred warm amber bokeh</mark>, warm rim light and a soft key light making the liquid glow, appetizing, 85mm lens, shallow depth of field, photorealistic, high detail. No people, no hands, no text, no letters, no logos, no bottles in focus, no straw.</pre>
+      <p class="prompt-k rv"><span style="--c:var(--mint)">Sale de la receta</span><span style="--c:var(--neon)">Lo que la receta no lleva</span><span style="--c:var(--gold)">El estudio, igual en todas</span></p>
+      <h3 class="rv" style="margin-bottom:8px">Desliza: <em>descartada</em> frente a <em>publicada</em></h3>
+      <p class="mut rv" style="margin-bottom:24px">La IA no sabe de coctelería. Estos son cuatro de los 307 descartes.</p>
+      <div class="cmp">
+        <figure class="ba rv"><div class="ba-box"><img src="/assets/copeteo/revision/bruce-s-puce-no.webp" width="480" height="480" loading="lazy" decoding="async" alt="Descartada: una copa coupé con un líquido rojo"><img class="si" src="/assets/copeteo/revision/bruce-s-puce-si.webp" width="480" height="480" loading="lazy" decoding="async" alt="Publicada: un chupito por capas, rojo abajo, café en medio y crema arriba"><span class="lb l1">No</span><span class="lb l2">Sí</span><span class="knob" aria-hidden="true">⇆</span><input type="range" min="0" max="100" value="50" aria-label="Comparar las dos fotos del Bruce's Puce"></div><figcaption><b>Bruce’s Puce</b>Es un chupito por capas de granadina, Kahlúa y Baileys. La IA sirvió una copa roja.</figcaption></figure>
+        <figure class="ba rv"><div class="ba-box"><img src="/assets/copeteo/revision/apero-spritz-no.webp" width="480" height="480" loading="lazy" decoding="async" alt="Descartada: un cóctel naranja en copa coupé"><img class="si" src="/assets/copeteo/revision/apero-spritz-si.webp" width="480" height="480" loading="lazy" decoding="async" alt="Publicada: un spritz rosado con burbujas en copa de vino"><span class="lb l1">No</span><span class="lb l2">Sí</span><span class="knob" aria-hidden="true">⇆</span><input type="range" min="0" max="100" value="50" aria-label="Comparar las dos fotos del Apèro Spritz"></div><figcaption><b>Apèro Spritz</b>Lleva prosecco y va en copa de vino. Salió en coupé y sin una burbuja.</figcaption></figure>
+        <figure class="ba rv"><div class="ba-box"><img src="/assets/copeteo/revision/snowball-no.webp" width="480" height="480" loading="lazy" decoding="async" alt="Descartada: un vaso alto con un líquido casi transparente"><img class="si" src="/assets/copeteo/revision/snowball-si.webp" width="480" height="480" loading="lazy" decoding="async" alt="Publicada: un vaso alto con un líquido cremoso amarillo pálido y una rodaja de limón"><span class="lb l1">No</span><span class="lb l2">Sí</span><span class="knob" aria-hidden="true">⇆</span><input type="range" min="0" max="100" value="50" aria-label="Comparar las dos fotos del Snowball"></div><figcaption><b>Snowball</b>Advocaat con limonada: tiene que ser cremoso, no un refresco transparente.</figcaption></figure>
+        <figure class="ba rv"><div class="ba-box"><img src="/assets/copeteo/revision/aspen-crud-no.webp" width="480" height="480" loading="lazy" decoding="async" alt="Descartada: un granizado naranja en vaso bajo"><img class="si" src="/assets/copeteo/revision/aspen-crud-si.webp" width="480" height="480" loading="lazy" decoding="async" alt="Publicada: un batido cremoso de color vainilla en vaso bajo"><span class="lb l1">No</span><span class="lb l2">Sí</span><span class="knob" aria-hidden="true">⇆</span><input type="range" min="0" max="100" value="50" aria-label="Comparar las dos fotos del Aspen Crud"></div><figcaption><b>Aspen Crud</b>Bourbon con helado de vainilla, licuado. La IA lo convirtió en un granizado naranja.</figcaption></figure>
+      </div>
+    </div>
+    <div class="wall" aria-label="Muestra de 42 fotos de cócteles generadas con IA">
+      <div class="row"><img src="/assets/copeteo/muro/pie-for-the-people.webp" width="320" height="320" loading="lazy" decoding="async" alt="Pie for the People, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/spindrift.webp" width="320" height="320" loading="lazy" decoding="async" alt="Spindrift, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/poppa-s-pride.webp" width="320" height="320" loading="lazy" decoding="async" alt="Poppa’s Pride, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/picante-de-la-casa.webp" width="320" height="320" loading="lazy" decoding="async" alt="Picante de la Casa, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/rusty-ringo.webp" width="320" height="320" loading="lazy" decoding="async" alt="Rusty Ringo, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/the-bainbridge.webp" width="320" height="320" loading="lazy" decoding="async" alt="The Bainbridge, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/corpse-reviver-2.webp" width="320" height="320" loading="lazy" decoding="async" alt="Corpse Reviver №2, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/comte-de-sureau.webp" width="320" height="320" loading="lazy" decoding="async" alt="Comte de Sureau, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/san-luis-sour.webp" width="320" height="320" loading="lazy" decoding="async" alt="San Luis Sour, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/queen-bee.webp" width="320" height="320" loading="lazy" decoding="async" alt="Queen Bee, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/trasatlantico-fizz.webp" width="320" height="320" loading="lazy" decoding="async" alt="Trasatlántico Fizz, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/three-of-a-kind.webp" width="320" height="320" loading="lazy" decoding="async" alt="Three of a Kind, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/conference-cocktail.webp" width="320" height="320" loading="lazy" decoding="async" alt="Conference Cocktail, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/beton.webp" width="320" height="320" loading="lazy" decoding="async" alt="Beton, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/parisien-mojito.webp" width="320" height="320" loading="lazy" decoding="async" alt="Parisien Mojito, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/house-of-gucci-mane.webp" width="320" height="320" loading="lazy" decoding="async" alt="House of Gucci Mane, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/bywater.webp" width="320" height="320" loading="lazy" decoding="async" alt="Bywater, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/bee-s-knees.webp" width="320" height="320" loading="lazy" decoding="async" alt="Bee's Knees, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/sin-cyn.webp" width="320" height="320" loading="lazy" decoding="async" alt="Sin Cyn, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/truly-scrumptious.webp" width="320" height="320" loading="lazy" decoding="async" alt="Truly Scrumptious, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/almeria.webp" width="320" height="320" loading="lazy" decoding="async" alt="Almeria, foto ilustrativa generada con IA"><span class="dup" aria-hidden="true"><img src="/assets/copeteo/muro/pie-for-the-people.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/spindrift.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/poppa-s-pride.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/picante-de-la-casa.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/rusty-ringo.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/the-bainbridge.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/corpse-reviver-2.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/comte-de-sureau.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/san-luis-sour.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/queen-bee.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/trasatlantico-fizz.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/three-of-a-kind.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/conference-cocktail.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/beton.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/parisien-mojito.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/house-of-gucci-mane.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/bywater.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/bee-s-knees.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/sin-cyn.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/truly-scrumptious.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/almeria.webp" width="320" height="320" loading="lazy" decoding="async" alt=""></span></div>
+      <div class="row rev"><img src="/assets/copeteo/muro/the-last-chateau.webp" width="320" height="320" loading="lazy" decoding="async" alt="The Last Chateau, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/missionary-s-downfall.webp" width="320" height="320" loading="lazy" decoding="async" alt="Missionary’s Downfall, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/whiskey-peach-smash.webp" width="320" height="320" loading="lazy" decoding="async" alt="Whiskey Peach Smash, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/thyme-after-thyme.webp" width="320" height="320" loading="lazy" decoding="async" alt="Thyme After Thyme, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/ward-eight.webp" width="320" height="320" loading="lazy" decoding="async" alt="Ward Eight, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/carajillo.webp" width="320" height="320" loading="lazy" decoding="async" alt="Carajillo, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/tommy-s-margarita.webp" width="320" height="320" loading="lazy" decoding="async" alt="Tommy's Margarita, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/absent-stars.webp" width="320" height="320" loading="lazy" decoding="async" alt="Absent Stars, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/seven-seas-swizzle.webp" width="320" height="320" loading="lazy" decoding="async" alt="Seven Seas Swizzle, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/aquamarine.webp" width="320" height="320" loading="lazy" decoding="async" alt="Aquamarine, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/apple-kickin.webp" width="320" height="320" loading="lazy" decoding="async" alt="Apple Kickin', foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/alabazam.webp" width="320" height="320" loading="lazy" decoding="async" alt="Alabazam, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/final-ward.webp" width="320" height="320" loading="lazy" decoding="async" alt="Final Ward, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/the-modern.webp" width="320" height="320" loading="lazy" decoding="async" alt="The Modern, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/after-all-imperial.webp" width="320" height="320" loading="lazy" decoding="async" alt="After All Imperial, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/poncha-de-madeira.webp" width="320" height="320" loading="lazy" decoding="async" alt="Poncha de Madeira, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/juliet-romeo.webp" width="320" height="320" loading="lazy" decoding="async" alt="Juliet &amp; Romeo, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/painkiller-the-mothership.webp" width="320" height="320" loading="lazy" decoding="async" alt="Painkiller (The Mothership), foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/the-doctor-s-orders.webp" width="320" height="320" loading="lazy" decoding="async" alt="The Doctor’s Orders, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/cynar-flip.webp" width="320" height="320" loading="lazy" decoding="async" alt="Cynar Flip, foto ilustrativa generada con IA"><img src="/assets/copeteo/muro/scorpion-bowl.webp" width="320" height="320" loading="lazy" decoding="async" alt="Scorpion Bowl, foto ilustrativa generada con IA"><span class="dup" aria-hidden="true"><img src="/assets/copeteo/muro/the-last-chateau.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/missionary-s-downfall.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/whiskey-peach-smash.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/thyme-after-thyme.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/ward-eight.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/carajillo.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/tommy-s-margarita.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/absent-stars.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/seven-seas-swizzle.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/aquamarine.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/apple-kickin.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/alabazam.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/final-ward.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/the-modern.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/after-all-imperial.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/poncha-de-madeira.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/juliet-romeo.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/painkiller-the-mothership.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/the-doctor-s-orders.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/cynar-flip.webp" width="320" height="320" loading="lazy" decoding="async" alt=""><img src="/assets/copeteo/muro/scorpion-bowl.webp" width="320" height="320" loading="lazy" decoding="async" alt=""></span></div>
+    </div>
+    <p class="wall-cap">Una muestra al azar de 42 fotos publicadas. Pasa el ratón por encima para pararlas.</p>
+  </section>
+
+  <!-- §10 -->
+  <section class="sec" id="movimiento" data-tone="#ff4f7b" aria-labelledby="mv-h">
+    <div class="wrap">
+      <header class="sec-h rv">
+        <p class="kick"><b>§10</b> · Movimiento</p>
+        <h2 id="mv-h">Cada animación <em>sirve una copa</em></h2>
+        <span class="deco"></span>
+        <p class="lead">En un bar todo pasa con gestos: verter, agitar, servir. Usé el movimiento para enseñar esos gestos, no para decorar.</p>
+      </header>
+      <div class="motion">
+        <div class="sticky">
+          <figure class="laptop rv">
+            <video muted loop playsinline preload="none" data-auto poster="/assets/copeteo/video/negroni-desk-poster.webp" width="1280" height="800" aria-label="En la portada, al bajar, un Negroni se prepara solo: entra el hielo, caen ginebra, Campari y vermut, se remueve y se decora con naranja">
+              <source src="/assets/copeteo/video/negroni-desk.webm" type="video/webm"><source src="/assets/copeteo/video/negroni-desk.mp4" type="video/mp4">
+            </video>
+            <figcaption class="cap">«Baja despacio: la copa se prepara contigo.» El Negroni de la portada.</figcaption>
+          </figure>
+          <figure class="laptop rv" style="margin-top:24px">
+            <video muted loop playsinline preload="none" data-auto poster="/assets/copeteo/video/intro-desk-poster.webp" width="1280" height="800" aria-label="La intro de Copeteo: la insignia aparece sobre la barra y da paso a la portada con el vídeo del bartender">
+              <source src="/assets/copeteo/video/intro-desk.webm" type="video/webm"><source src="/assets/copeteo/video/intro-desk.mp4" type="video/mp4">
+            </video>
+            <figcaption class="cap">La intro de cuatro segundos, solo la primera vez que entras.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <ul class="drinks">
+            <li class="rv"><div class="row-h"><b>La intro del bartender</b><small>4 s · una vez</small></div><p>Solo en la primera visita de la sesión y solo si entras por la portada. Se decide antes del primer pintado, así no asoma la portada ni parpadea al volver.</p></li>
+            <li class="rv"><div class="row-h"><b>El Negroni con el scroll</b><small>scroll</small></div><p>Hielo, ginebra, Campari, vermut, removido y naranja, al ritmo al que bajas. Solo se animan posición y opacidad, lo más barato para el móvil.</p></li>
+            <li class="rv"><div class="row-h"><b>La coctelera</b><small>gesto</small></div><p>Se tumba y va y viene sobre su eje como en las manos de un bartender. En el móvil, la mueves tú agitando el teléfono.</p></li>
+            <li class="rv"><div class="row-h"><b>Motas en el haz de luz</b><small>ambiente</small></div><p>Polvo en suspensión que brilla más dentro del cono de la lámpara. No se dibuja cuando queda fuera de la pantalla.</p></li>
+            <li class="rv"><div class="row-h"><b>La píldora dorada</b><small>menú</small></div><p>En escritorio se desliza hasta el enlace que señalas y vuelve a la sección en la que estás.</p></li>
+            <li class="rv"><div class="row-h"><b>Tres rayas que se cruzan</b><small>menú móvil</small></div><p>La X de cerrar nace de las tres rayas del menú, para que se vea la transformación y no un cambio brusco.</p></li>
+            <li class="rv"><div class="row-h"><b>El rótulo del pie</b><small>cursor</small></div><p>Un foco dorado sigue al ratón o al dedo sobre el letrero final, como una linterna en la barra.</p></li>
+            <li class="rv"><div class="row-h"><b>Filetes art déco</b><small>entrada</small></div><p>Cada sección abre con un filete que se despliega desde su rombo central.</p></li>
+          </ul>
+          <ul class="law">
+            <li><b>Si pides menos movimiento al sistema</b>, no hay intro y todo aparece quieto.</li>
+            <li><b>La copa solo se repinta</b> mientras algo se mueve en ella. Quieta, no gasta batería.</li>
+            <li><b>Nada bloquea</b>: durante la intro lo de debajo no se puede enfocar ni leer, y se aparta en cuanto termina.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- §11 -->
+  <section class="sec" id="confianza" data-tone="#49e0c8" aria-labelledby="cf-h">
+    <div class="wrap">
+      <header class="sec-h rv">
+        <p class="kick"><b>§11</b> · Calidad y confianza</p>
+        <h2 id="cf-h">Lo que <em>no se ve</em></h2>
+        <span class="deco"></span>
+        <p class="lead">Una app que habla de alcohol y guarda tus datos tiene que ganarse la confianza en los detalles.</p>
+      </header>
+      <div class="hidden-g">
+        <article class="card rv"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>Se instala y abre sin conexión</h3><p>Es una PWA: se añade a la pantalla de inicio y abre sin conexión, con la carta completa dentro. Las fotos externas no viajan offline, y lo digo.</p></article>
+        <article class="card rv"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg>Tus datos, en tu móvil</h3><p>Tu barra, tus favoritos y tus inventos se guardan en tu dispositivo. La comunidad con cuentas está preparada, pero no se activa hasta tener un responsable de los datos identificado.</p></article>
+        <article class="card rv"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Seguridad de serie</h3><p>Cabeceras de seguridad y una política que limita desde dónde se carga cada cosa. Al registrarte, la respuesta es la misma exista o no la cuenta: nadie puede averiguar quién está dentro.</p></article>
+        <article class="card rv"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 22h8M12 11v11M3 3h18l-9 9z"/></svg>Consumo responsable</h3><p>El Modo Fiesta calcula botellas y hielo, y recuerda tener agua y opciones sin alcohol a mano, y que nadie conduzca si ha bebido. Hay filtro «Sin alcohol» en la carta.</p></article>
+        <article class="card rv"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M8 7h8M8 11h6"/></svg>Datos con licencia y créditos</h3><p>Recetas de TheCocktailDB y Bar Assistant (licencia MIT) más un recetario propio, con página de créditos para cada foto.</p></article>
+        <article class="card rv"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>Honesto también con Google</h3><p>Cada receta se publica como receta para los buscadores, sin valoraciones: no hay ninguna real que declarar. Y comprobaciones automáticas de recetas, fotos y textos legales.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- §12 -->
+  <section class="sec" id="resultados" data-tone="#d9b36c" aria-labelledby="rs-h">
+    <div class="wrap">
+      <header class="sec-h rv">
+        <p class="kick"><b>§12</b> · Resultados y aprendizajes</p>
+        <h2 id="rs-h">La cuenta, <em>por favor</em></h2>
+        <span class="deco"></span>
+      </header>
+      <div class="results rv">
+        <div><b data-count="1254">1.254</b><span>recetas con pasos e ingredientes en español</span></div>
+        <div><b data-count="439">439</b><span>ingredientes, con genéricos y derivados</span></div>
+        <div><b data-count="25">25</b><span>copas modeladas para el simulador</span></div>
+        <div><b data-count="694">694</b><span>fotos IA revisadas contra su receta</span></div>
+        <div><b data-count="8">8</b><span>técnicas animadas en la Escuela</span></div>
+        <div><b data-count="7">7</b><span>tipos de reto semanal, con niveles y 6 medallas</span></div>
+        <div><b data-count="13">13</b><span>entregas en dos días, cada una revisada</span></div>
+        <div><b>0</b><span>cuentas necesarias para empezar</span></div>
+      </div>
+      <p class="honest rv"><b>Lo que aún no sé:</b> Copeteo acaba de salir y no tiene usuarios medidos. Estas cifras hablan del producto, no de su éxito. Medirlo es la primera ronda de lo que viene.</p>
+      <div class="learn" style="margin-top:clamp(40px,6vw,64px)">
+        <article class="card rv"><b>La IA no sabe de coctelería</b><p>Inventa limas, cambia copas y aclara lo que debería ser cremoso. Sacar el prompt de la receta y revisar cada foto fue más trabajo que generarlas, y es lo que las hace creíbles.</p></article>
+        <article class="card rv"><b>Mejor un resultado de menos</b><p>Que «ron» no cubra un «ron añejo» quita resultados, pero evita la peor experiencia: abrir una receta que creías que podías hacer y que no puedes.</p></article>
+        <article class="card rv"><b>El nombre del sitio es la ayuda</b><p>Llamar a los ajustes «La Trastienda» y a la comunidad «La Ronda» resolvió media navegación sin una línea de explicación.</p></article>
+        <article class="card rv"><b>El logo se decide en pequeño</b><p>El primer emblema ganaba en grande y perdía en el icono. Probar el logo a 48 px antes de enamorarme de él me habría ahorrado una versión.</p></article>
+      </div>
+      <div class="next">
+        <h3 class="rv" style="margin-bottom:20px">La siguiente ronda</h3>
+        <ol>
+          <li class="rv"><b>Probarlo con cinco personas</b>Las tres de §03 y dos más, con una tarea: «tienes esto en casa, prepara algo».</li>
+          <li class="rv"><b>Medir el primer cóctel</b>Cuánto se tarda desde que entras hasta que abres una receta que puedes hacer.</li>
+          <li class="rv"><b>Activar La Ronda</b>Cuentas, creaciones publicadas y el boletín semanal, que ya están preparados.</li>
+          <li class="rv"><b>Abrir la barra</b>Versión en inglés y sugerencias de «compra esta botella y desbloqueas 12 cócteles».</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="fin" aria-labelledby="fin-h">
+    <div class="wrap">
+      <img src="/assets/copeteo/marca/coctelera.webp" width="384" height="384" alt="" loading="lazy" decoding="async">
+      <h2 id="fin-h" class="rv">¿Preparamos <em class="gold">algo</em>?</h2>
+      <p class="lead mut rv">La barra está abierta en copeteo.rodd.es. Y si buscas a alguien que diseñe producto con IA de la idea a la copa servida, también.</p>
+      <div class="acts rv">
+        <a href="https://copeteo.rodd.es" target="_blank" rel="noopener" class="btn btn-gold">Abrir Copeteo ↗</a>
+        <a href="/#contacto" class="btn btn-ghost">Hablemos</a>
+        <a href="/#proyectos" class="btn btn-ghost">Más proyectos</a>
+      </div>
+      <p class="credit">Recetas: <a href="https://www.thecocktaildb.com" target="_blank" rel="noopener">TheCocktailDB</a> y <a href="https://github.com/karlomikus/bar-assistant" target="_blank" rel="noopener">Bar Assistant</a> (MIT). Fotos de ingredientes: TheCocktailDB. Bebe con cabeza.</p>
+    </div>
+  </section>
+</main>
+
+<svg class="sip" viewBox="0 0 46 70" aria-hidden="true" focusable="false">
+  <defs><clipPath id="sip-c"><path d="M4 3h38l-6 50H10z"/></clipPath></defs>
+  <g clip-path="url(#sip-c)"><rect class="liq" x="0" y="3" width="46" height="50"/></g>
+  <path d="M4 3h38l-6 50H10z" fill="none" stroke="#f3dfae" stroke-opacity=".7" stroke-width="1.4" stroke-linejoin="round"/>
+  <path d="M10 60h26M23 53v7" stroke="#f3dfae" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/>
+</svg>
+</body>
+</html>
