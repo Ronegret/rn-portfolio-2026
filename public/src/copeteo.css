@@ -452,3 +452,7 @@ figure{margin:0}
 html{scroll-behavior:smooth}
 .sip .liq{transform-box:fill-box}
 @media(prefers-reduced-motion:reduce){.row .dup{display:none}html{scroll-behavior:auto}}
+/* la imagen del logo cabe en su hueco a cualquier ancho; los rótulos no van subrayados */
+.logo .pic{display:flex;align-items:center;justify-content:center}
+.logo .pic img{height:100%;width:auto;max-width:100%;object-fit:contain}
+.sign{text-decoration:none;color:var(--ink)}

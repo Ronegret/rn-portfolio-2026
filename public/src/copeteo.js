@@ -103,6 +103,14 @@
     $$('[data-tone]').forEach((s) => tone.observe(s));
   }
 
+  // el muro se mueve en horizontal: las fotos que aún no han entrado no se cargarían a tiempo con loading=lazy
+  const wall = $('.wall');
+  if (wall) new IntersectionObserver(([e], o) => {
+    if (!e.isIntersecting) return;
+    o.disconnect();
+    $$('img', wall).forEach((i) => { i.loading = 'eager'; });
+  }, { rootMargin: '600px 0px' }).observe(wall);
+
   // comparador descartada / publicada
   $$('.ba-box input').forEach((i) => {
     const box = i.closest('.ba-box');
