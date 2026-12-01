@@ -32,7 +32,8 @@
     <!-- Librerías Core -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
-    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <!-- Fork de pdf-lib (MIT) que abre PDFs protegidos contra modificación (facturas, etc.) -->
+    <script src="/PDF/vendor/pdf-lib-cantoo-2.11.1.min.js"></script>
     
     <!-- Iconos Phosphor -->
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
@@ -1193,7 +1194,7 @@
     };
 
     // --- EXPORTACIÓN BLINDADA CON DESCARGA MANUAL GARANTIZADA ---
-    window.exportPDF = async (mode = 'hd') => {
+    window.exportPDF = async (mode = 'hd', isFallback = false) => {
         if(!state.pdfBuffer) return;
         
         const modalContent = document.querySelector('#export-modal > div');
@@ -1252,7 +1253,8 @@
                 pdfBytes = await newPdf.save();
 
             } else {
-                const pdfDocLib = await PDFLib.PDFDocument.load(state.pdfBuffer.slice(0));
+                // password '' descifra PDFs con permisos restringidos (sin contraseña de apertura)
+                const pdfDocLib = await PDFLib.PDFDocument.load(state.pdfBuffer.slice(0), { password: '' });
                 const pages = pdfDocLib.getPages();
                 
                 const embeddedFonts = {};
@@ -1398,7 +1400,7 @@
                 <div class="flex flex-col items-center justify-center py-4 text-center">
                     <i class="ph ph-check-circle text-5xl text-green-500 mb-4"></i>
                     <h3 class="text-xl font-bold text-slate-800">¡PDF Generado!</h3>
-                    <p class="text-sm text-slate-500 mt-2 mb-6">Si la descarga no inició automáticamente, usa el botón de abajo.</p>
+                    <p class="text-sm text-slate-500 mt-2 mb-6">${isFallback ? 'El original estaba protegido, así que se exportó en modo imagen (el texto no será seleccionable). ' : ''}Si la descarga no inició automáticamente, usa el botón de abajo.</p>
                     <a href="${url}" download="${downloadName}" class="w-full bg-brand-600 text-white py-3 rounded-md font-bold text-sm shadow-md hover:bg-brand-700 transition-colors mb-3 flex items-center justify-center">
                         <i class="ph ph-download-simple mr-2 text-lg"></i> Descargar Archivo
                     </a>
@@ -1409,7 +1411,12 @@
             `;
             
         } catch(e) {
-            console.error(e);
+            console.error('[PDF Rodd] Error exportando en modo', mode, e);
+            // Plan B: si el modo vectorial falla (PDF protegido o raro), se reintenta
+            // rasterizando con PDF.js, que sí sabe leer esos documentos.
+            if (mode !== 'flat' && !isFallback) {
+                return exportPDF('flat', true);
+            }
             modalContent.innerHTML = `
                 <div class="flex flex-col items-center justify-center py-4 text-center">
                     <i class="ph ph-warning-circle text-5xl text-red-500 mb-4"></i>
