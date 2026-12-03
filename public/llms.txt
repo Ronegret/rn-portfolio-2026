@@ -15,6 +15,7 @@ Idiomas del sitio: español, catalán e inglés. El contenido de cada caso de es
 - [Rodd.es](https://rodrigonegrete.es/rodd-es/): biblioteca de recursos web con previsualización.
 - [Casa Trío](https://rodrigonegrete.es/casa-trio/): una sola web para tres restaurantes con identidad propia, ingredientes en el aire y reserva por voz con IA.
 - [Copeteo](https://rodrigonegrete.es/copeteo/): coctelería de bolsillo en español; marcas lo que tienes en casa y te dice qué cócteles puedes preparar, con laboratorio de mezclas y 694 fotos IA revisadas.
+- [ISA](https://rodrigonegrete.es/isa/): web real de una terapeuta de medicina tradicional china a domicilio en Jaén; identidad yin-yang, pétalos que siguen al cursor, contenido para aprender y reservas por chat y voz.
 - [Invitoo](https://rodrigonegrete.es/invitoo/): invitaciones de boda digitales con IA.
 - [Just Enjoy](https://rodrigonegrete.es/just-enjoy/): planificador de viajes con agentes y automatización (TFM del máster en equipo; parte de Rodrigo: frontend, diseño UX/UI e interfaces y parte de la automatización en n8n).
 - [PDF Rodd](https://rodrigonegrete.es/pdf-rodd/): editor de PDF en el navegador.

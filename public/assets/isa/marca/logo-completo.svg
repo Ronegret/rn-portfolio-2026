@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 160" role="img" aria-label="ISA · Medicina Tradicional China · Isa Molina">
+  <defs>
+    <linearGradient id="yang" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#C084FC"/><stop offset=".55" stop-color="#A855F7"/><stop offset="1" stop-color="#EC4899"/>
+    </linearGradient>
+    <style>@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&amp;family=Manrope:wght@600&amp;family=Noto+Serif+SC:wght@600&amp;display=swap');</style>
+  </defs>
+  <g transform="translate(20 20)">
+    <path d="M60 6 A54 54 0 1 1 18 26" fill="none" stroke="#F472B6" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="60" cy="60" r="44" fill="#0B0710"/>
+    <path d="M60 16 A44 44 0 0 1 60 104 A22 22 0 0 1 60 60 A22 22 0 0 0 60 16 Z" fill="url(#yang)"/>
+    <circle cx="60" cy="82" r="7" fill="#0B0710"/>
+    <g transform="translate(60 38)" fill="#F9A8D4">
+      <path d="M0 -7 C3 -3 3 2 0 5 C-3 2 -3 -3 0 -7Z"/><path d="M0 5 C-2 0 -6 -2 -8 -1 C-7 3 -4 5 0 5Z"/><path d="M0 5 C2 0 6 -2 8 -1 C7 3 4 5 0 5Z"/>
+    </g>
+  </g>
+  <text x="168" y="92" font-family="'Cormorant Garamond',Georgia,serif" font-weight="600" font-size="68" letter-spacing="22" fill="#0B0710">ISA</text>
+  <text x="170" y="122" font-family="Manrope,Arial,sans-serif" font-weight="600" font-size="13" letter-spacing="3.6" fill="#A855F7">MEDICINA TRADICIONAL CHINA · ISA MOLINA</text>
+  <g transform="translate(626 44)">
+    <rect width="30" height="62" rx="4" fill="#DB2777"/>
+    <text x="15" y="27" text-anchor="middle" font-family="'Noto Serif SC',serif" font-weight="600" font-size="19" fill="#fff">伊</text>
+    <text x="15" y="52" text-anchor="middle" font-family="'Noto Serif SC',serif" font-weight="600" font-size="19" fill="#fff">莎</text>
+  </g>
+</svg>

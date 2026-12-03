@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>ISA | Caso UX/UI: medicina tradicional china a domicilio en Jaén</title>
+<meta name="description" content="Caso de estudio de ISA, la web real de Isa Molina, terapeuta de medicina tradicional china a domicilio en Jaén. Competencia, público, identidad yin-yang, fotos IA en local, pétalos que siguen al cursor, asistente de reservas por chat y voz, y cómo se hizo con Claude.">
+<link rel="canonical" href="https://rodrigonegrete.es/isa/">
+<meta name="theme-color" content="#0B0710">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ISA | Escucha tu cuerpo. Equilibra tu Qi.">
+<meta property="og:description" content="La web real de una terapeuta de medicina china a domicilio en Jaén: identidad yin-yang, pétalos que bailan con el cursor y reservas por chat y por voz.">
+<meta property="og:image" content="https://rodrigonegrete.es/assets/og/isa.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ISA, medicina tradicional china en Jaén: logo yin-yang lila sobre un paisaje de lotos y la frase El cuerpo habla, aprende a escucharlo.">
+<meta property="og:url" content="https://rodrigonegrete.es/isa/">
+<meta property="og:site_name" content="Rodrigo Negrete">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ISA | Escucha tu cuerpo. Equilibra tu Qi.">
+<meta name="twitter:description" content="Medicina tradicional china a domicilio en Jaén: identidad, efectos y reservas por chat y voz.">
+<meta name="twitter:image" content="https://rodrigonegrete.es/assets/og/isa.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Manrope:wght@300;400;500;600;700&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&amp;text=%E4%BC%8A%E4%BC%9A%E4%BD%93%E5%8A%A8%E5%8D%B7%E5%92%8C%E5%9C%86%E5%A4%AA%E5%AD%97%E5%AD%A6%E5%B9%95%E5%BD%95%E5%BF%83%E6%8B%BF%E6%8E%A8%E6%9C%A8%E6%B0%94%E6%B5%81%E7%81%B8%E7%9B%AE%E7%BA%A6%E8%87%AA%E8%8E%8E%E8%A7%82%E8%AF%8A%E8%AF%9D%E8%AF%B4%E8%BA%AB%E8%BF%90%E9%92%88%E9%98%B3%E9%98%B4%E9%9D%99%E9%A3%8E&amp;display=swap">
+<link rel="preload" as="image" href="/assets/isa/video/cursor-desk-poster.webp" fetchpriority="high">
+<link rel="stylesheet" href="/src/case-transitions.css">
+<link rel="stylesheet" href="/src/isa.css">
+<script src="/src/case-transitions.js" async blocking="render"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='800' text-anchor='middle' fill='%23fff'%3ERN%3C/text%3E%3Ccircle cx='51' cy='13' r='5' fill='%23ff2d2d'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"ISA: caso de estudio UX/UI de una web de medicina tradicional china a domicilio en Jaén","inLanguage":"es","datePublished":"2026-12-03","image":"https://rodrigonegrete.es/assets/og/isa.jpg","url":"https://rodrigonegrete.es/isa/","author":{"@id":"https://rodrigonegrete.es/#person"},"about":{"@type":"WebSite","name":"ISA · Medicina tradicional china","url":"https://isa.rodd.es","inLanguage":"es"}}</script>
+<script>document.documentElement.classList.add('js')</script>
+<script src="/src/isa.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#indice">Saltar al índice</a>
+<nav class="top" aria-label="Caso">
+  <a href="/#proyectos">← Volver al portfolio</a>
+  <a href="https://isa.rodd.es" target="_blank" rel="noopener" class="visit">Abrir isa.rodd.es ↗</a>
+</nav>
+
+<header class="hero" data-vt-hero>
+  <video class="hero-v" autoplay muted loop playsinline preload="metadata" poster="/assets/isa/video/cursor-desk-poster.webp" aria-hidden="true" disablepictureinpicture>
+    <source src="/assets/isa/video/cursor-desk.webm" type="video/webm">
+    <source src="/assets/isa/video/cursor-desk.mp4" type="video/mp4">
+  </video>
+  <canvas class="petals" aria-hidden="true"></canvas>
+  <span class="couplet l" aria-hidden="true">身体会说话</span>
+  <span class="couplet r" aria-hidden="true">心静气自和</span>
+  <div class="wrap hero-in">
+    <img class="hero-logo" src="/assets/isa/marca/logo.svg" width="96" height="96" alt="Logo de ISA: yin-yang lila dentro de un trazo enso">
+    <p class="kick">Caso de estudio · Cliente real · UX/UI · IA · 2026</p>
+    <h1>ISA</h1>
+    <p class="tag">Escucha tu cuerpo. <em>Equilibra</em> tu Qi.</p>
+    <p class="lead">La web de Isa Molina, terapeuta de medicina tradicional china que va a domicilio en Jaén y atiende online. Una página que enseña, transmite calma y deja reservar escribiendo o hablando con una asistente.</p>
+    <div class="acts">
+      <a href="https://isa.rodd.es" target="_blank" rel="noopener" class="btn btn-lila">Ver la web en vivo ↗</a>
+      <a href="#indice" class="btn btn-ghost">Recorrer el caso ↓</a>
+    </div>
+    <dl class="facts">
+      <div><dt>Estado</dt><dd>Publicada en isa.rodd.es</dd></div>
+      <div><dt>Reservas</dt><dd>Formulario, chat y voz</dd></div>
+      <div><dt>Fotografía</dt><dd>11 imágenes IA en local</dd></div>
+      <div><dt>Peso total</dt><dd>367 KB al cargar</dd></div>
+    </dl>
+  </div>
+  <p class="hint" aria-hidden="true">Mueve el cursor: los pétalos responden, como en la web real.</p>
+</header>
+
+<main>
+  <section class="sec index" id="indice" aria-labelledby="indice-h">
+    <div class="wrap">
+      <p class="eyebrow">目录 · Índice</p>
+      <h2 id="indice-h">El caso, <em>en doce estaciones</em></h2>
+      <ol class="toc">
+        <li><a href="#encargo"><b>01</b> El encargo</a></li>
+        <li><a href="#competencia"><b>02</b> La competencia</a></li>
+        <li><a href="#publico"><b>03</b> Para quién</a></li>
+        <li><a href="#recorrido"><b>04</b> El recorrido</a></li>
+        <li><a href="#identidad"><b>05</b> Identidad</a></li>
+        <li><a href="#fotos"><b>06</b> Fotografía IA</a></li>
+        <li><a href="#movimiento"><b>07</b> Movimiento y cursor</a></li>
+        <li><a href="#ensenar"><b>08</b> Una web que enseña</a></li>
+        <li><a href="#lian"><b>09</b> Lian, la asistente</a></li>
+        <li><a href="#claude"><b>10</b> Cómo se hizo con Claude</a></li>
+        <li><a href="#rapida"><b>11</b> Rápida y accesible</a></li>
+        <li><a href="#resultados"><b>12</b> Resultados y aprendizajes</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="encargo" aria-labelledby="encargo-h">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow"><span class="zh">约</span> 01 · El encargo</p>
+        <h2 id="encargo-h" class="rv">Una terapeuta real, <em>una sola página</em> que lo haga todo</h2>
+        <p class="rv">Isa Molina practica medicina tradicional china en Jaén. No tiene consulta: va a casa de sus pacientes con una camilla plegable o atiende por videollamada. Necesitaba una web que explicara qué hace, que diera confianza a quien nunca ha probado el Tuina y que le quitara de encima las llamadas para cuadrar citas.</p>
+        <p class="rv">El encargo llegó con condiciones claras, y todas se cumplieron:</p>
+      </div>
+      <ul class="brief rv-group">
+        <li class="rv"><b>Nada de medicina occidental.</b> Ni diagnósticos ni promesas clínicas: el lenguaje es el de la medicina china, con Qi, Xue, meridianos y los cinco elementos.</li>
+        <li class="rv"><b>Logo propio al estilo yin-yang</b> y una paleta lila con rosa y negro tinta.</li>
+        <li class="rv"><b>Reservar con un chatbot y también hablando</b> con una IA, enlazado a un calendario de lunes a viernes de 9:00 a 17:00.</li>
+        <li class="rv"><b>Enseñar:</b> drenaje de ganglios y meridianos, circulación del Qi y de la sangre, Zheng Qi, posición articular, Tuina y acupuntura.</li>
+        <li class="rv"><b>Sus dos frases:</b> «Olvida tu edad, ama a la gente» y «El cuerpo habla, aprende a escucharlo».</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec dark" id="competencia" aria-labelledby="comp-h">
+    <div class="wrap">
+      <p class="eyebrow"><span class="zh">观</span> 02 · La competencia</p>
+      <h2 id="comp-h" class="rv">Lo que encuentra quien busca <em>acupuntura en Jaén</em></h2>
+      <p class="intro rv">Antes de diseñar miramos cómo aparece hoy la medicina china en Jaén al buscarla. La oferta vive en directorios y en centros de terapias con su local. Casi nadie tiene web propia, casi nadie deja reservar sin llamar y nadie enseña nada.</p>
+      <div class="rivals rv-group">
+        <article class="rival rv">
+          <p class="kind">Perfil en directorio</p>
+          <h3>Doctoralia y similares</h3>
+          <p>Ficha con foto, especialidad y opiniones. En los perfiles de Jaén que revisamos no se puede pedir cita en línea: se pide por teléfono o WhatsApp.</p>
+          <a href="https://www.doctoralia.es/terapeuta-complementario/martos" target="_blank" rel="noopener">Ver ejemplo ↗</a>
+        </article>
+        <article class="rival rv">
+          <p class="kind">Marketplace de belleza</p>
+          <h3>Fresha y Treatwell</h3>
+          <p>Listados de centros con local fijo, mezclados con estética y fisioterapia. La acupuntura es un servicio más del catálogo.</p>
+          <a href="https://www.fresha.com/lp/en/tt/acupuncture-treatments/in/es-jaen" target="_blank" rel="noopener">Ver ejemplo ↗</a>
+        </article>
+        <article class="rival rv">
+          <p class="kind">Centro de terapias</p>
+          <h3>Webs de plantilla</h3>
+          <p>Fotos de banco de imágenes, textos que mezclan fisioterapia y bienestar, y un formulario de contacto genérico.</p>
+        </article>
+        <article class="rival rv">
+          <p class="kind">Cadenas de bienestar</p>
+          <h3>Spas y quiromasaje</h3>
+          <p>Mucha estética y poca explicación. El masaje se vende como relajación, no como una terapia con su propio método.</p>
+        </article>
+      </div>
+      <div class="matrix-wrap rv">
+        <table class="matrix">
+          <caption>Comparativa de lo que ofrece cada tipo de competidor frente a ISA</caption>
+          <thead><tr><th scope="col">Qué ofrece</th><th scope="col">Directorios</th><th scope="col">Marketplaces</th><th scope="col">Centros</th><th scope="col">ISA</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Web propia con identidad</th><td>No</td><td>No</td><td>A veces</td><td class="yes">Sí</td></tr>
+            <tr><th scope="row">Reserva sin llamar</th><td>A veces</td><td>Sí</td><td>Rara vez</td><td class="yes">Sí, 24 h</td></tr>
+            <tr><th scope="row">Reservar hablando</th><td>No</td><td>No</td><td>No</td><td class="yes">Sí</td></tr>
+            <tr><th scope="row">Visita a domicilio</th><td>Rara vez</td><td>No</td><td>No</td><td class="yes">Sí</td></tr>
+            <tr><th scope="row">Contenido para aprender</th><td>No</td><td>No</td><td>Poco</td><td class="yes">Cinco elementos, reloj y mapa</td></tr>
+            <tr><th scope="row">Solo medicina china</th><td>Mezclado</td><td>Mezclado</td><td>Mezclado</td><td class="yes">Sí</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="gap rv">
+        <p class="gap-k">El hueco</p>
+        <p>Nadie en Jaén junta <b>terapia a domicilio</b>, <b>reserva sin llamar</b> y <b>contenido que enseña</b>. Ese es el sitio de ISA: más cerca que un centro, más claro que un directorio y con una identidad que no se confunde con un spa.</p>
+      </div>
+      <p class="note">Revisión hecha en diciembre de 2026 a partir de búsquedas públicas y directorios. No comparamos con ningún centro por su nombre.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="publico" aria-labelledby="pub-h">
+    <div class="wrap">
+      <p class="eyebrow"><span class="zh">心</span> 03 · Para quién</p>
+      <h2 id="pub-h" class="rv">Tres personas, <em>un mismo deseo</em>: sentirse mejor sin moverse de casa</h2>
+      <div class="people rv-group">
+        <article class="person rv">
+          <p class="age">58 años · Jaén</p>
+          <h3>Carmen, la espalda cansada</h3>
+          <p>Lleva años con tensión en cervicales. No conduce y le cuesta ir a un centro. Quiere entender qué es el Tuina antes de dejar que alguien entre en su casa.</p>
+          <p class="need">Necesita: confianza, ver la cara de Isa y reservar sin pelearse con una app.</p>
+        </article>
+        <article class="person rv">
+          <p class="age">36 años · teletrabajo</p>
+          <h3>Javier, el estrés de pantalla</h3>
+          <p>Duerme mal y sospecha que es el ritmo de trabajo. Le atrae la medicina china pero desconfía de lo que suena a esoterismo.</p>
+          <p class="need">Necesita: explicaciones claras y reservar de noche, cuando por fin tiene tiempo.</p>
+        </article>
+        <article class="person rv">
+          <p class="age">44 años · fuera de Jaén</p>
+          <h3>Lucía, la curiosa</h3>
+          <p>Ya practica Qi Gong y quiere aprender a escuchar su cuerpo. Vive lejos, así que le sirve una sesión online con ejercicios para casa.</p>
+          <p class="need">Necesita: contenido para aprender y una opción online real.</p>
+        </article>
+      </div>
+      <div class="jtbd rv">
+        <p class="gap-k">El trabajo que hay que resolver</p>
+        <p>«Cuando el cuerpo me avisa, quiero entender qué le pasa a mi energía y reservar una sesión en mi casa en un minuto, sin llamar a nadie.»</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark" id="recorrido" aria-labelledby="rec-h">
+    <div class="wrap">
+      <p class="eyebrow"><span class="zh">流</span> 04 · El recorrido</p>
+      <h2 id="rec-h" class="rv">Una página que <em>fluye como el Qi</em></h2>
+      <p class="intro rv">Una sola página larga, ordenada como una sesión: primero escuchar, después entender, por último cuidarse. Cada bloque responde a una duda antes de que llegue.</p>
+      <ol class="flow rv-group">
+        <li class="rv"><span class="zh">静</span><b>Intro</b>Logo, nombre y calma en 3 s</li>
+        <li class="rv"><span class="zh">身</span><b>Portada</b>Escucha tu cuerpo y dos formas de reservar</li>
+        <li class="rv"><span class="zh">阴</span><b>Filosofía</b>Yin, Yang, Qi y Xue sin tecnicismos</li>
+        <li class="rv"><span class="zh">气</span><b>Siete principios</b>Lo que se trabaja en cada sesión</li>
+        <li class="rv"><span class="zh">木</span><b>Cinco elementos</b>¿Qué elemento te habla hoy?</li>
+        <li class="rv"><span class="zh">推</span><b>Tratamientos y Tuina</b>Nueve técnicas con su foto</li>
+        <li class="rv"><span class="zh">针</span><b>Acupuntura</b>Mapa de puntos interactivo</li>
+        <li class="rv"><span class="zh">学</span><b>Aprende</b>Reloj de órganos con la hora de Jaén</li>
+        <li class="rv"><span class="zh">和</span><b>Doce consejos</b>Sabiduría para una vida larga</li>
+        <li class="rv"><span class="zh">伊</span><b>Isa</b>Quién te acompaña y cómo trabaja</li>
+        <li class="rv"><span class="zh">约</span><b>Agenda</b>Formulario, chat o voz</li>
+        <li class="rv"><span class="zh">莎</span><b>Contacto y footer</b>WhatsApp, zona de visitas y su frase</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="identidad" aria-labelledby="id-h">
+    <div class="wrap">
+      <p class="eyebrow"><span class="zh">阴阳</span> 05 · Identidad</p>
+      <h2 id="id-h" class="rv">Un yin-yang dibujado <em>a pincel</em></h2>
+      <div class="two logo-row">
+        <figure class="logo-card rv">
+          <img src="/assets/isa/marca/logo.svg" width="220" height="220" alt="Logo de ISA: yin-yang lila y rosa dentro de un círculo enso de pincel, con una semilla de loto" loading="lazy">
+        </figure>
+        <div>
+          <p class="rv">El logo junta cuatro símbolos en un solo gesto:</p>
+          <ul class="ticks rv-group">
+            <li class="rv"><b>Yin-yang:</b> el equilibrio que busca cada sesión.</li>
+            <li class="rv"><b>Trazo enso:</b> el círculo zen hecho de una pincelada, abierto e imperfecto a propósito.</li>
+            <li class="rv"><b>Semilla de loto:</b> lo que crece desde el barro, que es la idea de cuidarse.</li>
+            <li class="rv"><b>Sello 伊莎:</b> «Isa» en caracteres chinos, como firma de la terapeuta.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub rv">Paleta: lila con el contraste medido</h3>
+      <div class="swatches rv-group">
+        <div class="sw rv" style="--c:#A855F7"><span class="chip"></span><b>Lila</b><code>#A855F7</code><small>Fondos, iconos y titulares grandes. Sobre papel da 3,8:1, así que no se usa en texto pequeño.</small></div>
+        <div class="sw rv" style="--c:#7E22CE"><span class="chip"></span><b>Lila tinta</b><code>#7E22CE</code><small>Añadido tras la revisión de diseño para el texto pequeño: 6,7:1 sobre papel.</small></div>
+        <div class="sw rv" style="--c:#F472B6"><span class="chip"></span><b>Rosa loto</b><code>#F472B6</code><small>Pétalos, trazo de la intro y acentos. 7,5:1 sobre tinta.</small></div>
+        <div class="sw rv" style="--c:#0B0710"><span class="chip line"></span><b>Negro tinta</b><code>#0B0710</code><small>La noche de la portada, la agenda y el footer.</small></div>
+        <div class="sw rv" style="--c:#FCF9FF"><span class="chip line"></span><b>Papel</b><code>#FCF9FF</code><small>Las secciones para leer. El texto #2A2133 llega a 14,8:1.</small></div>
+      </div>
+      <p class="fix rv"><b>Una corrección visible:</b> los botones con texto blanco sobre el lila daban 4,0:1. Pasaron al lila tinta y ahora llegan a 7,0:1, sin cambiar la sensación de marca.</p>
+
+      <h3 class="sub rv">Tipografía: cuatro voces</h3>
+      <div class="types rv-group">
+        <div class="type rv"><p class="spec serif">Escucha tu cuerpo</p><b>Cormorant Garamond</b><small>Titulares. Clásica y serena, con una palabra en cursiva subrayada a pincel en cada título.</small></div>
+        <div class="type rv"><p class="spec sans">Reserva en un minuto</p><b>Manrope</b><small>Textos, botones y la agenda. Limpia y fácil de leer en el móvil.</small></div>
+        <div class="type rv"><p class="spec brush">心静气自和</p><b>Ma Shan Zheng</b><small>Caracteres a pincel: pareados, sellos y fondos.</small></div>
+        <div class="type rv"><p class="spec zhs">伊莎 · 推拿</p><b>Noto Serif SC</b><small>Nombres chinos de cada técnica. Solo se descargan los 124 caracteres que usa la web.</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark" id="fotos" aria-labelledby="ft-h">
+    <div class="wrap">
+      <p class="eyebrow"><span class="zh">灸</span> 06 · Fotografía IA</p>
+      <h2 id="ft-h" class="rv">Once fotos, <em>ninguna de banco de imágenes</em></h2>
+      <p class="intro rv">Las fotos de terapias suelen ser las mismas en todas las webs. Aquí se generaron en local, en el ordenador, con Z-Image-Turbo a través de Pinokio, con la misma luz cálida y la misma paleta en todas. Después se pasaron a WebP al tamaño en que se ven.</p>
+      <div class="gallery rv-group">
+        <figure class="rv big"><img src="/assets/isa/img/hero.webp" alt="Paisaje nocturno de montañas y lotos en tonos lila, la foto de portada" loading="lazy"><figcaption>Portada · paisaje de lotos</figcaption></figure>
+        <figure class="rv"><img src="/assets/isa/img/tuina.webp" alt="Manos aplicando masaje Tuina sobre una espalda" loading="lazy"><figcaption>Tuina</figcaption></figure>
+        <figure class="rv"><img src="/assets/isa/img/acupuntura.webp" alt="Agujas de acupuntura en la espalda de una paciente" loading="lazy"><figcaption>Acupuntura</figcaption></figure>
+        <figure class="rv"><img src="/assets/isa/img/ventosas.webp" alt="Ventosas de cristal sobre la espalda" loading="lazy"><figcaption>Ventosas</figcaption></figure>
+        <figure class="rv"><img src="/assets/isa/img/guasha.webp" alt="Piedra de gua sha sobre la piel" loading="lazy"><figcaption>Gua sha</figcaption></figure>
+        <figure class="rv"><img src="/assets/isa/img/hierbas.webp" alt="Hierbas medicinales chinas en cuencos" loading="lazy"><figcaption>Fitoterapia</figcaption></figure>
+        <figure class="rv"><img src="/assets/isa/img/te.webp" alt="Tetera de barro con tazas de té y un cuenco de arroz" loading="lazy"><figcaption>Dietética china</figcaption></figure>
+        <figure class="rv"><img src="/assets/isa/img/moxa.webp" alt="Bodegón de conos de moxa sobre una bandeja" loading="lazy"><figcaption>Moxa · bodegón</figcaption></figure>
+        <figure class="rv"><img src="/assets/isa/img/qigong.webp" alt="Persona practicando Qi Gong al amanecer" loading="lazy"><figcaption>Qi Gong</figcaption></figure>
+        <figure class="rv"><img src="/assets/isa/img/espacio.webp" alt="Camilla plegable en un salón luminoso" loading="lazy"><figcaption>A domicilio</figcaption></figure>
+      </div>
+      <p class="fix rv"><b>Una decisión de criterio:</b> el modelo insistía en pegar la brasa de la moxa a la piel, algo que no se hace así. Antes que publicar una imagen falsa, la moxa se cambió por un bodegón. Y cuando Isa aclaró que trabaja a domicilio, la sala de consulta se sustituyó por una camilla plegable en un salón.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="movimiento" aria-labelledby="mv-h">
+    <div class="wrap">
+      <p class="eyebrow"><span class="zh">动</span> 07 · Movimiento y cursor</p>
+      <h2 id="mv-h" class="rv">Efectos que <em>respiran</em>, no que gritan</h2>
+      <div class="two media-row">
+        <figure class="screen rv">
+          <video data-auto muted loop playsinline preload="none" poster="/assets/isa/video/intro-desk-poster.webp" width="1280" height="800" aria-label="Intro de la web: un trazo rosa dibuja un círculo zen, aparece el logo y las letras I S A">
+            <source src="/assets/isa/video/intro-desk.webm" type="video/webm"><source src="/assets/isa/video/intro-desk.mp4" type="video/mp4">
+          </video>
+          <figcaption>La intro: tinta, trazo enso, el logo que respira e <b>I · S · A</b> letra a letra.</figcaption>
+        </figure>
+        <div>
+          <h3 class="sub small rv">La intro, en 3 segundos</h3>
+          <p class="rv">Fondo de tinta con un halo violeta muy suave. Un trazo rosa dibuja el círculo zen, el logo aparece y respira, y debajo, muy tenue, el carácter 静, que significa «calma». Sale con un leve desenfoque.</p>
+          <ul class="ticks rv-group">
+            <li class="rv">Sale una vez por visita y se salta con un clic o una tecla.</li>
+            <li class="rv">La página carga por detrás mientras se ve.</li>
+            <li class="rv">Si algo falla, se quita sola a los 6 s.</li>
+            <li class="rv">Con movimiento reducido dura menos de 1 s y no se anima.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="two media-row flip">
+        <div>
+          <h3 class="sub small rv">Los pétalos y el cursor</h3>
+          <p class="rv">El efecto que se recuerda. Por la portada caen pétalos de loto dibujados en un canvas:</p>
+          <ul class="ticks rv-group">
+            <li class="rv"><b>Cerca del ratón</b> se apartan y giran a su alrededor con un brillo suave.</li>
+            <li class="rv"><b>Al hacer clic o tocar</b> salta un puñado de pétalos con una onda de tinta.</li>
+            <li class="rv"><b>Al hacer scroll</b> se mueven como empujados por el viento.</li>
+            <li class="rv"><b>El cursor propio</b> es un punto y un anillo que lo sigue con retardo, como una gota de tinta.</li>
+          </ul>
+          <p class="try rv">Pruébalo aquí: mueve el ratón sobre la portada de este caso.</p>
+        </div>
+        <figure class="screen rv">
+          <video data-auto muted loop playsinline preload="none" poster="/assets/isa/video/cursor-desk-poster.webp" width="1280" height="800" aria-label="Portada de ISA: el cursor recorre la pantalla y los pétalos giran a su alrededor; al hacer clic estallan">
+            <source src="/assets/isa/video/cursor-desk.webm" type="video/webm"><source src="/assets/isa/video/cursor-desk.mp4" type="video/mp4">
+          </video>
+          <figcaption>Grabación real: el cursor recorre la portada y dos clics hacen saltar pétalos.</figcaption>
+        </figure>
+      </div>
+
+      <div class="effects rv-group">
+        <div class="fx rv"><span class="zh">字</span><b>Títulos palabra a palabra</b><p>Cada palabra sube desde su máscara y la destacada se subraya a pincel.</p></div>
+        <div class="fx rv"><span class="zh">幕</span><b>Fotos con cortina</b><p>Se desvelan con una cortina y se mueven con parallax.</p></div>
+        <div class="fx rv"><span class="zh">卷</span><b>Pergaminos</b><p>Los principios se desenrollan y las tarjetas suben con un ligero giro.</p></div>
+        <div class="fx rv"><span class="zh">圆</span><b>Portada que se abre</b><p>Al bajar, los pareados se separan y el círculo de tinta crece.</p></div>
+        <div class="fx rv"><span class="zh">风</span><b>Cinta de máximas</b><p>Avanza sola y cambia de velocidad y de sentido con tu scroll.</p></div>
+        <div class="fx rv"><span class="zh">太</span><b>Taiji que gira</b><p>El yin-yang del reloj de órganos rota despacio, sin prisa.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark" id="ensenar" aria-labelledby="en-h">
+    <div class="wrap">
+      <p class="eyebrow"><span class="zh">学</span> 08 · Una web que enseña</p>
+      <h2 id="en-h" class="rv">La medicina china también <em>se aprende</em></h2>
+      <p class="intro rv">El encargo pedía enseñar. En vez de párrafos largos, la teoría se convirtió en piezas que se tocan.</p>
+      <div class="learn rv-group">
+        <figure class="rv"><img src="/assets/isa/pantallas/aprende.webp" alt="Reloj de órganos: una rueda de 24 horas con el yin-yang en el centro y el órgano de la hora actual destacado" loading="lazy" width="1440" height="900"><figcaption><b>Reloj de órganos</b> con la hora de Jaén en directo: marca el órgano activo y da un consejo para esa hora.</figcaption></figure>
+        <figure class="rv"><img src="/assets/isa/pantallas/acupuntura.webp" alt="Mapa de puntos de acupuntura sobre una silueta humana con puntos lila" loading="lazy" width="1440" height="900"><figcaption><b>Mapa de puntos</b>: pasas por cada punto y te cuenta para qué sirve.</figcaption></figure>
+        <figure class="rv"><img src="/assets/isa/pantallas/filosofia.webp" alt="Sección de filosofía con tarjetas Yin y Yang y una foto de té" loading="lazy" width="1440" height="900"><figcaption><b>Cinco elementos</b>: eliges Madera, Fuego, Tierra, Metal o Agua y ves su carácter, órgano y emoción.</figcaption></figure>
+        <figure class="rv"><img src="/assets/isa/pantallas/sabiduria.webp" alt="Doce tarjetas oscuras con consejos y su carácter chino a pincel" loading="lazy" width="1440" height="900"><figcaption><b>Doce consejos</b> con su carácter a pincel. Aparecen todos a la vez al llegar a pantalla.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="lian" aria-labelledby="li-h">
+    <div class="wrap">
+      <p class="eyebrow"><span class="zh">约</span> 09 · Lian, la asistente</p>
+      <h2 id="li-h" class="rv">Reserva en un minuto, <em>escribiendo o hablando</em></h2>
+      <div class="two media-row">
+        <figure class="screen tall rv">
+          <video data-auto muted loop playsinline preload="none" poster="/assets/isa/video/chat-desk-poster.webp" width="760" height="900" aria-label="Chat de Lian: el paciente pide una sesión de Tuina el lunes a las 10:30 y Lian confirma el hueco y pide los datos">
+            <source src="/assets/isa/video/chat-desk.webm" type="video/webm"><source src="/assets/isa/video/chat-desk.mp4" type="video/mp4">
+          </video>
+          <figcaption>Conversación real con Lian en isa.rodd.es.</figcaption>
+        </figure>
+        <div>
+          <p class="rv">Lian es la asistente de reservas. Entiende frases como «Tuina el lunes a las 10» o «que venga a casa», y guía paso a paso: tratamiento, modalidad, día, hora, nombre, teléfono y dirección de la visita.</p>
+          <ul class="ticks rv-group">
+            <li class="rv"><b>Tres caminos, una sola agenda:</b> formulario con calendario, chat escrito y conversación por voz.</li>
+            <li class="rv"><b>Voz en el navegador:</b> reconoce y habla en español con la Web Speech API. En Firefox ofrece el chat escrito.</li>
+            <li class="rv"><b>Huecos pensados para ir a domicilio:</b> sesiones de 60 minutos con 30 de margen para desplazarse: 9:00, 10:30, 12:00, 13:30 y 15:00.</li>
+            <li class="rv"><b>Sin errores tontos:</b> ni fines de semana, ni festivos, ni días pasados, y explica por qué.</li>
+            <li class="rv"><b>Lo que recibe Isa:</b> un WhatsApp con la cita y la dirección, más el evento para Google Calendar o en archivo .ics.</li>
+            <li class="rv"><b>Preparado para su calendario:</b> un puente con Google Apps Script bloquea los huecos ocupados, también los que Isa apunte a mano.</li>
+          </ul>
+        </div>
+      </div>
+      <figure class="wide rv"><img src="/assets/isa/pantallas/agenda.webp" alt="Sección de agenda con tres tarjetas: chat con la asistente, habla con la asistente y WhatsApp, y el formulario por pasos" loading="lazy" width="1440" height="900"></figure>
+    </div>
+  </section>
+
+  <section class="sec dark" id="claude" aria-labelledby="cl-h">
+    <div class="wrap">
+      <p class="eyebrow"><span class="zh">诊</span> 10 · Cómo se hizo con Claude</p>
+      <h2 id="cl-h" class="rv">Un día de trabajo, <em>un equipo de agentes</em></h2>
+      <p class="intro rv">La web se construyó en una sola jornada con Claude Code dentro de Claude Desktop. Yo marqué la dirección, revisé cada entrega y tomé las decisiones. Claude escribió el código, generó las fotos, lo probó en el navegador y lo publicó.</p>
+      <ol class="steps rv-group">
+        <li class="rv"><b>Encargo y contenido</b><p>Brief de Isa convertido en secciones, con su vocabulario de medicina china y sin rastro de medicina occidental.</p></li>
+        <li class="rv"><b>Diseño con criterio</b><p>Skills de diseño, entre ellas impeccable, que avisa de contrastes bajos, textos pequeños y vicios de estilo mientras se escribe el CSS.</p></li>
+        <li class="rv"><b>Fotos en local</b><p>Pinokio con Z-Image-Turbo en mi GPU, sin servicios de pago ni bancos de imágenes.</p></li>
+        <li class="rv"><b>Revisión independiente</b><p>Un agente revisor de interfaz (UI Finish Gate) miró la web en 1440 y 375 px y frenó la entrega con una lista de arreglos: contraste de botones, largo en móvil y textos que sonaban a fisioterapia.</p></li>
+        <li class="rv"><b>Pruebas en el navegador</b><p>Reservas completas por chat y por formulario, capturas de ordenador y móvil, consola sin errores y nada desbordado.</p></li>
+        <li class="rv"><b>Publicación</b><p>Despliegue en Vercel y registro CNAME en el DNS de Hostinger para el subdominio isa.rodd.es, con HTTPS.</p></li>
+      </ol>
+      <div class="tools rv">
+        <p class="gap-k">Herramientas</p>
+        <ul>
+          <li>Claude Code · Claude Desktop</li><li>Skills de diseño (impeccable)</li><li>Agente UI Finish Gate</li><li>Pinokio · Z-Image-Turbo</li><li>Playwright</li><li>HTML, CSS y JavaScript sin dependencias</li><li>Canvas 2D</li><li>Web Speech API</li><li>Google Apps Script</li><li>OpenStreetMap</li><li>Vercel</li><li>Hostinger DNS</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="rapida" aria-labelledby="rp-h">
+    <div class="wrap">
+      <p class="eyebrow"><span class="zh">运</span> 11 · Rápida y accesible</p>
+      <h2 id="rp-h" class="rv">Mucha calma, <em>poco peso</em></h2>
+      <div class="stats rv-group">
+        <div class="stat rv"><b>1,1 MB → 410 KB</b><span>fotos en WebP y al tamaño en que se ven</span></div>
+        <div class="stat rv"><b>143 → 57 KB</b><span>foto de portada, que se pide la primera</span></div>
+        <div class="stat rv"><b>124</b><span>caracteres chinos en la fuente, no la fuente entera</span></div>
+        <div class="stat rv"><b>367 KB · 0,6 s</b><span>página lista, medida en local</span></div>
+      </div>
+      <ul class="ticks two-col rv-group">
+        <li class="rv">El chat y la agenda cargan sin frenar el resto de la página.</li>
+        <li class="rv">Imágenes en caché 30 días; CSS y JS con número de versión para que nadie vea una versión vieja.</li>
+        <li class="rv">Todas las animaciones respetan el movimiento reducido del sistema.</li>
+        <li class="rv">Texto pequeño en lila tinta para cumplir el contraste mínimo.</li>
+        <li class="rv">Tarjeta para compartir de 1200×630 e icono propio para la pantalla de inicio.</li>
+        <li class="rv">En móvil, las filas de tarjetas se deslizan en horizontal y el botón «Reservar» flota sin tapar nada.</li>
+      </ul>
+      <div class="two media-row">
+        <figure class="phone rv">
+          <video data-auto muted loop playsinline preload="none" poster="/assets/isa/video/mob-poster.webp" width="390" height="844" aria-label="Recorrido de la web de ISA en un móvil">
+            <source src="/assets/isa/video/mob.webm" type="video/webm"><source src="/assets/isa/video/mob.mp4" type="video/mp4">
+          </video>
+        </figure>
+        <figure class="wide rv"><img src="/assets/isa/pantallas/footer.webp" alt="Footer de ISA: la frase El cuerpo habla, aprende a escucharlo con dos botones y cuatro columnas de enlaces" loading="lazy" width="1440" height="900"><figcaption>El footer se rehízo entero: la frase de Isa en grande, dos botones y cuatro columnas.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec dark" id="resultados" aria-labelledby="rs-h">
+    <div class="wrap">
+      <p class="eyebrow"><span class="zh">和</span> 12 · Resultados y aprendizajes</p>
+      <h2 id="rs-h" class="rv">Lo que <em>salió bien</em> y lo que queda</h2>
+      <div class="cols3 rv-group">
+        <div class="rv"><h3>Resultados</h3><ul class="ticks"><li>Web publicada en isa.rodd.es con HTTPS.</li><li>Reservas por formulario, chat y voz, probadas de principio a fin.</li><li>Ni una línea de medicina occidental.</li><li>Identidad propia: logo, paleta, fotos y efectos.</li></ul></div>
+        <div class="rv"><h3>Aprendizajes</h3><ul class="ticks"><li>Escuchar al cliente cambia el producto: «va a domicilio» rehízo la agenda, los textos y una foto.</li><li>Un revisor independiente encuentra lo que el autor ya no ve.</li><li>La IA genera rápido, pero el criterio decide qué imagen no se publica.</li><li>La calma también se diseña: ritmos lentos y efectos que se apartan.</li></ul></div>
+        <div class="rv"><h3>Siguiente ronda</h3><ul class="ticks"><li>Conectar el Google Calendar de Isa a la agenda.</li><li>Medir la velocidad en móvil con red real.</li><li>Opiniones de pacientes cuando las haya.</li><li>Recordatorio automático el día antes de la visita.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fin" aria-labelledby="fin-h">
+    <div class="wrap">
+      <img src="/assets/isa/marca/logo.svg" width="72" height="72" alt="" loading="lazy">
+      <h2 id="fin-h" class="rv">El cuerpo habla, <em>aprende a escucharlo</em></h2>
+      <p class="rv">¿Quieres una web que transmita lo que haces y trabaje por ti mientras atiendes?</p>
+      <div class="acts">
+        <a href="https://isa.rodd.es" target="_blank" rel="noopener" class="btn btn-lila">Visitar isa.rodd.es ↗</a>
+        <a href="/#contacto" class="btn btn-ghost">Hablemos</a>
+        <a href="/#proyectos" class="btn btn-ghost">Más proyectos</a>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
