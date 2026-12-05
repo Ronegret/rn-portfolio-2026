@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-cf-thread-only>
 <head>
   <meta charset="UTF-8"><style>@view-transition{navigation:auto}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Caso de estudio TFM EBIS en equipo: Just Enjoy, plataforma de hiperautomatización para planificación de viajes con Next.js, n8n, GPT-4.1, Supabase, Firebase y APIs de viaje.">
-  <title>Just Enjoy | TFM Hiperautomatización y Agentes IA</title>
+  <meta name="description" content="Caso de estudio de Just Enjoy, Trabajo Final de Máster en equipo en EBIS: un planificador de viajes con n8n, agentes de IA y datos reales de vuelos, hoteles y clima. Problema, decisiones de interfaz, flujo, agentes, resultados medidos y estimados, y la demo en vídeo.">
+  <title>Just Enjoy | Caso de estudio: planificador de viajes con n8n y agentes de IA</title>
   <link rel="canonical" href="https://rodrigonegrete.es/just-enjoy/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Just Enjoy | TFM Hiperautomatización y Agentes IA">
-  <meta property="og:description" content="Caso de estudio TFM EBIS en equipo: Just Enjoy, plataforma de hiperautomatización para planificación de viajes con Next.js, n8n, GPT-4.1, Supabase, Firebase y APIs de viaje.">
+  <meta property="og:title" content="Just Enjoy | Planificador de viajes con n8n y agentes de IA">
+  <meta property="og:description" content="TFM en equipo en EBIS: de preferencias de viaje a un plan con vuelos, hotel, clima, mapa y PDF. Workflow n8n de 27 nodos, dos agentes de IA y la demo en vídeo.">
   <meta property="og:image" content="https://rodrigonegrete.es/assets/og/just-enjoy.jpg">
   <meta property="og:url" content="https://rodrigonegrete.es/just-enjoy/">
   <meta name="twitter:card" content="summary_large_image">
@@ -20,21 +20,22 @@
 <link rel="stylesheet" href="/src/case-type.css">
 <link rel="stylesheet" href="/src/case-fold.css">
 <link rel="stylesheet" href="/src/case-bar.css">
+<link rel="stylesheet" href="/src/just-enjoy.css?v=1">
 <link rel="stylesheet" href="/src/case-transitions.css"><script src="/src/case-transitions.js" async blocking="render"></script>
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Portada: Just Enjoy | TFM Hiperautomatización y Agentes IA">
+  <meta property="og:image:alt" content="Portada: Just Enjoy, planificador de viajes con n8n y agentes de IA">
   <meta property="og:site_name" content="Rodrigo Negrete">
   <meta property="og:locale" content="es_ES">
-  <meta name="twitter:title" content="Just Enjoy | TFM Hiperautomatización y Agentes IA">
-  <meta name="twitter:description" content="Caso de estudio TFM EBIS en equipo: Just Enjoy, plataforma de hiperautomatización para planificación de viajes con Next.js, n8n, GPT-4.1, Supabase, Firebase y APIs de viaje.">
+  <meta name="twitter:title" content="Just Enjoy | Planificador de viajes con n8n y agentes de IA">
+  <meta name="twitter:description" content="TFM en equipo en EBIS: de preferencias de viaje a un plan con vuelos, hotel, clima, mapa y PDF.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='800' text-anchor='middle' fill='%23fff'%3ERN%3C/text%3E%3Ccircle cx='51' cy='13' r='5' fill='%23ff2d2d'/%3E%3C/svg%3E">
 <style>:where(img[width][height]){height:auto}</style></head>
 <body class="just-enjoy-page">
   <nav class="nav">
     <a href="/#proyectos">Volver al portfolio</a>
-    <a href="https://www.loom.com/share/d6427541f9764c5580b900ef168f33aa" target="_blank" rel="noopener">Ver demo Loom</a>
+    <a href="https://www.loom.com/share/d6427541f9764c5580b900ef168f33aa" target="_blank" rel="noopener">Ver la demo ↗</a>
   </nav>
 
   <header class="hero">
@@ -44,13 +45,14 @@
           <img width="1400" height="354" class="brand-mark-img" src="/assets/just-enjoy/je-logo-trim.webp" alt="Logo de Just Enjoy">
           <div class="brand-text"><span>TFM EBIS en equipo · Julio 2026</span></div>
         </div>
-        <p class="eyebrow">Hiperautomatización · Agentes IA · Travel Tech</p>
-        <h1>Un sistema que convierte preferencias en un plan de viaje accionable.</h1>
-        <p class="lead">Trabajo Final de Máster desarrollado en equipo (3 integrantes) para automatizar el tramo Captación -> Curación de una agencia de viajes. El sistema recoge preferencias, consulta fuentes externas, razona con agentes IA, guarda estado, muestra mapa, genera PDF y permite refinar el plan sin empezar de cero.</p>
+        <p class="eyebrow">Caso de estudio · Automatización · Agentes de IA · Viajes</p>
+        <h1>Un sistema que convierte tus preferencias en un plan de viaje listo para usar.</h1>
+        <p class="lead">Trabajo Final de Máster hecho por un equipo de tres personas. Automatiza la parte de una agencia de viajes que va de recoger lo que quiere el cliente a proponerle un plan. Pide las preferencias, consulta vuelos, hoteles, clima y actividades reales, razona con agentes de IA y devuelve un itinerario con mapa, presupuesto y PDF que se puede ajustar sin empezar de cero.</p>
         <p class="role-note"><strong>Trabajo en equipo · mi parte:</strong> frontend, diseño UX/UI e interfaces, y parte de la automatización en n8n.</p>
         <div class="hero-actions">
-          <a class="btn-primary" href="#workflow">Ver workflow n8n</a>
-          <a class="btn-secondary" href="#stack">Ver stack explicado</a>
+          <a class="btn-primary" href="https://www.loom.com/share/d6427541f9764c5580b900ef168f33aa" target="_blank" rel="noopener">Ver la demo en vídeo ↗</a>
+          <a class="btn-secondary" href="#problema">Recorrer el caso ↓</a>
+          <button type="button" class="btn-secondary" data-share>Compartir el caso</button>
         </div>
         <div class="brand-proof">
           <img width="1400" height="379" src="/assets/brand/ebis-logo.webp" alt="EBIS Business Techschool">
@@ -64,165 +66,174 @@
         <img width="1080" height="1080" class="float-art art-side" src="/assets/just-enjoy/je-icon.webp" alt="">
       </figure>
     </div>
+    <dl class="je-facts">
+      <div><dt>Equipo</dt><dd>3 personas · mi parte: frontend, UX/UI y parte de n8n</dd></div>
+      <div><dt>Máster</dt><dd>Agentes IA e Hiperautomatización, EBIS</dd></div>
+      <div><dt>Motor</dt><dd>Workflow de n8n v38 con 27 nodos</dd></div>
+      <div><dt>Demo</dt><dd>Vídeo de 3 minutos de principio a fin</dd></div>
+    </dl>
   </header>
 
-  <div class="metric-strip">
-    <div class="metric"><strong>27</strong><span>nodos en workflow n8n v38</span></div>
-    <div class="metric"><strong>3 min</strong><span>demo end-to-end documentada</span></div>
-    <div class="metric"><strong>~0,18$</strong><span>coste variable estimado por plan (cálculo del TFM)</span></div>
-    <div class="metric"><strong>~5x</strong><span>relación ahorro/coste estimada, escenario base del TFM</span></div>
-  </div>
+  <nav class="je-toc" aria-label="Índice del caso">
+    <p class="eyebrow">Índice</p>
+    <ol>
+      <li><a href="#problema"><b>01</b> El problema</a></li>
+      <li><a href="#publico"><b>02</b> Para quién</a></li>
+      <li><a href="#experiencia"><b>03</b> La experiencia</a></li>
+      <li><a href="#identidad"><b>04</b> Identidad</a></li>
+      <li><a href="#workflow"><b>05</b> El flujo en n8n</a></li>
+      <li><a href="#reglas"><b>06</b> La IA con reglas</a></li>
+      <li><a href="#agentes"><b>07</b> Agentes y herramientas</a></li>
+      <li><a href="#proceso"><b>08</b> Cómo se hizo</a></li>
+      <li><a href="#resultados"><b>09</b> Resultados</a></li>
+      <li><a href="#demo"><b>10</b> La demo</a></li>
+    </ol>
+  </nav>
 
   <main>
-    <section class="section alt">
+    <section data-thread="problema" class="section alt" id="problema">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Producto diseñado</p>
-            <h2>La evidencia no es solo académica: hay pantallas, flujo y lógica de negocio.</h2>
+            <p class="eyebrow">01 · El problema</p>
+            <h2>Preparar un viaje a mano le cuesta a una agencia de 30 a 60 minutos por cliente.</h2>
           </div>
-          <p>El caso combina UX, automatización, arquitectura y criterio de IA. La interfaz reduce fricción de entrada; n8n orquesta la lógica; los modelos generan y refinan; Supabase y Firebase sostienen persistencia y acceso.</p>
+          <p>Hay que preguntar qué quiere el viajero, buscar vuelos, hotel y actividades, mirar el clima, montar el itinerario y cuadrar el presupuesto. Si el cliente cambia algo, vuelta a empezar. El TFM dividió el trabajo de la agencia en cuatro tramos: captación, curación, transacción y fidelización.</p>
+        </div>
+        <div class="je-two">
+          <ul class="je-cards">
+            <li><b>Lo que pasa hoy.</b> Cada propuesta se prepara a mano, buscando en varias webs, y cada cambio obliga a rehacerla.</li>
+            <li><b>Lo que se automatiza.</b> Los dos primeros tramos: recoger las preferencias (captación) y proponer el plan (curación).</li>
+            <li><b>Lo que queda fuera.</b> Cobrar y reservar (transacción) y el seguimiento después del viaje (fidelización) quedan como siguiente paso.</li>
+          </ul>
+          <div class="je-quote">
+            <p class="k">El encargo</p>
+            <p>Recoger lo que quiere el viajero y devolverle un plan con datos reales, que se pueda ajustar sin empezar de cero y cuyo coste por plan se pueda calcular.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section data-thread="problema" class="section" id="publico">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">02 · Para quién</p>
+            <h2>Un viajero que quiere un plan y una agencia que quiere ahorrar tiempo.</h2>
+          </div>
+          <p>Perfiles de trabajo sacados del proceso de la agencia que estudió el TFM. No son entrevistas: sirvieron para decidir qué pedir en el formulario y qué enseñar en el resultado.</p>
+        </div>
+        <div class="je-cols">
+          <div class="je-col"><p class="k">Pide el viaje</p><h3>El viajero</h3><p>Sabe a dónde quiere ir, cuándo y cuánto puede gastar. No quiere pasar una tarde comparando webs.</p><p><b>Necesita:</b> un plan completo y claro, con mapa, presupuesto y un PDF para llevar.</p></div>
+          <div class="je-col"><p class="k">Prepara la propuesta</p><h3>El agente de viajes</h3><p>Hoy monta cada propuesta a mano. Su tiempo es lo que más cuesta en el proceso.</p><p><b>Necesita:</b> un primer plan con datos reales que solo tenga que revisar y ajustar.</p></div>
+          <div class="je-col"><p class="k">Decide si invierte</p><h3>La agencia</h3><p>Quiere saber si automatizar compensa antes de cambiar su forma de trabajar.</p><p><b>Necesita:</b> el coste de cada plan y el tiempo que ahorra, separando lo medido de lo estimado.</p></div>
+        </div>
+        <div class="je-gap">
+          <p class="k">El trabajo que hay que resolver</p>
+          <p>«Cuando tengo destino, fechas y presupuesto, quiero un plan con vuelos, hotel y actividades reales que pueda ajustar, sin pasar una tarde comparando webs.»</p>
+        </div>
+      </div>
+    </section>
+
+    <section data-thread="decision" class="section alt" id="experiencia">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">03 · La experiencia</p>
+            <h2>De una idea abierta a un plan que se puede consultar.</h2>
+          </div>
+          <p>La interfaz es mi parte del proyecto. Tres pantallas llevan al viajero de «quiero ir a algún sitio» a un plan con todo lo necesario, y cada una pide solo lo que la automatización va a usar.</p>
         </div>
         <div class="screen-gallery">
           <article class="screen-card">
-            <img width="1200" height="552" src="/assets/just-enjoy/je-screen-landing.webp" alt="Landing de Just Enjoy">
-            <div><h3>Captación clara</h3><p>Entrada orientada a conversión: destino, fechas, presupuesto y expectativas sin fricción inicial.</p></div>
+            <img width="1200" height="552" src="/assets/just-enjoy/je-screen-landing.webp" loading="lazy" alt="Portada de Just Enjoy con el buscador de destino, fechas y presupuesto">
+            <div><h3>Portada</h3><p>Destino, fechas y presupuesto desde el primer momento, sin pasos previos.</p></div>
           </article>
           <article class="screen-card">
-            <img width="1200" height="547" src="/assets/just-enjoy/je-screen-wizard.webp" alt="Wizard de preferencias de Just Enjoy">
-            <div><h3>Wizard guiado</h3><p>Formulario por pasos que transforma intención de viaje en un brief estructurado para automatización.</p></div>
+            <img width="1200" height="547" src="/assets/just-enjoy/je-screen-wizard.webp" loading="lazy" alt="Formulario por pasos de Just Enjoy para elegir preferencias del viaje">
+            <div><h3>Formulario por pasos</h3><p>Convierte una idea abierta en datos ordenados que el agente de IA puede usar.</p></div>
           </article>
           <article class="screen-card">
-            <img width="1200" height="512" src="/assets/just-enjoy/je-screen-trip.webp" alt="Plan de viaje generado en Just Enjoy">
-            <div><h3>Plan consultable</h3><p>Resultado visual: itinerario, presupuesto, mapa, hotel, vuelo y actividades en una experiencia entendible.</p></div>
+            <img width="1200" height="512" src="/assets/just-enjoy/je-screen-trip.webp" loading="lazy" alt="Plan de viaje generado con itinerario, presupuesto, mapa, hotel y vuelo">
+            <div><h3>El plan</h3><p>Itinerario, presupuesto, mapa, hotel, vuelo y actividades en una sola vista, con PDF.</p></div>
           </article>
         </div>
-        <div class="case-deep-dive">
-          <div class="section-head compact">
-            <div>
-              <p class="eyebrow">Documentación convertida en experiencia</p>
-              <h2>La información del TFM ahora se entiende como producto.</h2>
+        <h3 class="je-sub">Decisiones de interfaz que tomé</h3>
+        <ul class="je-finds">
+          <li><b>Ciudades reales al escribir.</b> El campo de destino sugiere ciudades de verdad. Si escribes un país, propone sus ciudades y avisa de las que se llaman igual en otro sitio.</li>
+          <li><b>Presupuesto con un deslizador.</b> Un control que se mueve con la mano en vez de un número que nadie sabe qué poner.</li>
+          <li><b>Mapa que se ve entero.</b> El mapa del viaje se encuadra para que quepan todos los puntos, aeropuerto incluido.</li>
+          <li><b>Sin jerga técnica.</b> Se quitaron de la interfaz los nombres de herramientas y los mensajes internos.</li>
+          <li><b>Un solo tema.</b> Había un modo oscuro a medias; se quitó para no enseñar pantallas sin terminar.</li>
+          <li><b>Ajustar sin repetir.</b> El plan se puede cambiar desde el resultado, sin rellenar otra vez el formulario.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section data-thread="decision" class="section" id="identidad">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">04 · Identidad</p>
+            <h2>Azul de aeropuerto, coral de atardecer y arena de fondo.</h2>
+          </div>
+          <p>Los colores salen de las variables del propio proyecto. El contraste está calculado con la fórmula de las pautas de accesibilidad WCAG. Dos de ellos no llegan al mínimo para texto pequeño, y se dice.</p>
+        </div>
+        <div class="je-swatches">
+          <div class="je-sw" style="--c:#FAF8F5"><span></span><b>Arena</b><code>#FAF8F5</code><p>Fondo. El texto #0F172A encima: 16,8:1.</p></div>
+          <div class="je-sw" style="--c:#0A1120"><span></span><b>Medianoche</b><code>#0A1120</code><p>Fondo oscuro. La arena encima: 17,8:1.</p></div>
+          <div class="je-sw" style="--c:#2563EB"><span></span><b>Cobalto</b><code>#2563EB</code><p>Botones. Blanco encima: 5,2:1.</p></div>
+          <div class="je-sw" style="--c:#F26444"><span></span><b>Coral</b><code>#F26444</code><p>Acentos. Blanco encima: 3,1:1, solo vale para texto grande.</p></div>
+          <div class="je-sw" style="--c:#10B981"><span></span><b>Menta</b><code>#10B981</code><p>Avisos de que algo está bien. Sobre medianoche: 7,4:1.</p></div>
+          <div class="je-sw" style="--c:#64748B"><span></span><b>Gris de apoyo</b><code>#64748B</code><p>Texto secundario. 4,49:1 sobre arena: se queda justo por debajo de 4,5:1.</p></div>
+        </div>
+        <div class="je-types">
+          <div class="je-ty"><p class="k">Para leer</p><p class="je-ty-a">Plus Jakarta Sans</p><p>La letra de toda la interfaz: formularios, tarjetas y textos del plan.</p></div>
+          <div class="je-ty"><p class="k">Titulares</p><p class="je-ty-b">Playfair Display</p><p>Una letra con remates para los titulares, con aire de revista de viajes.</p></div>
+          <div class="je-ty"><p class="k">El PDF</p><p class="je-ty-c">Roboto</p><p>El itinerario en PDF lleva su propia letra, incluida en el proyecto.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section data-thread="decision" class="section dark" id="workflow">
+      <div class="wrap">
+        <div class="workflow-showcase">
+          <figure class="workflow-shot">
+            <img width="1400" height="415" src="/assets/just-enjoy/je-n8n-workflow.webp" loading="lazy" alt="Workflow n8n del planificador de viajes Just Enjoy con sus nodos conectados">
+          </figure>
+          <div class="copy">
+            <p class="eyebrow">05 · El flujo en n8n</p>
+            <h2>Un orquestador real, no una demo lineal.</h2>
+            <p>El workflow v38 de n8n es la columna vertebral: recibe la petición, comprueba los campos obligatorios, consulta servicios externos, decide, guarda el resultado y devuelve un plan ordenado para la web. Lo construyó el equipo; yo me encargué de una parte, como las migraciones a las versiones v34 y v38.</p>
+            <div class="decision-list">
+              <div class="decision"><strong>Entrada controlada</strong><span>Una dirección de entrada (webhook) y una comprobación de los campos obligatorios antes de llamar a la IA.</span></div>
+              <div class="decision"><strong>Agente con herramientas</strong><span>GPT-4.1 decide qué servicio consultar en cada paso para montar el plan con datos reales.</span></div>
+              <div class="decision"><strong>Ruta de ajuste</strong><span>GPT-4o-mini cambia un plan existente sin volver a generar todo el viaje.</span></div>
             </div>
-            <p>En vez de pegar capturas del informe, la página traduce la arquitectura, el BPMN, los KPIs y el inventario técnico a piezas web legibles. Así se ven el método, el criterio y la ejecución sin abrir el documento.</p>
           </div>
-          <div class="travel-blueprint">
-            <article class="blueprint-card main">
-              <img width="1080" height="1080" src="/assets/just-enjoy/je-plan.webp" alt="Sistema visual de planificación de viaje">
-              <div>
-                <span>Mapa del sistema</span>
-                <h3>Del deseo de viajar a un itinerario accionable</h3>
-                <p>Just Enjoy convierte una necesidad abierta en un plan con vuelos, alojamiento, clima, actividades, presupuesto, mapa y PDF. La web lo muestra como una experiencia de producto, no como una entrega académica.</p>
-              </div>
-            </article>
-            <div class="mini-proof-grid">
-              <article><strong>UX</strong><h3>Wizard por pasos</h3><p>Reduce incertidumbre y captura datos útiles para automatizar.</p></article>
-              <article><strong>IA</strong><h3>Agente con herramientas</h3><p>El modelo consulta fuentes externas antes de componer el plan.</p></article>
-              <article><strong>Data</strong><h3>Estado persistente</h3><p>Supabase guarda planes, sesiones, costes y resultado estructurado.</p></article>
-              <article><strong>Growth</strong><h3>Salida vendible</h3><p>Mapa, PDF y propuesta clara para convertir interés en reserva.</p></article>
-            </div>
-          </div>
-          <div class="flow-map travel-flow" aria-label="Flujo funcional del sistema Just Enjoy">
-            <div class="flow-node"><span>01</span><strong>Brief del viajero</strong><p>Destino, fechas, presupuesto, personas, intereses y ritmo del viaje.</p></div>
-            <div class="flow-node"><span>02</span><strong>Validación</strong><p>El sistema comprueba campos obligatorios antes de llamar al agente.</p></div>
-            <div class="flow-node"><span>03</span><strong>n8n Tools Agent</strong><p>Orquesta llamadas, decisiones, fuentes externas y respuesta final.</p></div>
-            <div class="flow-node"><span>04</span><strong>Fuentes externas</strong><p>Tavily, SerpAPI, Google Places y Open-Meteo enriquecen el resultado.</p></div>
-            <div class="flow-node"><span>05</span><strong>Plan guardado</strong><p>Supabase conserva estado, datos y coste estimado para trazabilidad.</p></div>
-            <div class="flow-node"><span>06</span><strong>Experiencia final</strong><p>Itinerario, mapa, presupuesto, hotel, vuelos, actividades y PDF.</p></div>
-          </div>
+        </div>
+        <div class="flow-map travel-flow je-flow" aria-label="Flujo del sistema Just Enjoy en seis pasos">
+          <div class="flow-node"><span>01</span><strong>Lo que pide el viajero</strong><p>Destino, fechas, presupuesto, personas, intereses y ritmo del viaje.</p></div>
+          <div class="flow-node"><span>02</span><strong>Comprobación</strong><p>Si falta un dato obligatorio, no se llama al agente.</p></div>
+          <div class="flow-node"><span>03</span><strong>Agente de n8n</strong><p>Decide qué consultar, en qué orden y cómo responder.</p></div>
+          <div class="flow-node"><span>04</span><strong>Servicios externos</strong><p>Vuelos, hoteles, lugares, clima e información del destino.</p></div>
+          <div class="flow-node"><span>05</span><strong>Plan guardado</strong><p>Supabase guarda el estado, los datos y el coste estimado.</p></div>
+          <div class="flow-node"><span>06</span><strong>Lo que ve el viajero</strong><p>Itinerario, mapa, presupuesto, hotel, vuelos, actividades y PDF.</p></div>
         </div>
       </div>
     </section>
 
-    <section data-thread="decision" class="section" id="workflow">
-      <div class="wrap workflow-showcase">
-        <figure class="workflow-shot">
-          <img width="1400" height="415" src="/assets/just-enjoy/je-n8n-workflow.webp" alt="Workflow n8n del planificador de viajes Just Enjoy">
-        </figure>
-        <div class="copy">
-          <p class="eyebrow">Workflow n8n</p>
-          <h2>Un orquestador real, no una demo lineal.</h2>
-          <p>El workflow v38, construido por el equipo (yo me encargué de parte de la automatización), funciona como columna vertebral: recibe el brief, valida obligatorios, consulta herramientas externas, ejecuta decisiones, persiste el resultado y devuelve una salida estructurada para el portal.</p>
-          <div class="decision-list">
-            <div class="decision"><strong>Entrada controlada</strong><span>Webhook + validación de campos obligatorios antes de llamar a IA.</span></div>
-            <div class="decision"><strong>Agente con herramientas</strong><span>GPT-4.1 trabaja con patrón Tools Agent/ReAct para planificar con fuentes externas.</span></div>
-            <div class="decision"><strong>Ruta de refinamiento</strong><span>GPT-4o-mini permite ajustar un plan existente sin regenerar todo el viaje.</span></div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section data-thread="decision" class="section dark" id="stack">
+    <section data-thread="decision" class="section alt" id="reglas">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Stack explicado</p>
-            <h2>Cada herramienta tiene una razón de negocio y una función dentro del sistema.</h2>
+            <p class="eyebrow">06 · La IA con reglas</p>
+            <h2>Lo que se puede calcular, no se le deja a la IA.</h2>
           </div>
-          <p>La elección tecnológica se planteó como arquitectura modular: frontend, autenticación, persistencia, orquestación, fuentes externas, motor IA y salida documental.</p>
+          <p>El sistema define qué entra, qué sale y en qué estado está cada plan. Cuando el modelo rellenaba huecos, inventaba cifras y datos del viaje. Por eso el itinerario de cada día pasó a calcularse con reglas, y el clima, el transporte y las rutas salen de servicios reales.</p>
         </div>
-        <table class="matrix">
-          <thead><tr><th>Capa</th><th>Herramienta</th><th>Uso en Just Enjoy</th><th>Qué demuestra</th></tr></thead>
-          <tbody>
-            <tr><td>Portal</td><td>Next.js 16</td><td>Wizard, cockpit de viaje, rutas protegidas y experiencia responsive.</td><td>Capacidad de pensar UX + implementación.</td></tr>
-            <tr><td>Orquestación</td><td>n8n Cloud</td><td>Workflow de 27 nodos con decisiones, llamadas externas, reintentos y persistencia.</td><td>Hiperautomatización real, no solo prompts.</td></tr>
-            <tr><td>IA principal</td><td>OpenAI GPT-4.1</td><td>Planificador con herramientas para vuelos, hotel, clima, actividades y notas prácticas.</td><td>Diseño de agente con contratos de entrada/salida.</td></tr>
-            <tr><td>Refinamiento</td><td>GPT-4o-mini</td><td>Ajuste de planes existentes para cambios de usuario.</td><td>Eficiencia de coste y experiencia iterativa.</td></tr>
-            <tr><td>Persistencia</td><td>Supabase</td><td>Tabla travel_plans, session_id, estado, coste, destino y datos del plan.</td><td>Modelo de datos y trazabilidad.</td></tr>
-            <tr><td>Acceso</td><td>Firebase Auth</td><td>Protección de rutas y custodia de sesión del usuario.</td><td>Seguridad básica y separación de usuarios.</td></tr>
-            <tr><td>Fuentes</td><td>Tavily, SerpAPI, Google Places, Open-Meteo</td><td>Notas de destino, vuelos, actividades, lugares y clima.</td><td>Uso de datos externos para reducir alucinación.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section data-thread="decision" class="section alt">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Cómo se construyó</p>
-            <h2>Un caso que une UX, marketing, datos y agentes IA.</h2>
-          </div>
-          <p>El proyecto está explicado como lo revisaría un equipo de producto: problema, experiencia, arquitectura, datos, automatización, medición y aprendizaje. Fue un trabajo en equipo (3 integrantes): mi parte fue el frontend, el diseño UX/UI y las interfaces, y parte de la automatización en n8n.</p>
-        </div>
-        <div class="capability-grid travel-capabilities">
-          <article class="capability-card"><span>01</span><h3>Discovery y brief</h3><p>Se tradujeron necesidades de viaje en campos útiles para automatizar: destino, fechas, presupuesto, viajeros, intereses y restricciones.</p></article>
-          <article class="capability-card"><span>02</span><h3>Diseño de wizard</h3><p>La interfaz reduce carga cognitiva y convierte una idea abierta en información accionable para un agente.</p></article>
-          <article class="capability-card"><span>03</span><h3>Orquestación n8n</h3><p>El workflow coordina validaciones, decisiones, llamadas a herramientas, persistencia y salida final.</p></article>
-          <article class="capability-card"><span>04</span><h3>Fuentes externas</h3><p>Tavily, SerpAPI, Google Places y Open-Meteo aportan contexto para vuelos, destino, actividades, lugares y clima.</p></article>
-          <article class="capability-card"><span>05</span><h3>Datos y acceso</h3><p>Supabase guarda planes y estado; Firebase Auth prepara el control de sesiones y rutas protegidas.</p></article>
-          <article class="capability-card"><span>06</span><h3>Marketing de producto</h3><p>El resultado se presenta como una experiencia clara: mapa, presupuesto, itinerario, recomendaciones y PDF exportable.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section data-thread="decision" class="section alt">
-      <div class="wrap split">
-        <div class="copy">
-          <p class="eyebrow">Diseño del proceso</p>
-          <h2>Del formulario a un activo digital consultable.</h2>
-          <p>El sistema no se limita a responder texto. Convierte un brief de usuario en un plan estructurado con costes, itinerario, mapa, hotel, vuelo, actividades, avisos y PDF. El diseño contempla fallos parciales, avisos accionables y límites del prototipo.</p>
-          <div class="stack">
-            <span>Validación</span><span>Fallback</span><span>Mapa</span><span>PDF</span><span>Coste estimado</span><span>RLS futuro</span><span>Roadmap RELEASE</span>
-          </div>
-        </div>
-        <div class="journey-visual" aria-label="Representación visual del sistema Just Enjoy">
-          <img width="1080" height="1080" class="journey-main" src="/assets/just-enjoy/je-plan.webp" alt="Panel visual de planificación de viaje">
-          <img width="1080" height="1080" class="journey-mini-a" src="/assets/just-enjoy/je-budget.webp" alt="">
-          <img width="1080" height="1080" class="journey-mini-b" src="/assets/just-enjoy/je-culture.webp" alt="">
-        </div>
-      </div>
-    </section>
-
-    <section data-thread="decision" class="section dark">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Ejemplo de lógica</p>
-            <h2>La IA se usa dentro de reglas, no como caja negra.</h2>
-          </div>
-          <p>El proyecto documenta entradas, salidas, puntos de decisión y estado de sesión. Esta forma de trabajar es clave para perfiles de AI Product y automatización: diseñar el sistema antes de “pedirle cosas” al modelo.</p>
-        </div>
-        <pre class="code-sample"><code>{
+        <div class="je-two">
+          <pre class="code-sample"><code>{
   "session_id": "travel_2026_...",
   "destination": "Santorini, Greece",
   "budget_usd": 3500,
@@ -232,60 +243,151 @@
   "warnings": ["hotel dentro de presupuesto", "clima consultado en Open-Meteo"],
   "next_action": <em>"refine_plan | export_pdf | save_trip"</em>
 }</code></pre>
+          <ul class="je-finds">
+            <li><b>Estado de cada plan.</b> Un identificador de sesión y un estado («plan listo») para saber siempre en qué punto está.</li>
+            <li><b>Avisos que se entienden.</b> Si algo falla a medias, el plan sale igual con un aviso claro, en vez de romperse.</li>
+            <li><b>Un país no es un aeropuerto.</b> Escribir un país como destino daba un código de aeropuerto válido, pero de otro continente. Ahora se comprueba antes de buscar vuelos.</li>
+            <li><b>Respaldo por niveles.</b> Si cae el modelo principal, responde el de ajuste; si también falla, quedan plantillas locales.</li>
+          </ul>
+        </div>
+        <h3 class="je-sub">Del documento del TFM</h3>
+        <div class="je-docs">
+          <figure><img src="/assets/just-enjoy/evidence-architecture.webp" width="943" height="1592" loading="lazy" alt="Página del documento de proceso del TFM con el diagrama de arquitectura de la solución: portal Next.js, orquestador n8n, motor GPT-4.1, Supabase y servicios externos"><figcaption>La arquitectura de la solución.</figcaption></figure>
+          <figure><img src="/assets/just-enjoy/evidence-bpmn.webp" width="942" height="1592" loading="lazy" alt="Página del documento del TFM con el proceso de generación del plan dibujado en notación BPMN 2.0"><figcaption>El proceso de generar un plan, en BPMN 2.0.</figcaption></figure>
+          <figure><img src="/assets/just-enjoy/evidence-kpis.webp" width="963" height="1592" loading="lazy" alt="Página del documento del TFM con la tabla de indicadores: tiempo de ciclo medido, tiempo ahorrado y coste por plan estimados"><figcaption>Los indicadores, marcados como medidos o estimados.</figcaption></figure>
+          <figure><img src="/assets/just-enjoy/evidence-inventory.webp" width="963" height="1593" loading="lazy" alt="Página del documento del TFM con el inventario de tecnologías y el papel de cada una en el proyecto"><figcaption>El inventario de tecnologías y el cumplimiento legal.</figcaption></figure>
+        </div>
       </div>
     </section>
 
-    <section data-thread="resultado" class="section alt">
+    <section data-thread="resultado" class="section dark" id="agentes">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Decisiones UX + IA</p>
-            <h2>Las decisiones que sostienen el proyecto.</h2>
+            <p class="eyebrow">07 · Agentes, herramientas y datos</p>
+            <h2>Dos agentes de IA y cinco servicios de datos reales.</h2>
           </div>
-          <p>El valor del caso está en la conexión entre usuario, negocio, datos y operación. No es una interfaz bonita aislada: es una propuesta de sistema con control, medición y evolución.</p>
+          <p>Los agentes de este proyecto viven dentro del producto, en el workflow de n8n. Cada herramienta tiene una tarea concreta dentro del sistema.</p>
         </div>
-        <div class="evidence">
-          <article class="evidence-card"><strong>BUILD</strong><div><h3>Prototipo operativo</h3><p>Compilación, prueba de humo y demo end-to-end documentada.</p></div></article>
-          <article class="evidence-card"><strong>ROI</strong><div><h3>Business case honesto</h3><p>Costes y ahorro presentados como estimaciones, separando lo medido de lo pendiente.</p></div></article>
-          <article class="evidence-card"><strong>BPMN</strong><div><h3>Proceso reproducible</h3><p>PDD con reglas, gateways, excepciones, entradas, salidas, KPIs e inventario tecnológico.</p></div></article>
-          <article class="evidence-card"><strong>RGPD</strong><div><h3>Riesgo identificado</h3><p>Limitaciones legales y de privacidad tratadas como roadmap antes de producción.</p></div></article>
+        <div class="je-cols">
+          <div class="je-col"><p class="k">Agente 1</p><h3>Motor planificador</h3><p>GPT-4.1 trabaja como agente con herramientas: razona, elige qué servicio consultar y monta el plan con lo que devuelven.</p></div>
+          <div class="je-col"><p class="k">Agente 2</p><h3>Ajuste del plan</h3><p>GPT-4o-mini interpreta el cambio que pide el viajero y ajusta el plan existente. Es más barato y es el primer respaldo.</p></div>
+          <div class="je-col"><p class="k">Pendiente</p><h3>Chat de captación</h3><p>Un asistente en Botpress para recoger las preferencias hablando. Quedó previsto, sin integrar.</p></div>
+        </div>
+        <table class="matrix">
+          <thead><tr><th scope="col">Capa</th><th scope="col">Herramienta</th><th scope="col">Uso en Just Enjoy</th><th scope="col">Por qué</th></tr></thead>
+          <tbody>
+            <tr><td>Portal</td><td>Next.js 16</td><td>Formulario por pasos, vista del viaje, rutas protegidas y diseño adaptable.</td><td>La interfaz y su lógica en un mismo proyecto.</td></tr>
+            <tr><td>Orquestación</td><td>n8n</td><td>Workflow de 27 nodos con decisiones, llamadas externas, reintentos y guardado.</td><td>La lógica del proceso a la vista, no escondida en un texto para la IA.</td></tr>
+            <tr><td>IA principal</td><td>OpenAI GPT-4.1</td><td>Planificador con herramientas para vuelos, hotel, clima, actividades y notas prácticas.</td><td>Entrada y salida con un formato fijo.</td></tr>
+            <tr><td>Ajuste</td><td>GPT-4o-mini</td><td>Cambios sobre un plan ya hecho.</td><td>Menos coste por cada cambio.</td></tr>
+            <tr><td>Datos</td><td>Supabase</td><td>Planes, sesión, estado, coste y destino.</td><td>Saber qué se generó, cuándo y cuánto costó.</td></tr>
+            <tr><td>Acceso</td><td>Firebase Auth</td><td>Inicio de sesión, también con Google, y rutas protegidas.</td><td>Cada viajero ve solo sus planes.</td></tr>
+            <tr><td>Viaje</td><td>SerpAPI</td><td>Vuelos, hoteles y actividades reales desde Google Flights, Hotels y Maps.</td><td>Precios y lugares de verdad.</td></tr>
+            <tr><td>Destino</td><td>Tavily</td><td>Visado, transporte, clima en texto y respaldo de actividades.</td><td>Contexto actual del destino.</td></tr>
+            <tr><td>Clima y mapa</td><td>Open-Meteo, OpenStreetMap y Google Places</td><td>Previsión del tiempo, coordenadas para el mapa y fotos de los lugares.</td><td>Menos datos inventados por el modelo.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section data-thread="resultado" class="section" id="proceso">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">08 · Cómo se hizo</p>
+            <h2>Mi parte, paso a paso.</h2>
+          </div>
+          <p>Fechas sacadas del historial del repositorio del equipo, de junio a julio de 2026. Solo aparecen cambios que llevan mi nombre; el resto del sistema es trabajo de mis compañeros.</p>
+        </div>
+        <ol class="je-steps">
+          <li><b>17 jun · Base</b><p>Inicio de sesión con Firebase, el proyecto ordenado para el TFM y tamaños de la interfaz ajustados.</p></li>
+          <li><b>24 jun · Acceso</b><p>Entrar con Google, rutas protegidas con una cookie de sesión y fuera la jerga técnica de la interfaz.</p></li>
+          <li><b>4–11 jul · Mapas</b><p>Mapa interactivo e imagen del destino en cada día del itinerario, con coordenadas reales.</p></li>
+          <li><b>16–17 jul · Planificador</b><p>Deslizador de presupuesto, intereses, aeropuerto en el mapa y el itinerario calculado con reglas.</p></li>
+          <li><b>17 jul · Workflow v34</b><p>El itinerario lo redacta el modelo a partir de los datos ya comprobados.</p></li>
+          <li><b>18 jul · Cierre de la web</b><p>Ciudades reales al escribir, páginas de privacidad, términos y cookies, y el equipo en «Sobre nosotros».</p></li>
+          <li><b>19 jul · Workflow v38</b><p>Se corrige la elección de actividades y los huecos libres del itinerario se agrupan al final, en vez de ir intercalados.</p></li>
+          <li><b>En equipo · El documento</b><p>Documento de proceso con BPMN, indicadores, inventario de tecnologías, riesgos y caso de negocio.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section data-thread="resultado" class="section alt" id="resultados">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">09 · Resultados y aprendizajes</p>
+            <h2>Lo que se midió, lo que se estimó y lo que queda.</h2>
+          </div>
+          <p>Las cifras salen del documento del TFM, que marca cada una como medida o estimada. Aquí se respeta esa etiqueta.</p>
+        </div>
+        <div class="je-stats">
+          <div class="je-stat"><b>27</b><p>nodos en el workflow n8n v38</p></div>
+          <div class="je-stat"><b>~3,6 s</b><p>por plan en las pruebas de principio a fin (medido)</p></div>
+          <div class="je-stat"><b>~0,18 $</b><p>de coste variable por plan (estimado)</p></div>
+          <div class="je-stat"><b>~25 min</b><p>ahorrados por cliente, entre 20 y 30 (estimado)</p></div>
+        </div>
+        <div class="je-cols">
+          <div class="je-col"><h3>Resultados</h3><ul class="je-finds"><li>Prototipo que funciona de principio a fin, con la demo grabada en vídeo.</li><li>Dos rutas en el workflow: un plan nuevo y el ajuste de uno existente.</li><li>Coste total de ~0,44 $ por plan con 360 planes al mes (estimado).</li><li>Relación entre ahorro y coste de ~5 veces en el escenario base (estimada).</li><li>Datos reales de vuelos, hoteles, clima y lugares en cada plan.</li></ul></div>
+          <div class="je-col"><h3>Aprendizajes</h3><ul class="je-finds"><li>La calidad no depende solo del modelo: depende de los datos que entran, la validación, las fuentes externas, el coste y los errores recuperables.</li><li>Si la IA rellena huecos, inventa. Lo que se puede calcular, mejor con reglas.</li><li>Separar lo medido de lo estimado hace creíble el caso de negocio.</li><li>Lo que escribe el usuario hay que comprobarlo antes de llamar a la IA: un país no es un aeropuerto.</li></ul></div>
+          <div class="je-col"><h3>Siguiente ronda</h3><ul class="je-finds"><li>Medir los tokens y el coste real de cada plan: hoy no se registran.</li><li>Viajes largos: el límite de texto del modelo los corta en unos 24 días. Está previsto un segundo agente que genere por bloques.</li><li>Guardar la sesión en una base de datos, no en la memoria del workflow.</li><li>Antes de tener usuarios reales: protección de datos, avisos de que responde una IA y reglas de acceso en la base de datos.</li><li>Integrar el chat de Botpress y medir cuántos planes acaban en reserva.</li></ul></div>
         </div>
       </div>
     </section>
 
-    <section data-thread="aprendido" class="section">
-      <div class="wrap split reverse">
-        <div class="learning-collage" aria-label="Resumen visual de aprendizajes de Just Enjoy">
-          <img width="1080" height="1080" class="learning-main" src="/assets/just-enjoy/je-dashboard.webp" alt="Mockup visual de dashboard de viaje">
-          <img width="1080" height="1080" class="learning-mini-a" src="/assets/just-enjoy/je-roi.webp" alt="">
-          <img width="1080" height="1080" class="learning-mini-b" src="/assets/just-enjoy/je-ticket.webp" alt="">
-        </div>
-        <div class="copy">
-          <p class="eyebrow">Aprendizajes</p>
-          <h2>La IA aporta valor cuando el proceso está bien diseñado.</h2>
-          <p>El mayor aprendizaje fue que la calidad no depende solo del modelo. Depende de contratos de datos, validación, fuentes externas, coste, trazabilidad, errores recuperables y una interfaz que haga comprensible el resultado.</p>
-          <div class="actions">
-            <a class="btn-primary" href="https://www.loom.com/share/d6427541f9764c5580b900ef168f33aa" target="_blank" rel="noopener">Ver demo Loom</a>
-            <a class="btn-secondary" href="/#proyectos">Volver a proyectos</a>
+    <section class="section dark" id="demo">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">10 · La demo</p>
+            <h2>Míralo funcionar en 3 minutos.</h2>
           </div>
+          <p>El prototipo no tiene una web pública abierta. La demo grabada recorre el sistema entero: el formulario, el agente trabajando en n8n y el plan final con mapa y PDF.</p>
         </div>
+        <a class="je-demo" href="https://www.loom.com/share/d6427541f9764c5580b900ef168f33aa" target="_blank" rel="noopener">
+          <img src="/assets/just-enjoy/je-screen-trip.webp" width="1200" height="512" loading="lazy" alt="Plan de viaje de Just Enjoy con itinerario, mapa y presupuesto">
+          <span class="btn-primary">Ver la demo en Loom ↗</span>
+        </a>
       </div>
     </section>
 
-    <section class="section dark">
-      <div class="footer-cta">
-        <p class="eyebrow">Qué demuestra este caso</p>
-        <h2>UX, automatización, agentes IA y criterio de negocio en un mismo proyecto.</h2>
-        <p>Just Enjoy refuerza mi posicionamiento para roles de AI Product Designer, Product Designer con IA, AI Automation Specialist y Design Technologist.</p>
-        <div class="signature">
-          <img width="1100" height="1100" src="/assets/just-enjoy/rod.webp" alt="Ilustración de Rodrigo Negrete Aros">
-          <strong>Rodrigo Negrete Aros</strong>
-          <span>AI Product Designer · UX/UI + Automatización IA</span>
+    <section class="je-share" id="compartir" aria-labelledby="sh-h">
+      <div class="wrap">
+        <h2 id="sh-h">¿Te sirvió? Compártelo.</h2>
+        <p>Si conoces a alguien que quiere automatizar una agencia o montar agentes con n8n, pásale este caso.</p>
+        <div class="je-share-row">
+          <button type="button" class="btn-primary" data-share>Compartir</button>
+          <button type="button" class="btn-secondary" data-copy>Copiar enlace</button>
+          <a class="btn-secondary" href="https://wa.me/?text=Just%20Enjoy%3A%20un%20planificador%20de%20viajes%20con%20n8n%20y%20agentes%20de%20IA%20https%3A%2F%2Frodrigonegrete.es%2Fjust-enjoy%2F" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn-secondary" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frodrigonegrete.es%2Fjust-enjoy%2F" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn-secondary" href="https://twitter.com/intent/tweet?text=Just%20Enjoy%3A%20planificador%20de%20viajes%20con%20n8n%20y%20agentes%20de%20IA&amp;url=https%3A%2F%2Frodrigonegrete.es%2Fjust-enjoy%2F" target="_blank" rel="noopener">X</a>
+          <a class="btn-secondary" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frodrigonegrete.es%2Fjust-enjoy%2F" target="_blank" rel="noopener">Facebook</a>
+        </div>
+        <p class="copied" role="status" aria-live="polite"></p>
+        <div class="je-share-row fin">
+          <a class="btn-primary" href="https://www.loom.com/share/d6427541f9764c5580b900ef168f33aa" target="_blank" rel="noopener">Ver la demo ↗</a>
+          <a class="btn-secondary" href="/#contacto">Hablemos</a>
+          <a class="btn-secondary" href="/#proyectos">Más proyectos</a>
         </div>
       </div>
     </section>
   </main>
+<script>
+  // compartir: menú nativo del móvil si existe; si no, copia el enlace y baja a los botones (como en el caso Jukaa)
+  (() => {
+    const url = 'https://rodrigonegrete.es/just-enjoy/';
+    const status = document.querySelector('.copied');
+    const say = (t) => { if (status) { status.textContent = t; setTimeout(() => { status.textContent = ''; }, 3000); } };
+    const copy = async () => { try { await navigator.clipboard.writeText(url); say('Enlace copiado ✓'); } catch { prompt('Copia el enlace:', url); } };
+    document.querySelectorAll('[data-share]').forEach((b) => b.addEventListener('click', async () => {
+      if (navigator.share) { try { await navigator.share({ title: document.title, text: 'Just Enjoy: un planificador de viajes con n8n y agentes de IA.', url }); } catch {} return; }
+      await copy();
+      document.getElementById('compartir')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    }));
+    document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', copy));
+  })();
+</script>
 <script type="module" src="/src/case-fold.js"></script>
-<script type="module" src="/src/case-mobile.js"></script>
 </body>
 </html>

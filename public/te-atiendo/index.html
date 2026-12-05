@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-cf-thread-only>
 <head>
   <meta charset="UTF-8"><style>@view-transition{navigation:auto}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Te Atiendo: app para que el comensal valore la atención en mesa y el restaurante reconozca a su equipo. Encuesta de 20 respuestas, priorización, arquitectura y pantallas del prototipo.">
+  <meta name="description" content="Te Atiendo: app para que el comensal valore la atención en mesa y el restaurante reconozca a su equipo. Encuesta de 20 respuestas, priorización, arquitectura, identidad y pantallas del prototipo.">
   <title>Te Atiendo | UX/UI Gastro-Tech</title>
   <link rel="canonical" href="https://rodrigonegrete.es/te-atiendo/">
   <meta property="og:type" content="article">
@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/src/te-atiendo.css">
+  <link rel="stylesheet" href="/src/te-atiendo.css?v=2">
 <link rel="stylesheet" href="/src/case-type.css">
 <link rel="stylesheet" href="/src/case-fold.css">
 <link rel="stylesheet" href="/src/case-bar.css">
@@ -37,7 +37,10 @@
   <header class="ta-hero">
     <nav class="ta-nav">
       <a href="/#proyectos" class="ghost-link">Volver al portfolio</a>
-      <a href="#pantallas" class="solid-link">Ver pantallas</a>
+      <div class="ta-nav-r">
+        <button type="button" class="btn-secondary" data-share>Compartir</button>
+        <a href="#pantallas" class="solid-link">Ver pantallas</a>
+      </div>
     </nav>
 
     <div class="hero-layout">
@@ -45,10 +48,10 @@
         <p class="eyebrow">Estrategia UX · Hostelería · Diseño de servicio</p>
         <h1>Te Atiendo: que el comensal valore la atención y el camarero lo note.</h1>
         <p class="hero-lead">Una app para restaurantes con tres puertas: el camarero organiza sus mesas, el cliente valora el servicio con un QR y el administrador ve los datos y reconoce a su equipo.</p>
-        <p class="ta-context">Proyecto final de bootcamp (PFB) · dos semanas, del 1 al 14 de marzo · investigación, arquitectura y prototipo en Figma.</p>
         <div class="hero-actions">
-          <a href="#research" class="btn-primary">Ver investigación</a>
-          <a href="#pantallas" class="btn-secondary">Ver pantallas</a>
+          <a href="#problema" class="btn-primary">Recorrer el caso ↓</a>
+          <a href="#pantallas" class="btn-secondary">Ver las pantallas</a>
+          <button type="button" class="btn-secondary" data-share>Compartir el caso</button>
         </div>
       </div>
 
@@ -57,18 +60,39 @@
       </figure>
     </div>
 
-    <div class="metric-strip">
-      <article><strong>20</strong><span>respuestas a una encuesta de 11 preguntas</span></article>
-      <article><strong>90%</strong><span>quiere poder calificar la atención al acabar</span></article>
-      <article><strong>95%</strong><span>usaría una app para ver mesas libres y reservar</span></article>
-      <article><strong>3</strong><span>perfiles en la app: camarero, administrador y cliente por QR</span></article>
-    </div>
+    <dl class="metric-strip ta-facts-row">
+      <div><dt>Tipo</dt><dd>Proyecto final de bootcamp</dd></div>
+      <div><dt>Duración</dt><dd>Dos semanas, del 1 al 14 de marzo</dd></div>
+      <div><dt>Investigación</dt><dd>Encuesta de 11 preguntas, 20 respuestas</dd></div>
+      <div><dt>Entrega</dt><dd>Prototipo en Figma con 3 perfiles</dd></div>
+    </dl>
   </header>
 
+  <nav class="ta-toc" aria-label="Índice del caso">
+    <p class="eyebrow">Índice</p>
+    <ol>
+      <li><a href="#problema"><b>01</b> El problema</a></li>
+      <li><a href="#plan"><b>02</b> Plan de trabajo</a></li>
+      <li><a href="#competencia"><b>03</b> Competencia</a></li>
+      <li><a href="#dafo"><b>04</b> DAFO</a></li>
+      <li><a href="#encuesta"><b>05</b> La encuesta</a></li>
+      <li><a href="#publico"><b>06</b> Para quién</a></li>
+      <li><a href="#recorrido"><b>07</b> Recorrido del cliente</a></li>
+      <li><a href="#empatia"><b>08</b> Mapa de empatía</a></li>
+      <li><a href="#producto"><b>09</b> Priorización</a></li>
+      <li><a href="#arquitectura"><b>10</b> Arquitectura</a></li>
+      <li><a href="#identidad"><b>11</b> Identidad y color</a></li>
+      <li><a href="#negocio"><b>12</b> Modelo de negocio</a></li>
+      <li><a href="#pantallas"><b>13</b> La app en el móvil</a></li>
+      <li><a href="#proceso"><b>14</b> Cómo se hizo</a></li>
+      <li><a href="#resultados"><b>15</b> Resultados</a></li>
+    </ol>
+  </nav>
+
   <main>
-    <section data-thread="problema" class="section intro" id="research">
+    <section data-thread="problema" class="section intro" id="problema">
       <div class="section-head">
-        <p class="eyebrow">Problema</p>
+        <p class="eyebrow">01 · El problema</p>
         <h2>En sala, el buen servicio se nota pero no se mide.</h2>
       </div>
       <div class="intro-grid">
@@ -77,16 +101,16 @@
       </div>
     </section>
 
-    <section data-thread="problema" class="section band">
+    <section data-thread="problema" class="section band" id="plan">
       <div class="split">
         <div>
-          <p class="eyebrow">Plan de trabajo</p>
+          <p class="eyebrow">02 · Plan de trabajo</p>
           <h2>Dos semanas, de los objetivos a la presentación.</h2>
           <p>El plan iba por fases: objetivos y encuesta, competencia y DAFO, perfiles de usuario, recorrido del cliente, ideas, arquitectura, prototipo, test de usabilidad y presentación.</p>
           <div class="insight-list">
-            <article><span>01</span><strong>Opinión en el momento</strong><p>El cliente valora cuando todavía recuerda cómo le atendieron.</p></article>
-            <article><span>02</span><strong>Reconocer al equipo</strong><p>Premios y ranking para que valorar sea una buena noticia para el camarero, no un control.</p></article>
-            <article><span>03</span><strong>Rápida bajo presión</strong><p>Pantallas que se entienden de un vistazo en mitad del servicio.</p></article>
+            <article><span>A</span><strong>Opinión en el momento</strong><p>El cliente valora cuando todavía recuerda cómo le atendieron.</p></article>
+            <article><span>B</span><strong>Reconocer al equipo</strong><p>Premios y ranking para que valorar sea una buena noticia para el camarero, no un control.</p></article>
+            <article><span>C</span><strong>Rápida bajo presión</strong><p>Pantallas que se entienden de un vistazo en mitad del servicio.</p></article>
           </div>
         </div>
         <div class="image-stack">
@@ -96,13 +120,13 @@
       </div>
     </section>
 
-    <section data-thread="problema" class="section">
+    <section data-thread="problema" class="section" id="competencia">
       <div class="split reverse">
         <figure class="image-panel">
           <img width="2048" height="1002" loading="lazy" decoding="async" src="/assets/te-atiendo/ta004.webp" alt="Tabla de competencia de Te Atiendo">
         </figure>
         <div>
-          <p class="eyebrow">Competencia</p>
+          <p class="eyebrow">03 · Competencia</p>
           <h2>Muchas apps gestionan el restaurante. Pocas escuchan al cliente.</h2>
           <p>Las herramientas del sector ayudan con mesas, pedidos y cobros. Lo que faltaba era unir tres cosas en un mismo sitio: la opinión del cliente, la motivación del camarero y los datos para el restaurante.</p>
           <ul class="check-list">
@@ -114,10 +138,10 @@
       </div>
     </section>
 
-    <section data-thread="problema" class="section dark-section">
+    <section data-thread="problema" class="section dark-section" id="dafo">
       <div class="split">
         <div>
-          <p class="eyebrow">DAFO</p>
+          <p class="eyebrow">04 · DAFO</p>
           <h2>La oportunidad: usar la valoración para premiar, no para vigilar.</h2>
           <p>El DAFO dejó clara la apuesta. Si la valoración solo sirve para controlar, el equipo la rechaza. Si sirve para reconocer, el camarero tiene un motivo para pedirla.</p>
           <ul class="check-list on-dark">
@@ -134,7 +158,7 @@
 
     <section data-thread="problema" class="section band" id="encuesta">
       <div class="section-head centered">
-        <p class="eyebrow">Voz del usuario</p>
+        <p class="eyebrow">05 · La encuesta</p>
         <h2>Lo que dijeron las 20 respuestas.</h2>
         <p>Una encuesta online de 11 preguntas. Son pocas respuestas: sirven para orientar decisiones, no para probar que la app se usaría.</p>
       </div>
@@ -151,10 +175,11 @@
       </div>
     </section>
 
-    <section data-thread="problema" class="section">
+    <section data-thread="problema" class="section" id="publico">
       <div class="section-head">
-        <p class="eyebrow">Para quién</p>
-        <h2>Dos personas: quien usa la app en sala y quien decide comprarla.</h2>
+        <p class="eyebrow">06 · Para quién</p>
+        <h2>Dos perfiles: quien usa la app en sala y quien decide comprarla.</h2>
+        <p>Los perfiles se hicieron después de la encuesta, como perfiles de trabajo: no salen de entrevistas. Sirvieron para decidir qué tenía que resolver cada pantalla.</p>
       </div>
       <div class="persona-grid">
         <article class="persona-card">
@@ -172,11 +197,15 @@
           <img width="1100" height="748" loading="lazy" decoding="async" src="/assets/te-atiendo/ta010.webp" alt="Perfil de compradora de Te Atiendo">
         </article>
       </div>
+      <div class="ta-gap">
+        <p class="eyebrow">El trabajo que hay que resolver</p>
+        <p>«Cuando acabo de comer, quiero decir en un momento cómo me han atendido y que le llegue al camarero que me sirvió.»</p>
+      </div>
     </section>
 
-    <section data-thread="problema" class="section dark-section">
+    <section data-thread="problema" class="section dark-section" id="recorrido">
       <div class="section-head centered">
-        <p class="eyebrow">Recorrido del cliente</p>
+        <p class="eyebrow">07 · Recorrido del cliente</p>
         <h2>Dónde se gana y dónde se pierde a un cliente.</h2>
         <p>El recorrido de Claudia López marca los momentos clave: llegada, espera, atención, valoración, cierre y recuerdo. Cada fase dio una decisión de producto.</p>
       </div>
@@ -186,13 +215,13 @@
       </div>
     </section>
 
-    <section data-thread="decision" class="section">
+    <section data-thread="decision" class="section" id="empatia">
       <div class="split reverse">
         <figure class="image-panel">
           <img width="1100" height="778" loading="lazy" decoding="async" src="/assets/te-atiendo/ta013.webp" alt="Mapa de empatía del equipo de sala en Te Atiendo">
         </figure>
         <div>
-          <p class="eyebrow">Mapa de empatía</p>
+          <p class="eyebrow">08 · Mapa de empatía</p>
           <h2>Diseñar para el camarero, no contra él.</h2>
           <p>El mapa de empatía recoge qué dice, piensa, hace y siente el equipo de sala. De ahí salió una regla: nada que le quite tiempo en mitad del servicio.</p>
         </div>
@@ -202,7 +231,7 @@
     <section data-thread="decision" class="section band" id="producto">
       <div class="split">
         <div>
-          <p class="eyebrow">Priorización</p>
+          <p class="eyebrow">09 · Priorización</p>
           <h2>Qué entra en la primera versión y qué se queda fuera.</h2>
           <p>Las ideas de la lluvia de ideas se ordenaron por impacto y esfuerzo. Lo imprescindible es pequeño: valorar el servicio con un QR, una nota general, comentarios sobre el camarero y el análisis de esas valoraciones.</p>
           <ul class="check-list">
@@ -219,13 +248,13 @@
       </div>
     </section>
 
-    <section data-thread="decision" class="section">
+    <section data-thread="decision" class="section" id="arquitectura">
       <div class="split reverse">
         <figure class="image-panel">
           <img width="1100" height="783" loading="lazy" decoding="async" src="/assets/te-atiendo/ta018.webp" alt="Arquitectura de información de Te Atiendo: un acceso que se divide en camarero, administrador y cliente por QR, con sus pantallas">
         </figure>
         <div>
-          <p class="eyebrow">Arquitectura de información</p>
+          <p class="eyebrow">10 · Arquitectura de información</p>
           <h2>Un acceso, tres caminos.</h2>
           <p>Tras el login, cada perfil ve solo lo suyo:</p>
           <ul class="check-list">
@@ -237,9 +266,25 @@
       </div>
     </section>
 
-    <section data-thread="decision" class="section band">
+    <section data-thread="decision" class="section band" id="identidad">
+      <div class="split">
+        <div>
+          <p class="eyebrow">11 · Identidad y color</p>
+          <h2>Un mayordomo para que se entienda: aquí te atienden.</h2>
+          <p>El logo es un esmoquin con pajarita dentro de un círculo amarillo. Dice «servicio en sala» sin texto, y cada perfil lo lleva con su objeto: el administrador, un gorro de cocinero; el camarero, una bandeja con campana.</p>
+          <div class="ta-swatches">
+            <div class="ta-sw" style="--c:#FEB916"><span></span><b>Amarillo</b><code>#FEB916</code><p>Fondos de perfil, botones y el círculo del logo.</p></div>
+            <div class="ta-sw" style="--c:#000000"><span></span><b>Negro esmoquin</b><code>#000000</code><p>Sobre el amarillo da 12,2:1 de contraste, por encima del nivel AAA.</p></div>
+          </div>
+          <p class="ta-note">Los dos colores se midieron sobre las pantallas exportadas del prototipo. El amarillo lleva degradados en la app; el valor es el tono que más se repite.</p>
+        </div>
+        <figure class="image-panel"><img width="1400" height="788" loading="lazy" decoding="async" src="/assets/te-atiendo/a006.webp" alt="Diapositiva con el logo de Te Atiendo, un esmoquin en un círculo amarillo junto al nombre, y una foto de un portátil con gráficas impresas"></figure>
+      </div>
+    </section>
+
+    <section data-thread="decision" class="section" id="negocio">
       <div class="section-head centered">
-        <p class="eyebrow">Modelo de negocio</p>
+        <p class="eyebrow">12 · Modelo de negocio</p>
         <h2>Quién paga y qué recibe a cambio.</h2>
       </div>
       <div class="double-grid">
@@ -248,63 +293,88 @@
       </div>
     </section>
 
-    <section data-thread="estado" class="section dark-section" id="pantallas">
+    <section data-thread="decision" class="section dark-section" id="pantallas">
       <div class="section-head centered">
-        <p class="eyebrow">Pantallas del prototipo</p>
+        <p class="eyebrow">13 · La app en el móvil</p>
         <h2>Así se ve la app.</h2>
-        <p>Primero eliges perfil: administrador o camarero. El administrador entra a su centro de control y el camarero a sus mesas.</p>
+        <p>Es una app de móvil. Primero eliges perfil: administrador o camarero. El administrador entra a su centro de control y el camarero a sus mesas.</p>
       </div>
-      <div class="ta-screens">
+      <div class="ta-screens ta-screens-2">
+        <figure class="image-panel light">
+          <img width="1000" height="1500" loading="lazy" decoding="async" src="/assets/te-atiendo/ta020.webp" alt="Dos móviles del prototipo: pantalla de carga con el logo del mayordomo y pantalla para elegir perfil, Administrador o Camarero">
+          <figcaption>La pantalla de carga y la elección de perfil: Administrador o Camarero.</figcaption>
+        </figure>
         <figure class="image-panel light">
           <img width="1000" height="667" loading="lazy" decoding="async" src="/assets/te-atiendo/ta019.webp" alt="Pantallas del prototipo de Te Atiendo: inicio del administrador «¡Hola! Claudia» con accesos a panel de control, QR cliente, ranking de camareros, ofertas, formaciones e informes; inicio del camarero «¡Hola! Jaime»; y la pantalla de elegir perfil">
           <figcaption>Inicio del administrador («¡Hola! Claudia»): panel de control, QR del cliente, ranking de camareros, ofertas, formaciones e informes. Abajo, el inicio del camarero («¡Hola! Jaime»).</figcaption>
         </figure>
       </div>
-    </section>
-
-    <section data-thread="estado" class="section prototype-section" id="prototipo">
-      <div class="section-head centered">
-        <p class="eyebrow">Prototipo en Figma</p>
-        <h2>El prototipo navegable.</h2>
-        <p>El archivo de Figma es privado: al abrirlo, Figma pide iniciar sesión. Si quieres verlo, <a href="/#contacto">pídeme acceso</a>. Las pantallas de arriba son del mismo prototipo.</p>
+      <div class="ta-proto">
+        <p>Las pantallas principales están en esta página. El archivo navegable está en Figma.</p>
+        <a class="btn-primary" href="https://www.figma.com/proto/waIyAzwBG3zSgRcVXZRQnv/Rodrigo.Negrete_PFB-%F0%9F%9F%A1-TE_ATIENDO?page-id=163%3A300&amp;type=design&amp;node-id=163-314&amp;viewport=865%2C1109%2C0.51&amp;t=ubfOu8v9wHieWH8x-1&amp;scaling=min-zoom&amp;starting-point-node-id=163%3A314" target="_blank" rel="noopener">Prototipo en Figma ↗</a>
       </div>
-      <a class="prototype-card" href="https://www.figma.com/proto/waIyAzwBG3zSgRcVXZRQnv/Rodrigo.Negrete_PFB-%F0%9F%9F%A1-TE_ATIENDO?page-id=163%3A300&type=design&node-id=163-314&viewport=865%2C1109%2C0.51&t=ubfOu8v9wHieWH8x-1&scaling=min-zoom&starting-point-node-id=163%3A314" target="_blank" rel="noopener">
-        <img width="1000" height="1500" loading="lazy" decoding="async" src="/assets/te-atiendo/ta020.webp" alt="Dos móviles del prototipo: pantalla de carga con el logo del mayordomo y pantalla para elegir perfil, Administrador o Camarero">
-        <span>Abrir en Figma (pide acceso)</span>
-      </a>
     </section>
 
-    <section data-thread="estado" class="section final-section">
+    <section data-thread="resultado" class="section" id="proceso">
+      <div class="section-head">
+        <p class="eyebrow">14 · Cómo se hizo</p>
+        <h2>Del 1 al 14 de marzo, fase a fase.</h2>
+      </div>
+      <ol class="ta-steps">
+        <li><b>Objetivos y encuesta</b><p>11 preguntas online y 20 respuestas.</p></li>
+        <li><b>Competencia y DAFO</b><p>Qué hacen las apps del sector y dónde está el hueco: reconocer al camarero.</p></li>
+        <li><b>Perfiles y recorrido</b><p>La usuaria en sala, la compradora y el recorrido de Claudia López.</p></li>
+        <li><b>Ideas y priorización</b><p>Lluvia de ideas ordenada por impacto y esfuerzo, con lo que se queda fuera escrito.</p></li>
+        <li><b>Arquitectura</b><p>Un acceso y tres caminos: camarero, administrador y cliente por QR.</p></li>
+        <li><b>Prototipo y presentación</b><p>Las pantallas en Figma, el modelo de negocio y la entrega final del bootcamp.</p></li>
+      </ol>
+    </section>
+
+    <section data-thread="resultado" class="section final-section" id="resultados">
       <div class="final-card">
-        <p class="eyebrow">Estado actual</p>
+        <p class="eyebrow">15 · Resultados y aprendizajes</p>
         <h2>Un prototipo bien fundado, todavía sin probar con restaurantes.</h2>
         <p>Te Atiendo se quedó en prototipo de Figma. Tiene investigación, priorización, arquitectura y pantallas. No tiene usuarios reales ni datos de uso.</p>
         <div class="ta-learn">
-          <article><strong>Lo que me llevo</strong><p>Escribir qué se queda fuera, con el dato de la encuesta al lado, ordena la primera versión.</p></article>
-          <article><strong>Lo que corregiría</strong><p>La arquitectura aún tiene una caja «Pedido» en el camino del cliente, aunque la priorización dejó fuera los pedidos desde la app.</p></article>
-          <article><strong>Lo siguiente</strong><p>Probar el QR de valoración en un restaurante real y medir cuántas mesas lo usan.</p></article>
-        </div>
-        <div class="final-actions">
-          <a href="/#proyectos" class="btn-secondary">Volver a proyectos</a>
-          <a href="#encuesta" class="btn-primary">Ver la encuesta</a>
+          <article><strong>Resultados</strong><ul>
+            <li>20 respuestas a una encuesta de 11 preguntas.</li>
+            <li>El 90 % quiere calificar la atención al acabar: la función central tenía apoyo.</li>
+            <li>4 funciones imprescindibles y 3 fuera; dos de esos recortes, con un dato de la encuesta detrás.</li>
+            <li>3 perfiles en un prototipo, hecho en 2 semanas.</li>
+          </ul></article>
+          <article><strong>Aprendizajes</strong><ul>
+            <li>Escribir qué se queda fuera, con el dato de la encuesta al lado, ordena la primera versión.</li>
+            <li>Si la valoración premia en lugar de vigilar, el camarero tiene un motivo para pedirla.</li>
+          </ul></article>
+          <article><strong>Siguiente ronda</strong><ul>
+            <li>Quitar la caja «Pedido» del camino del cliente en la arquitectura: la priorización dejó fuera los pedidos desde la app.</li>
+            <li>Probar el QR de valoración en un restaurante real y medir cuántas mesas lo usan.</li>
+          </ul></article>
         </div>
       </div>
     </section>
 
     <section class="section ta-share" id="compartir" aria-labelledby="sh-h">
       <h2 id="sh-h">¿Te sirvió? Compártelo</h2>
+      <p>Si conoces a alguien que lleve un restaurante o diseñe para hostelería, pásale este caso.</p>
       <div class="ta-share-row">
         <button type="button" class="btn-primary" data-share>Compartir</button>
         <button type="button" class="btn-secondary" data-copy>Copiar enlace</button>
         <a class="btn-secondary" href="https://wa.me/?text=Te%20Atiendo%3A%20caso%20UX%20de%20una%20app%20para%20valorar%20la%20atenci%C3%B3n%20en%20restaurantes%20https%3A%2F%2Frodrigonegrete.es%2Fte-atiendo%2F" target="_blank" rel="noopener">WhatsApp</a>
         <a class="btn-secondary" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frodrigonegrete.es%2Fte-atiendo%2F" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn-secondary" href="https://twitter.com/intent/tweet?text=Te%20Atiendo%3A%20que%20el%20comensal%20valore%20la%20atenci%C3%B3n%20y%20el%20camarero%20lo%20note&amp;url=https%3A%2F%2Frodrigonegrete.es%2Fte-atiendo%2F" target="_blank" rel="noopener">X</a>
+        <a class="btn-secondary" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frodrigonegrete.es%2Fte-atiendo%2F" target="_blank" rel="noopener">Facebook</a>
       </div>
       <p class="ta-copied" role="status" aria-live="polite"></p>
+      <div class="ta-share-row">
+        <a href="/#contacto" class="btn-secondary">Hablemos</a>
+        <a href="/#proyectos" class="btn-secondary">Más proyectos</a>
+      </div>
     </section>
   </main>
 
   <script>
-    const revealTargets = document.querySelectorAll('.hero-copy, .hero-device, .metric-strip article, .section-head, .split > *, .intro-grid p, .insight-list article, .research-grid > *, .persona-card, .journey-stack img, .double-grid figure, .ta-screens figure, .prototype-card, .final-card');
+    const revealTargets = document.querySelectorAll('.hero-copy, .hero-device, .section-head, .split > *, .intro-grid p, .insight-list article, .research-grid > *, .persona-card, .journey-stack img, .double-grid figure, .ta-screens figure, .final-card');
     revealTargets.forEach((el, index) => {
       el.classList.add('reveal');
       el.style.transitionDelay = `${Math.min(index % 5, 4) * 65}ms`;
@@ -332,6 +402,5 @@
     document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', copy));
   </script>
 <script type="module" src="/src/case-fold.js"></script>
-<script type="module" src="/src/case-mobile.js"></script>
 </body>
 </html>

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-cf-thread-only>
 <head>
   <meta charset="UTF-8"><style>@view-transition{navigation:auto}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="/assets/invitoo/invitoo-banner.webp" fetchpriority="high">
-  <link rel="stylesheet" href="/src/invitoo.css?v=2">
+  <link rel="stylesheet" href="/src/invitoo.css?v=3">
 <link rel="stylesheet" href="/src/case-type.css">
 <link rel="stylesheet" href="/src/case-fold.css">
 <link rel="stylesheet" href="/src/case-bar.css">
@@ -41,6 +41,7 @@
 
     <div class="wrap iv-hero-grid">
       <div class="iv-hero-copy">
+        <p class="iv-kicker">Invitoo · Mi empresa · Producto, marca y desarrollo</p>
         <h1>Invitaciones de boda que se abren <em>como una escena.</em></h1>
         <p class="iv-lead">Invitoo es mi empresa. Cada pareja nos cuenta su historia y, en cinco días, recibe una invitación animada lista para mandar por WhatsApp: se abre con un gesto, responde a quien la abre y resuelve todo lo que los invitados preguntarían después.</p>
         <dl class="iv-role">
@@ -49,8 +50,9 @@
           <div><dt>Base</dt><dd>Next.js · pagos con Stripe · IA generativa</dd></div>
         </dl>
         <div class="iv-actions">
-          <a href="#abrelas" class="btn-primary">Abrir ocho invitaciones</a>
-          <a href="https://www.invitoo.es/" target="_blank" rel="noopener" class="btn-secondary">invitoo.es ↗</a>
+          <a href="https://www.invitoo.es/" target="_blank" rel="noopener" class="btn-primary">Visitar invitoo.es ↗</a>
+          <a href="#problema" class="btn-secondary">Recorrer el caso ↓</a>
+          <button type="button" class="btn-secondary" data-share>Compartir el caso</button>
         </div>
       </div>
       <figure class="iv-hero-media">
@@ -66,10 +68,38 @@
     </ul>
   </header>
 
+  <nav class="wrap iv-toc" aria-label="Índice del caso">
+    <p class="iv-eyebrow">Índice</p>
+    <ol>
+        <li><a href="#problema"><b>01</b> El problema</a></li>
+        <li><a href="#primera-version"><b>02</b> La primera versión</a></li>
+        <li><a href="#mercado"><b>03</b> Competencia</a></li>
+        <li><a href="#para-quien"><b>04</b> Para quién</a></li>
+        <li><a href="#la-apertura"><b>05</b> La apertura</a></li>
+        <li><a href="#aperturas"><b>06</b> Seis aperturas</a></li>
+        <li><a href="#como-se-hacen"><b>07</b> Cómo se abre</a></li>
+        <li><a href="#sin-editor"><b>08</b> Sin editor</a></li>
+        <li><a href="#catorce"><b>09</b> Catorce dudas</a></li>
+        <li><a href="#panel"><b>10</b> El panel</a></li>
+        <li><a href="#correos"><b>11</b> Los correos</a></li>
+        <li><a href="#en-directo"><b>12</b> Fotos en directo</a></li>
+        <li><a href="#precio"><b>13</b> Precio y pago</a></li>
+        <li><a href="#marca"><b>14</b> Marca y movimiento</a></li>
+        <li><a href="#portada"><b>15</b> La portada</a></li>
+        <li><a href="#movil"><b>16</b> En el móvil</a></li>
+        <li><a href="#ia"><b>17</b> Fotos con IA</a></li>
+        <li><a href="#agentes"><b>18</b> Agencias, agentes y skills</a></li>
+        <li><a href="#proceso"><b>19</b> Cómo se hizo</a></li>
+        <li><a href="#resultados"><b>20</b> Resultados y aprendizajes</a></li>
+        <li><a href="#abrelas"><b>21</b> Pruébala aquí</a></li>
+    </ol>
+  </nav>
+
   <main>
     <section data-thread="problema" class="sec" id="problema">
       <div class="wrap">
         <div class="sec-head">
+          <p class="iv-eyebrow">01 · El problema</p>
           <h2>Ochenta personas en un grupo de WhatsApp preguntando <em>a qué hora es la ceremonia.</em></h2>
           <p class="sec-lead">La invitación es lo primero que todo el mundo ve de una boda y casi siempre falla en una de las dos cosas. La de papel emociona pero cuenta poco; la plantilla informa pero no emociona a nadie. Lo que falta acaba en el móvil de los novios: dónde aparcar, si hay autobús, qué se pone uno, a qué cuenta va el regalo.</p>
         </div>
@@ -84,38 +114,10 @@
       </div>
     </section>
 
-    <section class="sec sec-tint" id="mercado">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>Catorce marcas medidas antes <em>de poner un precio.</em></h2>
-          <p class="sec-lead">Revisé la competencia española con capturas en móvil (390 px) y ordenador (1440 px), y la internacional con trece referencias puntuadas en siete ejes. La conclusión cabe en una frase: nadie juntaba el lujo editorial con una confirmación seria.</p>
-        </div>
-        <div class="iv-tablewrap"><table class="iv-table">
-          <caption>Qué cobra la competencia en España (precios verificados en su web, octubre de 2026)</caption>
-          <thead><tr><th>Marca</th><th>Precio</th><th>Lo que vimos</th></tr></thead>
-          <tbody>
-            <tr><td>Nupcio</td><td>29&nbsp;€</td><td>Editor; sin apertura; casi la mitad del texto por debajo de 14 px en móvil</td></tr>
-            <tr><td>Invitatis</td><td>75&nbsp;€</td><td>Unos 8 segundos en blanco al cargar</td></tr>
-            <tr><td>Tu Sobre Digital</td><td>79 / 109 / 249&nbsp;€</td><td>Confirmación solo sí o no</td></tr>
-            <tr><td>Invitaciones Mi Boda</td><td>100&nbsp;€ · a medida desde 300&nbsp;€</td><td>Sobre con lacre y autobús</td></tr>
-            <tr><td>Felizia</td><td>118,58&nbsp;€</td><td>Prueba gratis con vuestros nombres</td></tr>
-            <tr><td>Serenela</td><td>49 / 79 / 149&nbsp;€ + 19&nbsp;€ al año</td><td>La única con color en vivo en la portada</td></tr>
-            <tr><td>BodasFácil</td><td>15 / 30&nbsp;€</td><td>«Oferta 24 h» que no caduca</td></tr>
-            <tr class="is-us"><td>Invitoo</td><td>149 / 249 / desde 449&nbsp;€</td><td>La única con canción original y fotos en directo en la pantalla del salón</td></tr>
-          </tbody>
-        </table></div>
-        <div class="iv-cols3">
-          <article><p class="iv-col">Quien paga</p><h3>La pareja</h3><p>De 28 a 40 años, organiza la boda desde el móvil. Su miedo real no es el precio: es quedar mal delante de la familia.</p></article>
-          <article><p class="iv-col">Quien la abre</p><h3>Ciento veinte invitados</h3><p>De 18 a 85 años, por WhatsApp. En tres segundos deciden si aquello parece caro o parece mágico. Por eso el texto nunca baja de 17 px y los botones miden 48 px o más.</p></article>
-          <article><p class="iv-col">Quien recomienda</p><h3>Planners y fincas</h3><p>Compran en volumen y tienen su propia página de colaboradores. Cada invitación, además, la ven decenas de personas en edad de casarse.</p></article>
-        </div>
-        <p class="iv-note">Lo que no copiamos: urgencias falsas, renovaciones escondidas, botones de la marca encima de la invitación del cliente y la misma foto de stock en todas las demos.</p>
-      </div>
-    </section>
-
     <section data-thread="problema" class="sec sec-tint" id="primera-version">
       <div class="wrap">
         <div class="sec-head">
+          <p class="iv-eyebrow">02 · La primera versión</p>
           <h2>La primera versión validó la emoción. <em>No escalaba.</em></h2>
           <p class="sec-lead">Invitoo nació en 2025 con WordPress y Elementor: cada invitación se construía a mano después de una videollamada, con una canción hecha con IA. Funcionó, y dejó tres pistas claras para la siguiente versión.</p>
         </div>
@@ -134,9 +136,54 @@
       </div>
     </section>
 
+    <section data-thread="problema" class="sec" id="mercado">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="iv-eyebrow">03 · Competencia</p>
+          <h2>Catorce marcas medidas antes <em>de poner un precio.</em></h2>
+          <p class="sec-lead">Revisé la competencia española con capturas en móvil (390 px) y ordenador (1440 px), y la internacional con trece referencias puntuadas en siete ejes. La conclusión cabe en una frase: nadie juntaba el lujo editorial con una confirmación seria.</p>
+        </div>
+        <div class="iv-tablewrap"><table class="iv-table">
+          <caption>Qué cobra la competencia en España (precios verificados en su web, octubre de 2026)</caption>
+          <thead><tr><th>Marca</th><th>Precio</th><th>Lo que vimos</th></tr></thead>
+          <tbody>
+            <tr><td>Nupcio</td><td>29&nbsp;€</td><td>Editor; sin apertura; casi la mitad del texto por debajo de 14 px en móvil</td></tr>
+            <tr><td>Invitatis</td><td>75&nbsp;€</td><td>Unos 8 segundos en blanco al cargar</td></tr>
+            <tr><td>Tu Sobre Digital</td><td>79 / 109 / 249&nbsp;€</td><td>Confirmación solo sí o no</td></tr>
+            <tr><td>Invitaciones Mi Boda</td><td>100&nbsp;€ · a medida desde 300&nbsp;€</td><td>Sobre con lacre y autobús</td></tr>
+            <tr><td>Felizia</td><td>118,58&nbsp;€</td><td>Prueba gratis con vuestros nombres</td></tr>
+            <tr><td>Serenela</td><td>49 / 79 / 149&nbsp;€ + 19&nbsp;€ al año</td><td>La única con color en vivo en la portada</td></tr>
+            <tr><td>BodasFácil</td><td>15 / 30&nbsp;€</td><td>«Oferta 24 h» que no caduca</td></tr>
+            <tr class="is-us"><td>Invitoo</td><td>149 / 249 / desde 449&nbsp;€</td><td>La única con canción original y fotos en directo en la pantalla del salón</td></tr>
+          </tbody>
+        </table></div>
+        <p class="iv-note">Lo que no copiamos: urgencias falsas, renovaciones escondidas, botones de la marca encima de la invitación del cliente y la misma foto de stock en todas las demos.</p>
+      </div>
+    </section>
+
+    <section data-thread="problema" class="sec sec-tint" id="para-quien">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="iv-eyebrow">04 · Para quién</p>
+          <h2>Quien paga, quien la abre <em>y quien la recomienda.</em></h2>
+          <p class="sec-lead">Son perfiles de trabajo, sacados de la primera versión y del estudio de competencia; no son entrevistas. Sirvieron para decidir el tamaño del texto, el tono y qué resuelve cada pantalla.</p>
+        </div>
+        <div class="iv-cols3">
+          <article><p class="iv-col">Quien paga</p><h3>La pareja</h3><p>De 28 a 40 años, organiza la boda desde el móvil. Su miedo real no es el precio: es quedar mal delante de la familia.</p></article>
+          <article><p class="iv-col">Quien la abre</p><h3>Ciento veinte invitados</h3><p>De 18 a 85 años, por WhatsApp. En tres segundos deciden si aquello parece caro o parece mágico. Por eso el texto nunca baja de 17 px y los botones miden 48 px o más.</p></article>
+          <article><p class="iv-col">Quien recomienda</p><h3>Planners y fincas</h3><p>Compran en volumen y tienen su propia página de colaboradores. Cada invitación, además, la ven decenas de personas en edad de casarse.</p></article>
+        </div>
+        <div class="iv-vote">
+          <h3>El trabajo que hay que resolver</h3>
+          <p>«Cuando organizamos la boda desde el móvil, queremos una invitación que emocione a la familia y responda a sus dudas, sin tener que diseñarla nosotros.»</p>
+        </div>
+      </div>
+    </section>
+
     <section data-thread="decision" class="sec" id="la-apertura">
       <div class="wrap iv-split">
         <div class="sec-head">
+          <p class="iv-eyebrow">05 · La apertura</p>
           <h2>La apertura es <em>el producto.</em></h2>
           <p class="sec-lead">Una puerta de palacio, la ventanilla de un avión, un faro en la noche. Cada apertura es una escena viva que responde al dedo del invitado y termina dentro de la invitación, con los nombres de la pareja dentro, no encima.</p>
           <p>El catálogo se ordena por cómo es la pareja, no por colores ni tipografías: <span class="iv-inline">De autor · Clásicos · De época · Viajeros · Fiesteros · De aficiones</span>. Y si ninguna encaja, se hace una: la furgoneta con la que cruzaron Islandia o el bar donde se conocieron.</p>
@@ -149,61 +196,10 @@
       </div>
     </section>
 
-    <section class="sec sec-night" id="abrelas" data-fold="off">
-      <div class="wrap">
-        <div class="sec-head sec-head-c">
-          <h2>Ocho invitaciones, <em>cerradas hasta que las tocas.</em></h2>
-          <p class="sec-lead">Son invitaciones de muestra publicadas en invitoo.es, con parejas y fotos de ejemplo creadas con IA. Llegan plegadas, como al invitado: pulsa «Abrirla aquí» y haz el gesto que pide cada una dentro del móvil.</p>
-        </div>
-        <div class="iv-lives">
-          <article class="iv-live" data-src="https://www.invitoo.es/i/carmen-y-alvaro">
-            <div class="iv-live-phone"><img src="/assets/invitoo/abrir/vino-cerrada.webp" width="390" height="844" loading="lazy" decoding="async" alt="Portada cerrada de la invitación Vino y viñas"><button type="button" class="iv-live-go">Abrirla aquí</button></div>
-            <h3>Vino y viñas</h3><p>Se sirve el vino y los nombres aparecen en la etiqueta. La más votada.</p>
-            <a class="go" href="https://www.invitoo.es/i/carmen-y-alvaro" target="_blank" rel="noopener">Abrir en otra pestaña ↗</a>
-          </article>
-          <article class="iv-live" data-src="https://www.invitoo.es/i/ines-y-gonzalo">
-            <div class="iv-live-phone"><img src="/assets/invitoo/abrir/carta-cerrada.webp" width="390" height="844" loading="lazy" decoding="async" alt="Portada cerrada de la invitación Carta"><button type="button" class="iv-live-go">Abrirla aquí</button></div>
-            <h3>Carta</h3><p>La insignia de la casa: una carta plegada y lacrada.</p>
-            <a class="go" href="https://www.invitoo.es/i/ines-y-gonzalo" target="_blank" rel="noopener">Abrir en otra pestaña ↗</a>
-          </article>
-          <article class="iv-live" data-src="https://www.invitoo.es/i/laura-y-ruben">
-            <div class="iv-live-phone"><img src="/assets/invitoo/abrir/sobre-cerrada.webp" width="390" height="844" loading="lazy" decoding="async" alt="Portada cerrada de la invitación Sobre"><button type="button" class="iv-live-go">Abrirla aquí</button></div>
-            <h3>Sobre</h3><p>Se parte el lacre, gira la solapa y sale la cartulina.</p>
-            <a class="go" href="https://www.invitoo.es/i/laura-y-ruben" target="_blank" rel="noopener">Abrir en otra pestaña ↗</a>
-          </article>
-          <article class="iv-live" data-src="https://www.invitoo.es/i/olivia-y-edmundo">
-            <div class="iv-live-phone"><img src="/assets/invitoo/abrir/regencia-cerrada.webp" width="390" height="844" loading="lazy" decoding="async" alt="Portada cerrada de la invitación Alta Sociedad"><button type="button" class="iv-live-go">Abrirla aquí</button></div>
-            <h3>Alta Sociedad</h3><p>Puertas de palacio entre glicinias.</p>
-            <a class="go" href="https://www.invitoo.es/i/olivia-y-edmundo" target="_blank" rel="noopener">Abrir en otra pestaña ↗</a>
-          </article>
-          <article class="iv-live" data-src="https://www.invitoo.es/i/elena-y-marco">
-            <div class="iv-live-phone"><img src="/assets/invitoo/abrir/riviera-cerrada.webp" width="390" height="844" loading="lazy" decoding="async" alt="Portada cerrada de la invitación Riviera"><button type="button" class="iv-live-go">Abrirla aquí</button></div>
-            <h3>Riviera</h3><p>Una gota cae en el lago y la onda la abre.</p>
-            <a class="go" href="https://www.invitoo.es/i/elena-y-marco" target="_blank" rel="noopener">Abrir en otra pestaña ↗</a>
-          </article>
-          <article class="iv-live" data-src="https://www.invitoo.es/i/yone-y-noe">
-            <div class="iv-live-phone"><img src="/assets/invitoo/abrir/constelacion-cerrada.webp" width="390" height="844" loading="lazy" decoding="async" alt="Portada cerrada de la invitación Constelación"><button type="button" class="iv-live-go">Abrirla aquí</button></div>
-            <h3>Constelación</h3><p>Se abre la cúpula y las estrellas dibujan un corazón.</p>
-            <a class="go" href="https://www.invitoo.es/i/yone-y-noe" target="_blank" rel="noopener">Abrir en otra pestaña ↗</a>
-          </article>
-          <article class="iv-live" data-src="https://www.invitoo.es/i/noa-y-iker">
-            <div class="iv-live-phone"><img src="/assets/invitoo/abrir/holograma-cerrada.webp" width="390" height="844" loading="lazy" decoding="async" alt="Portada cerrada de la invitación Holograma"><button type="button" class="iv-live-go">Abrirla aquí</button></div>
-            <h3>Holograma</h3><p>La pareja, en holograma, da las coordenadas.</p>
-            <a class="go" href="https://www.invitoo.es/i/noa-y-iker" target="_blank" rel="noopener">Abrir en otra pestaña ↗</a>
-          </article>
-          <article class="iv-live" data-src="https://www.invitoo.es/i/alba-y-marcos">
-            <div class="iv-live-phone"><img src="/assets/invitoo/abrir/vinilo-cerrada.webp" width="390" height="844" loading="lazy" decoding="async" alt="Portada cerrada de la invitación Cara A"><button type="button" class="iv-live-go">Abrirla aquí</button></div>
-            <h3>Cara A</h3><p>El disco sale de la funda y se entra por su centro.</p>
-            <a class="go" href="https://www.invitoo.es/i/alba-y-marcos" target="_blank" rel="noopener">Abrir en otra pestaña ↗</a>
-          </article>
-        </div>
-        <p class="iv-note iv-note-c">En un móvil se ven mejor a pantalla completa: usa «Abrir en otra pestaña».</p>
-      </div>
-    </section>
-
     <section data-thread="decision" class="sec sec-tint" id="aperturas">
       <div class="wrap">
         <div class="sec-head sec-head-c">
+          <p class="iv-eyebrow">06 · Seis aperturas</p>
           <h2>Seis aperturas, <em>seis rituales.</em></h2>
           <p class="sec-lead">Las seis más nuevas del catálogo. Cada una pide un gesto para entrar y otro para confirmar: responder deja de ser un formulario y se convierte en el último gesto de la historia.</p>
         </div>
@@ -281,9 +277,10 @@
       </div>
     </section>
 
-    <section class="sec" id="como-se-hacen">
+    <section data-thread="decision" class="sec" id="como-se-hacen">
       <div class="wrap">
         <div class="sec-head">
+          <p class="iv-eyebrow">07 · Cómo se abre</p>
           <h2>Cómo se abre <em>una escena con el dedo.</em></h2>
           <p class="sec-lead">Hay tres maneras de abrir una invitación y el código elige sola cuál usar: escena con gesto, sobre de papel o vídeo. En las tres, lo que aparece al final ya es la invitación de verdad, que estaba pintada debajo; no hay un fundido hacia otra página.</p>
         </div>
@@ -301,9 +298,10 @@
       </div>
     </section>
 
-    <section data-thread="decision" class="sec" id="sin-editor">
+    <section data-thread="decision" class="sec sec-tint" id="sin-editor">
       <div class="wrap">
         <div class="sec-head">
+          <p class="iv-eyebrow">08 · Sin editor</p>
           <h2>Sin editor: la pareja lo cuenta, <em>nosotros la montamos.</em></h2>
           <p class="sec-lead">La decisión que más pesa del producto es lo que no tiene: ningún editor ni plantilla que rellenar. Los novios cuentan su boda una vez y unos días después les llega el enlace terminado.</p>
         </div>
@@ -315,38 +313,10 @@
       </div>
     </section>
 
-    <section data-thread="decision" class="sec sec-tint" id="precio">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>Un precio en medio, <em>en un solo pago.</em></h2>
-          <p class="sec-lead">Lo que pone es lo que se paga, con el IVA dentro: sin suscripción, sin comisión por invitado y sin coste por confirmación. Las diez primeras bodas tienen precio de fundadores a cambio de permiso para enseñar su invitación y una opinión sincera.</p>
-        </div>
-        <div class="iv-plans">
-          <article><h3>Invitoo</h3><p class="iv-amount">149&nbsp;€</p><p>La invitación entera, montada por nosotros: apertura con sus nombres, todas las secciones, confirmación por persona y panel.</p><p class="iv-after">Después de las diez primeras bodas, 199&nbsp;€.</p></article>
-          <article class="is-pick"><p class="iv-pick">El recomendado</p><h3>Invitoo con canción</h3><p class="iv-amount">249&nbsp;€</p><p>Lo mismo, con una canción original compuesta para la pareja con <a href="/dedicalo/">Dedícalo</a>, mi otro producto. Suena en la invitación y se la quedan para la ceremonia.</p><p class="iv-after">Después, 299&nbsp;€.</p></article>
-          <article><h3>Estudio</h3><p class="iv-amount"><small>desde</small> 449&nbsp;€</p><p>Un diseño y una apertura que no existían, hechos para esa boda, con las fotos en directo del día incluidas.</p><p class="iv-after">Después, 590&nbsp;€.</p></article>
-        </div>
-      </div>
-    </section>
-
-    <section class="sec" id="pago">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>Pagar <em>sin hablar con nadie</em>, o con un enlace.</h2>
-          <p class="sec-lead">Los cobros van por Stripe desde el 5 de noviembre de 2026: su página de pago alojada y un aviso firmado que vuelve a la web y activa esa boda. Se paga con tarjeta, Apple Pay, Google Pay o Bizum, y la factura sale sola con el IVA dentro.</p>
-        </div>
-        <ol class="iv-flow">
-          <li><span>1</span><h3>Reservar un plan</h3><p>«Reservar por 149 €» lleva a Stripe, que pide email, teléfono, nombres y fecha. La reserva aparece en el estudio y salen dos correos: a la pareja y a mí.</p></li>
-          <li><span>2</span><h3>Presupuesto a medida</h3><p>Para el plan Estudio pongo importe y concepto (todo o una señal) y sale un enlace de pago para mandar por WhatsApp o email.</p></li>
-          <li><span>3</span><h3>Añadidos desde el panel</h3><p>La pareja activa las fotos en directo (89 €, o 179 € si lo dejamos montado) o un año más de álbum (19 €) sin escribir a nadie.</p></li>
-        </ol>
-        <p class="iv-note">Otros añadidos con precio público: save the date en vídeo (69 €), idioma extra (39 €), Libro de la Boda (79 €), tarjetas impresas con QR desde 2,50 € y la apertura en MP4 (49 €).</p>
-      </div>
-    </section>
-
     <section data-thread="decision" class="sec" id="catorce">
       <div class="wrap iv-split iv-split-top">
         <div class="sec-head">
+          <p class="iv-eyebrow">09 · Catorce dudas</p>
           <h2>Catorce cosas resueltas <em>antes de que alguien pregunte.</em></h2>
           <p class="sec-lead">Todo lo que, si no está en la invitación, acaba en el grupo de WhatsApp. Cada plantilla ordena estas secciones a su manera, y solo enseña las que esa boda necesita: una de treinta personas no necesita autobús.</p>
         </div>
@@ -359,6 +329,7 @@
     <section data-thread="decision" class="sec sec-tint" id="panel">
       <div class="wrap">
         <div class="sec-head">
+          <p class="iv-eyebrow">10 · El panel</p>
           <h2>Un panel que no convierte a los novios <em>en wedding planners.</em></h2>
           <p class="sec-lead">Solo lo que hace falta mientras llegan las respuestas. Nada de mesas ni horarios que mantener: eso ya lo lleva la finca o la planner.</p>
         </div>
@@ -370,9 +341,10 @@
       </div>
     </section>
 
-    <section class="sec sec-tint" id="correos">
+    <section data-thread="decision" class="sec" id="correos">
       <div class="wrap iv-split iv-split-top">
         <div class="sec-head">
+          <p class="iv-eyebrow">11 · Los correos</p>
           <h2>Doce correos que llegan <em>cuando toca.</em></h2>
           <p class="sec-lead">Los envía Resend en el momento justo de la boda, no en un boletín. Diez son de servicio; los dos que no (la reseña y el aniversario) se pueden dar de baja con un clic, como pide la ley.</p>
           <p>Medimos aperturas sin cookies: una huella diaria cifrada, y la IP nunca se guarda.</p>
@@ -386,6 +358,7 @@
     <section data-thread="decision" class="sec sec-night" id="en-directo">
       <div class="wrap iv-split">
         <div class="sec-head">
+          <p class="iv-eyebrow">12 · Fotos en directo</p>
           <h2>El día de la boda, las fotos de los invitados <em>en la pantalla del salón.</em></h2>
           <p class="sec-lead">Un QR en cada mesa. Los invitados suben la foto sin app ni registro, con unas palabras si quieren, y en segundos aparece en la televisión y en el móvil de todos. Al día siguiente, los novios se lo descargan todo.</p>
           <ul class="iv-styles" aria-label="Estilos de pantalla"><li>Revista</li><li>Polaroid</li><li>Cine</li><li>Mosaico</li></ul>
@@ -403,21 +376,45 @@
       </div>
     </section>
 
-    <section data-thread="decision" class="sec" id="marca">
+    <section data-thread="decision" class="sec" id="precio">
       <div class="wrap">
         <div class="sec-head">
+          <p class="iv-eyebrow">13 · Precio y pago</p>
+          <h2>Un precio en medio, <em>en un solo pago.</em></h2>
+          <p class="sec-lead">Lo que pone es lo que se paga, con el IVA dentro: sin suscripción, sin comisión por invitado y sin coste por confirmación. Las diez primeras bodas tienen precio de fundadores a cambio de permiso para enseñar su invitación y una opinión sincera.</p>
+        </div>
+        <div class="iv-plans">
+          <article><h3>Invitoo</h3><p class="iv-amount">149&nbsp;€</p><p>La invitación entera, montada por nosotros: apertura con sus nombres, todas las secciones, confirmación por persona y panel.</p><p class="iv-after">Después de las diez primeras bodas, 199&nbsp;€.</p></article>
+          <article class="is-pick"><p class="iv-pick">El recomendado</p><h3>Invitoo con canción</h3><p class="iv-amount">249&nbsp;€</p><p>Lo mismo, con una canción original compuesta para la pareja con <a href="/dedicalo/">Dedícalo</a>, mi otro producto. Suena en la invitación y se la quedan para la ceremonia.</p><p class="iv-after">Después, 299&nbsp;€.</p></article>
+          <article><h3>Estudio</h3><p class="iv-amount"><small>desde</small> 449&nbsp;€</p><p>Un diseño y una apertura que no existían, hechos para esa boda, con las fotos en directo del día incluidas.</p><p class="iv-after">Después, 590&nbsp;€.</p></article>
+        </div>
+        <h3 class="iv-sub">Pagar <em>sin hablar con nadie</em>, o con un enlace.</h3>
+        <p class="sec-lead">Los cobros van por Stripe desde el 5 de noviembre de 2026: su página de pago alojada y un aviso firmado que vuelve a la web y activa esa boda. Se paga con tarjeta, Apple Pay, Google Pay o Bizum, y la factura sale sola con el IVA dentro.</p>
+        <ol class="iv-flow">
+          <li><span>1</span><h3>Reservar un plan</h3><p>«Reservar por 149 €» lleva a Stripe, que pide email, teléfono, nombres y fecha. La reserva aparece en el estudio y salen dos correos: a la pareja y a mí.</p></li>
+          <li><span>2</span><h3>Presupuesto a medida</h3><p>Para el plan Estudio pongo importe y concepto (todo o una señal) y sale un enlace de pago para mandar por WhatsApp o email.</p></li>
+          <li><span>3</span><h3>Añadidos desde el panel</h3><p>La pareja activa las fotos en directo (89 €, o 179 € si lo dejamos montado) o un año más de álbum (19 €) sin escribir a nadie.</p></li>
+        </ol>
+        <p class="iv-note">Otros añadidos con precio público: save the date en vídeo (69 €), idioma extra (39 €), Libro de la Boda (79 €), tarjetas impresas con QR desde 2,50 € y la apertura en MP4 (49 €).</p>
+      </div>
+    </section>
+
+    <section data-thread="decision" class="sec sec-tint" id="marca">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="iv-eyebrow">14 · Marca y movimiento</p>
           <h2>Una marca de <em>papelería fina</em>, hecha para la pantalla.</h2>
           <p class="sec-lead">Papel cálido en vez de blanco, tinta casi negra, un rojo de lacre para lo que importa y el oro solo en filetes. El sistema de movimiento también tiene nombres de papelería: la carta se desliza, el velo se descorre y el sello cae con un pequeño rebote.</p>
         </div>
         <div class="iv-brand">
           <ul class="iv-swatches" aria-label="Paleta de Invitoo">
-            <li style="--sw:#fbf8f3"><span>Papel</span><code>#FBF8F3</code></li>
-            <li style="--sw:#f0e8dc"><span>Bruma</span><code>#F0E8DC</code></li>
-            <li style="--sw:#e3cfa6"><span>Champán</span><code>#E3CFA6</code></li>
-            <li style="--sw:#b08d57"><span>Oro</span><code>#B08D57</code></li>
-            <li style="--sw:#8c1d2c"><span>Lacre</span><code>#8C1D2C</code></li>
-            <li style="--sw:#5f7051"><span>Verde</span><code>#5F7051</code></li>
-            <li style="--sw:#1a1512"><span>Tinta</span><code>#1A1512</code></li>
+            <li style="--sw:#fbf8f3"><span>Papel</span><code>#FBF8F3</code><small>Fondo. Tinta encima: 17,1:1</small></li>
+            <li style="--sw:#f0e8dc"><span>Bruma</span><code>#F0E8DC</code><small>Fondo de las secciones alternas</small></li>
+            <li style="--sw:#e3cfa6"><span>Champán</span><code>#E3CFA6</code><small>Sobre noche #15110F: 12,3:1</small></li>
+            <li style="--sw:#b08d57"><span>Oro</span><code>#B08D57</code><small>Solo filetes: 2,9:1, no vale para texto</small></li>
+            <li style="--sw:#8c1d2c"><span>Lacre</span><code>#8C1D2C</code><small>Botones. Papel encima: 8,5:1</small></li>
+            <li style="--sw:#5f7051"><span>Verde</span><code>#5F7051</code><small>Sobre papel: 5,1:1</small></li>
+            <li style="--sw:#1a1512"><span>Tinta</span><code>#1A1512</code><small>Texto. Sobre papel: 17,1:1</small></li>
           </ul>
           <div class="iv-type">
             <p class="iv-type-d">Vuestra boda, contada como se merece.</p>
@@ -429,12 +426,20 @@
             <li><i class="m-sello" aria-hidden="true"></i><strong>sello</strong><span>cae con un rebote</span></li>
           </ul>
         </div>
+        <h3 class="iv-sub">Se mueve <em>lo que tú eliges mirar.</em></h3>
+        <p class="sec-lead">Una auditoría anterior contó más de cuarenta animaciones en bucle a la vez, y era justo lo que mareaba. Desde entonces hay reglas.</p>
+        <div class="iv-cols3">
+          <article><h3>Solo lo barato</h3><p>Se anima opacidad, posición, filtros, recortes y trazos; nada que obligue a recalcular la página.</p></article>
+          <article><h3>Una vez, y quieto</h3><p>El lacre y las alianzas salen una sola vez por pantalla. El texto no se mueve mientras se lee y nunca se secuestra el scroll.</p></article>
+          <article><h3>Sin librerías</h3><p>La web y las 41 plantillas van con CSS, SVG, View Transitions e IntersectionObserver. Three.js solo para el sobre en 3D.</p></article>
+        </div>
       </div>
     </section>
 
-    <section class="sec" id="portada">
+    <section data-thread="decision" class="sec" id="portada">
       <div class="wrap">
         <div class="sec-head">
+          <p class="iv-eyebrow">15 · La portada</p>
           <h2>La portada de invitoo.es <em>se leía más de lo que se veía.</em></h2>
           <p class="sec-lead">La medí antes de tocarla, en ordenador y en móvil. Tenía tres problemas, y los tres se arreglaban con material que ya existía.</p>
         </div>
@@ -455,9 +460,31 @@
       </div>
     </section>
 
-    <section class="sec sec-tint" id="ia">
+    <section data-thread="decision" class="sec sec-tint" id="movil">
       <div class="wrap">
         <div class="sec-head">
+          <p class="iv-eyebrow">16 · En el móvil</p>
+          <h2>Se abre donde llega: <em>en el móvil.</em></h2>
+          <p class="sec-lead">La invitación llega por WhatsApp y casi siempre se abre en un teléfono. La portada de invitoo.es también se piensa primero ahí. Capturas de la web publicada en un móvil de 390 px.</p>
+        </div>
+        <div class="iv-mob">
+          <figure><div class="iv-phone"><img src="/assets/invitoo/movil/portada.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Portada de invitoo.es en el móvil: titular Vuestra boda, contada como se merece y un móvil que reproduce la apertura del lago con el botón Dejar caer la gota"></div><figcaption>La portada enseña una apertura de verdad.</figcaption></figure>
+          <figure><div class="iv-phone"><img src="/assets/invitoo/movil/aperturas.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Sección Elegid por dónde entrar sobre fondo oscuro: 47 aperturas y los filtros Todas, De autor, Clásicos, De época, Viajeros, Fiesteros y De aficiones"></div><figcaption>Se elige por cómo es la pareja.</figcaption></figure>
+          <figure><div class="iv-phone"><img src="/assets/invitoo/movil/precios.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Sección Tres planes, un solo pago en el móvil, con la tarjeta del plan Invitoo a 149 euros y la indicación 1/3, deslizad"></div><figcaption>Los planes se deslizan de lado.</figcaption></figure>
+        </div>
+        <ul class="iv-ticks">
+          <li><b>Texto de 17 px como mínimo</b> en la invitación y botones de 48 px o más: la abren invitados de 18 a 85 años.</li>
+          <li><b>Sin JavaScript o con «reducir movimiento»</b>, la escena no aparece y la invitación se lee igual.</li>
+          <li><b>Las demos vivas se pausan</b> cuando no se ven: antes un tercio de los fotogramas llegaba tarde.</li>
+          <li><b>Medido el 5 de diciembre de 2026</b> en la portada del móvil: 1,4 MB al abrir, 92 peticiones y ningún error en la consola.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section data-thread="decision" class="sec" id="ia">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="iv-eyebrow">17 · Fotos con IA</p>
           <h2>365 fotos de boda <em>que no existen.</em></h2>
           <p class="sec-lead">Las demos usaban fotos de stock con la misma pareja repetida (y alguna con un novio de cuatro brazos). Todas se cambiaron por imágenes generadas en mi ordenador con FLUX.2 [klein] 4B, unos 16 segundos cada una. Cada demo dice que sus fotos son de ejemplo y están hechas con IA.</p>
         </div>
@@ -477,9 +504,10 @@
       </div>
     </section>
 
-    <section class="sec" id="agentes">
+    <section data-thread="resultado" class="sec sec-tint" id="agentes">
       <div class="wrap">
         <div class="sec-head">
+          <p class="iv-eyebrow">18 · Agencias, agentes y skills</p>
           <h2>Un equipo de agentes, <em>cada uno con sus archivos.</em></h2>
           <p class="sec-lead">Lo construí con Claude Code repartiendo el trabajo en rondas de agentes en paralelo. Cada agente era dueño de sus archivos y revisaba sus propias capturas con Playwright hasta que el resultado pareciera de un estudio de lujo.</p>
         </div>
@@ -495,33 +523,140 @@
           <h3>Y una votación para elegir las destacadas</h3>
           <p>Ocho agentes con personaje (una novia, un novio, una madre, una planner, una pareja gay, una creadora de contenido, un invitado de 67 años y una directora de marketing) votaron 47 invitaciones barajadas, con tres vetos cada uno. Ganó <b>Vino y viñas</b>: 31 puntos, la eligieron seis de ocho y nadie la vetó. Orienta, no demuestra: las bodas reales dirán el resto.</p>
         </div>
+        <h3 class="iv-sub">Skills y herramientas</h3>
+        <ul class="iv-ticks">
+          <li><b>Claude Code:</b> las rondas de agentes en paralelo, cada uno dueño de sus archivos.</li>
+          <li><b>Playwright:</b> cada agente revisaba sus propias capturas hasta dar el resultado por bueno.</li>
+          <li><b>FLUX.2 [klein] 4B:</b> las 365 fotos de ejemplo, generadas en local.</li>
+          <li><b>Remotion y ElevenLabs:</b> el vídeo promocional de 100 segundos con locución.</li>
+          <li><b>Claude:</b> el asistente de la web, construido y apagado hasta que el tráfico lo justifique.</li>
+        </ul>
       </div>
     </section>
 
-    <section class="sec sec-tint" id="movimiento">
+    <section data-thread="resultado" class="sec" id="proceso">
       <div class="wrap">
         <div class="sec-head">
-          <h2>Se mueve <em>lo que tú eliges mirar.</em></h2>
-          <p class="sec-lead">Una auditoría anterior contó más de cuarenta animaciones en bucle a la vez, y era justo lo que mareaba. Desde entonces hay reglas.</p>
+          <p class="iv-eyebrow">19 · Cómo se hizo</p>
+          <h2>De una web de WordPress <em>a invitoo.es.</em></h2>
         </div>
-        <div class="iv-cols3">
-          <article><h3>Solo lo barato</h3><p>Se anima opacidad, posición, filtros, recortes y trazos; nada que obligue a recalcular la página.</p></article>
-          <article><h3>Una vez, y quieto</h3><p>El lacre y las alianzas salen una sola vez por pantalla. El texto no se mueve mientras se lee y nunca se secuestra el scroll.</p></article>
-          <article><h3>Sin librerías</h3><p>La web y las 41 plantillas van con CSS, SVG, View Transitions e IntersectionObserver. Three.js solo para el sobre en 3D.</p></article>
+        <ol class="iv-proc">
+          <li><b>2025 · Primera versión</b><span>WordPress y Elementor. Cada invitación, a mano tras una videollamada.</span></li>
+          <li><b>Auditoría</b><span>94 hojas de estilo, 61 scripts y 1,36 s de espera del servidor.</span></li>
+          <li><b>Mercado</b><span>Catorce marcas medidas y precios verificados en octubre de 2026.</span></li>
+          <li><b>Reforma</b><span>Next.js 16, Supabase, Stripe y Resend, en rondas de agentes en paralelo.</span></li>
+          <li><b>Catálogo</b><span>47 aperturas, 365 fotos con IA y una votación de ocho agentes.</span></li>
+          <li><b>Cobros</b><span>Stripe en marcha el 5 de noviembre de 2026.</span></li>
+          <li><b>Portada</b><span>Medida antes de tocarla y rehecha en noviembre de 2026.</span></li>
+          <li><b>Diez bodas</b><span>Precio de fundadores a cambio de enseñar su invitación y una opinión sincera.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section data-thread="resultado" class="sec sec-tint" id="resultados">
+      <div class="wrap">
+        <div class="sec-head">
+          <p class="iv-eyebrow">20 · Resultados y aprendizajes</p>
+          <h2>En producción, con precio de fundadores <em>para las diez primeras bodas.</em></h2>
+          <p class="sec-lead">Esas diez bodas son la prueba de verdad. Voy a medir cuántos invitados confirman desde la invitación, cuántas preguntas siguen llegando por WhatsApp y cuánto tarda de verdad cada montaje frente a los cinco días prometidos.</p>
+        </div>
+        <div class="iv-res">
+          <article><h3>Resultados</h3><ul>
+            <li>En producción en invitoo.es, con cobros por Stripe desde el 5 de noviembre de 2026.</li>
+            <li>47 aperturas y 41 plantillas publicadas; 8 invitaciones de muestra se abren en este caso.</li>
+            <li>14 dudas de invitado resueltas dentro de la invitación y 12 correos automáticos.</li>
+            <li>La portada pasó de 2.397 palabras a unas 1.450 en el ordenador (medido el 5 de diciembre de 2026).</li>
+            <li>365 fotos de ejemplo hechas con IA, en lugar de stock repetido.</li>
+            <li>De 94 hojas de estilo y 61 scripts en WordPress a una web en Next.js.</li>
+          </ul></article>
+          <article><h3>Aprendizajes</h3><ul>
+            <li>Lo que la gente comenta es la apertura; el resto se consulta.</li>
+            <li>Lo que más pesa es lo que no tiene: sin editor, los novios cuentan su boda una vez.</li>
+            <li>Más de cuarenta animaciones a la vez mareaban. Se mueve lo que uno elige mirar.</li>
+            <li>Una votación de agentes orienta, no demuestra.</li>
+            <li>Un asistente con IA no compensa con unas 25 conversaciones al mes.</li>
+          </ul></article>
+          <article><h3>Siguiente ronda</h3><ul>
+            <li>Medir cuántos invitados confirman desde la invitación.</li>
+            <li>Contar cuántas preguntas siguen llegando por WhatsApp.</li>
+            <li>Medir cuánto tarda de verdad cada montaje frente a los cinco días.</li>
+            <li>Volver a enseñar bodas reales, con su permiso, cuando haya vídeo o fotos.</li>
+          </ul></article>
         </div>
       </div>
     </section>
 
-    <section data-thread="estado" class="sec sec-tint sec-final" id="estado">
+    <section class="sec sec-night" id="abrelas" data-fold="off">
       <div class="wrap">
-        <div class="iv-final">
-          <h2>En producción, con precio de fundadores <em>para las diez primeras bodas.</em></h2>
-          <p class="sec-lead">Esas diez bodas son la prueba de verdad. Voy a medir cuántos invitados confirman desde la invitación, cuántas preguntas siguen llegando por WhatsApp y cuánto tarda de verdad cada montaje frente a los cinco días prometidos.</p>
-          <div class="iv-final-actions">
-            <a href="https://www.invitoo.es/" target="_blank" rel="noopener" class="btn-primary">Visitar invitoo.es ↗</a>
-            <a href="https://www.invitoo.es/plantillas" target="_blank" rel="noopener" class="btn-secondary">Ver las 41 plantillas ↗</a>
-            <a href="/#proyectos" class="btn-text">Volver a proyectos</a>
-          </div>
+        <div class="sec-head sec-head-c">
+          <p class="iv-eyebrow">21 · Pruébala aquí</p>
+          <h2>Ocho invitaciones, <em>cerradas hasta que las tocas.</em></h2>
+          <p class="sec-lead">Son invitaciones de muestra publicadas en invitoo.es, con parejas y fotos de ejemplo creadas con IA. Llegan plegadas, como al invitado: pulsa «Abrirla aquí» y haz el gesto que pide cada una dentro del móvil.</p>
+        </div>
+        <div class="iv-lives">
+          <article class="iv-live" data-src="https://www.invitoo.es/i/carmen-y-alvaro">
+            <div class="iv-live-phone"><img src="/assets/invitoo/abrir/vino-cerrada.webp" width="390" height="844" loading="lazy" decoding="async" alt="Portada cerrada de la invitación Vino y viñas"><button type="button" class="iv-live-go">Abrirla aquí</button></div>
+            <h3>Vino y viñas</h3><p>Se sirve el vino y los nombres aparecen en la etiqueta. La más votada.</p>
+            <a class="go" href="https://www.invitoo.es/i/carmen-y-alvaro" target="_blank" rel="noopener">Abrir en otra pestaña ↗</a>
+          </article>
+          <article class="iv-live" data-src="https://www.invitoo.es/i/ines-y-gonzalo">
+            <div class="iv-live-phone"><img src="/assets/invitoo/abrir/carta-cerrada.webp" width="390" height="844" loading="lazy" decoding="async" alt="Portada cerrada de la invitación Carta"><button type="button" class="iv-live-go">Abrirla aquí</button></div>
+            <h3>Carta</h3><p>La insignia de la casa: una carta plegada y lacrada.</p>
+            <a class="go" href="https://www.invitoo.es/i/ines-y-gonzalo" target="_blank" rel="noopener">Abrir en otra pestaña ↗</a>
+          </article>
+          <article class="iv-live" data-src="https://www.invitoo.es/i/laura-y-ruben">
+            <div class="iv-live-phone"><img src="/assets/invitoo/abrir/sobre-cerrada.webp" width="390" height="844" loading="lazy" decoding="async" alt="Portada cerrada de la invitación Sobre"><button type="button" class="iv-live-go">Abrirla aquí</button></div>
+            <h3>Sobre</h3><p>Se parte el lacre, gira la solapa y sale la cartulina.</p>
+            <a class="go" href="https://www.invitoo.es/i/laura-y-ruben" target="_blank" rel="noopener">Abrir en otra pestaña ↗</a>
+          </article>
+          <article class="iv-live" data-src="https://www.invitoo.es/i/olivia-y-edmundo">
+            <div class="iv-live-phone"><img src="/assets/invitoo/abrir/regencia-cerrada.webp" width="390" height="844" loading="lazy" decoding="async" alt="Portada cerrada de la invitación Alta Sociedad"><button type="button" class="iv-live-go">Abrirla aquí</button></div>
+            <h3>Alta Sociedad</h3><p>Puertas de palacio entre glicinias.</p>
+            <a class="go" href="https://www.invitoo.es/i/olivia-y-edmundo" target="_blank" rel="noopener">Abrir en otra pestaña ↗</a>
+          </article>
+          <article class="iv-live" data-src="https://www.invitoo.es/i/elena-y-marco">
+            <div class="iv-live-phone"><img src="/assets/invitoo/abrir/riviera-cerrada.webp" width="390" height="844" loading="lazy" decoding="async" alt="Portada cerrada de la invitación Riviera"><button type="button" class="iv-live-go">Abrirla aquí</button></div>
+            <h3>Riviera</h3><p>Una gota cae en el lago y la onda la abre.</p>
+            <a class="go" href="https://www.invitoo.es/i/elena-y-marco" target="_blank" rel="noopener">Abrir en otra pestaña ↗</a>
+          </article>
+          <article class="iv-live" data-src="https://www.invitoo.es/i/yone-y-noe">
+            <div class="iv-live-phone"><img src="/assets/invitoo/abrir/constelacion-cerrada.webp" width="390" height="844" loading="lazy" decoding="async" alt="Portada cerrada de la invitación Constelación"><button type="button" class="iv-live-go">Abrirla aquí</button></div>
+            <h3>Constelación</h3><p>Se abre la cúpula y las estrellas dibujan un corazón.</p>
+            <a class="go" href="https://www.invitoo.es/i/yone-y-noe" target="_blank" rel="noopener">Abrir en otra pestaña ↗</a>
+          </article>
+          <article class="iv-live" data-src="https://www.invitoo.es/i/noa-y-iker">
+            <div class="iv-live-phone"><img src="/assets/invitoo/abrir/holograma-cerrada.webp" width="390" height="844" loading="lazy" decoding="async" alt="Portada cerrada de la invitación Holograma"><button type="button" class="iv-live-go">Abrirla aquí</button></div>
+            <h3>Holograma</h3><p>La pareja, en holograma, da las coordenadas.</p>
+            <a class="go" href="https://www.invitoo.es/i/noa-y-iker" target="_blank" rel="noopener">Abrir en otra pestaña ↗</a>
+          </article>
+          <article class="iv-live" data-src="https://www.invitoo.es/i/alba-y-marcos">
+            <div class="iv-live-phone"><img src="/assets/invitoo/abrir/vinilo-cerrada.webp" width="390" height="844" loading="lazy" decoding="async" alt="Portada cerrada de la invitación Cara A"><button type="button" class="iv-live-go">Abrirla aquí</button></div>
+            <h3>Cara A</h3><p>El disco sale de la funda y se entra por su centro.</p>
+            <a class="go" href="https://www.invitoo.es/i/alba-y-marcos" target="_blank" rel="noopener">Abrir en otra pestaña ↗</a>
+          </article>
+        </div>
+        <p class="iv-note iv-note-c">En un móvil se ven mejor a pantalla completa: usa «Abrir en otra pestaña».</p>
+      </div>
+    </section>
+
+    <section class="iv-share" id="compartir" aria-labelledby="sh-h">
+      <div class="wrap">
+        <h2 id="sh-h">¿Te sirvió? <em>Compártelo.</em></h2>
+        <p class="sec-lead">Si conoces a una pareja que está con la invitación, o a alguien que vende a bodas, pásale este caso.</p>
+        <div class="iv-share-row">
+          <button type="button" class="btn-primary" data-share>Compartir</button>
+          <button type="button" class="btn-secondary" data-copy>Copiar enlace</button>
+          <a class="btn-secondary" href="https://wa.me/?text=Invitoo%3A%20invitaciones%20de%20boda%20que%20se%20abren%20como%20una%20escena%20https%3A%2F%2Frodrigonegrete.es%2Finvitoo%2F" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn-secondary" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frodrigonegrete.es%2Finvitoo%2F" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn-secondary" href="https://twitter.com/intent/tweet?text=Invitoo%3A%20invitaciones%20de%20boda%20que%20se%20abren%20como%20una%20escena&amp;url=https%3A%2F%2Frodrigonegrete.es%2Finvitoo%2F" target="_blank" rel="noopener">X</a>
+          <a class="btn-secondary" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frodrigonegrete.es%2Finvitoo%2F" target="_blank" rel="noopener">Facebook</a>
+        </div>
+        <p class="copied" role="status" aria-live="polite"></p>
+        <div class="iv-share-row">
+          <a href="https://www.invitoo.es/" target="_blank" rel="noopener" class="btn-primary">Visitar invitoo.es ↗</a>
+          <a href="https://www.invitoo.es/plantillas" target="_blank" rel="noopener" class="btn-secondary">Ver las 41 plantillas ↗</a>
+          <a href="/#contacto" class="btn-secondary">Hablemos</a>
+          <a href="/#proyectos" class="btn-secondary">Más proyectos</a>
         </div>
       </div>
     </section>
@@ -544,11 +679,21 @@
       c.querySelector('.iv-live-phone').replaceChildren(f);
     }));
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // compartir: menú nativo del móvil si existe; si no, copia el enlace y baja a los botones
+    const url = 'https://rodrigonegrete.es/invitoo/';
+    const status = document.querySelector('.copied');
+    const say = (t) => { if (status) { status.textContent = t; setTimeout(() => { status.textContent = ''; }, 3000); } };
+    const copy = async () => { try { await navigator.clipboard.writeText(url); say('Enlace copiado ✓'); } catch { prompt('Copia el enlace:', url); } };
+    document.querySelectorAll('[data-share]').forEach((b) => b.addEventListener('click', async () => {
+      if (navigator.share) { try { await navigator.share({ title: document.title, text: 'Así se hizo Invitoo: invitaciones de boda que se abren con un gesto.', url }); } catch {} return; }
+      await copy();
+      document.getElementById('compartir')?.scrollIntoView({ behavior: calm ? 'auto' : 'smooth' });
+    }));
+    document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', copy));
     const io = new IntersectionObserver((es) => es.forEach((e) => { const v = e.target; if (e.isIntersecting && !calm) { v.preload = 'auto'; v.play().catch(() => {}); } else v.pause(); }), { threshold: .3 });
     document.querySelectorAll('video[data-auto]').forEach((v) => { if (calm) v.controls = true; io.observe(v); });
   })();
 </script>
 <script type="module" src="/src/case-fold.js"></script>
-<script type="module" src="/src/case-mobile.js"></script>
 </body>
 </html>

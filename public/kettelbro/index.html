@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-cf-thread-only>
 <head>
 <meta charset="utf-8"><style>@view-transition{navigation:auto}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>KETTELBRO, entrenador de pesa rusa · Rodrigo Negrete</title>
-<meta name="description" content="Caso de estudio UX/UI de KETTELBRO, una PWA que da cada día una sesión nueva de pesa rusa de 10 a 25 minutos con respaldo en estudios: research, decisiones de diseño, sistema visual nocturno, accesibilidad y stack (Next.js, TypeScript, Firebase).">
+<title>KETTELLBRO, entrenador de pesa rusa · Rodrigo Negrete</title>
+<meta name="description" content="Caso de estudio UX/UI de KETTELLBRO, una PWA que da cada día una sesión nueva de pesa rusa de 10 a 25 minutos con respaldo en estudios: research, decisiones de diseño, sistema visual nocturno, accesibilidad y stack (Next.js, TypeScript, Firebase).">
 <meta name="theme-color" content="#0b0e14">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://rodrigonegrete.es/kettelbro/">
@@ -13,15 +13,15 @@
 <meta property="og:type" content="article">
 <meta property="og:locale" content="es_ES">
 <meta property="og:site_name" content="Rodrigo Negrete">
-<meta property="og:title" content="KETTELBRO — Un entrenador de pesa rusa en el bolsillo · Rodrigo Negrete">
+<meta property="og:title" content="KETTELLBRO — Un entrenador de pesa rusa en el bolsillo · Rodrigo Negrete">
 <meta property="og:description" content="Cómo diseñé una PWA de pesa rusa que se lee desde dos metros, con las manos con magnesia y sin cobertura: decisiones UX/UI, sistema visual y aprendizajes.">
 <meta property="og:image" content="https://rodrigonegrete.es/assets/kettelbro/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Pantalla de inicio de KETTELBRO y tarjeta del día de entrenamiento sobre fondo grafito">
+<meta property="og:image:alt" content="Pantalla de inicio de KETTELLBRO y tarjeta del día de entrenamiento sobre fondo grafito">
 <meta property="og:url" content="https://rodrigonegrete.es/kettelbro/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="KETTELBRO — Caso de estudio UX/UI">
+<meta name="twitter:title" content="KETTELLBRO — Caso de estudio UX/UI">
 <meta name="twitter:description" content="Una sesión nueva de pesa rusa cada día, de 10 a 25 minutos: decisiones de diseño y sistema visual.">
 <meta name="twitter:image" content="https://rodrigonegrete.es/assets/kettelbro/og.jpg">
 
@@ -29,14 +29,14 @@
 {
   "@context":"https://schema.org",
   "@type":"Article",
-  "headline":"KETTELBRO — Un entrenador de pesa rusa en el bolsillo: caso de estudio UX/UI",
+  "headline":"KETTELLBRO — Un entrenador de pesa rusa en el bolsillo: caso de estudio UX/UI",
   "description":"Caso de estudio UX/UI de una PWA de entrenamiento con pesa rusa: investigación, decisiones de diseño, sistema visual, accesibilidad y stack técnico.",
   "inLanguage":"es",
   "image":"https://rodrigonegrete.es/assets/kettelbro/og.jpg",
   "url":"https://rodrigonegrete.es/kettelbro/",
   "datePublished":"2026-10-23",
   "author":{"@type":"Person","name":"Rodrigo Negrete","url":"https://rodrigonegrete.es/"},
-  "about":{"@type":"SoftwareApplication","name":"KETTELBRO","applicationCategory":"HealthApplication","operatingSystem":"Web (PWA)","url":"https://kettellbro.vercel.app"}
+  "about":{"@type":"SoftwareApplication","name":"KETTELLBRO","applicationCategory":"HealthApplication","operatingSystem":"Web (PWA)","url":"https://kettellbro.vercel.app"}
 }
 </script>
 
@@ -151,7 +151,7 @@ section.s:nth-of-type(even){background:var(--night-2)}
 /* sistema visual */
 .sw{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:26px 0}
 .sw div{border-radius:16px;padding:14px 12px;font-size:.78rem;font-weight:700;min-height:96px;display:flex;flex-direction:column;justify-content:flex-end;line-height:1.35}
-.sw small{display:block;font-weight:500;opacity:.9}
+.sw small{display:block;font-weight:500;opacity:.9;font-size:12px}
 .sw .dk{color:#0b0e14}.sw .lt{color:#fff}
 .types{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:26px 0}
 .types .card b{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--paper-mute);margin-bottom:10px}
@@ -198,6 +198,20 @@ footer{padding:40px 20px 64px;text-align:center;color:var(--paper-mute);font-siz
 }
 @media(min-width:641px) and (max-width:1024px){.hero,section.s{padding-inline:48px}main>.wrap[style]{padding-inline:48px!important}footer{padding-inline:48px}}
 
+/* índice, web en vivo y compartir */
+.toc{padding:56px 20px 0}
+.toc ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.toc a{display:flex;gap:10px;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--seam);border-radius:14px;color:var(--paper);text-decoration:none;background:var(--night-2);font-weight:600}
+.toc a:hover{border-color:var(--ink)}
+.toc b{color:var(--ink-lift)}
+.live-box{position:relative;aspect-ratio:16/10;border:1px solid var(--seam);border-radius:22px;overflow:hidden;background:var(--night-3);margin-top:24px}
+.live-box img{width:100%;height:100%;object-fit:cover;opacity:.5}
+.live-box .btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.live-box iframe{width:100%;height:100%;border:0;display:block}
+button.btn{border:0;cursor:pointer;font:inherit;font-weight:700}
+button.btn-ghost{border:1px solid var(--seam)}
+.copied{min-height:1.5em;color:var(--ink-lift)!important;font-weight:700}
+@media(max-width:640px){.live-box{aspect-ratio:3/4}}
 /* case-type */
 /* escalas compartidas (public/src/case-type.css); la identidad (condensada coral) no cambia */
 body{font-size:var(--t-body);line-height:var(--t-body-lh)}
@@ -242,8 +256,9 @@ section.s{padding:var(--sec-y) var(--gutter)}
       <h1 class="disp">Tu entrenador de pesa rusa, <em>una sesión nueva cada día.</em></h1>
       <p class="lead">De <strong>10 a 25 minutos</strong>, armada con las pesas que tienes en casa y con el estudio que respalda cada bloque. Tú levantas; <strong>la app lleva el tiempo, las repeticiones y los descansos</strong>. Sin contraseñas, sin tienda de apps y sin prometerte lo que la ciencia no sostiene.</p>
       <div class="actions">
-        <a class="btn btn-ink" href="https://kettellbro.vercel.app" target="_blank" rel="noopener">Probar KETTELBRO &#8599;</a>
-        <a class="btn btn-ghost" href="#decisiones">Ver las decisiones de diseño</a>
+        <a class="btn btn-ink" href="https://kettellbro.vercel.app" target="_blank" rel="noopener">Probar KETTELLBRO &#8599;</a>
+        <a class="btn btn-ghost" href="#contexto">Recorrer el caso &darr;</a>
+        <button type="button" class="btn btn-ghost" data-share>Compartir el caso</button>
       </div>
       <dl class="ficha">
         <div><dt>Mi rol</dt><dd>Producto, UX/UI, sistema visual y desarrollo</dd></div>
@@ -253,33 +268,40 @@ section.s{padding:var(--sec-y) var(--gutter)}
       </dl>
     </div>
     <div class="hero-shot">
-      <img src="/assets/kettelbro/hoy-movil.webp" width="390" height="844" alt="Pantalla Hoy de KETTELBRO en móvil: tarjeta azul del día 2 con el enfoque Fuerza, el ejercicio El peso muerto, la prescripción 3 por 8 por 8 kilos de 20 minutos y la barra inferior con Hoy, Progreso, Metas y Perfil" fetchpriority="high" decoding="async">
-      <img class="shot-b" src="/assets/kettelbro/landing-movil.webp" width="390" height="844" alt="Portada pública de KETTELBRO en móvil: titular, botón Continuar con Google y abanico de tarjetas de entrenamiento" decoding="async">
+      <img src="/assets/kettelbro/hoy-movil.webp" width="390" height="844" alt="Pantalla Hoy de KETTELLBRO en móvil: tarjeta azul del día 2 con el enfoque Fuerza, el ejercicio El peso muerto, la prescripción 3 por 8 por 8 kilos de 20 minutos y la barra inferior con Hoy, Progreso, Metas y Perfil" fetchpriority="high" decoding="async">
+      <img class="shot-b" src="/assets/kettelbro/landing-movil.webp" width="390" height="844" alt="Portada pública de KETTELLBRO en móvil: titular, botón Continuar con Google y abanico de tarjetas de entrenamiento" decoding="async">
     </div>
   </div>
 </header>
 
 <main id="contenido">
-<div class="wrap" style="padding:56px 20px 0">
-  <p class="eyebrow">Las pantallas, de un vistazo</p>
-  <div data-carousel aria-label="Capturas reales de KETTELBRO: haz clic en una para ampliarla">
-    <figure><img src="/assets/kettelbro/hoy-movil.webp" width="390" height="844" loading="lazy" decoding="async" alt="Pantalla Hoy en móvil: tarjeta azul del día 2, enfoque Fuerza, ejercicio El peso muerto y barra inferior de cuatro destinos"><figcaption>Hoy: la tarjeta del día</figcaption></figure>
-    <figure><img src="/assets/kettelbro/landing-movil.webp" width="390" height="844" loading="lazy" decoding="async" alt="Portada pública en móvil: titular, botón Continuar con Google y abanico de tarjetas de entrenamiento"><figcaption>Portada pública</figcaption></figure>
-    <figure><img src="/assets/kettelbro/como-funciona-movil.webp" width="380" height="1180" loading="lazy" decoding="async" alt="Cómo funciona en móvil: cuatro tarjetas numeradas, de Entra con Google a Entrena con tu acompañante"><figcaption>Cómo funciona, en cuatro pasos</figcaption></figure>
-    <figure><img src="/assets/kettelbro/faq-movil.webp" width="391" height="657" loading="lazy" decoding="async" alt="Preguntas frecuentes en móvil: cinco acordeones sobre pesas, principiantes, espalda, acceso con Google e instalación"><figcaption>Preguntas frecuentes</figcaption></figure>
-    <figure><img src="/assets/kettelbro/landing-escritorio.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Portada en escritorio: titular condensado cursivo sobre degradado rojo a grafito y botón Continuar con Google"><figcaption>Portada en escritorio</figcaption></figure>
-    <figure><img src="/assets/kettelbro/hoy-escritorio.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Pantalla Hoy en escritorio: tarjeta azul del día 2 junto a la siguiente carta del carrusel"><figcaption>Hoy en escritorio</figcaption></figure>
-    <figure><img src="/assets/kettelbro/ciencia-evidencia.webp" width="1200" height="892" loading="lazy" decoding="async" alt="La ciencia sin humo: cuatro afirmaciones con nivel de evidencia A a D y recuadro de lo que no se promete"><figcaption>La evidencia, con sus niveles</figcaption></figure>
-    <figure><img src="/assets/kettelbro/ciencia-pagina.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Página de ciencia: explicación de los niveles de evidencia A a D y lo que no se promete"><figcaption>Página de ciencia</figcaption></figure>
-  </div>
-</div>
+<nav class="wrap toc" aria-label="Índice del caso">
+  <p class="eyebrow">Índice</p>
+  <ol>
+    <li><a href="#contexto"><b>01</b> Contexto y problema</a></li>
+    <li><a href="#usuarios"><b>02</b> Para quién</a></li>
+    <li><a href="#principios"><b>03</b> Principios</a></li>
+    <li><a href="#flujo"><b>04</b> Flujo y arquitectura</a></li>
+    <li><a href="#decisiones"><b>05</b> Decisiones UX/UI</a></li>
+    <li><a href="#sistema"><b>06</b> Sistema visual</a></li>
+    <li><a href="#micro"><b>07</b> Microinteracciones</a></li>
+    <li><a href="#ciencia"><b>08</b> Confianza y copy</a></li>
+    <li><a href="#stack"><b>09</b> Stack técnico</a></li>
+    <li><a href="#movil"><b>10</b> En el móvil</a></li>
+    <li><a href="#equipo"><b>11</b> Agentes y skills</a></li>
+    <li><a href="#proceso"><b>12</b> Cómo se hizo</a></li>
+    <li><a href="#a11y"><b>13</b> Accesibilidad medida</a></li>
+    <li><a href="#aprendizajes"><b>14</b> Resultados</a></li>
+    <li><a href="#probar"><b>15</b> Pruébala aquí</a></li>
+  </ol>
+</nav>
 
 
 <section data-thread="problema" class="s" id="contexto">
   <div class="wrap rv">
     <p class="eyebrow">01 · Contexto y problema</p>
     <h2 class="disp">Entrenar con pesa rusa no es el problema. <em>Seguir, sí.</em></h2>
-    <p class="intro">KETTELBRO nace de una pregunta de producto: ¿cómo pasa alguien de un reto de 30 días a un hábito de entrenamiento sostenido, sin pensar qué toca hoy?</p>
+    <p class="intro">KETTELLBRO nace de una pregunta de producto: ¿cómo pasa alguien de un reto de 30 días a un hábito de entrenamiento sostenido, sin pensar qué toca hoy?</p>
     <p>Según el documento de producto del repo, las personas a las que va dirigida vienen precisamente de un reto de 30 días, entrenan en casa o en un gimnasio pequeño con una a tres pesas rusas, y usan el teléfono <strong>mientras entrenan</strong>: con las manos con magnesia o sudadas, el móvil apoyado a metros de distancia y entre 10 y 45 minutos como mucho. Las apps genéricas de fitness suelen darles una lista de rutinas &laquo;inventadas&raquo;, sin explicar por qué están ahí.</p>
     <div class="grid g3">
       <article class="card"><span class="tag tag-doc">Del repo</span><h3>El contexto de uso manda</h3><p>Pantalla a distancia, una mano libre como mucho, conexión inestable y poco tiempo. Todo el diseño parte de ahí, no de una galería de pantallas bonitas.</p></article>
@@ -292,9 +314,9 @@ section.s{padding:var(--sec-y) var(--gutter)}
 
 <section data-thread="problema" class="s" id="usuarios">
   <div class="wrap rv">
-    <p class="eyebrow">02 · Usuarios y necesidades</p>
-    <h2 class="disp">Tres proto-personas, <em>cada una con su fuente.</em></h2>
-    <p class="intro">No hice entrevistas para esta versión. Estas proto-personas son una síntesis de lo que dicen <code>PRODUCT.md</code>, la FAQ y el motor de rutinas del repo; sirven para decidir y están marcadas como hipótesis hasta validarlas con usuarios reales.</p>
+    <p class="eyebrow">02 · Para quién</p>
+    <h2 class="disp">Tres perfiles de trabajo, <em>cada uno con su fuente.</em></h2>
+    <p class="intro">No hice entrevistas para esta versión. Son perfiles de trabajo, no personas entrevistadas: una síntesis de lo que dicen <code>PRODUCT.md</code>, la FAQ y el motor de rutinas del repo; sirven para decidir y están marcadas como hipótesis hasta validarlas con usuarios reales.</p>
     <div class="grid g3">
       <article class="card"><span class="tag tag-hip">Hipótesis</span><h3>La retadora que no quiere parar</h3><p>Terminó un reto de 30 días y no quiere volver a decidir cada mañana qué hacer. Necesita <strong>que alguien decida por ella</strong> y que la racha no se rompa por perder un día.</p><span class="src">Fuente: Users en PRODUCT.md; &laquo;el día avanza al completar&raquo; en MOTOR-DE-RUTINAS.md.</span></article>
       <article class="card"><span class="tag tag-hip">Hipótesis</span><h3>El del garaje con la pesa sudada</h3><p>Entrena con una o dos pesas, con mala luz y el móvil lejos. Necesita <strong>números enormes, un toque, sonido y vibración</strong> y poder retomar si cierra la app a mitad de sesión.</p><span class="src">Fuente: Operating Context en PRODUCT.md; borrador de sesión activa en la arquitectura de datos.</span></article>
@@ -307,6 +329,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
       <li><strong>No perder nada:</strong> el historial vuelve igual al entrar con Google, incluso offline o a mitad de sesión.</li>
       <li><strong>Tener poco tiempo:</strong> sesiones de 10, 15, 20 o 25 minutos, con calentamiento incluido.</li>
     </ul>
+    <div class="note"><b>El trabajo que hay que resolver.</b> «Cuando termino un reto y quiero seguir entrenando en casa, quiero que alguien me diga qué toca hoy y me lleve el tiempo, para entrenar sin pensar y sin soltar la pesa.»</div>
   </div>
 </section>
 
@@ -342,7 +365,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
     </ol>
     <div class="shots s2">
       <figure class="phone">
-        <img src="/assets/kettelbro/como-funciona-movil.webp" width="380" height="1180" loading="lazy" decoding="async" alt="Sección Cómo funciona de la landing de KETTELBRO en móvil: cuatro tarjetas numeradas con los pasos Entra con Google, Cuéntanos de ti, Recibe tu sesión del día y Entrena con tu acompañante">
+        <img src="/assets/kettelbro/como-funciona-movil.webp" width="380" height="1180" loading="lazy" decoding="async" alt="Sección Cómo funciona de la landing de KETTELLBRO en móvil: cuatro tarjetas numeradas con los pasos Entra con Google, Cuéntanos de ti, Recibe tu sesión del día y Entrena con tu acompañante">
         <figcaption class="cap">La landing explica el flujo en cuatro pasos. Captura de la web real, móvil 390 px.</figcaption>
       </figure>
       <div>
@@ -356,7 +379,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
 ├─ /bienvenida  alta del perfil
 ├─ <b>Tab bar</b>:  Hoy · Progreso · Metas · Perfil     (+ /pesas)
 └─ /sesion      acompañante en vivo, a pantalla completa</pre>
-        <p>Decisión de IA: <strong>cuatro destinos, no seis.</strong> El día de hoy es la pantalla de aterrizaje; todo lo demás es consulta o ajuste. La sesión en curso queda fuera de la barra para que ninguna pestaña compita con el reloj.</p>
+        <p>Decisión de arquitectura: <strong>cuatro destinos, no seis.</strong> El día de hoy es la pantalla de aterrizaje; todo lo demás es consulta o ajuste. La sesión en curso queda fuera de la barra para que ninguna pestaña compita con el reloj.</p>
         <p class="note"><b>Cómo se decide el contenido de &laquo;Hoy&raquo;.</b> El motor es puro: <i>Día N &rarr; fase del mesociclo &rarr; enfoque del día &rarr; bloques &rarr; pasos</i>. La semilla es UID + número de día, así que recargar o cambiar de teléfono da exactamente la misma tarjeta.</p>
       </div>
     </div>
@@ -421,6 +444,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
       <div role="listitem" style="background:#f4f6fa" class="dk">paper<small>#f4f6fa</small></div>
       <div role="listitem" style="background:#8392aa" class="dk">paper-mute<small>#8392aa</small></div>
     </div>
+    <p><strong>Contraste medido</strong> con la fórmula de WCAG, del texto sobre cada tinta: negro <code>#0b0e14</code> sobre potencia 5,2:1, resistencia 6,3:1, técnica 6,8:1, recuperación 10,0:1 e híbrido 10,9:1; blanco sobre fuerza 6,3:1. El blanco frío sobre <code>night</code> da 17,9:1.</p>
     <p><strong>Regla de la tinta:</strong> es el único color saturado de una pantalla; no se mezclan dos tintas en la misma superficie (el mes, con una barra por día, es la excepción informativa). Cada tinta trae su par <code>--on-ink</code> para que el texto encima sea legible: negro sobre potencia, blanco sobre fuerza.</p>
     <table class="tbl scroll-x" aria-label="Enfoques, tinta y tipo de trabajo"><thead><tr><th scope="col">Enfoque</th><th scope="col">Tinta</th><th scope="col">Qué trabaja</th></tr></thead><tbody>
       <tr><td>Potencia</td><td><span class="chip" style="background:#f2432d"></span>Bermellón</td><td>Balístico de cadera</td></tr>
@@ -440,7 +464,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
 
     <h3>Componentes con la web real</h3>
     <div class="shots s2">
-      <figure><img src="/assets/kettelbro/landing-escritorio.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Portada de KETTELBRO en escritorio: titular en tipografía condensada cursiva sobre degradado rojo a grafito, botón blanco Continuar con Google y abanico de tarjetas de entrenamiento"><figcaption class="cap"><b>Portada.</b> Titular display, botón blanco de alto contraste y el abanico de cartas como promesa del producto.</figcaption></figure>
+      <figure><img src="/assets/kettelbro/landing-escritorio.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Portada de KETTELLBRO en escritorio: titular en tipografía condensada cursiva sobre degradado rojo a grafito, botón blanco Continuar con Google y abanico de tarjetas de entrenamiento"><figcaption class="cap"><b>Portada.</b> Titular display, botón blanco de alto contraste y el abanico de cartas como promesa del producto.</figcaption></figure>
       <figure><img src="/assets/kettelbro/hoy-escritorio.webp" width="1280" height="720" loading="lazy" decoding="async" alt="Pantalla Hoy en escritorio: la tarjeta azul del día 2 con enfoque Fuerza y el ejercicio El peso muerto, junto a la siguiente carta del carrusel y la barra inferior de navegación"><figcaption class="cap"><b>Tarjeta del día.</b> Campo de tinta, número del día inclinado, píldora del enfoque, ilustración y banner con el nombre. Captura del propio repo.</figcaption></figure>
     </div>
     <ul class="l">
@@ -478,7 +502,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
     <h2 class="disp">Convertir la evidencia <em>en interfaz.</em></h2>
     <p class="intro">La ciencia no es un párrafo escondido: se muestra como etiqueta de nivel, cita corta y diseño del estudio. Y se acompaña de una lista de lo que no se promete.</p>
     <figure class="shots">
-      <img src="/assets/kettelbro/ciencia-evidencia.webp" width="1200" height="892" loading="lazy" decoding="async" alt="Sección La ciencia sin humo de KETTELBRO: cuatro tarjetas con una afirmación, la etiqueta Nivel A, B, C o D, la cita del estudio y su diseño; debajo, un recuadro con lo que no se promete: quemar grasa, superar a correr, curar la espalda y cifras exactas de calorías">
+      <img src="/assets/kettelbro/ciencia-evidencia.webp" width="1200" height="892" loading="lazy" decoding="async" alt="Sección La ciencia sin humo de KETTELLBRO: cuatro tarjetas con una afirmación, la etiqueta Nivel A, B, C o D, la cita del estudio y su diseño; debajo, un recuadro con lo que no se promete: quemar grasa, superar a correr, curar la espalda y cifras exactas de calorías">
       <figcaption class="cap">Cada afirmación lleva su nivel (A a D), la referencia y el diseño del estudio, con límites explícitos. Captura de la web real, escritorio.</figcaption>
     </figure>
     <div class="grid g2">
@@ -488,9 +512,80 @@ section.s{padding:var(--sec-y) var(--gutter)}
   </div>
 </section>
 
+<section data-thread="decision" class="s" id="stack">
+  <div class="wrap rv">
+    <p class="eyebrow">09 · Stack y decisiones técnicas</p>
+    <h2 class="disp">Poca magia: <em>un motor puro y una caché local.</em></h2>
+    <table class="tbl scroll-x" aria-label="Decisiones técnicas"><thead><tr><th scope="col">Tema</th><th scope="col">Decisión</th><th scope="col">Motivo</th></tr></thead><tbody>
+      <tr><td>Framework</td><td>Next.js 16 (App Router), React 19, TypeScript, Tailwind 4</td><td>Landing renderizable en servidor para SEO; app como PWA.</td></tr>
+      <tr><td>Backend</td><td>Firebase Auth + Cloud Firestore (SDK modular)</td><td>Sin servidor propio; caché offline persistente y cola de escrituras integradas.</td></tr>
+      <tr><td>Datos</td><td>Subárbol <code>users/{uid}/…</code></td><td>Reglas de seguridad triviales (<code>request.auth.uid == uid</code>).</td></tr>
+      <tr><td>Offline</td><td><code>persistentLocalCache</code> + service worker de caché mínima</td><td>El gimnasio tiene mala cobertura; la app debe abrir y registrar sin red.</td></tr>
+      <tr><td>Cierre de sesión</td><td><code>writeBatch</code> atómico</td><td>Una transacción exige conexión; un batch no.</td></tr>
+      <tr><td>Motor</td><td>Funciones puras con tests en vitest</td><td>Determinista, comprobable y válido en el navegador, en el servidor o sin red.</td></tr>
+      <tr><td>Personajes</td><td>Figuras 3D (three.js) con pipeline de Blender y validador de GLB</td><td>Mostrar la técnica de lado, de frente y en tres cuartos.</td></tr>
+      <tr><td>Modo demo</td><td><code>LocalRepository</code> detrás de una variable de entorno</td><td>Previsualizar la UI sin Firebase; nunca en producción.</td></tr>
+    </tbody></table>
+    <p>El acceso a datos va detrás de una interfaz <code>Repository</code> con dos implementaciones (Firestore y localStorage), lo que permite diseñar y probar la UI sin backend.</p>
+  </div>
+</section>
+
+<section data-thread="decision" class="s" id="movil">
+  <div class="wrap rv">
+    <p class="eyebrow">10 · En el móvil</p>
+    <h2 class="disp">Pensada para el móvil apoyado <em>a dos metros.</em></h2>
+    <p class="intro">Es una PWA que se instala desde el navegador, sin tienda de apps. Capturas de la portada pública en un móvil de 390 px y de la pantalla Hoy que publica el propio repositorio.</p>
+    <div data-carousel aria-label="Capturas de KETTELLBRO en el móvil: haz clic en una para ampliarla">
+      <figure><img src="/assets/kettelbro/hoy-movil.webp" width="390" height="844" loading="lazy" decoding="async" alt="Pantalla Hoy en móvil: tarjeta azul del día 2, enfoque Fuerza, ejercicio El peso muerto y barra inferior de cuatro destinos"><figcaption>Hoy: la tarjeta del día</figcaption></figure>
+      <figure><img src="/assets/kettelbro/landing-movil.webp" width="390" height="844" loading="lazy" decoding="async" alt="Portada pública en móvil: titular, botón Continuar con Google y abanico de tarjetas de entrenamiento"><figcaption>Portada pública</figcaption></figure>
+      <figure><img src="/assets/kettelbro/como-funciona-movil.webp" width="380" height="1180" loading="lazy" decoding="async" alt="Cómo funciona en móvil: cuatro tarjetas numeradas, de Entra con Google a Entrena con tu acompañante"><figcaption>Cómo funciona, en cuatro pasos</figcaption></figure>
+      <figure><img src="/assets/kettelbro/faq-movil.webp" width="391" height="657" loading="lazy" decoding="async" alt="Preguntas frecuentes en móvil: cinco acordeones sobre pesas, principiantes, espalda, acceso con Google e instalación"><figcaption>Preguntas frecuentes</figcaption></figure>
+    </div>
+    <ul class="l">
+      <li><strong>Números de 72 a 120 px</strong> según la altura de la pantalla, para leer la cuenta atrás de lejos.</li>
+      <li><strong>Botones del reproductor de 44 px</strong> y barra inferior con solo cuatro destinos.</li>
+      <li><strong>Google por redirección</strong> en el móvil o la app instalada, cuando la ventana emergente falla, y un aviso propio para los navegadores que llevan dentro otras apps.</li>
+      <li><strong>Abre y guarda sin red:</strong> caché local de Firestore y un service worker mínimo, porque en el gimnasio la cobertura es mala.</li>
+      <li><strong>Iconos y portada para redes</strong> generados desde un solo dibujo, con versión adaptable para Android y otra para iPhone.</li>
+    </ul>
+  </div>
+</section>
+
+<section data-thread="resultado" class="s" id="equipo">
+  <div class="wrap rv">
+    <p class="eyebrow">11 · Agentes y skills</p>
+    <h2 class="disp">Herramientas que dejaron <em>rastro en el repo.</em></h2>
+    <p>Solo entra lo que se ve en los archivos del proyecto.</p>
+    <div class="grid g2">
+      <article class="card"><h3>impeccable</h3><p>La skill de diseño que dio formato a <code>PRODUCT.md</code> y dejó en el repo su carpeta de trabajo, con el encargo de la pantalla principal: público, trabajo y límites antes de dibujar nada.</p></article>
+      <article class="card"><h3>Playwright</h3><p>El proyecto guarda 229 registros de sesiones de navegador automatizado con las que se revisó la app.</p></article>
+      <article class="card"><h3>vitest</h3><p>12 archivos de pruebas del motor y de la capa de datos. Una de ellas comprueba la duración exacta en 1.440 combinaciones de nivel, tiempo y día.</p></article>
+      <article class="card"><h3>Blender y three.js</h3><p>Los personajes en 3D salen de Blender como GLB, pasan un validador propio y se pintan con three.js. La figura en 2D queda de respaldo.</p></article>
+    </div>
+  </div>
+</section>
+
+<section data-thread="resultado" class="s" id="proceso">
+  <div class="wrap rv">
+    <p class="eyebrow">12 · Cómo se hizo</p>
+    <h2 class="disp">De un documento <em>a una app publicada.</em></h2>
+    <ol class="flow" aria-label="Pasos del proyecto">
+      <li>PRODUCT.md y DESIGN.md</li><li class="ar" aria-hidden="true">&rarr;</li>
+      <li>Investigación: 74 referencias</li><li class="ar" aria-hidden="true">&rarr;</li>
+      <li>Motor puro con pruebas</li><li class="ar" aria-hidden="true">&rarr;</li>
+      <li>Google y Firestore con reglas</li><li class="ar" aria-hidden="true">&rarr;</li>
+      <li>Sistema «Lotería de Hierro»</li><li class="ar" aria-hidden="true">&rarr;</li>
+      <li>Rediseño a «Rendimiento nocturno»</li><li class="ar" aria-hidden="true">&rarr;</li>
+      <li>Personajes 3D</li><li class="ar" aria-hidden="true">&rarr;</li>
+      <li class="hi">Publicada en Vercel</li>
+    </ol>
+    <p>El orden sale de la documentación del repositorio: primero el producto y el diseño por escrito, luego la base científica y el motor de rutinas, después los datos y el acceso, y al final el cambio de sistema visual y los personajes, que siguen en curso.</p>
+  </div>
+</section>
+
 <section data-thread="resultado" class="s" id="a11y">
   <div class="wrap rv">
-    <p class="eyebrow">09 · Accesibilidad y rendimiento</p>
+    <p class="eyebrow">13 · Accesibilidad y rendimiento</p>
     <h2 class="disp">Solo lo que he podido <em>comprobar.</em></h2>
     <div class="grid g2">
       <article class="card"><span class="tag tag-doc">Verificado</span><h3>Lighthouse en la web real</h3><p>Una ejecución mía (Lighthouse 13.5.0, móvil, 23 de octubre de 2026, desde mi equipo) sobre la portada: <strong>accesibilidad 100, buenas prácticas 100, SEO 100 y rendimiento 63</strong>, con LCP de 7,5 s simulados, CLS 0 y TBT 0 ms.</p><span class="src">Una sola medición con throttling simulado; no sustituye a datos de campo.</span></article>
@@ -503,55 +598,55 @@ section.s{padding:var(--sec-y) var(--gutter)}
 
 <figure class="breath" aria-hidden="true"><img src="/assets/kettelbro/ciencia-pagina.webp" width="1200" height="750" loading="lazy" decoding="async" alt=""></figure>
 
-<section data-thread="decision" class="s" id="stack">
-  <div class="wrap rv">
-    <p class="eyebrow">10 · Stack y decisiones técnicas</p>
-    <h2 class="disp">Poca magia: <em>un motor puro y una caché local.</em></h2>
-    <table class="tbl scroll-x" aria-label="Decisiones técnicas"><thead><tr><th scope="col">Tema</th><th scope="col">Decisión</th><th scope="col">Motivo</th></tr></thead><tbody>
-      <tr><td>Framework</td><td>Next.js 16 (App Router), React 19, TypeScript, Tailwind 4</td><td>Landing renderizable en servidor para SEO; app como PWA.</td></tr>
-      <tr><td>Backend</td><td>Firebase Auth + Cloud Firestore (SDK modular)</td><td>Sin servidor propio; caché offline persistente y cola de escrituras integradas.</td></tr>
-      <tr><td>Datos</td><td>Subárbol <code>users/{uid}/…</code></td><td>Reglas de seguridad triviales (<code>request.auth.uid == uid</code>).</td></tr>
-      <tr><td>Offline</td><td><code>persistentLocalCache</code> + service worker de caché mínima</td><td>El gimnasio tiene mala cobertura; la app debe abrir y registrar sin red.</td></tr>
-      <tr><td>Cierre de sesión</td><td><code>writeBatch</code> atómico</td><td>Una transacción exige conexión; un batch no.</td></tr>
-      <tr><td>Motor</td><td>Funciones puras con tests en vitest</td><td>Determinista, probable y válido en cliente, servidor o sin red.</td></tr>
-      <tr><td>Personajes</td><td>Figuras 3D (three.js) con pipeline de Blender y validador de GLB</td><td>Mostrar la técnica de lado, de frente y en tres cuartos.</td></tr>
-      <tr><td>Modo demo</td><td><code>LocalRepository</code> detrás de una variable de entorno</td><td>Previsualizar la UI sin Firebase; nunca en producción.</td></tr>
-    </tbody></table>
-    <p>El acceso a datos va detrás de una interfaz <code>Repository</code> con dos implementaciones (Firestore y localStorage), lo que permite diseñar y probar la UI sin backend.</p>
-  </div>
-</section>
 
-<section data-thread="aprendido" class="s" id="aprendizajes">
+<section data-thread="resultado" class="s" id="aprendizajes">
   <div class="wrap rv">
-    <p class="eyebrow">11 · Aprendizajes y próximos pasos</p>
-    <h2 class="disp">Lo que aprendí <em>y lo que haría ahora.</em></h2>
-    <div class="grid g2">
-      <article class="card"><h3>Qué funcionó</h3><ul class="l"><li>Escribir PRODUCT.md y DESIGN.md primero: cada decisión posterior tiene un criterio contra el que medirse.</li><li>Tratar la honestidad científica como un requisito de UX, no como un aviso legal.</li><li>Un motor puro: se puede razonar y probar sin abrir la app.</li></ul></article>
-      <article class="card"><h3>Qué corregiría</h3><ul class="l"><li><strong>Una promesa a conciliar:</strong> la landing dice sesiones &laquo;exactas&raquo;, pero el repo anota que el código estima la duración dentro de un margen. Hay que medir y ajustar el texto o el motor.</li><li><strong>Rendimiento de la portada:</strong> el LCP de mi medición es alto. No he aislado la causa; lo primero sería auditar la imagen y las tipografías del hero.</li></ul></article>
+    <p class="eyebrow">14 · Resultados y aprendizajes</p>
+    <h2 class="disp">Lo que hay, lo aprendido <em>y lo que sigue.</em></h2>
+    <div class="grid g3">
+      <article class="card"><h3>Resultados</h3><ul class="l"><li>Publicada en kettellbro.vercel.app, con la portada, la ciencia y las guías abiertas a todos.</li><li>Lighthouse en móvil: accesibilidad, buenas prácticas y SEO a 100; rendimiento a 63.</li><li>74 referencias con su diseño de estudio y un nivel de A a D.</li><li>Sesiones que duran lo elegido con ±10 s de margen, comprobado en 1.440 combinaciones.</li><li>Sin usuarios ni métricas de uso todavía: no hay datos de negocio que contar.</li></ul></article>
+      <article class="card"><h3>Aprendizajes</h3><ul class="l"><li>Escribir PRODUCT.md y DESIGN.md primero: cada decisión posterior tiene un criterio contra el que medirse.</li><li>Tratar la honestidad científica como un requisito de UX, no como un aviso legal.</li><li>Un motor puro: se puede razonar y probar sin abrir la app.</li></ul></article>
+      <article class="card"><h3>Siguiente ronda</h3><ul class="l"><li><strong>Validar con usuarios reales:</strong> 5 o 6 sesiones observadas para comprobar la lectura a distancia y el uso con una mano.</li><li><strong>Rendimiento de la portada:</strong> el LCP de mi medición es alto; lo primero, revisar la imagen y las fuentes del hero.</li><li><strong>Mantener la pantalla encendida:</strong> no encontré la API Screen Wake Lock en el código; con el móvil apoyado lejos es candidata clara.</li><li><strong>Medir la adherencia:</strong> definir qué es «volver cada día» antes de añadir analítica.</li><li><strong>Pendientes legales:</strong> la propia portada marca privacidad, términos y contacto como decisiones abiertas.</li></ul></article>
     </div>
-    <h3>Próximos pasos (hipótesis a validar)</h3>
-    <ul class="l">
-      <li><strong>Validar con usuarios reales:</strong> 5 o 6 sesiones de entrenamiento observadas para comprobar la legibilidad a distancia y el uso con una mano. Hoy no hay datos.</li>
-      <li><strong>Mantener la pantalla encendida:</strong> en la búsqueda que hice en el código no encontré uso de la API Screen Wake Lock; en una sesión con el móvil apoyado a metros, es candidata clara.</li>
-      <li><strong>Medir adherencia:</strong> definir qué significa &laquo;volver cada día&raquo; (el éxito declarado) antes de añadir analítica.</li>
-      <li><strong>Resolver los pendientes legales:</strong> la propia landing marca privacidad, términos y canal de contacto como decisiones abiertas.</li>
-    </ul>
   </div>
 </section>
 
-<section class="s cta" id="probar">
+<section class="s" id="probar">
   <div class="wrap rv">
-    <p class="eyebrow">Pruébala</p>
-    <h2 class="disp">Tu primera sesión <em>te espera.</em></h2>
-    <p>La landing, la ciencia y las guías son públicas. Para entrar a la app hace falta una cuenta de Google.</p>
-    <div class="actions">
-      <a class="btn btn-ink" href="https://kettellbro.vercel.app" target="_blank" rel="noopener">Abrir kettellbro.vercel.app &#8599;</a>
+    <p class="eyebrow">15 · Pruébala aquí</p>
+    <h2 class="disp">La portada, <em>en vivo</em> dentro del caso.</h2>
+    <p>La portada, la ciencia y las guías son públicas. Para entrar a la app hace falta una cuenta de Google.</p>
+    <div class="live-box" data-live>
+      <img src="/assets/kettelbro/landing-escritorio.webp" width="1200" height="750" loading="lazy" decoding="async" alt="">
+      <button type="button" class="btn btn-ink">Cargar la web en vivo</button>
+    </div>
+    <div class="actions" style="margin-top:18px">
+      <a class="btn btn-ghost" href="https://kettellbro.vercel.app/ciencia" target="_blank" rel="noopener">La ciencia &#8599;</a>
+      <a class="btn btn-ghost" href="https://kettellbro.vercel.app/guias" target="_blank" rel="noopener">Guías &#8599;</a>
       <a class="btn btn-ghost" href="https://github.com/Ronegret/kettelbro" target="_blank" rel="noopener">Ver el repositorio &#8599;</a>
+      <a class="btn btn-ink" href="https://kettellbro.vercel.app" target="_blank" rel="noopener">Abrir kettellbro.vercel.app &#8599;</a>
     </div>
-    <figure class="shots" style="max-width:760px;margin:36px auto 0">
-      <img src="/assets/kettelbro/ciencia-pagina.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Página La ciencia detrás de la pesa rusa, sin humo: titular, explicación de los niveles de evidencia A a D y recuadro de lo que no se promete">
-      <figcaption class="cap">Página pública /ciencia, escritorio.</figcaption>
-    </figure>
+  </div>
+</section>
+
+<section class="s cta" id="compartir" aria-labelledby="sh-h">
+  <div class="wrap">
+    <h2 class="disp" id="sh-h">¿Te sirvió? <em>Compártelo.</em></h2>
+    <p>Si conoces a alguien que entrena en casa o diseña apps de deporte, pásale este caso.</p>
+    <div class="actions">
+      <button type="button" class="btn btn-ink" data-share>Compartir</button>
+      <button type="button" class="btn btn-ghost" data-copy>Copiar enlace</button>
+      <a class="btn btn-ghost" href="https://wa.me/?text=KETTELLBRO%3A%20as%C3%AD%20se%20dise%C3%B1%C3%B3%20un%20entrenador%20de%20pesa%20rusa%20https%3A%2F%2Frodrigonegrete.es%2Fkettelbro%2F" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frodrigonegrete.es%2Fkettelbro%2F" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://twitter.com/intent/tweet?text=KETTELLBRO%3A%20un%20entrenador%20de%20pesa%20rusa%20en%20el%20bolsillo&amp;url=https%3A%2F%2Frodrigonegrete.es%2Fkettelbro%2F" target="_blank" rel="noopener">X</a>
+      <a class="btn btn-ghost" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frodrigonegrete.es%2Fkettelbro%2F" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <p class="copied" role="status" aria-live="polite"></p>
+    <div class="actions">
+      <a class="btn btn-ink" href="https://kettellbro.vercel.app" target="_blank" rel="noopener">Visitar kettellbro.vercel.app &#8599;</a>
+      <a class="btn btn-ghost" href="/#contacto">Hablemos</a>
+      <a class="btn btn-ghost" href="/#proyectos">Más proyectos</a>
+    </div>
   </div>
 </section>
 
@@ -568,8 +663,21 @@ section.s{padding:var(--sec-y) var(--gutter)}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.04});
   els.forEach(function(e){io.observe(e)});
 })();
+(function(){
+  var live=document.querySelector('[data-live]');
+  if(live){live.querySelector('.btn').addEventListener('click',function(){var f=document.createElement('iframe');f.src='https://kettellbro.vercel.app/';f.title='KETTELLBRO en vivo';live.replaceChildren(f);});}
+  var url='https://rodrigonegrete.es/kettelbro/',title='KETTELLBRO, un entrenador de pesa rusa en el bolsillo';
+  var st=document.querySelector('.copied'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function say(t){if(st){st.textContent=t;setTimeout(function(){st.textContent='';},3000);}}
+  function copy(){return navigator.clipboard.writeText(url).then(function(){say('Enlace copiado ✓');},function(){prompt('Copia el enlace:',url);});}
+  document.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener('click',function(){
+    if(navigator.share){navigator.share({title:title,text:'Así se diseñó un entrenador de pesa rusa.',url:url}).catch(function(){});return;}
+    copy().then(function(){var c=document.getElementById('compartir');if(c)c.scrollIntoView({behavior:calm?'auto':'smooth'});});
+  });});
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',copy);});
+})();
 </script>
 <script type="module" src="/src/case-fold.js"></script>
-<script type="module" src="/src/case-mobile.js"></script>
+
 </body>
 </html>

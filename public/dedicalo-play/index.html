@@ -1,14 +1,14 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-cf-thread-only>
 <head>
   <meta charset="UTF-8"><style>@view-transition{navigation:auto}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Caso de estudio: Dedícalo Play — juego musical multijugador con música online integrada, modo TV y onboarding guiado. Naming, paleta, UX, arquitectura, testing y stack técnico completo.">
-  <title>Dedícalo Play | Case Study — Juego Musical UX/UI</title>
+  <meta name="description" content="Caso de estudio de Dedícalo Play, un juego musical de fiesta para grupos: suena una canción, se corta y cada uno coloca su año en su propia ruta. Un solo modo de juego, la salida de Spotify, un catálogo con años auditados, la tele como tablero y la app en el móvil.">
+  <title>Dedícalo Play | Caso de estudio: un juego musical de fiesta</title>
   <link rel="canonical" href="https://rodrigonegrete.es/dedicalo-play/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Dedícalo Play | Case Study — Juego Musical UX/UI">
-  <meta property="og:description" content="Caso de estudio: Dedícalo Play — juego musical multijugador con música online integrada, modo TV y onboarding guiado. Naming, paleta, UX, arquitectura, testing y stack técnico completo.">
+  <meta property="og:title" content="Dedícalo Play | Caso de estudio: un juego musical de fiesta">
+  <meta property="og:description" content="Suena una canción, se corta la música y cada jugador coloca el año en su ruta. Cómo se diseñó, por qué se salió de Spotify y cómo llegó a la tele.">
   <meta property="og:image" content="https://rodrigonegrete.es/assets/og/dedicalo-play.jpg">
   <meta property="og:url" content="https://rodrigonegrete.es/dedicalo-play/">
   <meta name="twitter:card" content="summary_large_image">
@@ -25,12 +25,69 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Portada: Dedícalo Play | Case Study — Juego Musical UX/UI">
+  <meta property="og:image:alt" content="Portada: Dedícalo Play, caso de estudio de un juego musical de fiesta">
   <meta property="og:site_name" content="Rodrigo Negrete">
   <meta property="og:locale" content="es_ES">
-  <meta name="twitter:title" content="Dedícalo Play | Case Study — Juego Musical UX/UI">
-  <meta name="twitter:description" content="Caso de estudio: Dedícalo Play — juego musical multijugador con música online integrada, modo TV y onboarding guiado. Naming, paleta, UX, arquitectura, testing y stack técnico completo.">
-<style>:where(img[width][height]){height:auto}</style></head>
+  <meta name="twitter:title" content="Dedícalo Play | Caso de estudio: un juego musical de fiesta">
+  <meta name="twitter:description" content="Suena una canción, se corta la música y cada jugador coloca el año en su ruta. Cómo se diseñó, por qué se salió de Spotify y cómo llegó a la tele.">
+<style>
+:where(img[width][height]){height:auto}
+/* Solo este caso (dedicalo-play.css también lo usa torre-z): etiquetas de 12 px como mínimo y piezas nuevas del caso */
+.eyebrow,.hero-badge,.card-tag,.stack-badge,.vinyl-track-label,.vinyl-time,.swatch-name,.swatch-hex,.footer-link,.back-link,.live-link{font-size:max(12px,var(--t-mini,12px))}
+.card-num{font-size:12px}
+.btn.primary,.live-link{color:#05080f}/* blanco sobre el naranja daba 2,8:1; negro da más de 7:1 */
+.dpc-kick{color:var(--orange);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:13px;margin:0 0 .9rem}
+.dpc-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:clamp(2rem,4vw,3rem) 0 0;padding-top:1.5rem;border-top:1px solid var(--line)}
+.dpc-facts dt{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem}
+.dpc-facts dd{margin:0;color:var(--ink);font-weight:700;line-height:1.4}
+.dpc-toc{padding:clamp(2rem,4vw,3rem) 0 0}
+.dpc-toc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.5rem}
+.dpc-toc a{display:flex;gap:.6rem;align-items:center;min-height:44px;padding:.4rem .9rem;border:1px solid var(--line);border-radius:14px;color:var(--ink);text-decoration:none;background:var(--panel);font-weight:600}
+.dpc-toc a:hover{border-color:rgba(255,107,43,.4)}
+.dpc-toc b{color:var(--orange);font-family:var(--head)}
+.dpc-tbl-wrap{overflow-x:auto;margin:1.5rem 0}
+.dpc-tbl{width:100%;border-collapse:collapse;min-width:560px}
+.dpc-tbl caption{text-align:left;color:var(--muted);font-size:.9rem;margin-bottom:.6rem}
+.dpc-tbl th,.dpc-tbl td{padding:.75rem .8rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.dpc-tbl thead th{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.dpc-tbl tbody th{color:var(--ink);font-weight:700}
+.dpc-tbl td{color:var(--muted)}
+.dpc-tbl td.win{color:var(--orange);font-weight:800}
+.dpc-phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;margin:1.5rem 0}
+.dpc-phones figure,.dpc-wide{margin:0}
+.dpc-phones img,.dpc-wide img{border-radius:20px;border:1px solid var(--line);width:100%}
+.dpc-phones figcaption,.dpc-wide figcaption{color:var(--muted);font-size:.9rem;margin-top:.5rem;line-height:1.5}
+.dpc-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+.dpc-col{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md,20px);padding:1.5rem}
+.dpc-col h3{margin-bottom:.8rem}
+.dpc-col .check-list{margin-top:0}
+.dpc-gap{margin:1.5rem 0 0;padding:1.2rem 1.4rem;border-left:3px solid var(--orange);background:rgba(255,122,26,.06);border-radius:0 14px 14px 0;color:var(--ink)}
+.dpc-gap .k{font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin:0 0 .4rem}
+.dpc-gap p:last-child{margin:0}
+.dpc-sw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.8rem;margin:1.5rem 0}
+.dpc-sw div{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel)}
+.dpc-sw span{display:block;height:64px;background:var(--c)}
+.dpc-sw b,.dpc-sw code,.dpc-sw p{display:block;padding:0 .8rem;margin:0}
+.dpc-sw b{padding-top:.6rem;color:var(--ink)}
+.dpc-sw code{color:var(--muted);font-size:13px}
+.dpc-sw p{color:var(--muted);font-size:.88rem;padding-bottom:.8rem;line-height:1.5}
+.dpc-live{display:grid;gap:1rem}
+.dpc-live-box{position:relative;aspect-ratio:16/10;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--panel)}
+.dpc-live-box img{width:100%;height:100%;object-fit:cover;opacity:.55}
+.dpc-live-box .btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.dpc-live-box iframe{width:100%;height:100%;border:0;display:block}
+.dpc-deep{display:flex;flex-wrap:wrap;gap:.6rem}
+.dpc-share{text-align:center}
+.dpc-share h2{margin-inline:auto}
+.dpc-share p{color:var(--muted);max-width:560px;margin:1rem auto}
+.dpc-row{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1rem}
+.dpc-copied{min-height:1.5em;color:var(--orange);font-weight:700}
+.dpc-note{color:var(--muted);font-size:.92rem;margin-top:1rem}
+@media(max-width:900px){.dpc-facts,.dpc-sw{grid-template-columns:repeat(2,minmax(0,1fr))}.dpc-phones{grid-template-columns:repeat(2,minmax(0,1fr))}.dpc-cols{grid-template-columns:1fr}}
+@media(max-width:600px){.dpc-live-box{aspect-ratio:3/4}.dpc-row .btn,.dpc-deep .btn{width:auto}}
+</style>
+<script src="/src/dedicalo-play.js" defer></script>
+</head>
 <body>
 
 <div class="eq-bg" aria-hidden="true">
@@ -40,50 +97,40 @@
 <header>
   <div class="wrap">
 
-    <!-- NAV -->
     <nav class="dp-nav">
       <a href="/#proyectos" class="back-link">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
         Portfolio
       </a>
-      <a href="https://play.dedicalo.es" target="_blank" rel="noopener" class="live-link">Jugar ahora →</a>
+      <a href="https://play.dedicalo.es" target="_blank" rel="noopener" class="live-link">Jugar ahora ↗</a>
     </nav>
 
-    <!-- HERO -->
     <div class="hero-grid">
-
-      <!-- Copy -->
       <div class="hero-copy">
         <div class="logo-pill">
-          <img width="2048" height="768" src="/assets/dedicalo-play/logo-horizontal.png" alt="Dedícalo Play">
+          <img width="800" height="300" src="/assets/dedicalo-play/logo-horizontal-800.webp" alt="Dedícalo Play">
           <span class="logo-dot"></span>
         </div>
-        <p class="eyebrow">Juego musical · UX/UI · IA aplicada · Multijugador</p>
-        <div class="hero-badges">
-          <span class="hero-badge hb-live">● En producción</span>
-          <span class="hero-badge hb-new">✦ Nueva versión 2026</span>
-        </div>
+        <p class="dpc-kick">Juego musical de fiesta · Producto propio · 2026</p>
         <h1>La música como<br>nunca la<br>habías jugado.</h1>
-        <p class="lead">Adivina canciones, sabotea a tus amigos y gana llegando primero a la meta. Diseñé y construí un juego multijugador de cultura musical — naming, identidad, mecánicas, integración Spotify y stack técnico completo end-to-end. Iterado en base a partidas reales.</p>
+        <p class="lead">Un juego para grupos que están en el mismo sitio. Suena una canción, el anfitrión corta la música y cada jugador decide de qué año es y la coloca en su propia ruta de años. Gana quien la completa antes. Los invitados entran desde su móvil con un PIN, sin instalar nada y sin cuenta. Lo diseñé y lo construí de principio a fin, y lo fui cambiando según lo que pasaba en partidas reales.</p>
         <div class="hero-actions">
-          <a href="#proceso" class="btn primary">Ver proceso de diseño</a>
-          <a href="#stack" class="btn secondary">Stack técnico</a>
+          <a href="https://play.dedicalo.es" target="_blank" rel="noopener" class="btn primary">Jugar en play.dedicalo.es ↗</a>
+          <a href="#problema" class="btn secondary">Recorrer el caso ↓</a>
+          <button type="button" class="btn secondary" data-share>Compartir el caso</button>
         </div>
       </div>
 
-      <!-- VINYL PLAYER -->
       <div data-vt-hero class="vinyl-player rv">
-        <audio id="vp-audio" src="/assets/dedicalo-play/dedi.mp3" preload="metadata"></audio>
-
+        <audio id="vp-audio" src="/assets/dedicalo-play/dedi.mp3" preload="none"></audio>
         <div class="vinyl-disc-wrap">
           <div class="vinyl-disc" id="vp-disc">
             <div class="vinyl-label">
-              <img width="500" height="500" src="/assets/dedicalo-play/logo-main.png" alt="">
+              <img width="500" height="500" src="/assets/dedicalo-play/logo-main-500.webp" alt="">
             </div>
           </div>
-          <!-- Needle SVG -->
           <div class="vinyl-needle" id="vp-needle">
-            <svg viewBox="0 0 54 74" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <svg viewBox="0 0 54 74" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <circle cx="27" cy="10" r="9" fill="#1a1f2e" stroke="rgba(255,255,255,.15)" stroke-width="1.5"/>
               <circle cx="27" cy="10" r="4" fill="rgba(255,107,43,.7)"/>
               <rect x="25.5" y="18" width="3" height="46" rx="1.5" fill="#1a1f2e" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
@@ -91,23 +138,19 @@
             </svg>
           </div>
         </div>
-
-        <!-- Track info & controls -->
         <div class="vinyl-controls">
           <div class="vinyl-track-info">
-            <span class="vinyl-track-label">🎵 Escucha el juego</span>
-            <span class="vinyl-track-title">Dedícalo Play — Demo oficial</span>
+            <span class="vinyl-track-label">Escucha el juego</span>
+            <span class="vinyl-track-title">Dedícalo Play · Demo</span>
           </div>
           <div class="vinyl-btn-row">
             <button class="vinyl-play-btn" id="vp-btn" aria-label="Reproducir">
-              <!-- Play icon (default) -->
-              <svg id="vp-icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-              <!-- Pause icon (hidden) -->
-              <svg id="vp-icon-pause" viewBox="0 0 24 24" style="display:none"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+              <svg id="vp-icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+              <svg id="vp-icon-pause" viewBox="0 0 24 24" style="display:none" aria-hidden="true"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
             </button>
           </div>
           <div class="vinyl-progress-wrap">
-            <div class="vinyl-progress" id="vp-progress" role="progressbar">
+            <div class="vinyl-progress" id="vp-progress" role="progressbar" aria-label="Avance de la canción">
               <div class="vinyl-bar" id="vp-bar"></div>
             </div>
             <span class="vinyl-time" id="vp-time">0:00</span>
@@ -116,476 +159,429 @@
       </div>
     </div>
 
-    <!-- METRICS -->
-    <div class="metric-strip rv">
-      <div class="metric-card"><strong>3</strong><span>modos de juego</span></div>
-      <div class="metric-card"><strong>TV</strong><span>modo pantalla grande</span></div>
-      <div class="metric-card"><strong>0</strong><span>cuentas externas</span></div>
-      <div class="metric-card"><strong>Real‑time</strong><span>multijugador en vivo</span></div>
-    </div>
+    <dl class="dpc-facts">
+      <div><dt>Estado</dt><dd>En producción, versión 0.4.0</dd></div>
+      <div><dt>Catálogo</dt><dd>2.181 canciones con el año revisado</dd></div>
+      <div><dt>Para entrar</dt><dd>PIN de 4 cifras o QR, sin cuenta</dd></div>
+      <div><dt>Probado</dt><dd>En partidas reales con grupos de unas 20 personas</dd></div>
+    </dl>
 
-  </div><!-- /wrap -->
+    <nav class="dpc-toc" aria-label="Índice del caso">
+      <p class="eyebrow">Índice</p>
+      <ol>
+        <li><a href="#problema"><b>01</b> El problema</a></li>
+        <li><a href="#competencia"><b>02</b> Competencia</a></li>
+        <li><a href="#publico"><b>03</b> Para quién</a></li>
+        <li><a href="#mecanica"><b>04</b> Un solo juego</a></li>
+        <li><a href="#spotify"><b>05</b> Salir de Spotify</a></li>
+        <li><a href="#catalogo"><b>06</b> Catálogo y años</a></li>
+        <li><a href="#tele"><b>07</b> La tele como tablero</a></li>
+        <li><a href="#identidad"><b>08</b> Nombre, color y letra</a></li>
+        <li><a href="#movil"><b>09</b> En el móvil</a></li>
+        <li><a href="#datos"><b>10</b> Datos y privacidad</a></li>
+        <li><a href="#equipo"><b>11</b> Agentes y skills</a></li>
+        <li><a href="#proceso"><b>12</b> Cómo se hizo</a></li>
+        <li><a href="#resultados"><b>13</b> Resultados</a></li>
+        <li><a href="#vivo"><b>14</b> Pruébala aquí</a></li>
+      </ol>
+    </nav>
+
+  </div>
 </header>
 
 <main>
 
-  <!-- ══ 1. NOMBRE ══ -->
   <hr class="section-divider">
-  <section>
+  <section data-thread="problema" id="problema">
     <div class="wrap">
-      <div class="split rv" id="nombre">
+      <div class="split rv">
         <div>
-          <p class="eyebrow">Por qué este nombre</p>
-          <h2>«Dedícalo Play» no es casual — cada palabra tiene peso.</h2>
-          <p class="section-sub">El naming fue el primer reto estratégico. Necesitaba un nombre que cargara significado por sí solo antes de que el usuario abriera la app.</p>
+          <p class="eyebrow">01 · El problema</p>
+          <h2>Los juegos musicales de fiesta <em>piden demasiado</em> antes de empezar.</h2>
+          <p class="section-sub">El documento de concepto del proyecto apunta tres frenos que tienen los juegos de este tipo:</p>
           <ul class="check-list">
-            <li><strong>Dedícalo</strong> — mantiene el equity de marca del ecosistema musical existente. Los usuarios que conocen <a href="/dedicalo/" style="color:var(--orange)">Dedícalo.es</a> entienden de inmediato el universo. No partimos de cero.</li>
-            <li><strong>Play</strong> — doble significado intencionado: <em>play</em> como reproducir música y <em>play</em> como jugar. Una sola palabra activa los dos pilares del producto.</li>
-            <li><strong>play.dedicalo.es</strong> — el subdominio refuerza la jerarquía de marca. Es un hijo del ecosistema, mejora el SEO de dominio raíz y genera coherencia total.</li>
+            <li><strong>Hay que comprar algo físico</strong>, cartas o tablero, y tenerlo a mano.</li>
+            <li><strong>Cada jugador tiene que instalar una app</strong>, y eso rompe el momento.</li>
+            <li><strong>Todos necesitan cuenta</strong> en algún servicio.</li>
           </ul>
-          <div class="dp-quote">"El nombre ideal para un producto musical y social no es el que describe lo que hace, sino el que genera la emoción correcta antes de abrirlo."</div>
+          <div class="dpc-gap">
+            <p class="k">El encargo que me puse</p>
+            <p>Una web que se abre en el navegador y a la que se entra con un PIN. Nadie necesita cuenta de música, tampoco el anfitrión, y nadie instala nada.</p>
+          </div>
         </div>
         <div class="img-frame">
-          <img width="500" height="500" src="/assets/dedicalo-play/logo-main.png" alt="Logo principal de Dedícalo Play" style="padding:2.5rem;background:#08091a;">
+          <img width="1672" height="941" loading="lazy" src="/assets/dedicalo-play/hero-home.webp" alt="Pieza gráfica de Dedícalo Play: el logotipo, el lema «La app musical para jugar con tus amigos» y tres móviles con la sala, la pregunta de la ronda y la clasificación, con un grupo de amigos celebrando al fondo">
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ══ 2. PALETA ══ -->
   <hr class="section-divider">
-  <section class="band">
+  <section data-thread="problema" class="band" id="competencia">
     <div class="wrap">
       <div class="section-head rv">
-        <p class="eyebrow">Identidad visual</p>
-        <h2>Una paleta que comunica fiesta, música y competición.</h2>
-        <p class="section-sub">Cada color tiene una función semántica. El sistema debe funcionar en entornos oscuros — discotecas, fiestas, reuniones nocturnas — donde se usa el producto.</p>
+        <p class="eyebrow">02 · Competencia</p>
+        <h2>Lo que ya existe <em>y el hueco</em> que quedaba.</h2>
+        <p class="section-sub">La comparación sale del documento de concepto y de la investigación sobre la base musical (ADR-0002). Dos referencias concretas: Hitster, que vende cartas físicas y reproduce con Spotify gracias a un acuerdo comercial directo, y WhatTheHit, una versión digital que funciona con fragmentos de 30 segundos de Apple Music.</p>
       </div>
-      <div class="palette rv">
-        <div class="swatch">
-          <div class="swatch-color" style="--sw:#05080f"></div>
-          <div class="swatch-info"><span class="swatch-name">Negro Vinilo</span><span class="swatch-hex">#05080f</span></div>
-        </div>
-        <div class="swatch">
-          <div class="swatch-color" style="--sw:#ff6b2b"></div>
-          <div class="swatch-info"><span class="swatch-name">Naranja Fiesta</span><span class="swatch-hex">#ff6b2b</span></div>
-        </div>
-        <div class="swatch">
-          <div class="swatch-color" style="--sw:#e0291a"></div>
-          <div class="swatch-info"><span class="swatch-name">Rojo Acción</span><span class="swatch-hex">#e0291a</span></div>
-        </div>
-        <div class="swatch">
-          <div class="swatch-color" style="--sw:#1db954"></div>
-          <div class="swatch-info"><span class="swatch-name">Verde Spotify</span><span class="swatch-hex">#1db954</span></div>
-        </div>
-        <div class="swatch">
-          <div class="swatch-color" style="--sw:#f0f4ff; outline:1px solid rgba(255,255,255,.12)"></div>
-          <div class="swatch-info"><span class="swatch-name">Blanco Texto</span><span class="swatch-hex">#f0f4ff</span></div>
-        </div>
+      <div class="dpc-tbl-wrap rv">
+        <table class="dpc-tbl">
+          <caption>Comparación con los otros tipos de juego musical</caption>
+          <thead><tr><th scope="col"></th><th scope="col">Juegos de cartas</th><th scope="col">Apps de trivia musical</th><th scope="col">Dedícalo Play</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Instalar algo cada jugador</th><td>No aplica</td><td>Sí</td><td class="win">No</td></tr>
+            <tr><th scope="row">Comprar material</th><td>Sí</td><td>No</td><td class="win">No</td></tr>
+            <tr><th scope="row">Cuenta por jugador</th><td>No aplica</td><td>Lo habitual</td><td class="win">Ninguna</td></tr>
+            <tr><th scope="row">Ruta propia de cada jugador</th><td>No</td><td>No</td><td class="win">Sí</td></tr>
+            <tr><th scope="row">Sabotaje entre jugadores</th><td>No</td><td>Poco común</td><td class="win">Sí, opcional</td></tr>
+          </tbody>
+        </table>
       </div>
-      <div class="grid-3 rv" style="margin-top:1.5rem;">
-        <div class="dp-card">
-          <div class="card-icon">🎨</div>
-          <h4>Negro como fondo dominante</h4>
-          <p>Refleja el entorno nocturno de uso. Maximiza el contraste y reduce la fatiga ocular en partidas largas. Referencia directa al vinilo.</p>
-          <span class="card-tag">Contexto</span>
-        </div>
-        <div class="dp-card">
-          <div class="card-icon">🔥</div>
-          <h4>Naranja + Rojo = acción</h4>
-          <p>Naranja activa urgencia sin agresividad. Rojo señala acciones críticas: puntos, tiempo límite, eliminación. La combinación evoca energía musical y calor de fiesta.</p>
-          <span class="card-tag">UX emocional</span>
-        </div>
-        <div class="dp-card spotify">
-          <div class="card-icon" style="background:var(--spotify)">🎵</div>
-          <h4>Verde Spotify = confianza</h4>
-          <p>Reutilizo el verde de Spotify de forma deliberada. Cuando el usuario lo ve, asocia música real, streaming y legitimidad de marca.</p>
-          <span class="card-tag green">Asociación</span>
-        </div>
+      <div class="dpc-gap rv">
+        <p class="k">El hueco</p>
+        <p>Cada jugador construye <b>su propia línea de años</b> en vez de competir sobre un tablero común. Así nadie queda eliminado ni se aburre esperando, y la partida sigue tensa hasta el final.</p>
       </div>
     </div>
   </section>
 
-  <!-- ══ 3. PROCESO ══ -->
   <hr class="section-divider">
-  <section data-thread="problema" id="proceso">
+  <section data-thread="problema" id="publico">
     <div class="wrap">
       <div class="section-head rv">
-        <p class="eyebrow">Análisis y proceso UX</p>
-        <h2>Primero entendí el espacio. Luego diseñé la solución.</h2>
-        <p class="section-sub">El proceso arrancó con benchmark honesto: ¿qué juegos musicales existen, qué los hace adictivos y qué fricción generan? Solo después tomé decisiones de diseño.</p>
+        <p class="eyebrow">03 · Para quién</p>
+        <h2>Gente de 20 y de 60 <em>en la misma partida</em>, de pie y con ruido.</h2>
+        <p class="section-sub">Grupos de amigos y familia en cumpleaños, cenas o fiestas de pueblo, con música conocida en España y Latinoamérica. Estos son perfiles de trabajo sacados del documento de concepto y de las partidas de prueba. No son entrevistas: sirvieron para decidir qué tenía que resolver cada pantalla.</p>
       </div>
       <div class="grid-3 rv">
         <div class="dp-card"><span class="card-num">01</span>
-          <div class="card-icon">🔍</div>
-          <h4>Benchmark competitivo</h4>
-          <p>Analicé Kahoot, SongPop, Heardle y Quiz Spotify. Todos hacen que el usuario adivine canciones ajenas. Nadie usaba la música propia como mecánica central.</p>
-          <span class="card-tag">Research</span>
+          <h4>El anfitrión</h4>
+          <p>Crea la sala, elige la lista y corta la música cuando quiere. Es el único que entra con Google. <strong>Necesita:</strong> montar la partida en pocos pasos y no perder el control del ritmo.</p>
+          <span class="card-tag">Manda el ritmo</span>
         </div>
         <div class="dp-card"><span class="card-num">02</span>
-          <div class="card-icon">💡</div>
-          <h4>Insight clave</h4>
-          <p>La emoción más fuerte no es adivinar canciones genéricas — es que tu grupo demuestre quién tiene mejor cultura musical. El sabotaje multiplica esa tensión. Ahí estaba la oportunidad.</p>
-          <span class="card-tag">Insight</span>
+          <h4>El invitado</h4>
+          <p>Llega a la fiesta y le dicen «entra aquí». <strong>Necesita:</strong> unirse con el PIN o el QR en segundos, sin cuenta y sin instalar nada.</p>
+          <span class="card-tag">Cero pasos de más</span>
         </div>
         <div class="dp-card"><span class="card-num">03</span>
-          <div class="card-icon">🗺️</div>
-          <h4>Journey map</h4>
-          <p>Mapeé el flujo completo. Encontré 3 puntos de fricción críticos: crear sala, unirse sin cuenta y entender las reglas en menos de 10 segundos.</p>
-          <span class="card-tag">UX Research</span>
+          <h4>El que ve peor de lejos</h4>
+          <p>Juega con poca luz y a veces sin gafas. <strong>Necesita:</strong> letra grande, buen contraste y botones fáciles de pulsar. Por eso la accesibilidad es un requisito, no un extra.</p>
+          <span class="card-tag">Legible a distancia</span>
         </div>
-        <div class="dp-card"><span class="card-num">04</span>
-          <div class="card-icon">⚡</div>
-          <h4>Principio de diseño</h4>
-          <p>Cero fricción en los primeros 30 segundos. Unirse a una partida activa solo requiere un código PIN de 6 dígitos. Sin registro obligatorio en la entrada.</p>
-          <span class="card-tag">Decisión UX</span>
-        </div>
-        <div class="dp-card"><span class="card-num">05</span>
-          <div class="card-icon">📱</div>
-          <h4>Mobile-first estricto</h4>
-          <p>Las partidas se juegan desde el móvil en entornos ruidosos. Cada elemento debía ser funcional con el pulgar y visible con música de fondo.</p>
-          <span class="card-tag">Contexto</span>
-        </div>
-        <div class="dp-card"><span class="card-num">06</span>
-          <div class="card-icon">🧪</div>
-          <h4>Testing con usuarios reales</h4>
-          <p>Tres sesiones de prueba con grupos reales. Hallazgo clave: nadie leía instrucciones. Redesigné el flujo para que las reglas se enseñaran jugando, no explicando.</p>
-          <span class="card-tag">Testing</span>
-        </div>
+      </div>
+      <div class="dpc-gap rv">
+        <p class="k">El trabajo que hay que resolver</p>
+        <p>«Cuando estoy con mi gente y suena música, quiero un juego en el que entre todo el mundo en un minuto y que nadie se quede fuera hasta el final.»</p>
       </div>
     </div>
   </section>
-<figure class="cf-breath" style="--pos:50% 40%"><div class="cf-bi"><img src="/assets/dedicalo-play/hero-home.webp" width="1672" height="941" loading="lazy" decoding="async" alt="Pieza gráfica de Dedícalo Play: el logotipo, el lema «La app musical para jugar con tus amigos» y tres móviles con la sala, la pregunta de la ronda y la clasificación, con un grupo de amigos celebrando al fondo"></div><figcaption>Fuente: pieza gráfica del propio producto (assets del caso).</figcaption></figure>
 
-  <!-- ══ 4. CÓMO SE JUEGA ══ -->
   <hr class="section-divider">
-  <section data-thread="decision" class="band">
+  <section data-thread="decision" class="band" id="mecanica">
     <div class="wrap">
       <div class="split rv">
         <div>
-          <p class="eyebrow">Mecánicas de juego</p>
-          <h2>Adivina. Sabotea. Gana llegando primero a la meta.</h2>
-          <p class="section-sub">Restricción de diseño clara: cualquier persona debe entender cómo funciona antes de que empiece la primera canción. La interfaz es el tutorial.</p>
+          <p class="eyebrow">04 · Un solo juego: Años Locos</p>
+          <h2>Tres modos eran demasiados. <em>Se quedó el que enganchaba.</em></h2>
+          <p class="section-sub">El juego llegó a tener tres modos: «Años Locos», «Bingo Musical» y «Corte Maestro». En las partidas reales, Años Locos era el que enganchaba. En agosto de 2026 se quitaron los otros dos: desapareció la pantalla de elegir modo y todo el pulido fue a una sola mecánica.</p>
           <ul class="check-list">
-            <li><strong>Paso 1 — Crear sala:</strong> el anfitrión abre la app, elige playlist y modo de juego. Sin Spotify, sin cuenta externa. La app genera un PIN de 6 dígitos y — opcional — envía la sala a la TV vía Chromecast/AirPlay o navegador de Smart TV.</li>
-            <li><strong>Paso 2 — Escuchar y adivinar:</strong> la música suena en el player integrado (o en la TV). Los jugadores responden en su móvil: artista, año o pregunta meta según el modo.</li>
-            <li><strong>Paso 3 — Sabotear y escalar:</strong> acumula puntos, activa sabotajes contra el líder y escala en el ranking. Gana quien llegue primero a la meta.</li>
+            <li><strong>Suena una canción</strong> de la lista elegida. Nadie ve cuál es.</li>
+            <li><strong>El anfitrión corta la música</strong> cuando quiere.</li>
+            <li><strong>Cada jugador coloca la canción en su ruta:</strong> antes de un año, entre dos o después del último.</li>
+            <li><strong>El anfitrión revela</strong> y se reparten puntos. Gana quien completa primero su ruta: 12 canciones por defecto, de 6 a 20.</li>
           </ul>
-          <div class="grid-3" style="margin-top:1.5rem;gap:.75rem;">
-            <div class="dp-card" style="padding:1.1rem;">
-              <div class="card-icon" style="margin-bottom:.6rem;">🎵</div>
-              <h4 style="font-size:.88rem;">Pulse</h4>
-              <p>¿Quién canta? Adivina el artista antes de que acabe el tiempo.</p>
-            </div>
-            <div class="dp-card" style="padding:1.1rem;">
-              <div class="card-icon" style="margin-bottom:.6rem;">📅</div>
-              <h4 style="font-size:.88rem;">Timeline</h4>
-              <p>Coloca la canción en la línea del tiempo según su año de lanzamiento.</p>
-            </div>
-            <div class="dp-card" style="padding:1.1rem;">
-              <div class="card-icon" style="margin-bottom:.6rem;">💥</div>
-              <h4 style="font-size:.88rem;">Chaos</h4>
-              <p>Preguntas meta sobre el juego mismo. El caos es parte de la estrategia.</p>
-            </div>
-          </div>
         </div>
-        <div class="img-frame">
-          <img width="1672" height="941" src="/assets/dedicalo-play/hero-how-to-play.png" alt="Cómo jugar a Dedícalo Play en 3 pasos">
-        </div>
+        <figure class="dpc-wide">
+          <img width="1200" height="675" loading="lazy" src="/assets/dedicalo-play/como-jugar-1200.webp" alt="Pieza promocional Cómo jugar en 3 pasos: crea la sala, únete y escucha, vota y gana, con tres móviles dibujados">
+          <figcaption>Pieza promocional del juego. Es una ilustración, no la pantalla real: las capturas de verdad están en «En el móvil».</figcaption>
+        </figure>
+      </div>
+      <div class="grid-4 rv" style="margin-top:2rem">
+        <div class="dp-card"><h4>Los puntos son moneda</h4><p>Se empieza con 10. Acertar da 5 y fallar quita 3. Los puntos solos nunca ganan: sirven para sabotear o para comprar progreso.</p><span class="card-tag">Economía</span></div>
+        <div class="dp-card"><h4>Sabotaje opcional</h4><p>Por 8 puntos: bloquear a un rival esa ronda o robarle el año si acierta. El anfitrión decide si su partida lo lleva. El aviso es una «bomba musical» con mecha y explosión.</p><span class="card-tag">Tensión</span></div>
+        <div class="dp-card"><h4>Nadie se queda fuera</h4><p>Quien va muy atrás puede canjear 40 puntos por una canción de progreso. Es caro a propósito: un rescate, no un atajo.</p><span class="card-tag">Anti-frustración</span></div>
+        <div class="dp-card"><h4>Acertar primero, justo</h4><p>Un punto extra para el primero que acierta, ordenado por la hora del servidor y no por la del móvil, que en cada teléfono va desviada.</p><span class="card-tag">Equidad</span></div>
       </div>
     </div>
   </section>
 
-  <!-- ══ 5. MÚSICA ONLINE + TV MODE (iteración 2026) ══ -->
   <hr class="section-divider">
-  <section data-thread="decision" class="band" id="musica-tv">
+  <section data-thread="decision" id="spotify">
     <div class="wrap">
       <div class="section-head rv">
-        <p class="eyebrow" style="color:var(--orange)">✦ Nueva versión 2026 · Música online + TV</p>
-        <h2>Cero cuentas externas. Reproducción online integrada y modo TV.</h2>
-        <p class="section-sub">La primera versión requería Spotify Premium para el anfitrión. Reescribí la capa de reproducción por completo: ahora la música vive dentro del propio producto — servida en streaming, sin registro, sin app externa — y la sala puede lanzarse directamente en la TV para que todos vean marcador, ronda y cuenta atrás en pantalla grande.</p>
+        <p class="eyebrow">05 · Salir de Spotify</p>
+        <h2>La música dependía de Spotify. <em>Y Spotify prohíbe justo esto.</em></h2>
+        <p class="section-sub">Hasta septiembre de 2026 la música sonaba con el reproductor de Spotify: el anfitrión necesitaba cuenta Premium. Al estudiar cómo cobrar algún día, la política de Spotify para desarrolladores dejó cuatro problemas por escrito.</p>
       </div>
-
-      <div class="split rv" style="align-items:flex-start;gap:clamp(2rem,4vw,4rem);">
-        <div>
-          <div class="dp-card" style="margin-bottom:1rem;">
-            <div class="card-icon">🎧</div>
-            <h4>Reproductor online integrado</h4>
-            <p>El motor de audio corre dentro de la propia app: streaming servido desde el CDN, catálogo curado y controles unificados. <strong>Ya no hace falta Spotify Premium</strong> ni ninguna cuenta de música — se abre, se elige playlist, suena.</p>
-            <span class="card-tag">Sin credenciales externas</span>
-          </div>
-          <div class="dp-card" style="margin-bottom:1rem;">
-            <div class="card-icon">📺</div>
-            <h4>Modo TV — la sala en pantalla grande</h4>
-            <p>El anfitrión abre <code style="font-size:.82em">play.dedicalo.es</code> en el navegador de la Smart TV o hace cast desde el móvil. La TV se convierte en el tablero: marcador, canción actual, cuenta atrás y ranking. Los invitados solo miran la TV y responden en su móvil.</p>
-            <span class="card-tag">Chromecast · AirPlay · Navegador TV</span>
-          </div>
-          <div class="dp-card">
-            <div class="card-icon">📱</div>
-            <h4>Invitados — solo el PIN, nada más</h4>
-            <p>Los invitados entran con un PIN de 6 dígitos. Sin cuenta, sin app, sin instalación. Miran la TV o el móvil del anfitrión, responden en su pantalla y ven puntos en tiempo real. La fricción de entrada es prácticamente nula.</p>
-            <span class="card-tag">Cero fricción</span>
-          </div>
-        </div>
-
-        <div>
-          <p class="eyebrow">Playlists curadas dentro de la app</p>
-          <p style="color:var(--muted);font-size:.88rem;margin:.4rem 0 1.1rem;line-height:1.6;">Catálogo fijo y curado, servido desde el propio producto. El anfitrión elige el género antes de crear la sala — sin buscar, sin filtrar, sin cuenta externa.</p>
-          <div class="grid-2" style="gap:.6rem;">
-            <div class="flow-node" style="justify-content:flex-start;display:flex;align-items:center;gap:.5rem;border-radius:12px;padding:.5rem .85rem;">🔥 <span style="font-size:.82rem;">Reggaeton</span></div>
-            <div class="flow-node" style="justify-content:flex-start;display:flex;align-items:center;gap:.5rem;border-radius:12px;padding:.5rem .85rem;">🌍 <span style="font-size:.82rem;">Hits globales</span></div>
-            <div class="flow-node" style="justify-content:flex-start;display:flex;align-items:center;gap:.5rem;border-radius:12px;padding:.5rem .85rem;">🎸 <span style="font-size:.82rem;">Rock Latino</span></div>
-            <div class="flow-node" style="justify-content:flex-start;display:flex;align-items:center;gap:.5rem;border-radius:12px;padding:.5rem .85rem;">⚡ <span style="font-size:.82rem;">Mix Latino</span></div>
-            <div class="flow-node" style="justify-content:flex-start;display:flex;align-items:center;gap:.5rem;border-radius:12px;padding:.5rem .85rem;">💃 <span style="font-size:.82rem;">Bailable</span></div>
-            <div class="flow-node" style="justify-content:flex-start;display:flex;align-items:center;gap:.5rem;border-radius:12px;padding:.5rem .85rem;">💜 <span style="font-size:.82rem;">Románticas</span></div>
-            <div class="flow-node" style="justify-content:flex-start;display:flex;align-items:center;gap:.5rem;border-radius:12px;padding:.5rem .85rem;">🕺 <span style="font-size:.82rem;">Perreo Clásico</span></div>
-            <div class="flow-node" style="justify-content:flex-start;display:flex;align-items:center;gap:.5rem;border-radius:12px;padding:.5rem .85rem;">🇪🇸 <span style="font-size:.82rem;">Temazos ES</span></div>
-            <div class="flow-node" style="justify-content:flex-start;display:flex;align-items:center;gap:.5rem;border-radius:12px;padding:.5rem .85rem;">🎺 <span style="font-size:.82rem;">Rock y Ska</span></div>
-            <div class="flow-node" style="justify-content:flex-start;display:flex;align-items:center;gap:.5rem;border-radius:12px;padding:.5rem .85rem;">🎲 <span style="font-size:.82rem;">De Todo</span></div>
-            <div class="flow-node" style="justify-content:flex-start;display:flex;align-items:center;gap:.5rem;border-radius:12px;padding:.5rem .85rem;">🎉 <span style="font-size:.82rem;">Fiesta Pueblo</span></div>
-            <div class="flow-node" style="justify-content:flex-start;display:flex;align-items:center;gap:.5rem;border-radius:12px;padding:.5rem .85rem;">🚀 <span style="font-size:.82rem;">Just Go</span></div>
-          </div>
-          <div class="dp-quote" style="margin-top:1.5rem;">
-            "Cada dependencia externa que retiras es una razón menos para que el usuario se caiga en el onboarding. Sin Spotify, sin cuentas, sin descargas — abrir y jugar."
-          </div>
-        </div>
-      </div>
-
-      <div class="rv" style="margin-top:2.5rem;">
-        <p class="eyebrow">Flujo de reproducción — versión 2026</p>
-        <div class="flow">
-          <div class="flow-node hi">Anfitrión elige playlist</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-node">Player integrado (streaming propio)</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-node gr">TV / móvil / Chromecast</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-node">Realtime sync (Firebase)</div>
-          <div class="flow-arrow">→</div>
-          <div class="flow-node hi">Preguntas en móviles de invitados</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ══ 5b. ONBOARDING PASO A PASO (iteración 2026) ══ -->
-  <hr class="section-divider">
-  <section data-thread="decision" id="onboarding">
-    <div class="wrap">
-      <div class="section-head rv">
-        <p class="eyebrow" style="color:var(--orange)">✦ Nueva versión 2026 · Onboarding guiado</p>
-        <h2>Crear una sala te enseña a jugar. Sin manual, sin tutorial escondido.</h2>
-        <p class="section-sub">La fricción del anfitrión era el mayor punto de caída. Rediseñé el flujo de creación de sala como un onboarding paso a paso: cada pantalla explica una decisión, muestra el resultado y avanza. El primer usuario entiende el juego <strong>mientras</strong> configura la sala.</p>
-      </div>
-
       <div class="grid-4 rv">
-        <div class="dp-card"><span class="card-num">01</span>
-          <div class="card-icon">🎨</div>
-          <h4>Elige género</h4>
-          <p>Selector visual con las 12 playlists curadas. La app te previsualiza tono y ejemplo de canción para que el anfitrión aterrice el ambiente antes de invitar a nadie.</p>
-          <span class="card-tag">Paso guiado</span>
-        </div>
-        <div class="dp-card"><span class="card-num">02</span>
-          <div class="card-icon">🎮</div>
-          <h4>Elige modo de juego</h4>
-          <p>Pulse (adivinar artista), Timeline (colocar año) o Chaos (preguntas meta). Cada modo se explica con un ejemplo en pantalla — no hay que leer texto largo para entender la mecánica.</p>
-          <span class="card-tag">Educa al jugar</span>
-        </div>
-        <div class="dp-card"><span class="card-num">03</span>
-          <div class="card-icon">⚙️</div>
-          <h4>Ajustes de partida</h4>
-          <p>Duración, sabotajes activados/desactivados, longitud del clip, reglas de desempate. Todos los ajustes vienen con default probado en partidas reales — el anfitrión puede empezar sin tocar nada.</p>
-          <span class="card-tag">Defaults inteligentes</span>
-        </div>
-        <div class="dp-card"><span class="card-num">04</span>
-          <div class="card-icon">🔑</div>
-          <h4>Genera PIN e invita</h4>
-          <p>Al terminar el flujo, la app muestra el PIN de 6 dígitos, un QR y el link corto. El anfitrión decide cómo compartir — WhatsApp, TV, mostrar la pantalla — y la sala arranca.</p>
-          <span class="card-tag">Compartir en un tap</span>
-        </div>
+        <div class="dp-card"><span class="card-num">01</span><h4>Prohíbe los juegos</h4><p>Su lista de aplicaciones prohibidas dice «Do not create a game, including trivia quizzes». No es una zona gris: es el caso exacto.</p></div>
+        <div class="dp-card"><span class="card-num">02</span><h4>Prohíbe cobrar</h4><p>Una app que reproduce con su SDK no puede tener pagos dentro. Bloqueaba cualquier plan de negocio.</p></div>
+        <div class="dp-card"><span class="card-num">03</span><h4>Techo de 5 usuarios</h4><p>El modo desarrollo solo deja entrar a 5 cuentas.</p></div>
+        <div class="dp-card"><span class="card-num">04</span><h4>Sin salida</h4><p>Para ampliar ese techo piden empresa registrada y 250.000 usuarios activos al mes.</p></div>
       </div>
-
-      <div class="split rv" style="margin-top:2.5rem;">
+      <div class="split rv" style="margin-top:2rem;align-items:flex-start">
         <div>
-          <p class="eyebrow">"Cómo jugar" — sección educativa</p>
-          <h3 style="font-family:var(--head);font-size:clamp(1.3rem,2.4vw,1.8rem);color:var(--ink);margin:.6rem 0 1rem;line-height:1.15;">Un mini-tutorial pensado para leer en 30 segundos.</h3>
-          <p style="color:var(--muted);line-height:1.75;margin-bottom:1rem;">Antes, los invitados llegaban a la partida sin entender las reglas. La nueva sección <strong style="color:var(--orange)">"Cómo jugar"</strong>, accesible desde cualquier pantalla, explica en 4 tarjetas visuales:</p>
-          <ul class="check-list">
-            <li><strong>Qué se puntúa</strong> — acierto rápido, orden en el ranking, bonus por sabotajes.</li>
-            <li><strong>Los 3 modos</strong> — Pulse, Timeline y Chaos, cada uno con un GIF de ejemplo.</li>
-            <li><strong>Los sabotajes</strong> — cómo se activan, contra quién y qué efectos tienen.</li>
-            <li><strong>La meta</strong> — condiciones para ganar la partida y desempates.</li>
-          </ul>
-          <div class="dp-quote" style="margin-top:1.5rem;">"La mejor documentación de un juego es una interfaz que no la necesita. Pero cuando el usuario duda, la explicación tiene que estar a un tap."</div>
+          <h3>Antes de decidir, una prueba</h3>
+          <p class="section-sub">Se miró cuántas canciones del catálogo tenían un fragmento público de 30 segundos en Apple, con una muestra de 208 canciones repartida por listas: el 94,2 % lo tenía y ninguna lista bajaba del 82 %. Para este juego sobra: la música se corta y se pregunta el año.</p>
+          <p class="section-sub">El 7 de septiembre de 2026 se quitó Spotify entero: el SDK, el inicio de sesión y la cuenta Premium. Ahora los fragmentos se buscan una sola vez, antes de jugar, y suenan con una etiqueta de audio normal.</p>
+          <div class="dp-quote">El emparejamiento es estricto a propósito: título, artista y duración con 7 segundos de margen. Una canción mal emparejada no deja un hueco, pone otra canción y da por mala la respuesta correcta. Ante la duda, esa canción no se ofrece.</div>
         </div>
-
-        <div class="img-frame">
-          <img width="1672" height="941" src="/assets/dedicalo-play/hero-how-to-play.png" alt="Sección Cómo jugar de Dedícalo Play — mini-tutorial visual">
+        <div class="dpc-tbl-wrap">
+          <table class="dpc-tbl">
+            <caption>Antes y después de quitar Spotify</caption>
+            <thead><tr><th scope="col">Antes</th><th scope="col">Ahora</th></tr></thead>
+            <tbody>
+              <tr><td>El anfitrión necesitaba Spotify Premium</td><td class="win">Nadie necesita cuenta de música</td></tr>
+              <tr><td>Techo de 5 usuarios</td><td class="win">Sin techo</td></tr>
+              <tr><td>Sesiones que caducaban a mitad de partida</td><td class="win">No hay sesiones que caduquen</td></tr>
+              <tr><td>Incumplía la prohibición de juegos</td><td class="win">Ya no usa su API para sonar</td></tr>
+            </tbody>
+          </table>
+          <p class="dpc-note">Queda abierto: los fragmentos suenan en streaming y no se alojan, pero falta una consulta con un abogado de propiedad intelectual antes de cobrar nada.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ══ 6. CATÁLOGO ══ -->
   <hr class="section-divider">
-  <section data-thread="decision" id="canciones">
+  <section data-thread="decision" class="band" id="catalogo">
     <div class="wrap">
       <div class="section-head rv">
-        <p class="eyebrow">Catálogo de canciones</p>
-        <h2>Scripts propios para importar canciones reales de Spotify.</h2>
-        <p class="section-sub">El catálogo no usa una base de datos externa ni CMS manual. Un pipeline de scripts Node.js extrae las canciones de playlists públicas de Spotify y las guarda en un JSON local que la app consume directamente.</p>
+        <p class="eyebrow">06 · Catálogo y años auditados</p>
+        <h2>Un catálogo propio, <em>porque los años venían mal.</em></h2>
+        <p class="section-sub">Desde junio de 2026 las canciones viven en un archivo propio en lugar de pedirse en directo en cada ronda. Esa decisión se demostró necesaria: Spotify devolvía el año del recopilatorio, no el del lanzamiento. «El Porompompero» salía de 2007 siendo de 1970 y «Bohemian Rhapsody» de 1981 siendo de 1975.</p>
       </div>
       <div class="split rv">
         <div>
           <ul class="check-list">
-            <li><strong>extract-spotify-catalog.mjs:</strong> llama a la Spotify Web API, itera los tracks de cada playlist curada y extrae título, artista, año, portada y URI reproducible.</li>
-            <li><strong>import-scraped-playlists.mjs:</strong> procesa el output del script anterior y genera el archivo <code style="color:var(--orange);font-size:.88em">dedicalo-song-catalog.full.clean.json</code> que se sirve como asset estático.</li>
-            <li><strong>Sin backend en runtime:</strong> el catálogo es un JSON estático servido desde Vercel. Cero coste de base de datos, cero latencia de lectura en partida.</li>
-            <li><strong>Evita repeticiones:</strong> el sistema registra qué canciones se han escuchado en cada sesión y no repite artistas ni tracks en la misma partida.</li>
+            <li><strong>292 canciones sospechosas revisadas y 138 corregidas</strong>, cada una con su fuente. Con consultas en directo, el juego habría dado años falsos para siempre.</li>
+            <li><strong>Herramientas propias para importar listas</strong>, buscar el año en MusicBrainz y marcar años imposibles, no solo dudosos.</li>
+            <li><strong>Siete listas por estilo:</strong> Español 100 %, Temazos, Español Summer, Hits de siempre, Hits Rock Español, Fiesta Mayor y Chileno 100 %, esta última con 410 canciones.</li>
           </ul>
         </div>
         <div>
-          <div class="rv">
-            <p class="eyebrow">Pipeline de importación</p>
-            <div class="flow col">
-              <div class="flow-node gr">Playlists públicas de Spotify</div>
-              <div class="flow-arrow">↓</div>
-              <div class="flow-node">extract-spotify-catalog.mjs</div>
-              <div class="flow-arrow">↓</div>
-              <div class="flow-node">import-scraped-playlists.mjs</div>
-              <div class="flow-arrow">↓</div>
-              <div class="flow-node hi">dedicalo-song-catalog.json</div>
-              <div class="flow-arrow">↓</div>
-              <div class="flow-node hi">Asset estático en Vercel → partida</div>
-            </div>
-          </div>
-          <div class="dp-card" style="margin-top:1.25rem;">
-            <div class="card-icon">⚡</div>
-            <h4>Anti-repetición por sesión</h4>
-            <p>sessionStorage registra qué tracks y artistas se han reproducido. Si se agotan, el pool se resetea limpiamente y la partida siempre tiene canciones frescas.</p>
-            <span class="card-tag">UX de juego</span>
+          <div class="flow col">
+            <div class="flow-node">Listas públicas de canciones</div>
+            <div class="flow-arrow" aria-hidden="true">↓</div>
+            <div class="flow-node">Importar y quitar duplicados</div>
+            <div class="flow-arrow" aria-hidden="true">↓</div>
+            <div class="flow-node">Revisar años (MusicBrainz y a mano)</div>
+            <div class="flow-arrow" aria-hidden="true">↓</div>
+            <div class="flow-node">Buscar el fragmento de 30 s en Apple</div>
+            <div class="flow-arrow" aria-hidden="true">↓</div>
+            <div class="flow-node hi">Catálogo del juego</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ══ 7. STACK ══ -->
   <hr class="section-divider">
-  <section data-thread="decision" class="dark-band" id="stack">
+  <section data-thread="decision" id="tele">
     <div class="wrap">
-      <div class="section-head rv">
-        <p class="eyebrow">Stack técnico</p>
-        <h2>Herramientas elegidas con criterio, no por moda.</h2>
-        <p class="section-sub" style="color:rgba(255,255,255,.55)">Cada herramienta tiene una justificación de negocio. No usé nada por tendencia: usé lo que resolvía el problema con el menor tiempo de implementación y el mayor impacto.</p>
-      </div>
-      <div class="grid-4 rv">
-        <div class="stack-card">
-          <div class="stack-icon">⚛️</div>
-          <div class="stack-name">React + Vite</div>
-          <div class="stack-role">Frontend con React y Vite. Rutas gestionadas con React Router. Build ultrarrápido y HMR en desarrollo. Tailwind CSS para el sistema de estilos.</div>
-          <span class="stack-badge">Frontend</span>
+      <div class="split rv">
+        <div>
+          <p class="eyebrow">07 · La tele como tablero</p>
+          <h2>Todos miraban el móvil del anfitrión. <em>Ahora miran la tele.</em></h2>
+          <p class="section-sub">La pantalla de la tele se hizo el mismo día que se salió de Spotify. La tele no se toca: el mando son los móviles de quienes juegan.</p>
+          <ul class="check-list">
+            <li><strong>Se empareja con un código</strong> que la tele enseña en grande, o escaneando su QR con el móvil.</li>
+            <li><strong>Si hay tele, la música suena en la tele</strong>, y enseña las caras de los jugadores, la portada de la canción y un podio.</li>
+            <li><strong>Funciona en el navegador de la tele</strong> y como app para Android TV, que se descarga desde el propio dominio porque una dirección de 84 caracteres no se puede teclear con un mando.</li>
+          </ul>
         </div>
-        <div class="stack-card">
-          <div class="stack-icon">🎞️</div>
-          <div class="stack-name">Framer Motion</div>
-          <div class="stack-role">Animaciones del vinilo, transiciones de pantalla, efectos de ranking y sabotajes. Todas las animaciones clave usan motion para suavidad a 60fps en móvil.</div>
-          <span class="stack-badge">Animación</span>
-        </div>
-        <div class="stack-card">
-          <div class="stack-icon">🔥</div>
-          <div class="stack-name">Firebase RT DB</div>
-          <div class="stack-role">La sincronización multijugador depende enteramente de Firebase Realtime Database. Estado de sala, rondas, puntuaciones y sabotajes en tiempo real para todos.</div>
-          <span class="stack-badge">Core del producto</span>
-        </div>
-        <div class="stack-card">
-          <div class="stack-icon">🔑</div>
-          <div class="stack-name">Google Sign-In</div>
-          <div class="stack-role">Solo el anfitrión necesita autenticarse vía Google. Los invitados entran con un PIN de 6 dígitos sin crear cuenta — fricción mínima para unirse.</div>
-          <span class="stack-badge">Auth</span>
-        </div>
-        <div class="stack-card">
-          <div class="stack-icon">🎵</div>
-          <div class="stack-name">Player online integrado</div>
-          <div class="stack-role">Reproductor de audio propio servido desde el CDN del producto. Sin Spotify, sin cuentas externas, sin OAuth. Streaming controlado 100% desde la app — el anfitrión no configura nada.</div>
-          <span class="stack-badge">Nueva v2026</span>
-        </div>
-        <div class="stack-card">
-          <div class="stack-icon">📺</div>
-          <div class="stack-name">Modo TV + Cast API</div>
-          <div class="stack-role">Detección de Chromecast/AirPlay, layout específico para navegador de Smart TV y sincronización con el mando desde el móvil del anfitrión. La sala se convierte en un tablero visible por todos.</div>
-          <span class="stack-badge">Nueva v2026</span>
-        </div>
-        <div class="stack-card">
-          <div class="stack-icon">▲</div>
-          <div class="stack-name">Vercel</div>
-          <div class="stack-role">Despliegue continuo desde GitHub. Cada push a main genera un deploy automático en play.dedicalo.es con CDN global y preview URLs por branch.</div>
-          <span class="stack-badge">Deploy</span>
-        </div>
-        <div class="stack-card">
-          <div class="stack-icon">📦</div>
-          <div class="stack-name">Catálogo JSON estático</div>
-          <div class="stack-role">Las canciones se pre-importan de playlists públicas con scripts Node.js propios y se sirven como JSON estático desde Vercel. Cero coste de DB en runtime.</div>
-          <span class="stack-badge">Data</span>
-        </div>
-        <div class="stack-card">
-          <div class="stack-icon">🎙️</div>
-          <div class="stack-name">Suno AI</div>
-          <div class="stack-role">Generación de jingles originales y efectos sonoros de transición. Audio de identidad del producto creado con IA generativa en minutos.</div>
-          <span class="stack-badge">Música IA</span>
-        </div>
+        <figure class="dpc-wide">
+          <img width="1280" height="720" loading="lazy" src="/assets/dedicalo-play/app-tv.webp" alt="Pantalla de la tele de Dedícalo Play: Escribe este código en play.dedicalo.es, un código de seis letras y números en verde, un QR y el botón Ya hay una sala, escribir su PIN">
+          <figcaption>La pantalla de la tele, capturada en play.dedicalo.es/tv.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <!-- ══ 8. AUTOMATIZACIONES ══ -->
   <hr class="section-divider">
-  <section data-thread="decision" id="automatizaciones">
+  <section data-thread="decision" class="band" id="identidad">
     <div class="wrap">
       <div class="section-head rv">
-        <p class="eyebrow">Decisiones técnicas clave</p>
-        <h2>Cada decisión tiene una justificación de producto.</h2>
-        <p class="section-sub">No elegí cada tecnología por tendencia. Cada pieza del stack resuelve un problema real con el menor tiempo de implementación y el mayor impacto en la experiencia de juego.</p>
+        <p class="eyebrow">08 · Nombre, color y tipografía</p>
+        <h2>Fiesta, vinilo <em>y neón.</em></h2>
+        <p class="section-sub"><strong>Dedícalo</strong> mantiene la marca del proyecto musical que ya existía, <a href="/dedicalo/" style="color:var(--orange)">Dedícalo.es</a>. <strong>Play</strong> tiene doble sentido: reproducir música y jugar. El subdominio play.dedicalo.es lo deja claro: es un hijo de la misma familia. La identidad se apoya en tres ideas: el vinilo, el neón de discoteca y los ecualizadores que se mueven con la música.</p>
+      </div>
+      <div class="dpc-sw rv">
+        <div style="--c:#ff7a1a"><span></span><b>Naranja vinilo</b><code>#ff7a1a</code><p>Color de marca y del anfitrión. Sobre el fondo: 7,6:1.</p></div>
+        <div style="--c:#39ff14"><span></span><b>Verde neón</b><code>#39ff14</code><p>Acierto y confirmar. Sobre el fondo: 14,7:1.</p></div>
+        <div style="--c:#a855f7"><span></span><b>Púrpura eléctrico</b><code>#a855f7</code><p>Invitados, personajes y sabotaje. Sobre el fondo: 5,0:1.</p></div>
+        <div style="--c:#ffbf4d"><span></span><b>Dorado</b><code>#ffbf4d</code><p>Recompensa y comodines. Sobre el fondo: 12,2:1.</p></div>
+        <div style="--c:#3f78ff"><span></span><b>Azul profundo</b><code>#3f78ff</code><p>Acento secundario. Sobre el fondo: 5,1:1.</p></div>
+        <div style="--c:#ff6b8b"><span></span><b>Rojo intenso</b><code>#ff6b8b</code><p>Error y salir. Sobre el fondo: 7,3:1.</p></div>
+        <div style="--c:#050816"><span></span><b>Fondo</b><code>#050816</code><p>Azul casi negro. Se juega de noche y con poca luz.</p></div>
+        <div style="--c:#f0f4ff"><span></span><b>Texto</b><code>blanco</code><p>Sobre el fondo: 19,9:1.</p></div>
+      </div>
+      <p class="dpc-note rv">Contrastes calculados sobre el fondo #050816 con la fórmula de WCAG. En el rediseño de octubre de 2026, el botón «Parar música» pasó a texto negro: de 2,7:1 a 7,7:1.</p>
+      <div class="grid-4 rv" style="margin-top:1.5rem">
+        <div class="dp-card"><h4>Montserrat</h4><p>Titulares, de 400 a 900.</p><span class="card-tag">Titulares</span></div>
+        <div class="dp-card"><h4>Hanken Grotesk</h4><p>Texto de lectura.</p><span class="card-tag">Lectura</span></div>
+        <div class="dp-card"><h4>Space Mono</h4><p>Números: el PIN, los puntos y los años.</p><span class="card-tag">Cifras</span></div>
+        <div class="dp-card"><h4>Barlow Condensed</h4><p>Etiquetas en mayúsculas, como «PASO 1 DE 3».</p><span class="card-tag">Etiquetas</span></div>
+      </div>
+      <div class="dp-quote rv">El logo es oscuro y sobre la barra oscura de la app no se veía. Por eso va sobre una pastilla blanca redondeada con un halo naranja.</div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+  <section data-thread="decision" id="movil">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="eyebrow">09 · En el móvil</p>
+        <h2>Se juega de pie, con prisa <em>y con el móvil en la mano.</em></h2>
+        <p class="section-sub">Capturas de la web en vivo en un móvil de 390 px. Entrar es un asistente de tres pasos para cada rol, y el tutorial son cinco niveles que se pasan deslizando.</p>
+      </div>
+      <div class="dpc-phones rv">
+        <figure><img width="600" height="1298" loading="lazy" src="/assets/dedicalo-play/app-inicio-movil.webp" alt="Portada de Dedícalo Play en el móvil: un vinilo con el logo, el titular Junta a tu gente y que suene la fiesta y los botones Entrar a jugar y Cómo se juega"><figcaption>La portada explica el juego en una frase.</figcaption></figure>
+        <figure><img width="600" height="1298" loading="lazy" src="/assets/dedicalo-play/app-como-jugar-movil.webp" alt="Tutorial en el móvil: Nivel 1 de 5, Sala, Junta a tu gente, con un móvil que enseña un PIN y un QR rodeado de avatares"><figcaption>El tutorial, en cinco niveles.</figcaption></figure>
+        <figure><img width="600" height="1298" loading="lazy" src="/assets/dedicalo-play/app-unirse-movil.webp" alt="Unirse en el móvil: Paso 1 de 3, Escribe el PIN, el botón Escanear QR y cuatro casillas para las cifras"><figcaption>El invitado: cuatro cifras o el QR.</figcaption></figure>
+        <figure><img width="600" height="1298" loading="lazy" src="/assets/dedicalo-play/app-crear-movil.webp" alt="Crear sala en el móvil: Paso 1 de 3, Tú mandas la música y también juegas, y el botón Entrar con Google"><figcaption>El anfitrión: el único que entra con Google.</figcaption></figure>
+      </div>
+      <ul class="check-list rv">
+        <li><strong>Tres tamaños de letra</strong> (normal, grande y muy grande) que se eligen en el botón «Letra» de cada pantalla. El texto que hay que leer crece entero; los titulares decorativos se limitan al ancho para no salirse.</li>
+        <li><strong>Los huecos de la ruta miden al menos 52 px</strong> y tocar un hueco lo elige; tocarlo otra vez coloca la canción.</li>
+        <li><strong>Girar el móvil enseña más juego</strong>, no menos: la pantalla se reparte en horizontal y la acción principal queda a un toque en el borde.</li>
+        <li><strong>También hay app para Android</strong>, empaquetada a partir de la misma web.</li>
+        <li><strong>Más rápida tras cada cambio:</strong> al separar React, Firebase y las animaciones en paquetes aparte, después de cada publicación se descargan unos 18 KB en lugar de 205 KB, y la imagen de arranque pasó de 258 KB a 28 KB.</li>
+      </ul>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+  <section data-thread="decision" class="band" id="datos">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="eyebrow">10 · Datos y privacidad</p>
+        <h2>Probado contra la base real, <em>no supuesto.</em></h2>
+        <p class="section-sub">En septiembre de 2026 se comprobó la seguridad con una sesión anónima, lo mismo que puede hacer cualquiera que abra el código de la web.</p>
+      </div>
+      <div class="grid-3 rv">
+        <div class="dp-card"><h4>El correo ya no viaja a la sala</h4><p>La sala guardaba el correo de quien entraba con Google, y un PIN de 4 cifras se adivina en segundos. El juego solo necesita nombre y avatar, así que el correo se quedó en el perfil privado.</p><span class="card-tag">Arreglado</span></div>
+        <div class="dp-card"><h4>La sala se borra al cerrarla</h4><p>Antes se quedaba guardada para siempre con los nombres de quienes jugaron, datos sin ningún fin.</p><span class="card-tag">Arreglado</span></div>
+        <div class="dp-card"><h4>Escribir en salas ajenas</h4><p>Con un PIN acertado aún se puede tocar una partida ajena. El arreglo está a medias y es la primera tarea técnica antes de cobrar.</p><span class="card-tag">Pendiente</span></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+  <section data-thread="resultado" id="equipo">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="eyebrow">11 · Agentes y skills</p>
+        <h2>Construido con Claude Code <em>y pruebas que se repiten solas.</em></h2>
+        <p class="section-sub">Yo decidí el producto, las reglas y cada cambio. Claude Code escribió buena parte del código: 65 cambios del repositorio, desde el 15 de junio de 2026, llevan su firma como coautor.</p>
+      </div>
+      <div class="grid-3 rv">
+        <div class="dp-card"><h4>Claude Code</h4><p>La salida de Spotify, la pantalla de la tele, la app de móvil, el rediseño de octubre y el tutorial de cinco niveles.</p><span class="card-tag">Construcción</span></div>
+        <div class="dp-card"><h4>Playwright</h4><p>Scripts que revisan las pantallas y la maquetación y juegan una partida de prueba entera.</p><span class="card-tag">Pruebas</span></div>
+        <div class="dp-card"><h4>MusicBrainz y Apple</h4><p>MusicBrainz para comprobar años; la API pública de Apple para encontrar los fragmentos y las portadas.</p><span class="card-tag">Datos</span></div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+  <section data-thread="resultado" class="dark-band" id="proceso">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="eyebrow">12 · Cómo se hizo</p>
+        <h2>De la primera partida <em>a la tele del salón.</em></h2>
+        <p class="section-sub">Fechas sacadas del registro de cambios y del historial del repositorio: 189 cambios entre el 13 de junio y el 24 de octubre de 2026.</p>
       </div>
       <div class="steps rv">
-        <div class="step"><div class="step-icon">🎵</div><h4>Retirar Spotify como dependencia</h4><p>La v1 requería Premium del anfitrión: una barrera de entrada antes de poder jugar. En v2026 movimos la reproducción a un player integrado — cero cuenta externa, cero fricción para arrancar la partida.</p></div>
-        <div class="step"><div class="step-icon">📺</div><h4>Modo TV como pantalla principal</h4><p>Detectada la necesidad en 3 partidas reales: todos miraban el móvil del anfitrión. Con el modo TV la sala tiene un "tablero central" — marcador, canción, ronda — visible por todos sin depender de un dispositivo.</p></div>
-        <div class="step"><div class="step-icon">🎓</div><h4>Onboarding como tutorial</h4><p>El primer usuario no leía instrucciones. En v2026 el flujo de crear sala explica cada mecánica mientras se configura. La primera partida sale bien sin necesidad de tutorial aparte.</p></div>
-        <div class="step"><div class="step-icon">🔄</div><h4>Realtime sobre Firebase</h4><p>Sincronización de sala y puntuaciones en tiempo real. Latencia por debajo de 200 ms medido en partidas europeas. Auth simplificado sin custom backend.</p></div>
-        <div class="step"><div class="step-icon">🎮</div><h4>PIN sin registro</h4><p>Los invitados entran con un código de 6 dígitos. Sin cuenta, sin instalación. Reducir la fricción de entrada fue la decisión de UX más impactante del proyecto — se mantuvo intacta en la v2026.</p></div>
-        <div class="step"><div class="step-icon">📦</div><h4>Catálogo servido en el propio producto</h4><p>Canciones pre-preparadas y servidas desde el CDN. Cero coste de licencias externas en runtime. Carga instantánea, sin API keys que gestionar.</p></div>
+        <div class="step"><h4>Primer juego · 19 jun</h4><p>Salas con PIN de 4 cifras y QR, la ruta de años, el catálogo propio y publicación continua en Vercel.</p></div>
+        <div class="step"><h4>Seguridad y legal · 2 jul</h4><p>Reglas de la base con sesión obligatoria, sesión anónima para invitados, páginas legales y donación voluntaria.</p></div>
+        <div class="step"><h4>Un solo modo · 19 ago</h4><p>Fuera Bingo Musical y Corte Maestro. 73 personajes, revancha y sabotaje con consecuencias reales.</p></div>
+        <div class="step"><h4>Accesibilidad · 30 ago</h4><p>Asistentes por pasos, tres tamaños de letra, sabotaje opcional y 138 años corregidos.</p></div>
+        <div class="step"><h4>Sin Spotify · 7 sep</h4><p>Fragmentos de 30 segundos, la pantalla de la tele y la app de Android TV.</p></div>
+        <div class="step"><h4>Privacidad · 10 sep</h4><p>El correo fuera de la sala, salas que se borran y páginas legales nuevas.</p></div>
+        <div class="step"><h4>App de móvil · 14 sep</h4><p>Empaquetado para Android, sonido y vibración, y el juego en horizontal.</p></div>
+        <div class="step"><h4>Rediseño · 23-24 oct</h4><p>Juego más legible, suspense al revelar, personajes sin humanos, intro con vinilo y el tutorial nuevo.</p></div>
       </div>
-      <div class="dp-quote rv">"Las mejores decisiones técnicas no son las más complejas — son las que eliminan problemas enteros de raíz antes de que aparezcan."</div>
+      <div class="grid-4 rv" style="margin-top:2rem">
+        <div class="stack-card"><div class="stack-name">React 19 + Vite</div><div class="stack-role">La web: no hay nada que instalar para el invitado. Estado con Zustand y estilos con Tailwind.</div><span class="stack-badge">Interfaz</span></div>
+        <div class="stack-card"><div class="stack-name">Firebase Realtime Database</div><div class="stack-role">Mantiene la sala igual en todos los móviles. El anfitrión es el único que escribe fases y resultados.</div><span class="stack-badge">Tiempo real</span></div>
+        <div class="stack-card"><div class="stack-name">Firebase Auth</div><div class="stack-role">Google para el anfitrión y sesión anónima, invisible, para los invitados.</div><span class="stack-badge">Acceso</span></div>
+        <div class="stack-card"><div class="stack-name">Framer Motion</div><div class="stack-role">La bomba musical, el podio y las transiciones entre pantallas.</div><span class="stack-badge">Animación</span></div>
+      </div>
     </div>
   </section>
 
-  <!-- ══ 9. ROL ══ -->
   <hr class="section-divider">
-  <section class="band">
+  <section data-thread="resultado" id="resultados">
     <div class="wrap">
       <div class="section-head rv">
-        <p class="eyebrow">Mi rol en el proyecto</p>
-        <h2>Diseñé, construí y lancé el producto de forma independiente.</h2>
+        <p class="eyebrow">13 · Resultados y aprendizajes</p>
+        <h2>Lo que <em>salió bien</em> y lo que queda.</h2>
       </div>
-      <div class="grid-4 rv">
-        <div class="dp-card"><div class="card-icon">🎨</div><h4>UX/UI Design</h4><p>Investigación, wireframes, sistema de diseño, componentes interactivos y prototipo funcional. Figma como herramienta principal.</p></div>
-        <div class="dp-card"><div class="card-icon">🏗️</div><h4>Arquitectura técnica</h4><p>Definición del stack, diseño de Firestore, flujos de datos, endpoints de API y estrategia de despliegue en Vercel.</p></div>
-        <div class="dp-card"><div class="card-icon">🔗</div><h4>Integraciones y APIs</h4><p>Spotify Web Playback SDK en la primera versión (ya retirado), Firebase RT DB, Google Sign-In, scripts de importación de catálogo y Suno para audio generativo.</p></div>
-        <div class="dp-card"><div class="card-icon">🚀</div><h4>Lanzamiento y branding</h4><p>Naming, identidad visual, materiales de comunicación, dominio play.dedicalo.es y estrategia de difusión inicial.</p></div>
+      <div class="dpc-cols rv">
+        <div class="dpc-col"><h3>Resultados</h3><ul class="check-list">
+          <li>Publicado en play.dedicalo.es y jugable de principio a fin.</li>
+          <li>Probado en partidas reales con grupos de unas 20 personas.</li>
+          <li>Nadie necesita cuenta de música: ni invitados ni anfitrión.</li>
+          <li>2.181 canciones con el año revisado; 138 años corregidos.</li>
+          <li>Tras cada publicación se descargan unos 18 KB en lugar de 205 KB.</li>
+        </ul></div>
+        <div class="dpc-col"><h3>Aprendizajes</h3><ul class="check-list">
+          <li>Leer la letra pequeña de un proveedor antes de construir encima: la base musical bloqueaba el negocio.</li>
+          <li>Quitar dos modos de juego hizo el producto más claro, no más pobre.</li>
+          <li>Los datos de terceros no son verdad por defecto: los años de Spotify y de Apple fallaban en recopilatorios.</li>
+          <li>Probar la seguridad contra la base real encontró fallos que el archivo de reglas parecía cubrir.</li>
+        </ul></div>
+        <div class="dpc-col"><h3>Siguiente ronda</h3><ul class="check-list">
+          <li>Terminar las reglas de la base para que nadie pueda tocar una sala ajena.</li>
+          <li>Consulta legal sobre los fragmentos antes de cobrar al anfitrión.</li>
+          <li>Pruebas automáticas: hoy se verifica con Playwright a mano.</li>
+          <li>Decidir el modo a distancia, cada uno en su casa, que ya está investigado.</li>
+        </ul></div>
       </div>
     </div>
   </section>
 
-  <!-- ══ 10. CTA ══ -->
   <hr class="section-divider">
-  <section data-thread="estado">
-    <div class="wrap rv">
-      <div class="final-cta">
-        <div>
-          <h3>¿Listo para jugar?</h3>
-          <p>Dedícalo Play está en producción en <strong style="color:var(--orange)">play.dedicalo.es</strong>. Crea una sala, invita a tus amigos y demuestra quién tiene mejor cultura musical.</p>
+  <section class="band" id="vivo">
+    <div class="wrap">
+      <div class="section-head rv">
+        <p class="eyebrow">14 · Pruébala aquí</p>
+        <h2>El juego, <em>en vivo</em> dentro del caso.</h2>
+        <p class="section-sub">Mira el tutorial o abre la pantalla de la tele sin salir de esta página. Para jugar de verdad hace falta un grupo: ábrelo en otra pestaña y comparte el PIN.</p>
+      </div>
+      <div class="dpc-live rv">
+        <div class="dpc-live-box" data-live>
+          <img src="/assets/dedicalo-play/app-tv.webp" width="1280" height="720" loading="lazy" alt="">
+          <button type="button" class="btn primary">Cargar el juego en vivo</button>
         </div>
-        <a href="https://play.dedicalo.es" target="_blank" rel="noopener" class="btn primary" style="min-width:160px;justify-content:center;">Jugar ahora →</a>
+        <div class="dpc-deep">
+          <a class="btn secondary" href="https://play.dedicalo.es/how-to-play" target="_blank" rel="noopener">Cómo se juega ↗</a>
+          <a class="btn secondary" href="https://play.dedicalo.es/tv" target="_blank" rel="noopener">Pantalla de la tele ↗</a>
+          <a class="btn secondary" href="https://play.dedicalo.es/guest/join" target="_blank" rel="noopener">Unirse con PIN ↗</a>
+          <a class="btn primary" href="https://play.dedicalo.es" target="_blank" rel="noopener">Abrir play.dedicalo.es ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="section-divider">
+  <section class="dpc-share" id="compartir" aria-labelledby="sh-h">
+    <div class="wrap">
+      <h2 id="sh-h">¿Te sirvió? <em>Compártelo</em></h2>
+      <p>Si conoces a alguien que monta fiestas o diseña juegos para grupos, pásale este caso.</p>
+      <div class="dpc-row">
+        <button type="button" class="btn primary" data-share>Compartir</button>
+        <button type="button" class="btn secondary" data-copy>Copiar enlace</button>
+        <a class="btn secondary" href="https://wa.me/?text=Ded%C3%ADcalo%20Play%3A%20as%C3%AD%20se%20dise%C3%B1%C3%B3%20un%20juego%20musical%20de%20fiesta%20https%3A%2F%2Frodrigonegrete.es%2Fdedicalo-play%2F" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn secondary" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frodrigonegrete.es%2Fdedicalo-play%2F" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn secondary" href="https://twitter.com/intent/tweet?text=Ded%C3%ADcalo%20Play%3A%20un%20juego%20musical%20de%20fiesta&amp;url=https%3A%2F%2Frodrigonegrete.es%2Fdedicalo-play%2F" target="_blank" rel="noopener">X</a>
+        <a class="btn secondary" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frodrigonegrete.es%2Fdedicalo-play%2F" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <p class="dpc-copied" role="status" aria-live="polite"></p>
+      <div class="dpc-row">
+        <a href="https://play.dedicalo.es" target="_blank" rel="noopener" class="btn primary">Jugar en play.dedicalo.es ↗</a>
+        <a href="/#contacto" class="btn secondary">Hablemos</a>
+        <a href="/#proyectos" class="btn secondary">Más proyectos</a>
       </div>
     </div>
   </section>
@@ -595,7 +591,7 @@
 <footer>
   <div class="wrap">
     <div class="dp-footer">
-      <span>© 2026 Rodrigo Negrete — Dedícalo Play</span>
+      <span>© 2026 Rodrigo Negrete · Dedícalo Play</span>
       <div class="dp-footer-links">
         <a href="/#proyectos" class="footer-link">← Portfolio</a>
         <a href="/dedicalo/" class="footer-link accent">Dedícalo original →</a>
@@ -604,55 +600,6 @@
   </div>
 </footer>
 
-<script>
-  /* ── Reveal on scroll ── */
-  const io = new IntersectionObserver(entries => {
-    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('vis'); io.unobserve(e.target); } });
-  }, { threshold:.06, rootMargin:'0px 0px -20px 0px' });
-  document.querySelectorAll('.rv').forEach(el => io.observe(el));
-
-  /* ── Vinyl player ── */
-  const audio   = document.getElementById('vp-audio');
-  const disc    = document.getElementById('vp-disc');
-  const needle  = document.getElementById('vp-needle');
-  const btn     = document.getElementById('vp-btn');
-  const iconPlay  = document.getElementById('vp-icon-play');
-  const iconPause = document.getElementById('vp-icon-pause');
-  const bar     = document.getElementById('vp-bar');
-  const timeEl  = document.getElementById('vp-time');
-  const progress = document.getElementById('vp-progress');
-
-  function fmt(s){ const m=Math.floor(s/60); return m+':'+(Math.floor(s%60)).toString().padStart(2,'0'); }
-
-  function setPlaying(p){
-    disc.classList.toggle('playing', p);   /* glow only — disc always spins */
-    needle.classList.toggle('on', p);
-    iconPlay.style.display  = p ? 'none' : '';
-    iconPause.style.display = p ? ''     : 'none';
-  }
-
-  btn.addEventListener('click', () => {
-    if(audio.paused){ audio.play().catch(()=>{}); setPlaying(true); }
-    else            { audio.pause();               setPlaying(false); }
-  });
-
-  audio.addEventListener('timeupdate', () => {
-    if(!audio.duration) return;
-    const pct = (audio.currentTime / audio.duration) * 100;
-    bar.style.width = pct + '%';
-    timeEl.textContent = fmt(audio.currentTime) + ' / ' + fmt(audio.duration);
-  });
-
-  audio.addEventListener('ended', () => setPlaying(false));
-
-  progress.addEventListener('click', e => {
-    if(!audio.duration) return;
-    const r = progress.getBoundingClientRect();
-    audio.currentTime = ((e.clientX - r.left) / r.width) * audio.duration;
-  });
-</script>
-
 <script type="module" src="/src/case-fold.js"></script>
-<script type="module" src="/src/case-mobile.js"></script>
 </body>
 </html>

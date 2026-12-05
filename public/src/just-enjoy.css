@@ -1,0 +1,126 @@
+/* Caso Just Enjoy: piezas propias del caso. La base es ai-master-case.css (compartida con Iberdata), que aquí no se toca. */
+
+/* El título se partía a mitad de palabra: la base usa hyphens:auto y en español Chrome corta «sis-tema» */
+.just-enjoy-page h1,
+.just-enjoy-page h2 { hyphens: manual; overflow-wrap: normal; word-break: normal; text-wrap: balance; }
+.just-enjoy-page h1 { font-size: clamp(2.3rem, 5.2vw, 4.6rem); line-height: 1; }
+
+/* Letra mínima de 12 px donde la base usa 10–11 px */
+.just-enjoy-page .matrix th { font-size: 12px; }
+.just-enjoy-page .stack span,
+.just-enjoy-page .brand-text span,
+.just-enjoy-page .brand-proof span { font-size: 12px; }
+@media (max-width: 560px) {
+  .just-enjoy-page .nav a { font-size: 12px; }
+  .just-enjoy-page .matrix th,
+  .just-enjoy-page .matrix td { font-size: 12px; hyphens: manual; overflow-wrap: break-word; }
+}
+
+/* Datos de la portada */
+.je-facts { max-width: var(--wrap); margin: clamp(28px, 5vw, 48px) auto 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.je-facts div { border: 1px solid rgba(0,88,255,.16); border-radius: 8px; background: #fff; padding: 16px; }
+.je-facts dt { color: #0047d1; font: 800 12px/1.4 JetBrains Mono, monospace; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 6px; }
+.je-facts dd { margin: 0; color: #071426; font-weight: 700; line-height: 1.45; }
+
+/* Índice */
+.je-toc { max-width: var(--wrap); margin: 0 auto; padding: 8px clamp(18px, 5vw, 36px) clamp(36px, 6vw, 56px); }
+.je-toc .eyebrow { color: #0047d1; }
+.je-toc ol { list-style: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.je-toc a { display: flex; gap: 8px; align-items: baseline; min-height: 44px; padding: 10px 12px; border: 1px solid rgba(0,88,255,.16); border-radius: 8px; background: #fff; color: #10213a; font-weight: 700; font-size: 14px; line-height: 1.3; }
+.je-toc a:hover { border-color: #0058ff; color: #0058ff; }
+.je-toc b { color: #0047d1; font: 800 12px/1 JetBrains Mono, monospace; }
+
+/* Antetítulos legibles sobre fondo claro */
+.just-enjoy-page .section:not(.dark) .eyebrow { color: #0047d1; }
+
+/* Bloques de texto */
+.je-two { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: clamp(18px, 3vw, 32px); align-items: start; }
+.je-two > * { min-width: 0; }
+.je-cards { list-style: none; display: grid; gap: 10px; }
+.je-cards li, .je-col, .je-ty, .je-stat { border: 1px solid rgba(0,88,255,.14); border-radius: 8px; background: #fff; padding: 18px; color: #243247; line-height: 1.65; }
+.je-cards b, .je-finds b { color: #071426; }
+.je-quote, .je-gap { border-left: 4px solid #0058ff; border-radius: 8px; background: #fff; padding: 20px 22px; color: #243247; line-height: 1.65; }
+.je-gap { margin-top: 18px; }
+.k { color: #0047d1; font: 800 12px/1.4 JetBrains Mono, monospace; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 8px; }
+.je-quote p:not(.k), .je-gap p:not(.k) { font-size: 1.08rem; color: #071426; }
+.je-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-bottom: 18px; }
+.je-col h3 { font-size: 1.15rem; margin-bottom: 8px; color: #071426; }
+.je-col p + p { margin-top: 10px; }
+.je-sub { font-size: 1.3rem; margin: 34px 0 14px; }
+.je-finds { list-style: none; display: grid; gap: 10px; }
+.je-finds li { position: relative; padding-left: 20px; line-height: 1.65; color: #243247; }
+.je-finds li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 2px; background: #0058ff; }
+
+/* Secciones oscuras */
+.just-enjoy-page .section.dark .je-col { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.14); color: #d7dbe4; }
+.just-enjoy-page .section.dark .je-col h3 { color: #fff; }
+.just-enjoy-page .section.dark .k { color: #7fb0ff; }
+.just-enjoy-page .section.dark .decision span { color: #c4cad6; }
+.just-enjoy-page .section.dark .flow-node { background: rgba(255,255,255,.05); border-color: rgba(255,255,255,.14); box-shadow: none; }
+.just-enjoy-page .section.dark .flow-node strong { color: #fff; }
+.just-enjoy-page .section.dark .flow-node p { color: #c4cad6; }
+.je-flow { margin-top: 28px; }
+.just-enjoy-page .section.dark .matrix td { color: #d7dbe4; }
+
+/* Colores e identidad */
+.je-swatches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.je-sw { border: 1px solid rgba(0,88,255,.14); border-radius: 8px; background: #fff; padding: 14px; color: #243247; }
+.je-sw span { display: block; height: 64px; border-radius: 6px; background: var(--c); border: 1px solid rgba(7,20,38,.12); margin-bottom: 12px; }
+.je-sw b { display: block; color: #071426; }
+.je-sw code { font: 700 13px/1.4 JetBrains Mono, monospace; color: #243247; }
+.je-sw p { margin-top: 6px; font-size: 14px; line-height: 1.55; }
+.je-types { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.je-ty p:last-child { font-size: 14px; }
+.je-ty-a { font-size: 1.7rem; font-weight: 700; color: #071426; margin-bottom: 6px; }
+.je-ty-b { font: 700 1.8rem/1.2 Georgia, "Times New Roman", serif; color: #071426; margin-bottom: 6px; }
+.je-ty-c { font: 400 1.7rem/1.2 Roboto, Arial, sans-serif; color: #071426; margin-bottom: 6px; }
+
+/* Documento del TFM */
+.je-docs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.je-docs figure { border: 1px solid rgba(0,88,255,.14); border-radius: 8px; background: #fff; overflow: hidden; }
+.je-docs img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: top; border-bottom: 1px solid rgba(0,88,255,.12); }
+.je-docs figcaption { padding: 10px 12px; font-size: 14px; line-height: 1.45; color: #243247; }
+
+/* Pasos */
+.je-steps { list-style: none; counter-reset: s; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.je-steps li { counter-increment: s; border: 1px solid rgba(0,88,255,.14); border-radius: 8px; background: #fff; padding: 16px; }
+.je-steps li::before { content: counter(s, decimal-leading-zero); display: block; color: #0047d1; font: 800 12px/1 JetBrains Mono, monospace; margin-bottom: 10px; }
+.je-steps b { display: block; color: #071426; margin-bottom: 6px; }
+.je-steps p { color: #243247; font-size: 14px; line-height: 1.6; }
+
+/* Resultados */
+.je-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 12px; }
+.je-stat b { display: block; font-size: clamp(1.6rem, 3vw, 2.3rem); line-height: 1; color: #0047d1; margin-bottom: 8px; }
+.je-stat p { font-size: 14px; }
+
+/* Demo */
+.je-demo { display: block; position: relative; border: 1px solid rgba(255,255,255,.16); border-radius: 8px; overflow: hidden; background: #fff; }
+.je-demo img { width: 100%; }
+.je-demo .btn-primary { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); box-shadow: 0 10px 30px rgba(7,20,38,.35); }
+
+/* Compartir */
+.je-share { background: #071426; color: #fff; text-align: center; padding: clamp(64px, 9vw, 104px) clamp(18px, 5vw, 36px); }
+.je-share h2 { color: #fff; margin: 0 auto 14px; }
+.je-share p { max-width: 52ch; margin: 0 auto 26px; color: #c4cad6; line-height: 1.65; }
+.je-share-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.je-share-row.fin { margin-top: 26px; }
+.je-share .btn-secondary { background: transparent; color: #fff; border-color: rgba(255,255,255,.5); }
+.je-share .btn-secondary:hover { border-color: #fff; }
+.je-share .copied { min-height: 1.5em; margin: 14px auto 0; font-weight: 700; color: #7fb0ff; }
+.je-share :focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+@media (max-width: 980px) {
+  .je-facts, .je-stats, .je-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .je-toc ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .je-two, .je-cols { grid-template-columns: 1fr; }
+  .je-swatches, .je-types { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .je-docs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .je-facts { padding: 0 14px; }
+  .je-toc { padding-left: 14px; padding-right: 14px; }
+  .je-facts, .je-stats, .je-steps, .je-swatches, .je-types { grid-template-columns: 1fr; }
+  .je-toc ol { grid-template-columns: 1fr; }
+  .je-demo .btn-primary { position: static; transform: none; display: flex; margin: 0; border-radius: 0; }
+  .je-share-row .btn-primary, .je-share-row .btn-secondary { flex: 1 1 100%; }
+}

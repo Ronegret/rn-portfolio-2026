@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-cf-thread-only>
 <head>
 <meta charset="utf-8"><style>@view-transition{navigation:auto}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -284,6 +284,45 @@ section.s{padding:var(--sec-y) var(--gutter)}
 .btn{border-radius:var(--r-pill);transition:transform var(--dur-micro) var(--out),background var(--dur-micro)}
 @media(prefers-reduced-motion:no-preference){.js .rv.on{transition:opacity var(--dur-enter) var(--ease-out),translate var(--dur-enter) var(--ease-out)}}
 @media(max-width:860px){.hero{padding-inline:var(--gutter)}section.s{padding:var(--sec-y) var(--gutter)}.piece>header{padding:var(--sp-2) var(--sp-2) 4px}.piece-x{padding:4px var(--sp-2) var(--sp-3)}}
+
+/* índice, perfiles, pasos, web en vivo y compartir (estándar de casos) */
+code{font-size:max(12px,.86em)}
+.idx{padding:56px 20px 0}
+.idx ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.idx a{display:flex;gap:.7rem;align-items:baseline;min-height:48px;padding:.75rem 1rem;border:1px solid var(--line);border-radius:14px;background:var(--bg2);color:var(--txt);font-weight:600;font-size:.95rem;text-decoration:none;transition:border-color .2s,background .2s}
+.idx a:hover{border-color:var(--acc);background:var(--bg3)}
+.idx b{font-family:var(--mono);color:var(--acc);font-size:.9rem}
+.idx li{min-width:0}.idx a{overflow-wrap:break-word;hyphens:auto}
+@media(max-width:480px){.idx a{padding:.7rem .75rem;font-size:.9rem;gap:.5rem}}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:28px 0}
+.cols>*{min-width:0}
+.k{font-size:var(--t-mini);letter-spacing:var(--t-mini-ls);font-weight:700;text-transform:uppercase;color:var(--acc);margin-bottom:8px!important}
+.jtbd{border:1px solid var(--acc);border-radius:var(--r-md);padding:var(--sp-3) var(--pad-card);background:rgba(94,234,212,.06);max-width:52em}
+.jtbd p:last-child{margin:0;color:var(--txt);font-size:1.12rem}
+.steps{list-style:none;counter-reset:st;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:28px 0}
+.steps li{counter-increment:st;background:var(--bg3);border:1px solid var(--line);border-radius:var(--r-md);padding:var(--pad-card)}
+.s:nth-of-type(even) .steps li{background:var(--bg)}
+.steps li::before{content:counter(st,decimal-leading-zero);display:block;font-family:var(--mono);font-weight:700;color:var(--acc);margin-bottom:8px}
+.steps b{display:block;color:var(--txt);font-size:1.05rem;margin-bottom:4px}
+.steps p{margin:0;font-size:.95rem}
+.mob{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:32px;align-items:start;margin-top:26px}
+.mob figure{margin:0}
+.vivo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:26px}
+.vivo-box{position:relative;aspect-ratio:16/10;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--line);background:var(--bg)}
+.vivo-box img{width:100%;height:100%;object-fit:cover;opacity:.55;border:0;border-radius:0}
+.vivo-box .btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%)}
+.vivo-box iframe{width:100%;height:100%;border:0;display:block}
+.deep{display:flex;flex-direction:column;gap:10px}
+.deep .btn{justify-content:flex-start}
+button.btn{cursor:pointer;font-family:inherit;border:0}
+button.btn-ghost{border:1px solid var(--line)}
+.share-sec{padding:var(--sec-y) var(--gutter);text-align:center;background:radial-gradient(80% 90% at 50% 0%,#173b3a 0%,transparent 65%),var(--bg)}
+.share-sec h2{margin:0 auto 18px}
+.share-sec p{max-width:46em;margin:0 auto 26px;color:var(--dim)}
+.share-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.copied{min-height:1.6em;margin:14px auto 0!important;font-weight:700;color:var(--acc)!important}
+.share-row.fin{margin-top:22px}
+@media(max-width:860px){.idx ol{grid-template-columns:repeat(2,minmax(0,1fr))}.idx{padding:40px 16px 0}.cols,.steps,.vivo,.mob{grid-template-columns:minmax(0,1fr)}.mob figure{max-width:280px;margin:0 auto}}
 </style>
 <link rel="stylesheet" href="/src/case-type.css">
 <link rel="stylesheet" href="/src/case-fold.css">
@@ -306,14 +345,15 @@ section.s{padding:var(--sec-y) var(--gutter)}
       <h1>Cada animación es <em>una decisión.</em></h1>
       <p class="lead">Un portfolio visual puede ser un escaparate de efectos o la prueba de que sé decidir. Este caso recorre cada pieza de movimiento, tema, sonido e interacción de <strong>rodrigonegrete.es</strong>: qué problema resuelve, qué investigué, qué descarté y <strong>cuánto cuesta</strong>. Con demos que puedes probar y con lo que salió mal.</p>
       <div class="actions">
-        <a class="btn btn-acc" href="#sistema">Ir al sistema de movimiento</a>
-        <a class="btn btn-ghost" href="/">Ver el portfolio</a>
+        <a class="btn btn-acc" href="/" target="_blank" rel="noopener">Ver la web en vivo &#8599;</a>
+        <a class="btn btn-ghost" href="#resumen">Recorrer el caso &darr;</a>
+        <button type="button" class="btn btn-ghost" data-share>Compartir el caso</button>
       </div>
       <dl class="ficha">
         <div><dt>Rol</dt><dd>Dirección de diseño, criterio y revisión; implementación asistida por agentes de IA</dd></div>
         <div><dt>Stack</dt><dd>Astro 7, islas React 19, CSS y JS vanilla</dd></div>
         <div><dt>Periodo del rediseño</dt><dd>22 y 23 de octubre de 2026 (45 commits)</dd></div>
-        <div><dt>Tipo</dt><dd>Proyecto propio, sin cliente ni datos de uso</dd></div>
+        <div><dt>Lighthouse móvil</dt><dd>Rendimiento de 64 a 96-98; accesibilidad y SEO en 100</dd></div>
       </dl>
     </div>
     <figure>
@@ -322,6 +362,28 @@ section.s{padding:var(--sec-y) var(--gutter)}
     </figure>
   </div>
 </section>
+
+<nav class="wrap idx" aria-label="Índice del caso">
+  <p class="eyebrow">Índice</p>
+  <ol>
+    <li><a href="#resumen"><b>01</b> Resumen y rol</a></li>
+    <li><a href="#problema"><b>02</b> Problema y objetivos</a></li>
+    <li><a href="#investigacion"><b>03</b> Investigación</a></li>
+    <li><a href="#publico"><b>04</b> Para quién</a></li>
+    <li><a href="#principios"><b>05</b> Principios</a></li>
+    <li><a href="#sistema"><b>06</b> Sistema de movimiento</a></li>
+    <li><a href="#temas"><b>07</b> Temas, color y letra</a></li>
+    <li><a href="#arquitectura"><b>08</b> Arquitectura</a></li>
+    <li><a href="#movil"><b>09</b> En el móvil</a></li>
+    <li><a href="#a11y"><b>10</b> Accesibilidad</a></li>
+    <li><a href="#rendimiento"><b>11</b> Rendimiento</a></li>
+    <li><a href="#agentes"><b>12</b> Agentes y skills</a></li>
+    <li><a href="#proceso"><b>13</b> Cómo se hizo</a></li>
+    <li><a href="#errores"><b>14</b> Lo que salió mal</a></li>
+    <li><a href="#resultados"><b>15</b> Resultados</a></li>
+    <li><a href="#vivo"><b>16</b> Pruébala aquí</a></li>
+  </ol>
+</nav>
 
 <section data-thread="problema" class="s" id="resumen">
   <div class="wrap rv">
@@ -339,19 +401,6 @@ section.s{padding:var(--sec-y) var(--gutter)}
       <span><span class="tg tg-h">Hipótesis</span> por validar</span>
     </div>
     <p>Lo que no lleva etiqueta dentro de una ficha es verificable en el repositorio. Los números de este caso salen de tres sitios: el historial de git, el código fuente y las mediciones de Lighthouse móvil en local que indico en cada gráfico.</p>
-    <ol class="toc">
-      <li><a href="#problema">02 Problema y objetivos</a></li>
-      <li><a href="#investigacion">03 Proceso de investigación</a></li>
-      <li><a href="#principios">04 Principios de movimiento</a></li>
-      <li><a href="#sistema">05 Sistema de movimiento (9 piezas, 6 demos)</a></li>
-      <li><a href="#temas">06 Sistema de 5 temas</a></li>
-      <li><a href="#a11y">07 Accesibilidad y reduced-motion</a></li>
-      <li><a href="#rendimiento">08 Rendimiento</a></li>
-      <li><a href="#arquitectura">09 Arquitectura: de Vite a Astro con islas React</a></li>
-      <li><a href="#agentes">10 Agentes y QA</a></li>
-      <li><a href="#errores">11 Errores y aprendizajes</a></li>
-      <li><a href="#validar">12 Qué mediría y qué falta validar</a></li>
-    </ol>
   </div>
 </section>
 
@@ -395,9 +444,26 @@ section.s{padding:var(--sec-y) var(--gutter)}
   </div>
 </section>
 
+<section data-thread="problema" class="s" id="publico">
+  <div class="wrap rv">
+    <p class="eyebrow">04 &middot; Para quién</p>
+    <h2>Tres visitas, <em>una misma web.</em></h2>
+    <p class="intro">Son perfiles de trabajo, no entrevistas: salen del problema que me planteé y no hay datos de uso detrás. Sirvieron para decidir qué podía hacer cada efecto y qué no.</p>
+    <div class="cols">
+      <article class="card"><p class="k">Tiene prisa</p><h3>Quien revisa perfiles</h3><p>Llega con poco tiempo, a veces desde el móvil y con el sonido apagado.</p><p><strong>Necesita:</strong> ver mi perfil y mis casos enseguida, sin esperar a que termine una animación.</p></article>
+      <article class="card"><p class="k">Mira los detalles</p><h3>Quien busca criterio de diseño</h3><p>Se detiene en cómo se mueve y responde cada pieza.</p><p><strong>Necesita:</strong> movimiento con porqué, con su coste a la vista, y casos que se puedan comprobar.</p></article>
+      <article class="card"><p class="k">Pide menos movimiento</p><h3>Quien activa «reducir movimiento»</h3><p>Usa esa preferencia del sistema o tecnologías de apoyo.</p><p><strong>Necesita:</strong> todo el contenido sin efectos, con el mismo orden y sin perder nada.</p></article>
+    </div>
+    <div class="jtbd">
+      <p class="k">El trabajo que hay que resolver</p>
+      <p>«Cuando reviso un portfolio de diseño, quiero ver rápido qué hace esta persona y cómo decide, sin que los efectos me hagan esperar.»</p>
+    </div>
+  </div>
+</section>
+
 <section data-thread="decision" class="s" id="principios">
   <div class="wrap rv">
-    <p class="eyebrow">04 &middot; Principios de movimiento</p>
+    <p class="eyebrow">05 &middot; Principios de movimiento</p>
     <h2>Reglas que me puse, <em>y cuánto las cumplí.</em></h2>
     <p>Fijé siete reglas antes de implementar. Al revisar el código para este caso comparé cada regla con la realidad. No salgo limpio, y creo que esa tabla es lo más útil del caso.</p>
     <div class="scroll-x" tabindex="0" role="region" aria-label="Tabla de principios frente a la realidad">
@@ -421,13 +487,13 @@ section.s{padding:var(--sec-y) var(--gutter)}
 <section data-thread="decision" class="s" id="sistema" data-fold-items="article.piece">
   <div class="wrap">
     <div class="rv">
-    <p class="eyebrow">05 &middot; Sistema de movimiento</p>
+    <p class="eyebrow">06 &middot; Sistema de movimiento</p>
     <h2>Nueve piezas, <em>cada una con su ficha.</em></h2>
     <p class="intro">Cada ficha responde cinco preguntas: qué hace, qué problema resuelve, qué investigué, qué descarté y qué cuesta. Seis incluyen una demo real que puedes probar. Todas se detienen con su botón y, si tu sistema pide menos movimiento, empiezan paradas y las reproduces tú.</p>
     </div>
 
     <article class="piece rv" id="p-scroll">
-      <header><span class="no">01</span><h3>Animaciones ligadas al scroll</h3><p class="file"><code>src/motion.css</code> &middot; <code>src/scroll-fx.css</code> &middot; <code>src/previews.css</code></p></header>
+      <header><h3>Animaciones ligadas al scroll</h3><p class="file"><code>src/motion.css</code> &middot; <code>src/scroll-fx.css</code> &middot; <code>src/previews.css</code></p></header>
       <dl class="pf">
         <div><dt>Qué hace</dt><dd>Barra de progreso (<code>scaleX</code> con <code>scroll(root)</code>), entrada de tarjetas, parallax y zoom lento de imágenes, tinte de sección, línea de separador que se dibuja e inclinación del marco de laptop. Todo con <code>animation-timeline</code>, sin escuchar el evento de scroll.</dd></div>
         <div><dt>Problema que resuelve</dt><dd><span class="tg tg-l">Lectura mía</span> Orientar (cuánto falta, dónde estoy) y dar profundidad sin ejecutar JavaScript en cada fotograma de scroll.</dd></div>
@@ -437,7 +503,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
       </dl>
       <div class="piece-x">
         <div class="demo" id="demo-scroll" data-on="1">
-          <div class="demo-h"><b>Prueba 1 &middot; scroll y el fallo de overflow</b>
+          <div class="demo-h"><b>Pruébalo &middot; scroll y el fallo de overflow</b>
             <div class="ctl">
               <button type="button" class="tgl" data-act="toggle">Pausar efecto</button>
               <button type="button" class="tgl" data-ov="clip" aria-pressed="true">overflow: clip</button>
@@ -459,12 +525,12 @@ section.s{padding:var(--sec-y) var(--gutter)}
           </div>
           <p class="dcap">Qué observar: con <code>clip</code> las tarjetas entran al aparecer. Con <code>hidden</code>, la sección interior se convierte en el scroller del que depende la animación; como ella no se desplaza, el timeline nunca avanza.</p>
         </div>
-        <figure><img src="/assets/portfolio-2026/separadores.webp" width="1200" height="245" loading="lazy" decoding="async" alt="Dos separadores de sección: una regla técnica con el número 01 y el nombre Sobre mí, y una marquesina con la palabra STACK en letra contorneada y rellena"><figcaption class="cap">Separadores reales del sitio (pieza 06). La línea de entrada de cada sección usa este mismo mecanismo de scroll.</figcaption></figure>
+        <figure><img src="/assets/portfolio-2026/separadores.webp" width="1200" height="245" loading="lazy" decoding="async" alt="Dos separadores de sección: una regla técnica con el número 01 y el nombre Sobre mí, y una marquesina con la palabra STACK en letra contorneada y rellena"><figcaption class="cap">Separadores reales del sitio. La línea de entrada de cada sección usa este mismo mecanismo de scroll.</figcaption></figure>
       </div>
     </article>
 
     <article class="piece rv" id="p-kinetic">
-      <header><span class="no">02</span><h3>Tipografía cinética y entradas de texto</h3><p class="file"><code>src/main.js</code> (split) &middot; <code>src/cinema.css</code> &middot; <code>src/effects.js</code> &middot; <code>src/scroll-fx.css</code></p></header>
+      <header><h3>Tipografía cinética y entradas de texto</h3><p class="file"><code>src/main.js</code> (split) &middot; <code>src/cinema.css</code> &middot; <code>src/effects.js</code> &middot; <code>src/scroll-fx.css</code></p></header>
       <dl class="pf">
         <div><dt>Qué hace</dt><dd>El titular de la portada se parte en letras que entran girando 8&deg; desde la base de la palabra (22 ms de retardo por letra, máximo 40 letras). Además: máscara de titulares por <code>clip-path</code> (1 s), números de sección que cuentan de 00 al valor (900 ms) y un scramble de 700 ms solo en los <em>eyebrows</em>.</dd></div>
         <div><dt>Problema que resuelve</dt><dd><span class="tg tg-l">Lectura mía</span> Marcar con un solo gesto cuál es la primera cosa que hay que leer.</dd></div>
@@ -474,7 +540,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
       </dl>
       <div class="piece-x">
         <div class="demo" id="demo-kin" data-on="1">
-          <div class="demo-h"><b>Prueba 2 &middot; el escalonado entre letras</b>
+          <div class="demo-h"><b>Pruébalo &middot; el escalonado entre letras</b>
             <div class="ctl"><button type="button" class="tgl" data-act="toggle">Pausar efecto</button><button type="button" class="tgl" data-act="replay">Repetir</button></div>
           </div>
           <p class="rm-note">Tu sistema pide menos movimiento: la demo empieza detenida. Si la reproduces, lo decides tú.</p>
@@ -489,7 +555,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
     </article>
 
     <article class="piece rv" id="p-vt">
-      <header><span class="no">03</span><h3>View Transitions entre temas y entre páginas</h3><p class="file"><code>src/motion.js</code> &middot; <code>src/sections.js</code> &middot; <code>src/islands/store.js</code></p></header>
+      <header><h3>View Transitions entre temas y entre páginas</h3><p class="file"><code>src/motion.js</code> &middot; <code>src/sections.js</code> &middot; <code>src/islands/store.js</code></p></header>
       <dl class="pf">
         <div><dt>Qué hace</dt><dd>Al cambiar de tema, un círculo (650 ms) crece desde el botón pulsado y revela el tema nuevo con <code>document.startViewTransition</code> y <code>clip-path</code>. Entre el portfolio y los casos hay un fundido de 300 ms con <code>@view-transition</code>.</dd></div>
         <div><dt>Problema que resuelve</dt><dd><span class="tg tg-l">Lectura mía</span> Un cambio de tema instantáneo parece un fallo; un círculo que nace del botón explica qué ha pasado y de dónde.</dd></div>
@@ -499,7 +565,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
       </dl>
       <div class="piece-x">
         <div class="demo" id="demo-theme" data-on="1">
-          <div class="demo-h"><b>Prueba 3 &middot; cambio de tema con View Transitions</b>
+          <div class="demo-h"><b>Pruébalo &middot; cambio de tema con View Transitions</b>
             <div class="ctl"><button type="button" class="tgl" data-act="toggle">Pausar efecto</button></div>
           </div>
           <p class="rm-note">Tu sistema pide menos movimiento: la demo empieza detenida. Si la reproduces, lo decides tú.</p>
@@ -517,7 +583,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
     </article>
 
     <article class="piece rv" id="p-menu">
-      <header><span class="no">04</span><h3>Menú móvil</h3><p class="file"><code>src/mobile-menu.css</code> &middot; <code>src/mobile-menu.js</code></p></header>
+      <header><h3>Menú móvil</h3><p class="file"><code>src/mobile-menu.css</code> &middot; <code>src/mobile-menu.js</code></p></header>
       <dl class="pf">
         <div><dt>Qué hace</dt><dd>Se abre como un círculo desde la hamburguesa (<code>clip-path</code>, 850 ms), los enlaces suben desde una máscara de línea (70 ms entre enlaces), el fondo tiene tres manchas que se mueven solo mientras está abierto, el foco queda atrapado y se cierra arrastrando.</dd></div>
         <div><dt>Problema que resuelve</dt><dd><span class="tg tg-l">Lectura mía</span> El menú anterior (un panel con fundido de 380 ms, en <code>git</code>) funcionaba, pero no explicaba de dónde venía. El origen en el botón da causa y efecto.</dd></div>
@@ -527,7 +593,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
       </dl>
       <div class="piece-x">
         <div class="demo" id="demo-menu" data-on="1">
-          <div class="demo-h"><b>Prueba 4 &middot; apertura circular</b>
+          <div class="demo-h"><b>Pruébalo &middot; apertura circular</b>
             <div class="ctl"><button type="button" class="tgl" data-act="toggle">Pausar efecto</button></div>
           </div>
           <p class="rm-note">Tu sistema pide menos movimiento: la demo usa la versión con fundido. Si la reproduces, lo decides tú.</p>
@@ -552,7 +618,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
     </article>
 
     <article class="piece rv" id="p-cursor">
-      <header><span class="no">05</span><h3>Cursor, tilt y botones magnéticos</h3><p class="file"><code>src/main.js</code> &middot; <code>src/motion.js</code> &middot; <code>src/cinema.js</code></p></header>
+      <header><h3>Cursor, tilt y botones magnéticos</h3><p class="file"><code>src/main.js</code> &middot; <code>src/motion.js</code> &middot; <code>src/cinema.js</code></p></header>
       <dl class="pf">
         <div><dt>Qué hace</dt><dd>Un punto y un halo siguen al puntero y cambian con botones y tarjetas (&laquo;Ver &rarr;&raquo;). Un selector permite el modo <em>Mira</em>. Las tarjetas se inclinan hasta 8&deg;. Los botones se acercan al puntero un 25% con tope de 10 px. El hero tiene capas de profundidad que reaccionan al ratón.</dd></div>
         <div><dt>Problema que resuelve</dt><dd><span class="tg tg-l">Lectura mía</span> Dar respuesta táctil a lo que es pulsable en escritorio. En móvil no existe y no se simula.</dd></div>
@@ -562,7 +628,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
       </dl>
       <div class="piece-x">
         <div class="demo" id="demo-mag" data-on="1">
-          <div class="demo-h"><b>Prueba 5 &middot; botones magnéticos</b>
+          <div class="demo-h"><b>Pruébalo &middot; botones magnéticos</b>
             <div class="ctl"><button type="button" class="tgl" data-act="toggle">Pausar efecto</button></div>
           </div>
           <p class="rm-note">Tu sistema pide menos movimiento: la demo empieza detenida. Si la reproduces, lo decides tú.</p>
@@ -575,7 +641,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
     </article>
 
     <article class="piece rv" id="p-sep">
-      <header><span class="no">06</span><h3>Separadores de sección</h3><p class="file"><code>src/sections.js</code> &middot; <code>src/sections.css</code></p></header>
+      <header><h3>Separadores de sección</h3><p class="file"><code>src/sections.js</code> &middot; <code>src/sections.css</code></p></header>
       <dl class="pf">
         <div><dt>Qué hace</dt><dd>Ocho separadores (comprobado en el navegador) que alternan una regla técnica numerada (&sect;01, 01/08) con una marquesina de 48 s con el nombre de la sección. Se pausan fuera de pantalla y mientras se hace scroll.</dd></div>
         <div><dt>Problema que resuelve</dt><dd><span class="tg tg-l">Lectura mía</span> Dar ritmo a una página larga y orientar con el número de sección.</dd></div>
@@ -585,7 +651,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
       </dl>
       <div class="piece-x">
         <div class="demo" id="demo-mq" data-on="1" data-dir="l">
-          <div class="demo-h"><b>Prueba 6 &middot; marquesina con pausa</b>
+          <div class="demo-h"><b>Pruébalo &middot; marquesina con pausa</b>
             <div class="ctl"><button type="button" class="tgl" data-act="toggle">Pausar efecto</button><button type="button" class="tgl" data-act="dir">Cambiar sentido</button></div>
           </div>
           <p class="rm-note">Tu sistema pide menos movimiento: la demo empieza detenida. Si la reproduces, lo decides tú.</p>
@@ -596,7 +662,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
     </article>
 
     <article class="piece rv" id="p-clips">
-      <header><span class="no">07</span><h3>Clips de proyectos en marco de laptop y teléfono</h3><p class="file"><code>src/components/ProjectPreview.astro</code> &middot; <code>src/preview.js</code> &middot; <code>src/previews.css</code></p></header>
+      <header><h3>Clips de proyectos en marco de laptop y teléfono</h3><p class="file"><code>src/components/ProjectPreview.astro</code> &middot; <code>src/preview.js</code> &middot; <code>src/previews.css</code></p></header>
       <dl class="pf">
         <div><dt>Qué hace</dt><dd>Cada proyecto destacado muestra su producto en uso dentro de un marco hecho con CSS puro. El vídeo no se pide hasta que entra en pantalla (35% visible) y se pausa al salir o con la pestaña oculta.</dd></div>
         <div><dt>Problema que resuelve</dt><dd><span class="tg tg-l">Lectura mía</span> Ver la interacción del producto antes de entrar al caso, sin imágenes estáticas que no cuentan nada.</dd></div>
@@ -611,7 +677,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
     </article>
 
     <article class="piece rv" id="p-pre">
-      <header><span class="no">08</span><h3>Preloader</h3><p class="file"><code>src/main.js</code> (bloque Preloader)</p></header>
+      <header><h3>Preloader</h3><p class="file"><code>src/main.js</code> (bloque Preloader)</p></header>
       <dl class="pf">
         <div><dt>Qué hace</dt><dd>Una entrada con el nombre y una línea de progreso que dura 0,9 s (0,4 s con <code>reduced</code>) y se puede saltar con clic, Escape, espacio o Enter.</dd></div>
         <div><dt>Problema que resuelve</dt><dd><span class="tg tg-l">Lectura mía</span> Una primera impresión de marca que no se come la paciencia de quien llega.</dd></div>
@@ -622,7 +688,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
     </article>
 
     <article class="piece rv" id="p-sound">
-      <header><span class="no">09</span><h3>Sonido y música</h3><p class="file"><code>src/main.js</code> (Music player) &middot; <code>src/components/Footer.astro</code> &middot; <code>public/audio/</code></p></header>
+      <header><h3>Sonido y música</h3><p class="file"><code>src/main.js</code> (Music player) &middot; <code>src/components/Footer.astro</code> &middot; <code>public/audio/</code></p></header>
       <dl class="pf">
         <div><dt>Qué hace</dt><dd>Un botón <em>Activar música</em> en la portada arranca una pista en bucle a volumen 0,38 y muestra un reproductor pequeño (pausa, silencio, cerrar, progreso). Cerrarlo la detiene y la rebobina.</dd></div>
         <div><dt>Problema que resuelve</dt><dd><span class="tg tg-l">Lectura mía</span> Añadir una capa de personalidad para quien la quiera, sin imponer sonido a quien revisa el portfolio en una oficina o en una reunión.</dd></div>
@@ -636,7 +702,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
 
 <section data-thread="decision" class="s" id="temas">
   <div class="wrap rv">
-    <p class="eyebrow">06 &middot; Sistema de 5 temas</p>
+    <p class="eyebrow">07 &middot; Cinco temas: color y tipografía</p>
     <h2>Una sola base, <em>cinco personalidades.</em></h2>
     <p class="intro">El sitio se puede ver en cinco temas con <code>data-theme</code> (<code>saas</code>, <code>editorial</code>, <code>cyber</code>, <code>diario</code>, <code>hud</code>). Cambian tipografía, paleta y carácter; el contenido y la estructura son los mismos.</p>
     <div data-carousel aria-label="Los cinco temas del portfolio: haz clic en una captura para ampliarla">
@@ -646,17 +712,70 @@ section.s{padding:var(--sec-y) var(--gutter)}
       <figure><img src="/assets/portfolio-2026/tema-diario.webp" width="720" height="450" loading="lazy" decoding="async" alt="Portada en el tema Minimal Journal, blanco con azul"><figcaption class="cap"><b>Minimal Journal</b> &middot; Inter, blanco y azul</figcaption></figure>
       <figure><img src="/assets/portfolio-2026/tema-hud.webp" width="720" height="450" loading="lazy" decoding="async" alt="Portada en el tema Fine Art, negro mate con dorado"><figcaption class="cap"><b>Fine Art</b> &middot; Playfair, negro mate y dorado</figcaption></figure>
     </div>
+    <div class="scroll-x" tabindex="0" role="region" aria-label="Colores y contraste de los cinco temas">
+    <table class="tbl"><caption>Colores base de cada tema (<code>src/critical.css</code>) y su contraste sobre el fondo, calculado con la fórmula de WCAG.</caption>
+      <thead><tr><th scope="col">Tema</th><th scope="col">Letra</th><th scope="col">Fondo</th><th scope="col">Texto</th><th scope="col">Texto secundario</th><th scope="col">Acento</th></tr></thead>
+      <tbody>
+        <tr><td>Dual Core AI</td><td>Inter</td><td><code>#0a0a0a</code></td><td><code>#ffffff</code> &middot; 19,8:1</td><td><code>#a1a1aa</code> &middot; 7,7:1</td><td><code>#00f0ff</code> &middot; 14,1:1</td></tr>
+        <tr><td>El Diario Digital</td><td>Playfair Display y Lora</td><td><code>#f4f1ea</code></td><td><code>#1a1a1a</code> &middot; 15,4:1</td><td><code>#3a3a3a</code> &middot; 10,1:1</td><td><code>#8b0000</code> &middot; 8,9:1</td></tr>
+        <tr><td>Abstract Cyber</td><td>Outfit</td><td><code>#050507</code></td><td><code>#ffffff</code> &middot; 20,4:1</td><td><code>#a0a0b0</code> &middot; 7,9:1</td><td><code>#b026ff</code> &middot; 4,4:1</td></tr>
+        <tr><td>Minimal Journal</td><td>Inter</td><td><code>#fafafa</code></td><td><code>#111111</code> &middot; 18,1:1</td><td><code>#555555</code> &middot; 7,1:1</td><td><code>#0052cc</code> &middot; 6,5:1</td></tr>
+        <tr><td>Fine Art</td><td>Playfair Display y Outfit</td><td><code>#060606</code></td><td><code>#f2f0ea</code> &middot; 17,8:1</td><td><code>#7a7870</code> &middot; 4,6:1</td><td><code>#d4b87a</code> &middot; 10,6:1</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p><span class="tg tg-l">Lectura mía</span> El texto principal pasa de 15:1 en los cinco temas. Los dos puntos justos son el violeta de Abstract Cyber (4,4:1, por debajo del 4,5:1 que pide el texto pequeño) y el gris secundario de Fine Art (4,6:1, aprobado por poco). Por eso el violeta no debería ir nunca en texto pequeño.</p>
     <div class="grid g2">
       <article class="card"><h3>Qué problema resuelve</h3><p><span class="tg tg-l">Lectura mía</span> Un portfolio visual tiene que demostrar rango. Cinco temas sobre la misma base muestran que el sistema aguanta cambios de tono sin rehacer nada.</p></article>
       <article class="card"><h3>Qué costó</h3><p><span class="tg tg-v">Verificado</span> Cada tema multiplica los casos de contraste. La QA encontró fallos reales de contraste en los chips de las tarjetas por tema (<code>66cd877</code>). Lighthouse solo audita el tema por defecto; los demás los revisó la QA con Playwright en <strong>tres temas</strong> y dos viewports, no en los cinco. Los dos restantes quedan sin revisión automática.</p></article>
     </div>
-    <p>La persistencia usa un script en línea que aplica el tema guardado antes del primer pintado, y el cambio pasa por la View Transition de la pieza 03. Los nombres internos no coinciden con los públicos (<code>editorial</code> es El Diario Digital, <code>diario</code> es Minimal Journal, <code>hud</code> es Fine Art): arrastre de versiones anteriores que no he renombrado.</p>
+    <p>La persistencia usa un script en línea que aplica el tema guardado antes del primer pintado, y el cambio pasa por la View Transition del sistema de movimiento. Los nombres internos no coinciden con los públicos (<code>editorial</code> es El Diario Digital, <code>diario</code> es Minimal Journal, <code>hud</code> es Fine Art): arrastre de versiones anteriores que no he renombrado.</p>
+  </div>
+</section>
+
+<section data-thread="decision" class="s" id="arquitectura">
+  <div class="wrap rv">
+    <p class="eyebrow">08 &middot; Arquitectura</p>
+    <h2>De Vite a Astro, <em>con islas React solo donde pesan.</em></h2>
+    <p>El 22 de octubre migré de una página única con Vite a Astro (<code>369e9b5</code>): componentes por sección, subpáginas servidas desde <code>public/</code>, imágenes WebP con <code>srcset</code>, sitemap automático. Al día siguiente, tres piezas con estado compartido pasaron a islas React con <code>client:idle</code> (<code>2a231b2</code>): el tema, el idioma y el filtro de proyectos. El resto sigue en CSS y JS sin framework.</p>
+    <div class="scroll-x" tabindex="0" role="region" aria-label="Comparación de opciones de arquitectura">
+    <table class="tbl"><caption>Comparación honesta de las opciones consideradas.</caption>
+      <thead><tr><th scope="col">Opción</th><th scope="col">Coste en JS</th><th scope="col">Qué gano</th><th scope="col">Qué pierdo</th></tr></thead>
+      <tbody>
+        <tr><td>Todo vanilla</td><td>0 KB extra</td><td>Nada que hidratar</td><td>El estado de tema, idioma y filtro se reparte entre el DOM y varios manejadores. Más difícil de mantener.</td></tr>
+        <tr><td>Astro con islas React (elegida)</td><td>+72 KB gzip medidos</td><td>Una fuente de verdad (<code>html[data-theme]</code> y un store) compartida por el dock, el menú y el selector</td><td>72 KB para tres componentes pequeños</td></tr>
+        <tr><td>SPA React completa</td><td>No medido</td><td>Modelo único</td><td><span class="tg tg-l">Lectura mía</span> Desproporcionada para un sitio de contenido estático.</td></tr>
+      </tbody>
+    </table>
+    </div>
+    <p><span class="tg tg-v">Verificado</span> Medido hoy tras <code>npm run build</code>, sumando el cliente de React (65,8 KB gzip), <code>react</code> (3,0), <code>jsx-runtime</code> (1,1) y las tres islas (2,4): unos <strong>72 KB gzip</strong>. El script principal del sitio, ya existente, pesa 26,8 KB gzip.</p>
+    <p><span class="tg tg-l">Lectura mía</span> Es una decisión de mantenimiento, no de rendimiento: la ganancia no está en la velocidad sino en no repetir el estado. <span class="tg tg-h">Hipótesis</span> <code>client:idle</code> evita que la hidratación compita con el primer pintado; la puntuación de rendimiento no cayó tras añadirlas, pero no aislé su efecto con un A/B.</p>
+  </div>
+</section>
+<section data-thread="decision" class="s" id="movil">
+  <div class="wrap rv">
+    <p class="eyebrow">09 &middot; En el móvil</p>
+    <h2>Menos efecto, <em>más pulgar.</em></h2>
+    <p class="intro">La QA revisó cada cambio a 390 px de ancho. Y después del rediseño, el móvil siguió dando trabajo: varios commits de noviembre son solo para él.</p>
+    <div class="mob">
+      <figure><img src="/assets/portfolio-2026/movil-portada-2026-12.webp" width="390" height="844" loading="lazy" decoding="async" alt="Portada del portfolio en un móvil de 390 px: tarjeta con retrato, Disponible ahora, titular Diseño flujos, interfaces y automatizaciones y los botones Ver proyectos y CV"><figcaption class="cap">Portada a 390 px, captura de la web publicada (5 de diciembre de 2026).</figcaption></figure>
+      <div>
+        <ul class="l">
+          <li><strong>Menú circular con salida rápida:</strong> se abre desde la hamburguesa, se cierra con un gesto y, con «reducir movimiento», es un fundido de 250 ms.</li>
+          <li><strong>El dock tapaba texto:</strong> lo encontró la QA con Playwright y se corrigió.</li>
+          <li><strong>Carruseles horizontales</strong> con <code>scroll-snap</code> solo de lado, nunca en vertical.</li>
+          <li><strong>18 de noviembre:</strong> fuera los efectos 3D del scroll de proyectos, que cerraban la pestaña en el móvil, y la tarjeta de Capsule Corp pasa a enseñar su vídeo en lugar de cargar la web entera dentro.</li>
+          <li><strong>20 de noviembre:</strong> el botón flotante «Hablemos» ya no bloquea los toques de lo que tiene debajo.</li>
+        </ul>
+        <p class="note"><b>Límite.</b> No se ha probado en dispositivos reales de gama baja: solo en el navegador a 390 px.</p>
+      </div>
+    </div>
   </div>
 </section>
 
 <section data-thread="resultado" class="s" id="a11y">
   <div class="wrap rv">
-    <p class="eyebrow">07 &middot; Accesibilidad y reduced-motion</p>
+    <p class="eyebrow">10 &middot; Accesibilidad y reducir movimiento</p>
     <h2>El movimiento <em>es opcional.</em> El contenido no.</h2>
     <div class="grid g3">
       <article class="card"><span class="tg tg-v">Verificado</span><h3>Lighthouse</h3><p>Accesibilidad de 90 a 100 en móvil, en el tema por defecto. Auditoría previa de 199 hallazgos de diseño (<code>703d3cc</code>).</p></article>
@@ -669,7 +788,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
 
 <section data-thread="resultado" class="s" id="rendimiento">
   <div class="wrap rv">
-    <p class="eyebrow">08 &middot; Rendimiento</p>
+    <p class="eyebrow">11 &middot; Rendimiento</p>
     <h2>De 64 a 96-98, y <em>un diagnóstico equivocado.</em></h2>
     <p class="intro">Medí con Lighthouse móvil en local sobre la portada. El orden es el de mis mediciones; no conservé los informes, así que no atribuyo cada salto a un commit concreto.</p>
     <figure class="chart">
@@ -712,29 +831,10 @@ section.s{padding:var(--sec-y) var(--gutter)}
   </div>
 </section>
 
-<section data-thread="decision" class="s" id="arquitectura">
-  <div class="wrap rv">
-    <p class="eyebrow">09 &middot; Arquitectura</p>
-    <h2>De Vite a Astro, <em>con islas React solo donde pesan.</em></h2>
-    <p>El 22 de octubre migré de una página única con Vite a Astro (<code>369e9b5</code>): componentes por sección, subpáginas servidas desde <code>public/</code>, imágenes WebP con <code>srcset</code>, sitemap automático. Al día siguiente, tres piezas con estado compartido pasaron a islas React con <code>client:idle</code> (<code>2a231b2</code>): el tema, el idioma y el filtro de proyectos. El resto sigue en CSS y JS sin framework.</p>
-    <div class="scroll-x" tabindex="0" role="region" aria-label="Comparación de opciones de arquitectura">
-    <table class="tbl"><caption>Comparación honesta de las opciones consideradas.</caption>
-      <thead><tr><th scope="col">Opción</th><th scope="col">Coste en JS</th><th scope="col">Qué gano</th><th scope="col">Qué pierdo</th></tr></thead>
-      <tbody>
-        <tr><td>Todo vanilla</td><td>0 KB extra</td><td>Nada que hidratar</td><td>El estado de tema, idioma y filtro se reparte entre el DOM y varios manejadores. Más difícil de mantener.</td></tr>
-        <tr><td>Astro con islas React (elegida)</td><td>+72 KB gzip medidos</td><td>Una fuente de verdad (<code>html[data-theme]</code> y un store) compartida por el dock, el menú y el selector</td><td>72 KB para tres componentes pequeños</td></tr>
-        <tr><td>SPA React completa</td><td>No medido</td><td>Modelo único</td><td><span class="tg tg-l">Lectura mía</span> Desproporcionada para un sitio de contenido estático.</td></tr>
-      </tbody>
-    </table>
-    </div>
-    <p><span class="tg tg-v">Verificado</span> Medido hoy tras <code>npm run build</code>, sumando el cliente de React (65,8 KB gzip), <code>react</code> (3,0), <code>jsx-runtime</code> (1,1) y las tres islas (2,4): unos <strong>72 KB gzip</strong>. El script principal del sitio, ya existente, pesa 26,8 KB gzip.</p>
-    <p><span class="tg tg-l">Lectura mía</span> Es una decisión de mantenimiento, no de rendimiento: la ganancia no está en la velocidad sino en no repetir el estado. <span class="tg tg-h">Hipótesis</span> <code>client:idle</code> evita que la hidratación compita con el primer pintado; la puntuación de rendimiento no cayó tras añadirlas, pero no aislé su efecto con un A/B.</p>
-  </div>
-</section>
 
-<section data-thread="decision" class="s" id="agentes">
+<section data-thread="resultado" class="s" id="agentes">
   <div class="wrap rv">
-    <p class="eyebrow">10 &middot; Agentes y QA</p>
+    <p class="eyebrow">12 &middot; Agencias, agentes y skills</p>
     <h2>Dirigir agentes <em>es diseñar un proceso.</em></h2>
     <p>Trabajé con agentes especializados: uno investigaba, otros implementaban en ramas aisladas (<em>worktrees</em>) y otros revisaban. Mi trabajo fue decidir qué se pedía, fijar los criterios y revisar lo que volvía.</p>
     <div class="grid g3">
@@ -751,7 +851,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
         <tr><td>CLAUDE.md y graphify</td><td>Reglas del proyecto y grafo de conocimiento del código para los agentes</td><td><code>CLAUDE.md</code> en la raíz. El grafo no se versiona</td></tr>
         <tr><td>Impeccable</td><td>Detector de calidad de diseño; triage de 199 hallazgos</td><td><code>.impeccable/config.json</code> (<code>703d3cc</code>)</td></tr>
         <tr><td>Playwright</td><td>QA a 1440 y 390 px y capturas reales de demos</td><td>Mensaje del commit <code>24a9cee</code> (capturas); QA descrita en esta sección</td></tr>
-        <tr><td>axe-core y Lighthouse</td><td>Accesibilidad y rendimiento móvil, en local</td><td>Mensaje del commit <code>2cd6ea0</code>; mediciones de la sección 08</td></tr>
+        <tr><td>axe-core y Lighthouse</td><td>Accesibilidad y rendimiento móvil, en local</td><td>Mensaje del commit <code>2cd6ea0</code>; mediciones del apartado Rendimiento</td></tr>
         <tr><td>HyperFrames</td><td>Proyecto base de un reel (HTML a vídeo), fuera del build</td><td><code>video/reel/</code> (<code>1df5500</code>). Solo el proyecto base: sin render publicado</td></tr>
         <tr><td>Remotion</td><td>Teaser original de Capsule Corp mostrado en una tarjeta</td><td>Commit <code>692afe1</code></td></tr>
         <tr><td>Vercel y GitHub</td><td>Despliegue y ramas</td><td><code>vercel.json</code> (<code>c5e8238</code>); remoto <code>origin</code></td></tr>
@@ -762,50 +862,88 @@ section.s{padding:var(--sec-y) var(--gutter)}
   </div>
 </section>
 
-<section data-thread="aprendido" class="s" id="errores">
+<section data-thread="resultado" class="s" id="proceso">
   <div class="wrap rv">
-    <p class="eyebrow">11 &middot; Errores y aprendizajes</p>
+    <p class="eyebrow">13 &middot; Cómo se hizo</p>
+    <h2>Seis meses, <em>336 commits.</em></h2>
+    <p class="intro">El orden sale del historial de git, del 7 de junio al 5 de diciembre de 2026.</p>
+    <ol class="steps">
+      <li><b>Primera versión · junio</b><p>Portfolio inicial con React y Vite, traducciones, CV y el editor PDF.</p></li>
+      <li><b>Entrada y cursor · 27 a 29 sep</b><p>Preloader, cursor propio y un cursor fluido con WebGL que acabó retirado.</p></li>
+      <li><b>Auditoría y Astro · 22 oct</b><p>199 hallazgos de diseño, rendimiento, imágenes y la migración de Vite a Astro.</p></li>
+      <li><b>Capa de cine y QA · 23 oct</b><p>Menú móvil, clips de proyectos, separadores, islas React y la revisión con Playwright.</p></li>
+      <li><b>Móvil y SEO · noviembre</b><p>Arreglos táctiles, transiciones hacia cada caso, página 404 real e idioma según el navegador.</p></li>
+      <li><b>Casos al nivel · diciembre</b><p>Casos nuevos (ISA, Mariani, Jukaa), auditoría de todos y portada ordenada por calidad.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section data-thread="resultado" class="s" id="errores">
+  <div class="wrap rv">
+    <p class="eyebrow">14 &middot; Lo que salió mal</p>
     <h2>Lo que salió mal, <em>y qué cambié.</em></h2>
     <div class="grid g2">
-      <article class="card"><span class="tg tg-v">Verificado</span><h3>1 &middot; <code>overflow:hidden</code> mataba los timelines</h3><p><code>.sec{overflow:hidden}</code> convertía la sección en la fuente del <code>view()</code>; como no se desplaza, ninguna animación interior corría. Cambié a <code>overflow:clip</code> (<code>a9f6eee</code>). La demo 1 lo reproduce.</p></article>
-      <article class="card"><span class="tg tg-v">Verificado</span><h3>2 &middot; El minificador fusionaba <code>animation</code></h3><p>lightningcss unía <code>animation</code> y <code>animation-timeline</code> en un shorthand que algunos Chrome descartan. Escribo longhands (<code>d382e44</code>, <code>e794ac8</code>). Lo anoto en el CSS para no repetirlo.</p></article>
-      <article class="card"><span class="tg tg-v">Verificado</span><h3>3 &middot; Culpé al texto de un LCP que era de imágenes</h3><p>Tardé en medir el LCP real: el texto salía en 200 ms. El problema eran las imágenes antes de <code>load</code> y el simulador.</p></article>
-      <article class="card"><span class="tg tg-v">Verificado</span><h3>4 &middot; Cursor fluido WebGL</h3><p>Dos commits para añadirlo, uno para quitarlo: 1.321 líneas fuera. La técnica era correcta; el resultado en producción no.</p></article>
-      <article class="card"><span class="tg tg-v">Verificado</span><h3>5 &middot; Reglas que yo mismo rompí</h3><p>La tabla de principios muestra escalonados y duraciones fuera de mi rango, y un tilt sin guarda de <code>reduced</code> que descubrí al escribir este caso.</p></article>
-      <article class="card"><span class="tg tg-v">Verificado</span><h3>6 &middot; Nueve commits de preloader</h3><p>Iterar la entrada del sitio costó nueve commits y una decisión final de simplificar. El gesto más pequeño tenía el coste más alto.</p></article>
+      <article class="card"><span class="tg tg-v">Verificado</span><h3><code>overflow:hidden</code> mataba los timelines</h3><p><code>.sec{overflow:hidden}</code> convertía la sección en la fuente del <code>view()</code>; como no se desplaza, ninguna animación interior corría. Cambié a <code>overflow:clip</code> (<code>a9f6eee</code>). La prueba de scroll del sistema de movimiento lo reproduce.</p></article>
+      <article class="card"><span class="tg tg-v">Verificado</span><h3>El minificador fusionaba <code>animation</code></h3><p>lightningcss unía <code>animation</code> y <code>animation-timeline</code> en un shorthand que algunos Chrome descartan. Escribo longhands (<code>d382e44</code>, <code>e794ac8</code>). Lo anoto en el CSS para no repetirlo.</p></article>
+      <article class="card"><span class="tg tg-v">Verificado</span><h3>Culpé al texto de un LCP que era de imágenes</h3><p>Tardé en medir el LCP real: el texto salía en 200 ms. El problema eran las imágenes antes de <code>load</code> y el simulador.</p></article>
+      <article class="card"><span class="tg tg-v">Verificado</span><h3>Cursor fluido WebGL</h3><p>Dos commits para añadirlo, uno para quitarlo: 1.321 líneas fuera. La técnica era correcta; el resultado en producción no.</p></article>
+      <article class="card"><span class="tg tg-v">Verificado</span><h3>Reglas que yo mismo rompí</h3><p>La tabla de principios muestra escalonados y duraciones fuera de mi rango, y un tilt sin guarda de <code>reduced</code> que descubrí al escribir este caso.</p></article>
+      <article class="card"><span class="tg tg-v">Verificado</span><h3>Nueve commits de preloader</h3><p>Iterar la entrada del sitio costó nueve commits y una decisión final de simplificar. El gesto más pequeño tenía el coste más alto.</p></article>
     </div>
   </div>
 </section>
 
-<section data-thread="aprendido" class="s" id="validar">
+<section data-thread="resultado" class="s" id="resultados">
   <div class="wrap rv">
-    <p class="eyebrow">12 &middot; Qué mediría y qué falta validar</p>
-    <h2>Lo que <em>no sé todavía.</em></h2>
-    <p>No tengo datos de uso ni he probado el sitio con personas. Todo lo que sigue son hipótesis y cómo las comprobaría.</p>
-    <div class="grid g2">
-      <article class="card"><span class="tg tg-h">Hipótesis</span><h3>El movimiento ayuda a recordar el sitio</h3><p>Lo comprobaría con 5 o 6 sesiones moderadas de personas que revisan portfolios: tiempo hasta encontrar un caso y qué recuerdan después. Sin cifras previas.</p></article>
-      <article class="card"><span class="tg tg-h">Hipótesis</span><h3>El preloader es fricción para quien vuelve</h3><p>Mediría la tasa de saltarlo (clic o tecla) si añadiera un contador de eventos propio. Hoy no existe.</p></article>
-      <article class="card"><span class="tg tg-h">Hipótesis</span><h3>El coste en móviles de gama baja es aceptable</h3><p>Grabaría trazas de rendimiento en un Android modesto durante el scroll y mediría INP y tareas largas, no solo Lighthouse.</p></article>
-      <article class="card"><span class="tg tg-h">Hipótesis</span><h3>El modo accesible funciona con tecnologías de apoyo</h3><p>Probaría con VoiceOver, NVDA y TalkBack el titular dividido, el menú, el reproductor y la pausa de las marquesinas.</p></article>
+    <p class="eyebrow">15 &middot; Resultados y aprendizajes</p>
+    <h2>Lo medido, lo aprendido <em>y lo que no sé todavía.</em></h2>
+    <p class="intro">No tengo datos de uso ni he probado el sitio con personas. Lo que sigue son mediciones propias y cifras del repositorio.</p>
+    <div class="cols">
+      <article class="card"><h3>Resultados</h3><ul class="l"><li>Lighthouse móvil en la portada: rendimiento de 64 a 96-98, accesibilidad de 90 a 100 y SEO de 92 a 100.</li><li>LCP simulado de 4,8 s a entre 2,3 y 3,4 s.</li><li>Imagen para compartir de 1,8 MB a 101 KB en JPG.</li><li>Solo 5 dependencias y unos 72 KB gzip de React para tres islas.</li><li>336 commits en seis meses; 265 llevan la firma de Claude.</li><li>Cinco temas y tres idiomas (es, ca, en) sobre la misma base.</li></ul></article>
+      <article class="card"><h3>Aprendizajes</h3><ul class="l"><li>Medir antes de arreglar: el LCP lento era de las imágenes, no del texto.</li><li>CSS moderno basta para casi todo; WebGL no hacía falta.</li><li>Quien implementa no debe revisar: los fallos más útiles los encontró la QA.</li><li>Las reglas que me puse también las rompí, y anotarlo es lo que más enseña.</li></ul></article>
+      <article class="card"><h3>Siguiente ronda</h3><ul class="l"><li>Pausa para la marquesina y los clips, para cumplir WCAG 2.2.2.</li><li>Preloader solo la primera vez por sesión.</li><li>Contraste revisado en los cinco temas, no solo en tres.</li><li>Identificadores de tema iguales a sus nombres públicos.</li><li><span class="tg tg-h">Hipótesis</span> Comprobar con 5 o 6 sesiones moderadas si el movimiento ayuda a recordar el sitio.</li><li><span class="tg tg-h">Hipótesis</span> Medir INP y tareas largas en un Android modesto, y probar con VoiceOver, NVDA y TalkBack.</li></ul></article>
     </div>
-    <h3>Mejoras que haría ahora</h3>
-    <ul class="l">
-      <li>Añadir un control de pausa a la marquesina y a los clips para cumplir WCAG 2.2.2.</li>
-      <li>Mostrar el preloader solo la primera vez por sesión.</li>
-      <li>Revisar contraste en los cinco temas con una herramienta automática, no solo en tres.</li>
-      <li>Renombrar los identificadores de tema para que coincidan con sus nombres públicos.</li>
-    </ul>
   </div>
 </section>
 
-<section class="s cta" id="ver">
+<section class="s" id="vivo">
   <div class="wrap rv">
-    <p class="eyebrow">Mira el código</p>
-    <h2>Todo lo que he contado <em>se puede comprobar.</em></h2>
-    <p>El repositorio es público: el historial de git, los commits que cito y el código de cada pieza. Y si te interesa otra forma de entender mi criterio, Capsule Corp convierte mi CV en un juego.</p>
-    <div class="actions">
-      <a class="btn btn-acc" href="https://github.com/Ronegret/rn-portfolio-2026" target="_blank" rel="noopener">Ver el repositorio &#8599;</a>
-      <a class="btn btn-ghost" href="https://db.rodrigonegrete.es/" target="_blank" rel="noopener">Ver Capsule Corp &#8599;</a>
+    <p class="eyebrow">16 &middot; Pruébala aquí</p>
+    <h2>La web, <em>en vivo</em> dentro del caso.</h2>
+    <p class="intro">Cambia de tema, abre el menú o recorre los proyectos sin salir de esta página. Todo lo que cuento se puede comprobar también en el repositorio.</p>
+    <div class="vivo">
+      <div class="vivo-box" data-live>
+        <img src="/assets/portfolio-2026/tema-saas.webp" width="720" height="450" loading="lazy" decoding="async" alt="">
+        <button type="button" class="btn btn-acc">Cargar la web en vivo</button>
+      </div>
+      <div class="deep">
+        <a class="btn btn-ghost" href="/#proyectos" target="_blank" rel="noopener">Proyectos &#8599;</a>
+        <a class="btn btn-ghost" href="/#contacto" target="_blank" rel="noopener">Contacto &#8599;</a>
+        <a class="btn btn-ghost" href="https://github.com/Ronegret/rn-portfolio-2026" target="_blank" rel="noopener">Ver el repositorio &#8599;</a>
+        <a class="btn btn-ghost" href="/capsule-corp/">Caso Capsule Corp</a>
+        <a class="btn btn-acc" href="/" target="_blank" rel="noopener">Abrir rodrigonegrete.es &#8599;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="share-sec" id="compartir" aria-labelledby="sh-h">
+  <div class="wrap">
+    <h2 id="sh-h">¿Te sirvió? <em>Compártelo.</em></h2>
+    <p>Si conoces a alguien que está haciendo su portfolio y duda entre efectos y velocidad, pásale este caso.</p>
+    <div class="share-row">
+      <button type="button" class="btn btn-acc" data-share>Compartir</button>
+      <button type="button" class="btn btn-ghost" data-copy>Copiar enlace</button>
+      <a class="btn btn-ghost" href="https://wa.me/?text=Mi%20portfolio%20como%20caso%20de%20estudio%3A%20cada%20animaci%C3%B3n%20es%20una%20decisi%C3%B3n%20https%3A%2F%2Frodrigonegrete.es%2Fportfolio-2026%2F" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frodrigonegrete.es%2Fportfolio-2026%2F" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://twitter.com/intent/tweet?text=Cada%20animaci%C3%B3n%20es%20una%20decisi%C3%B3n%3A%20caso%20de%20estudio%20de%20un%20portfolio&amp;url=https%3A%2F%2Frodrigonegrete.es%2Fportfolio-2026%2F" target="_blank" rel="noopener">X</a>
+      <a class="btn btn-ghost" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frodrigonegrete.es%2Fportfolio-2026%2F" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <p class="copied" role="status" aria-live="polite"></p>
+    <div class="share-row fin">
+      <a href="/" class="btn btn-acc">Ir a rodrigonegrete.es</a>
+      <a href="/#contacto" class="btn btn-ghost">Hablemos</a>
+      <a href="/#proyectos" class="btn btn-ghost">Más proyectos</a>
     </div>
   </div>
 </section>
@@ -823,6 +961,20 @@ section.s{padding:var(--sec-y) var(--gutter)}
   var els=d.querySelectorAll('.rv');
   if(!('IntersectionObserver' in window)||RM.matches){els.forEach(function(e){e.classList.add('on')})}
   else{var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.04});els.forEach(function(e){io.observe(e)})}
+
+  /* web en vivo: el iframe solo se carga al pedirlo */
+  var live=d.querySelector('[data-live]');
+  if(live)live.querySelector('button').addEventListener('click',function(){var f=d.createElement('iframe');f.src='/';f.title='rodrigonegrete.es en vivo';live.replaceChildren(f)});
+
+  /* compartir: menú nativo si existe; si no, copia el enlace y baja a los botones */
+  var url='https://rodrigonegrete.es/portfolio-2026/',title='Mi portfolio como caso de estudio: cada animación es una decisión',st=d.querySelector('.copied');
+  function say(t){if(st){st.textContent=t;setTimeout(function(){st.textContent=''},3000)}}
+  function copy(){return (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){say('Enlace copiado ✓')},function(){prompt('Copia el enlace:',url)})}
+  d.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener('click',function(){
+    if(navigator.share){navigator.share({title:title,text:'Qué investigué, qué descarté y cuánto cuesta cada animación de mi portfolio.',url:url}).catch(function(){});return}
+    copy().then(function(){var c=d.getElementById('compartir');if(c)c.scrollIntoView({behavior:RM.matches?'auto':'smooth'})});
+  })});
+  d.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',copy)});
 
   /* estado de cada demo: data-on="1" reproduce; con reduced-motion arrancan paradas y las activa el usuario */
   var demos={};

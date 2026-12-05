@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" data-cf-thread-only>
 <head>
 <meta charset="utf-8"><style>@view-transition{navigation:auto}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -277,9 +277,50 @@ section.s{padding:var(--sec-y) var(--gutter)}
 .btn{border-radius:var(--r-pill);transition:transform var(--dur-micro) var(--ease-out),background var(--dur-micro)}
 .shots figure img,figure.fig img{border-radius:var(--r-md)}
 .phone-f{box-shadow:var(--sh-card)}
-.eyebrow{font-size:11px}/* 12 px parte en 2 líneas con la fuente de reserva y provoca CLS al cargar Inter */
 .rv{transition:opacity var(--dur-enter) var(--ease-out),transform var(--dur-enter) var(--ease-out)}
 @media(max-width:860px){.hero{padding-inline:var(--gutter)}section.s{padding:var(--sec-y) var(--gutter)}}
+
+/* índice, columnas, pasos, web en vivo y compartir (estándar de casos) */
+.eyebrow{font-size:12px}
+code{font-size:max(12px,.86em)}
+.sw small{font-size:12px}
+.toc{padding:56px 20px 0}
+.toc ol{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.toc a{display:flex;gap:.7rem;align-items:baseline;min-height:48px;padding:.75rem 1rem;border:1px solid var(--seam);border-radius:14px;background:var(--night-2);color:var(--paper);font-weight:600;font-size:.95rem;text-decoration:none;transition:border-color .2s,background .2s}
+.toc a:hover{border-color:var(--gold);background:var(--night-3)}
+.toc b{font-family:"Luckiest Guy","Luckiest Guy Fallback",Impact,sans-serif;font-weight:400;font-size:1.15rem;color:var(--gold);letter-spacing:.02em}
+.toc li{min-width:0}.toc a{overflow-wrap:break-word;hyphens:auto}
+@media(max-width:480px){.toc a{padding:.7rem .75rem;font-size:.9rem;gap:.5rem}}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:30px 0}
+.cols>*{min-width:0}
+.cols .k,.jtbd .k{font-size:var(--t-mini);letter-spacing:var(--t-mini-ls);font-weight:700;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.cols .card h3{margin-bottom:8px}
+.jtbd{border:1px solid var(--gold);border-radius:var(--r-md);padding:var(--sp-3) var(--pad-card);background:rgba(255,207,46,.06);max-width:52em}
+.jtbd p:last-child{margin:0;color:var(--paper);font-size:1.12rem}
+.s4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.steps{list-style:none;counter-reset:st;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:30px 0}
+.steps li{counter-increment:st;background:var(--night-3);border:1px solid var(--seam);border-radius:var(--r-md);padding:var(--pad-card)}
+.s:nth-of-type(even) .steps li{background:var(--night)}
+.steps li::before{content:counter(st);display:block;font-family:"Luckiest Guy","Luckiest Guy Fallback",Impact,sans-serif;font-size:2rem;line-height:1;color:var(--gold);margin-bottom:8px}
+.steps b{display:block;color:var(--paper);font-size:1.08rem;margin-bottom:4px}
+.steps p{margin:0;font-size:.96rem}
+.vivo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start;margin-top:26px}
+.vivo-box{position:relative;aspect-ratio:16/10;border-radius:var(--r-md);overflow:hidden;border:1px solid var(--seam);background:var(--night)}
+.vivo-box img{width:100%;height:100%;object-fit:cover;opacity:.55}
+.vivo-box .btn{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);cursor:pointer;border:0;font-family:inherit}
+.vivo-box iframe{width:100%;height:100%;border:0;display:block}
+.deep{display:flex;flex-direction:column;gap:10px}
+.deep .btn{justify-content:flex-start}
+button.btn{cursor:pointer;font-family:inherit;border:0}
+button.btn-ghost{border:1px solid var(--seam)}
+.share-sec{padding:var(--sec-y) var(--gutter);text-align:center;background:radial-gradient(80% 90% at 50% 0%,#3a1d6e 0%,transparent 65%),var(--night)}
+.share-sec h2{font-size:var(--t-h2);line-height:var(--t-h2-lh);margin:0 auto 18px;max-width:19em}
+.share-sec h2 em{font-style:normal;color:var(--gold)}
+.share-sec p{max-width:46em;margin:0 auto 26px;color:var(--paper-dim)}
+.share-row{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.copied{min-height:1.6em;margin:14px auto 0!important;font-weight:700;color:var(--gold)!important}
+.share-row.fin{margin-top:22px}
+@media(max-width:860px){.toc ol{grid-template-columns:repeat(2,minmax(0,1fr))}.cols,.steps,.vivo{grid-template-columns:minmax(0,1fr)}.s4{grid-template-columns:repeat(2,minmax(0,1fr))}.toc{padding:40px 16px 0}}
 </style>
 <link rel="stylesheet" href="/src/case-type.css">
 <link rel="stylesheet" href="/src/case-fold.css">
@@ -301,14 +342,15 @@ section.s{padding:var(--sec-y) var(--gutter)}
       <h1 class="disp">Tu evolución profesional es <em>un power-up Saiyan.</em></h1>
       <p class="lead">Capsule Corp es mi CV convertido en juego: <strong>seis transformaciones</strong> ligadas a etapas reales de mi carrera, <strong>siete esferas del dragón</strong> escondidas y un <strong>Modo Reclutador</strong> para quien solo tiene unos segundos. Este caso cuenta qué decidí, por qué, qué me costó y qué haría distinto.</p>
       <div class="actions">
-        <a class="btn btn-gold" href="https://db.rodrigonegrete.es" target="_blank" rel="noopener">Abrir la web &#8599;<span class="sr"> (se abre en una pestaña nueva)</span></a>
-        <a class="btn btn-ghost" href="#decisiones">Ver las decisiones de diseño</a>
+        <a class="btn btn-gold" href="https://db.rodrigonegrete.es" target="_blank" rel="noopener">Ver la web en vivo &#8599;<span class="sr"> (se abre en una pestaña nueva)</span></a>
+        <a class="btn btn-ghost" href="#contexto">Recorrer el caso &darr;</a>
+        <button type="button" class="btn btn-ghost" data-share>Compartir el caso</button>
       </div>
       <dl class="ficha">
         <div><dt>Mi rol</dt><dd>Concepto, UX/UI, dirección de arte, desarrollo y vídeo</dd></div>
         <div><dt>Plataforma</dt><dd>Web de una página larga, escritorio y móvil</dd></div>
         <div><dt>Stack</dt><dd>Vite · React · TypeScript · Framer Motion · GSAP · Lenis · Howler · Remotion</dd></div>
-        <div><dt>Estado</dt><dd>Publicada · construida del 21 al 23 de octubre de 2026 (25 commits) · sin analítica</dd></div>
+        <div><dt>Estado</dt><dd>Publicada · hecha del 21 al 23 de octubre de 2026 (25 commits) y al día desde entonces (49 commits a 5 de diciembre) · sin analítica</dd></div>
       </dl>
     </div>
     <div class="phone">
@@ -322,6 +364,28 @@ section.s{padding:var(--sec-y) var(--gutter)}
 </header>
 
 <main id="contenido">
+<nav class="wrap toc" aria-label="Índice del caso">
+  <p class="eyebrow">Índice</p>
+  <ol>
+    <li><a href="#contexto"><b>01</b> Contexto y problema</a></li>
+    <li><a href="#objetivos"><b>02</b> Objetivos</a></li>
+    <li><a href="#investigacion"><b>03</b> Investigación</a></li>
+    <li><a href="#publico"><b>04</b> Para quién</a></li>
+    <li><a href="#concepto"><b>05</b> Seis transformaciones</a></li>
+    <li><a href="#ia"><b>06</b> Arquitectura</a></li>
+    <li><a href="#decisiones"><b>07</b> Decisiones UX/UI</a></li>
+    <li><a href="#sistema"><b>08</b> Color y tipografía</a></li>
+    <li><a href="#motion"><b>09</b> Movimiento y sonido</a></li>
+    <li><a href="#remotion"><b>10</b> El teaser</a></li>
+    <li><a href="#movil"><b>11</b> En el móvil</a></li>
+    <li><a href="#a11y"><b>12</b> Accesibilidad</a></li>
+    <li><a href="#rendimiento"><b>13</b> Rendimiento</a></li>
+    <li><a href="#equipo"><b>14</b> Agentes y herramientas</a></li>
+    <li><a href="#proceso"><b>15</b> Cómo se hizo</a></li>
+    <li><a href="#resultados"><b>16</b> Resultados</a></li>
+    <li><a href="#vivo"><b>17</b> Pruébala aquí</a></li>
+  </ol>
+</nav>
 <div class="wrap" style="padding:56px 20px 0">
   <p class="eyebrow">Las pantallas, de un vistazo</p>
   <div data-carousel aria-label="Capturas reales de Capsule Corp: haz clic en una para ampliarla">
@@ -384,15 +448,31 @@ section.s{padding:var(--sec-y) var(--gutter)}
     <p class="note"><b>Derechos.</b> Es un homenaje no comercial. El universo Dragon Ball pertenece a sus titulares; lo trato como un riesgo de marca personal que acepto con conciencia, no como un activo mío.</p>
   </div>
 </section>
+<section data-thread="problema" class="s" id="publico">
+  <div class="wrap rv">
+    <p class="eyebrow">04 · Para quién</p>
+    <h2 class="disp">Tres visitas, <em>una misma pregunta.</em></h2>
+    <p class="intro">Son perfiles de trabajo, no entrevistas: salen de los objetivos y de la investigación de este caso. Sirvieron para decidir qué tenía que resolver cada parte de la web.</p>
+    <div class="cols">
+      <article class="card"><p class="k">Tiene segundos</p><h3>Quien selecciona perfiles</h3><p>Revisa muchos perfiles seguidos y decide rápido si sigue leyendo.</p><p><strong>Necesita:</strong> ver quién soy y poder escribirme en un clic, sin jugar. Para eso están el Modo Reclutador, el botón de contacto en la barra y el dock del móvil.</p></article>
+      <article class="card"><p class="k">Busca criterio</p><h3>Quien lidera producto o diseño</h3><p>Quiere saber cómo pienso y cómo construyo, no solo qué herramientas uso.</p><p><strong>Necesita:</strong> proyectos con su ficha, la trayectoria detrás de cada forma y una web que cuide la accesibilidad y el rendimiento.</p></article>
+      <article class="card"><p class="k">Viene a jugar</p><h3>Quien reconoce Dragon Ball</h3><p>Entiende la metáfora de las transformaciones sin explicación y explora por curiosidad.</p><p><strong>Necesita:</strong> algo que encontrar: las siete esferas, el personaje que cambia y la recompensa de Shen Long.</p></article>
+    </div>
+    <div class="jtbd">
+      <p class="k">El trabajo que hay que resolver</p>
+      <p>«Cuando reviso un perfil con poco tiempo, quiero entender cómo ha evolucionado esta persona y poder contactarla en un clic, sin tener que jugar si no quiero.»</p>
+    </div>
+  </div>
+</section>
 <figure class="cf-breath" style="--pos:50% 70%"><div class="cf-bi"><img src="/assets/capsule-corp/web-poderes-ssj.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Sección Poderes de Capsule Corp: título «Diseño UX / UI», el personaje en su forma Super Saiyan con aura dorada y la ficha de la fase 2 sobre un fondo espacial"></div><figcaption>Fuente: captura de la web real en escritorio (sección Poderes, fase 2).</figcaption></figure>
 
 <section data-thread="decision" class="s" id="concepto">
   <div class="wrap rv">
-    <p class="eyebrow">04 · Concepto: seis transformaciones</p>
+    <p class="eyebrow">05 · Concepto: seis transformaciones</p>
     <h2 class="disp">Cada forma es <em>una etapa real.</em></h2>
     <p class="intro">El personaje del hero tiene seis formas. Se cambia de una a otra pulsando sobre él y cada una enseña la etapa de estudios o carrera que representa. Prueba el selector.</p>
     <div class="demo" id="demo-evo" data-on="1">
-      <div class="demo-h"><b>Prueba 1 &middot; selector de transformaciones</b>
+      <div class="demo-h"><b>Pruébalo &middot; selector de transformaciones</b>
         <div class="ctl"><button class="tgl" type="button" data-act="toggle" aria-pressed="true">Pausar ciclo</button></div></div>
       <p class="rm-note">Tu sistema pide menos movimiento: el ciclo empieza detenido. Elige tú la forma.</p>
       <div class="evo">
@@ -431,7 +511,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
 
 <section data-thread="decision" class="s" id="ia">
   <div class="wrap rv">
-    <p class="eyebrow">05 · Arquitectura de la información</p>
+    <p class="eyebrow">06 · Arquitectura de la información</p>
     <h2 class="disp">Una página larga, <em>un CV real debajo.</em></h2>
     <p class="intro">La estructura es la de un CV normal. El juego es una capa de presentación sobre ella: si lo quitas, el contenido sigue siendo un currículum ordenado.</p>
 <pre class="tree" tabindex="0" aria-label="Estructura de la página"><b>Capsule Corp</b> (una página larga, <code>&lt;main&gt;</code> con ocho secciones)
@@ -455,12 +535,12 @@ section.s{padding:var(--sec-y) var(--gutter)}
 
 <section data-thread="decision" class="s" id="decisiones">
   <div class="wrap rv">
-    <p class="eyebrow">06 · Decisiones UX/UI</p>
+    <p class="eyebrow">07 · Decisiones UX/UI</p>
     <h2 class="disp">Qué decidí, por qué <em>y qué dejé fuera.</em></h2>
     <p class="intro">Cada decisión lleva su porqué. La alternativa descartada es verificable (historial del repo) cuando lo indico; si no, es una alternativa habitual que no he probado aquí.</p>
 
     <article class="dec">
-      <header><span>DECISIÓN 1</span><h3>Un fondo de vídeo fijo que sube de nivel con el scroll</h3></header>
+      <header><span>Fondo</span><h3>Un fondo de vídeo fijo que sube de nivel con el scroll</h3></header>
       <div class="dec-b">
         <div><h4>Qué es</h4><p>Un canvas fijo detrás del contenido dibuja 192 fotogramas (JPG de 900 px, uno de cada cinco del vídeo original). <code>ScrollTrigger</code> con <code>scrub</code> elige el fotograma según el avance y, al cruzar cada umbral, cambia el color de aura y la tarjeta del currículum.</p></div>
         <div><h4>Por qué</h4><p>El scroll es el gesto que ya hace quien lee: avanzar por la página es avanzar por mi carrera. La forma del fondo y el texto coinciden fase a fase.</p></div>
@@ -470,7 +550,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
     </article>
 
     <div class="demo" id="demo-scrub" data-on="1">
-      <div class="demo-h"><b>Prueba 2 &middot; el scroll como línea de tiempo</b>
+      <div class="demo-h"><b>Pruébalo &middot; el scroll como línea de tiempo</b>
         <div class="ctl"><button class="tgl" type="button" data-act="toggle" aria-pressed="true">Pausar barrido</button></div></div>
       <p class="rm-note">Tu sistema pide menos movimiento: el barrido empieza detenido. Mueve el deslizador tú.</p>
       <div class="scr">
@@ -481,7 +561,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
     </div>
 
     <article class="dec">
-      <header><span>DECISIÓN 2</span><h3>Un personaje interactivo con aura</h3></header>
+      <header><span>Personaje</span><h3>Un personaje interactivo con aura</h3></header>
       <div class="dec-b">
         <div><h4>Qué es</h4><p>Una imagen estática con un aura de ki dibujada en canvas 2D, ajustada a su silueta. El aura se agita con la velocidad del ratón; al hacer clic, un destello revela la siguiente forma. La evolución se anuncia con <code>aria-live</code>.</p></div>
         <div><h4>Por qué</h4><p>Una invitación a jugar en el primer vistazo («Pulsa sobre mí y mira cómo me transformo») que además enseña el concepto antes de explicarlo.</p></div>
@@ -491,7 +571,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
     </article>
 
     <article class="dec">
-      <header><span>DECISIÓN 3</span><h3>El Radar del Dragón como logo y como cursor</h3></header>
+      <header><span>Radar</span><h3>El Radar del Dragón como logo y como cursor</h3></header>
       <div class="dec-b">
         <div><h4>Qué es</h4><p>El radar es el logo de la barra y, en escritorio con ratón, el cursor: sigue al puntero con inercia y se «fija» sobre lo interactivo. En táctil se oculta. Al pulsar un elemento interactivo sale un estallido de ki.</p></div>
         <div><h4>Por qué</h4><p>Un solo símbolo une marca, juego (el radar busca esferas) e interacción. El bucle de animación solo corre mientras el radar alcanza al puntero.</p></div>
@@ -500,7 +580,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
     </article>
 
     <article class="dec">
-      <header><span>DECISIÓN 4</span><h3>Siete esferas escondidas</h3></header>
+      <header><span>Esferas</span><h3>Siete esferas escondidas</h3></header>
       <div class="dec-b">
         <div><h4>Qué es</h4><p>Siete esferas en los márgenes de siete secciones elegidas al azar en cada visita. Un contador de la barra cuenta cuántas llevas, un aviso lo anuncia (<code>aria-live</code>) y también se pueden coger con teclado (Enter o Espacio). El estado se guarda en <code>localStorage</code> y se valida al leerlo.</p></div>
         <div><h4>Por qué</h4><p>Es el juego mínimo que premia explorar sin pedir nada a quien no quiere jugar. Van siempre en los márgenes para no tapar contenido.</p></div>
@@ -510,7 +590,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
     </article>
 
     <article class="dec">
-      <header><span>DECISIÓN 5</span><h3>Modo Reclutador: contactar nunca depende del juego</h3></header>
+      <header><span>Modo Reclutador</span><h3>Modo Reclutador: contactar nunca depende del juego</h3></header>
       <div class="dec-b">
         <div><h4>Qué es</h4><p>Un botón en la barra («Modo Reclutador») y otro en la sección Invocar («Soy reclutador: reunirlas ahora»). Recoge las siete esferas que falten con un vuelo escalonado, baja a Invocar y abre las vías de contacto.</p></div>
         <div><h4>Por qué existe</h4><p>Porque bloquear el contacto tras una búsqueda del tesoro es el modo más rápido de perder a quien tiene unos segundos. El juego es una recompensa, no una puerta. <span class="tag tag-me">Lectura mía</span></p></div>
@@ -520,7 +600,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
     </article>
 
     <div class="demo" id="demo-balls" data-on="1">
-      <div class="demo-h"><b>Prueba 3 &middot; siete esferas y Modo Reclutador</b>
+      <div class="demo-h"><b>Pruébalo &middot; siete esferas y Modo Reclutador</b>
         <div class="ctl"><button class="tgl" type="button" data-act="toggle" aria-pressed="true">Pausar flotación</button></div></div>
       <p class="rm-note">Tu sistema pide menos movimiento: las esferas no flotan ni vuelan. Todo funciona igual.</p>
       <div class="dbs-map" id="dbs-map"><p>Pulsa una esfera (o llega con el teclado) para cogerla</p></div>
@@ -535,7 +615,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
     </div>
 
     <article class="dec">
-      <header><span>DECISIÓN 6</span><h3>Los proyectos son cápsulas Hoi-Poi</h3></header>
+      <header><span>Proyectos</span><h3>Los proyectos son cápsulas Hoi-Poi</h3></header>
       <div class="dec-b">
         <div><h4>Qué es</h4><p>Cada proyecto es una cápsula numerada con filtros por categoría. Al abrirla sale un holograma con ficha. El diálogo lleva el foco dentro, vuelve inerte el resto de la página y devuelve el foco al cerrar. En móvil se presenta como hoja inferior.</p></div>
         <div><h4>Por qué</h4><p>La metáfora de la cápsula guarda un proyecto entero en un objeto pequeño y pide un gesto concreto (abrirla), lo que da un momento de recompensa por proyecto.</p></div>
@@ -545,7 +625,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
     </article>
 
     <article class="dec">
-      <header><span>DECISIÓN 7</span><h3>«Pide tu deseo»: contacto sin backend</h3></header>
+      <header><span>Contacto</span><h3>«Pide tu deseo»: contacto sin backend</h3></header>
       <div class="dec-b">
         <div><h4>Qué es</h4><p>Un formulario dentro de un panel de piedra rodeado por Shen Long. Al enviarlo compone un <code>mailto:</code>. Además hay WhatsApp, LinkedIn, GitHub, CV, copiar el email y, en móvil, un dock con Contactar, WhatsApp y CV.</p></div>
         <div><h4>Por qué</h4><p>Cero servidores, cero datos que custodiar. Varias vías para que cada persona use la suya.</p></div>
@@ -559,16 +639,16 @@ section.s{padding:var(--sec-y) var(--gutter)}
 
 <section data-thread="decision" class="s" id="sistema">
   <div class="wrap rv">
-    <p class="eyebrow">07 · Sistema visual y tipografía</p>
+    <p class="eyebrow">08 · Color y tipografía</p>
     <h2 class="disp">Cómic con contornos, <em>sombras duras y mucho cielo.</em></h2>
     <p class="intro">El sistema es de cómic Dragon Ball sobre una base oscura de cielo espacial: contornos marcados, sombras duras, tipografía display gruesa y un color de aura por fase.</p>
     <div class="sw" role="list" aria-label="Paleta de Capsule Corp">
       <div role="listitem" class="lt" style="background:#05070c">Noche<small>#05070c</small></div>
       <div role="listitem" class="lt" style="background:#13224e">Capsule navy<small>#13224e</small></div>
-      <div role="listitem" class="dk" style="background:#e0383b">Capsule rojo<small>#e0383b</small></div>
-      <div role="listitem" class="dk" style="background:#ffb800">Oro<small>#ffb800</small></div>
-      <div role="listitem" class="dk" style="background:#2fe4c6">Acento<small>#2fe4c6</small></div>
-      <div role="listitem" class="dk" style="background:#49f08a">Radar<small>#49f08a</small></div>
+      <div role="listitem" class="dk" style="background:#e0383b">Capsule rojo<small>#e0383b · 4,6:1 sobre noche</small></div>
+      <div role="listitem" class="dk" style="background:#ffb800">Oro<small>#ffb800 · 11,6:1 sobre noche</small></div>
+      <div role="listitem" class="dk" style="background:#2fe4c6">Acento<small>#2fe4c6 · 12,5:1 sobre noche</small></div>
+      <div role="listitem" class="dk" style="background:#49f08a">Radar<small>#49f08a · 13,5:1 sobre noche</small></div>
     </div>
     <div class="sw" role="list" aria-label="Color de aura por forma">
       <div role="listitem" class="dk" style="background:#39d8c6">Base<small>#39d8c6</small></div>
@@ -578,6 +658,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
       <div role="listitem" class="dk" style="background:#e4eef9">Ultra Instinto<small>#e4eef9</small></div>
       <div role="listitem" class="dk" style="background:#ff3b3b">Fase 4<small>#ff3b3b</small></div>
     </div>
+    <p><span class="tag tag-me">Lectura mía</span> Contraste calculado con la fórmula de WCAG sobre el fondo noche (<code>#05070c</code>): el texto claro <code>#f4f2fb</code> da 18,2:1 y el anillo de foco <code>#ffcf2e</code>, 13,6:1. El rojo se queda en 4,6:1: vale para texto normal, pero por poco, así que va en titulares, botones y detalles, no en párrafos largos. El navy (1,3:1) es solo fondo.</p>
     <p><span class="tag tag-doc">Del repo</span> Colores de <code>index.css</code> (variables) y del array <code>AURA</code> de <code>Character3D.tsx</code>. En Poderes el aura de cada fase es ligeramente distinta (<code>data.ts</code>: <code>#9fb6d4</code>, <code>#ffb800</code>, <code>#2fb8ff</code>, <code>#d7e6f2</code>, <code>#ff4d4d</code>).</p>
     <div class="types">
       <div class="card"><b>Display · Luckiest Guy</b><p class="t-disp disp">Cada forma, una etapa</p><p>Titulares y rótulos de cómic. Con contorno y sombra dura.</p></div>
@@ -591,7 +672,7 @@ section.s{padding:var(--sec-y) var(--gutter)}
 
 <section data-thread="decision" class="s" id="motion">
   <div class="wrap rv">
-    <p class="eyebrow">08 · Motion y sonido</p>
+    <p class="eyebrow">09 · Movimiento y sonido</p>
     <h2 class="disp">Mucho movimiento, <em>con salida de emergencia.</em></h2>
     <p class="intro">Tres librerías con un reparto claro y un criterio común: el movimiento explica o recompensa, y se apaga si el sistema lo pide.</p>
     <div class="scroll-x" tabindex="0" role="region" aria-label="Tabla de piezas de movimiento"><table class="tbl">
@@ -613,48 +694,9 @@ section.s{padding:var(--sec-y) var(--gutter)}
   </div>
 </section>
 
-<section data-thread="decision" class="s" id="a11y">
-  <div class="wrap rv">
-    <p class="eyebrow">09 · Accesibilidad</p>
-    <h2 class="disp">Lo que cumple, <em>lo que declara y lo que le falta.</em></h2>
-    <p class="intro">El README declara WCAG 2.2 AA comprobado con axe-core 4.10 en escritorio y móvil, con el contacto bloqueado y desbloqueado y con el diálogo y el menú abiertos. Eso es lo que declara; a continuación, lo que hay en el código y lo que echo en falta.</p>
-    <div class="grid g2">
-      <article class="card"><span class="tag tag-doc">Del repo</span><h3>Lo que hay</h3>
-        <ul class="l"><li>Enlace «Saltar al contenido» que además mueve el foco; los saltos de sección también.</li><li>Foco visible en toda la web.</li><li>El diálogo de cápsulas lleva el foco dentro, hace inerte el resto (<code>inert</code>) y lo devuelve al cerrar.</li><li>Evolución del personaje y avisos de esferas con <code>aria-live</code>; sonido con <code>aria-pressed</code>.</li><li>Todo <code>:hover</code> va dentro de <code>(hover:hover) and (pointer:fine)</code>: en móvil no se queda «pegado».</li><li>Esferas escondidas alcanzables con teclado.</li></ul></article>
-      <article class="card"><span class="tag tag-me">Lectura mía</span><h3>Lo que echo en falta</h3>
-        <ul class="l"><li><strong>Pausa del fondo animado.</strong> WCAG 2.2.2 pide un control para detener el movimiento automático de más de 5 s. En el código solo respeta «reducir movimiento»; no encontré un botón de pausa. axe no detecta este criterio.</li><li><strong>Contraste de los portales del pie.</strong> El README dice que axe avisaba de ellos y que era un falso positivo por el trazo negro del texto. En mi pasada de axe 4.14 (reglas WCAG 2.0/2.1/2.2 A y AA más buenas prácticas, escritorio y móvil, tras la intro) no salió ninguna violación; el contraste real sobre el fondo animado sigue sin medirse a mano.</li><li><strong>Etiquetas de las imágenes del fondo</strong> y texto sobre fondo animado: habría que auditarlos con lector de pantalla. No lo he hecho.</li></ul></article>
-    </div>
-    <p class="note"><b>Lo que no he probado.</b> No he usado lectores de pantalla (NVDA, VoiceOver) para recorrer la web ni he medido contraste sobre el fondo animado en cada fase. «Cumple AA» aquí significa «axe no encontró fallos reales y revisé estos puntos a mano», no una auditoría formal.</p>
-  </div>
-</section>
-<figure class="cf-breath" style="--pos:50% 70%"><div class="cf-bi"><img src="/assets/capsule-corp/web-poderes-ssj4.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Sección Poderes en su fase 5, «Agentes IA & hiperautomatización»: el personaje en su forma Fase 4 con aura roja junto a la ficha de la etapa"></div><figcaption>Fuente: captura de la web real en escritorio (sección Poderes, fase 5).</figcaption></figure>
-
-<section data-thread="decision" class="s" id="rendimiento">
-  <div class="wrap rv">
-    <p class="eyebrow">10 · Rendimiento y decisiones técnicas</p>
-    <h2 class="disp">Rápido donde importa, <em>pesado donde lo elegí.</em></h2>
-    <p class="intro">Vite, React y TypeScript con versiones fijadas: framer-motion 11.15.0, gsap 3.12.5, lenis 1.1.18, howler 2.2.4, react 18.3.1, vite 6.4.5 y typescript 5.6.3 (<code>package.json</code>).</p>
-    <div class="scroll-x" tabindex="0" role="region" aria-label="Tabla de decisiones de rendimiento"><table class="tbl">
-      <caption>Decisiones de rendimiento y su coste (del repo)</caption>
-      <thead><tr><th>Decisión</th><th>Qué hace</th><th>Coste / límite</th></tr></thead>
-      <tbody>
-        <tr><td>LCP precargado</td><td>El personaje del hero (<code>f1.webp</code>) se pide desde el HTML con <code>fetchpriority="high"</code>, no al arrancar el JS</td><td>—</td></tr>
-        <tr><td>Intro y audio en reposo</td><td>El contexto de audio (~0,3 s de hilo principal) se crea con la web ociosa; estrellas y aura no animan mientras la intro los tapa</td><td>—</td></tr>
-        <tr><td>Fotogramas bajo demanda</td><td>Los 192 JPG (6,3 MB) se piden solo cuando Poderes está a 1.500 px</td><td>Es lo más pesado de la web</td></tr>
-        <tr><td>Aura a 1x</td><td>El canvas no se escala por el <code>devicePixelRatio</code></td><td>Menos nitidez, imperceptible en un brillo difuso</td></tr>
-        <tr><td>Sin terceros</td><td>Fuentes propias, CSP <code>script-src 'self'</code>, sin analítica</td><td>Más peso propio que servir</td></tr>
-      </tbody></table></div>
-    <div class="grid g2">
-      <article class="card"><span class="tag tag-doc">Del repo</span><h3>Lo que declara</h3><p>Lighthouse móvil sobre producción: accesibilidad, buenas prácticas y SEO en <strong>100</strong>; rendimiento <strong>56–61</strong> con ralentización de CPU x4. El README añade que el TBT incluye ~1,5 s de la propia instrumentación de Lighthouse.</p></article>
-      <article class="card"><span class="tag tag-me">Lectura mía</span><h3>El límite conocido</h3><p>El rendimiento es el punto débil y lo cuento tal cual: un 56–61 no es bueno. Es el precio de un fondo de 6 MB de fotogramas, varias librerías de animación y un canvas de partículas. Lo acepté para una página que es sobre todo un escaparate; <strong>no es la forma de trabajar que recomendaría para un producto</strong>.</p></article>
-    </div>
-    <p class="note"><span class="tag tag-me">Lectura mía</span> <b>Mi comprobación.</b> Pasé Lighthouse móvil (simulación estándar) dos veces sobre <code>db.rodrigonegrete.es</code>: rendimiento <strong>50 y 65</strong> (LCP de 3,8 y 3,5 s; TBT de 2.460 y 830 ms) y accesibilidad, buenas prácticas y SEO en <strong>100</strong> en las dos. La variación entre pasadas es grande en un equipo ocupado, así que lo leo como «entre 50 y 65», coherente con el 56–61 del README y lejos de lo que considero bueno.</p>
-  </div>
-</section>
-
 <section data-thread="decision" class="s" id="remotion">
   <div class="wrap rv">
-    <p class="eyebrow">11 · El teaser, una pieza de marketing</p>
+    <p class="eyebrow">10 · El teaser, una pieza de marketing</p>
     <h2 class="disp">Catorce segundos <em>programados, no editados.</em></h2>
     <p class="intro">Para compartir la web hice un teaser vertical y la imagen para redes con Remotion, que renderiza vídeo a partir de componentes React. Usa los mismos assets y la misma tipografía que la web.</p>
     <figure class="vid">
@@ -680,32 +722,149 @@ section.s{padding:var(--sec-y) var(--gutter)}
   </div>
 </section>
 
-<section data-thread="aprendido" class="s" id="aprendizajes">
+<section data-thread="decision" class="s" id="movil">
   <div class="wrap rv">
-    <p class="eyebrow">12 · Aprendizajes y próximos pasos</p>
-    <h2 class="disp">Lo que aprendí <em>y lo que haría distinto.</em></h2>
-    <div class="grid g2">
-      <article class="card"><h3>Qué funcionó</h3><ul class="l"><li>Atar cada forma a una etapa real: el juego dice algo del trabajo.</li><li>Una salida clara para quien tiene prisa (Modo Reclutador y contacto en barra y dock).</li><li>Recortar a tiempo: la escena de la mirada y los siete universos del pie salieron en el mismo día en que entraron.</li><li>Un README honesto que recoge los límites, incluido el rendimiento.</li></ul></article>
-      <article class="card"><h3>Qué corregiría</h3><ul class="l"><li><strong>Rendimiento:</strong> sustituir 6 MB de JPG por AVIF/WebP o por un vídeo con fotogramas clave cercanos; medir antes y después.</li><li><strong>Coherencia:</strong> unificar las etapas del hero (seis) con las de Poderes (cinco).</li><li><strong>Modo sin juego:</strong> que el Modo Reclutador pueda también apagar movimiento, sonido y esferas.</li><li><strong>Pausa de fondo</strong> para cumplir 2.2.2.</li></ul></article>
+    <p class="eyebrow">11 · En el móvil</p>
+    <h2 class="disp">El mismo juego, <em>con el pulgar.</em></h2>
+    <p class="intro">En el móvil no hay ratón: el radar no persigue a nadie y el aura no se agita. Por eso cada pieza tiene su versión táctil, y el contacto siempre queda a mano.</p>
+    <div class="shots s4">
+      <figure><img src="/assets/capsule-corp/movil-hero.webp" width="390" height="844" loading="lazy" decoding="async" alt="Portada en móvil: personaje grande con aura y contador de esferas en la barra"><figcaption class="cap">Portada con el personaje grande</figcaption></figure>
+      <figure><img src="/assets/capsule-corp/movil-poderes-blue.webp" width="390" height="844" loading="lazy" decoding="async" alt="Poderes en móvil con el dock de contacto abajo: Contactar, WhatsApp y CV"><figcaption class="cap">Poderes y el dock de contacto</figcaption></figure>
+      <figure><img src="/assets/capsule-corp/movil-sagas.webp" width="390" height="844" loading="lazy" decoding="async" alt="Sagas en móvil: cápsulas de proyectos en una columna"><figcaption class="cap">Sagas en una columna</figcaption></figure>
+      <figure><img src="/assets/capsule-corp/movil-invocar-abierto.webp" width="390" height="844" loading="lazy" decoding="async" alt="Invocar desbloqueado en móvil con Shen Long"><figcaption class="cap">Invocar, desbloqueado</figcaption></figure>
     </div>
-    <h3>Próximos pasos (hipótesis a validar)</h3>
+    <div class="cols">
+      <article class="card"><span class="tag tag-doc">Del repo</span><h3>Contacto siempre a mano</h3><p>Un dock fijo abajo con Contactar, WhatsApp y CV. Así escribir nunca depende de llegar al final ni de reunir las esferas.</p></article>
+      <article class="card"><span class="tag tag-doc">Del repo</span><h3>Fichas como hoja inferior</h3><p>Al abrir una cápsula, la ficha sube desde abajo, donde llega el pulgar. Un commit del 22 de octubre arregló que la página se moviera por detrás con la ficha abierta.</p></article>
+      <article class="card"><span class="tag tag-doc">Del repo</span><h3>Sin efectos de ratón</h3><p>El cursor del radar se oculta en pantallas táctiles y todo <code>:hover</code> va dentro de <code>(hover:hover) and (pointer:fine)</code>, para que nada se quede «pegado» tras un toque.</p></article>
+    </div>
+    <p><span class="tag tag-doc">Del repo</span> La portada móvil se tocó dos veces el 22 de octubre: primero para poner el personaje grande y después para que se leyera bien.</p>
+  </div>
+</section>
+
+<section data-thread="resultado" class="s" id="a11y">
+  <div class="wrap rv">
+    <p class="eyebrow">12 · Accesibilidad</p>
+    <h2 class="disp">Lo que cumple, <em>lo que declara y lo que le falta.</em></h2>
+    <p class="intro">El README declara WCAG 2.2 AA comprobado con axe-core 4.10 en escritorio y móvil, con el contacto bloqueado y desbloqueado y con el diálogo y el menú abiertos. Eso es lo que declara; a continuación, lo que hay en el código y lo que echo en falta.</p>
+    <div class="grid g2">
+      <article class="card"><span class="tag tag-doc">Del repo</span><h3>Lo que hay</h3>
+        <ul class="l"><li>Enlace «Saltar al contenido» que además mueve el foco; los saltos de sección también.</li><li>Foco visible en toda la web.</li><li>El diálogo de cápsulas lleva el foco dentro, hace inerte el resto (<code>inert</code>) y lo devuelve al cerrar.</li><li>Evolución del personaje y avisos de esferas con <code>aria-live</code>; sonido con <code>aria-pressed</code>.</li><li>Todo <code>:hover</code> va dentro de <code>(hover:hover) and (pointer:fine)</code>: en móvil no se queda «pegado».</li><li>Esferas escondidas alcanzables con teclado.</li></ul></article>
+      <article class="card"><span class="tag tag-me">Lectura mía</span><h3>Lo que echo en falta</h3>
+        <ul class="l"><li><strong>Pausa del fondo animado.</strong> WCAG 2.2.2 pide un control para detener el movimiento automático de más de 5 s. En el código solo respeta «reducir movimiento»; no encontré un botón de pausa. axe no detecta este criterio.</li><li><strong>Contraste de los portales del pie.</strong> El README dice que axe avisaba de ellos y que era un falso positivo por el trazo negro del texto. En mi pasada de axe 4.14 (reglas WCAG 2.0/2.1/2.2 A y AA más buenas prácticas, escritorio y móvil, tras la intro) no salió ninguna violación; el contraste real sobre el fondo animado sigue sin medirse a mano.</li><li><strong>Etiquetas de las imágenes del fondo</strong> y texto sobre fondo animado: habría que auditarlos con lector de pantalla. No lo he hecho.</li></ul></article>
+    </div>
+    <p class="note"><b>Lo que no he probado.</b> No he usado lectores de pantalla (NVDA, VoiceOver) para recorrer la web ni he medido contraste sobre el fondo animado en cada fase. «Cumple AA» aquí significa «axe no encontró fallos reales y revisé estos puntos a mano», no una auditoría formal.</p>
+  </div>
+</section>
+<figure class="cf-breath" style="--pos:50% 70%"><div class="cf-bi"><img src="/assets/capsule-corp/web-poderes-ssj4.webp" width="1200" height="750" loading="lazy" decoding="async" alt="Sección Poderes en su fase 5, «Agentes IA & hiperautomatización»: el personaje en su forma Fase 4 con aura roja junto a la ficha de la etapa"></div><figcaption>Fuente: captura de la web real en escritorio (sección Poderes, fase 5).</figcaption></figure>
+
+<section data-thread="resultado" class="s" id="rendimiento">
+  <div class="wrap rv">
+    <p class="eyebrow">13 · Rendimiento y decisiones técnicas</p>
+    <h2 class="disp">Rápido donde importa, <em>pesado donde lo elegí.</em></h2>
+    <p class="intro">Vite, React y TypeScript con versiones fijadas: framer-motion 11.15.0, gsap 3.12.5, lenis 1.1.18, howler 2.2.4, react 18.3.1, vite 6.4.5 y typescript 5.6.3 (<code>package.json</code>).</p>
+    <div class="scroll-x" tabindex="0" role="region" aria-label="Tabla de decisiones de rendimiento"><table class="tbl">
+      <caption>Decisiones de rendimiento y su coste (del repo)</caption>
+      <thead><tr><th>Decisión</th><th>Qué hace</th><th>Coste / límite</th></tr></thead>
+      <tbody>
+        <tr><td>LCP precargado</td><td>El personaje del hero (<code>f1.webp</code>) se pide desde el HTML con <code>fetchpriority="high"</code>, no al arrancar el JS</td><td>—</td></tr>
+        <tr><td>Intro y audio en reposo</td><td>El contexto de audio (~0,3 s de hilo principal) se crea con la web ociosa; estrellas y aura no animan mientras la intro los tapa</td><td>—</td></tr>
+        <tr><td>Fotogramas bajo demanda</td><td>Los 192 JPG (6,3 MB) se piden solo cuando Poderes está a 1.500 px</td><td>Es lo más pesado de la web</td></tr>
+        <tr><td>Aura a 1x</td><td>El canvas no se escala por el <code>devicePixelRatio</code></td><td>Menos nitidez, imperceptible en un brillo difuso</td></tr>
+        <tr><td>Sin terceros</td><td>Fuentes propias, CSP <code>script-src 'self'</code>, sin analítica</td><td>Más peso propio que servir</td></tr>
+      </tbody></table></div>
+    <div class="grid g2">
+      <article class="card"><span class="tag tag-doc">Del repo</span><h3>Lo que declara</h3><p>Lighthouse móvil sobre producción: accesibilidad, buenas prácticas y SEO en <strong>100</strong>; rendimiento <strong>56–61</strong> con ralentización de CPU x4. El README añade que el TBT incluye ~1,5 s de la propia instrumentación de Lighthouse.</p></article>
+      <article class="card"><span class="tag tag-me">Lectura mía</span><h3>El límite conocido</h3><p>El rendimiento es el punto débil y lo cuento tal cual: un 56–61 no es bueno. Es el precio de un fondo de 6 MB de fotogramas, varias librerías de animación y un canvas de partículas. Lo acepté para una página que es sobre todo un escaparate; <strong>no es la forma de trabajar que recomendaría para un producto</strong>.</p></article>
+    </div>
+    <p class="note"><span class="tag tag-me">Lectura mía</span> <b>Mi comprobación.</b> Pasé Lighthouse móvil (simulación estándar) dos veces sobre <code>db.rodrigonegrete.es</code>: rendimiento <strong>50 y 65</strong> (LCP de 3,8 y 3,5 s; TBT de 2.460 y 830 ms) y accesibilidad, buenas prácticas y SEO en <strong>100</strong> en las dos. La variación entre pasadas es grande en un equipo ocupado, así que lo leo como «entre 50 y 65», coherente con el 56–61 del README y lejos de lo que considero bueno.</p>
+  </div>
+</section>
+
+
+<section data-thread="resultado" class="s" id="equipo">
+  <div class="wrap rv">
+    <p class="eyebrow">14 · Agencias, agentes y herramientas</p>
+    <h2 class="disp">Yo decidía, <em>Claude Code construía.</em></h2>
+    <p class="intro">La web la programó Claude Code y yo dirigí cada decisión: el concepto, qué entraba, qué salía y cuándo algo estaba terminado. Aquí solo aparece lo que deja rastro en el repositorio.</p>
+    <div class="cols">
+      <article class="card"><p class="k">Construcción</p><h3>Claude Code</h3><p>Los 49 commits del repositorio llevan la firma <code>Co-Authored-By</code> de Claude: 26 con Sonnet, 22 con Opus 5.5 y 1 con Opus 4.7.</p></article>
+      <article class="card"><p class="k">Revisión</p><h3>Playwright, axe-core y Lighthouse</h3><p>El repo guarda registros de sesiones de Playwright del 22 de octubre. El README recoge la pasada de axe-core 4.10 y los resultados de Lighthouse móvil.</p></article>
+      <article class="card"><p class="k">Vídeo</p><h3>Remotion</h3><p>El teaser y la imagen para compartir se programan en React y se renderizan desde la carpeta <code>remotion/</code>, aparte de la web.</p></article>
+    </div>
     <ul class="l">
-      <li><strong>Probarlo con 5 o 6 reclutadores o managers</strong> de producto, con una tarea simple («encuentra cómo contactarme»), para ver si el juego ayuda, es neutro o estorba. Hoy no hay datos.</li>
-      <li><strong>Definir qué es éxito</strong> antes de añadir analítica: ¿mensajes recibidos?, ¿tiempo hasta el contacto?</li>
-      <li><strong>Auditar con lectores de pantalla</strong> el recorrido completo.</li>
-      <li><strong>Revisar los derechos</strong> de los materiales de audio e imagen inspirados en la serie.</li>
+      <li><strong>Scripts de Python propios</strong> en <code>tools/</code>: recortan el fondo de las ilustraciones (<code>cutout.py</code>), limpian las siete esferas (<code>clean-balls.py</code>), generan las cápsulas de color (<code>build-capsules.py</code>) y descargan las fuentes para no depender de Google (<code>fetch-fonts.py</code>).</li>
+      <li><strong>Vercel</strong> publica la web con su CSP estricta (<code>vercel.json</code>).</li>
     </ul>
   </div>
 </section>
 
-<section class="s cta" id="probar" data-fold="off">
+<section data-thread="resultado" class="s" id="proceso">
   <div class="wrap rv">
-    <p class="eyebrow">Pruébala</p>
+    <p class="eyebrow">15 · Cómo se hizo</p>
+    <h2 class="disp">Tres días de obra <em>y seis semanas al día.</em></h2>
+    <p class="intro">El orden sale del historial de commits del repositorio.</p>
+    <ol class="steps">
+      <li><b>Base y estilo · 21 oct, tarde</b><p>La primera versión, el estilo Dragon Ball en toda la web, la intro musical, el universo de fondo y las esferas al azar.</p></li>
+      <li><b>Ilustraciones y teaser · 21 oct, noche</b><p>Ilustraciones nuevas, intro de cine, partículas y, con Remotion, la imagen para compartir y el teaser vertical.</p></li>
+      <li><b>Recortes · 22 oct, madrugada</b><p>Sonidos más sobrios, fuera los siete universos del pie y la escena de la mesa: entró a la 01:25 y salió a la 01:50.</p></li>
+      <li><b>Contacto y contenido · 22 oct, 02:06 a 02:41</b><p>«Pide tu deseo», Poderes con selector, dock de contacto y todo plegado por defecto, con la experiencia reescrita en tono humano.</p></li>
+      <li><b>Calidad · 22 oct, 08:02 a 08:41</b><p>Portada móvil legible, seguridad, accesibilidad, SEO, rendimiento, README con Lighthouse y acabado táctil.</p></li>
+      <li><b>Al día · 26 oct a 5 dic</b><p>Datos alineados con el CV, la web legible sin JavaScript (30 nov) y siete cápsulas nuevas: TorreZ, Invitoo, Casa Trío, Copeteo, ISA, Mariani y Jukaa.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section data-thread="resultado" class="s" id="resultados">
+  <div class="wrap rv">
+    <p class="eyebrow">16 · Resultados y aprendizajes</p>
+    <h2 class="disp">Lo que salió bien, <em>lo aprendido y lo que queda.</em></h2>
+    <div class="cols">
+      <article class="card"><h3>Resultados</h3><ul class="l"><li>Publicada en db.rodrigonegrete.es, hecha en 3 días (25 commits) y al día después: 49 commits a 5 de diciembre.</li><li>22 proyectos guardados en cápsulas, cada uno con su ficha.</li><li>Lighthouse móvil: accesibilidad, buenas prácticas y SEO en 100, en el README y en mis dos pasadas.</li><li>Rendimiento entre 50 y 65: el punto débil, contado tal cual.</li><li>0 fallos en mi pasada de axe-core 4.14, en escritorio y móvil.</li><li>Un teaser de 14 s que pesa 0,6 MB en la versión de este caso.</li></ul></article>
+      <article class="card"><h3>Aprendizajes</h3><ul class="l"><li>Atar cada forma a una etapa real: así el juego dice algo del trabajo.</li><li>Dar una salida clara a quien tiene prisa: Modo Reclutador y contacto en la barra y en el dock.</li><li>Recortar a tiempo: la escena de la mirada y los siete universos del pie salieron el mismo día que entraron.</li><li>Un README honesto que recoge los límites, incluido el rendimiento.</li></ul></article>
+      <article class="card"><h3>Siguiente ronda</h3><ul class="l"><li><strong>Rendimiento:</strong> cambiar 6 MB de JPG por AVIF o WebP, o por un vídeo con fotogramas clave cercanos, y medir antes y después.</li><li><strong>Coherencia:</strong> unificar las etapas del hero (seis) con las de Poderes (cinco).</li><li><strong>Modo sin juego:</strong> que el Modo Reclutador también apague movimiento, sonido y esferas.</li><li><strong>Pausa del fondo</strong> para cumplir WCAG 2.2.2.</li><li><strong>Probarlo con 5 o 6 personas</strong> que seleccionan perfiles o lideran producto, con una tarea simple («encuentra cómo contactarme»). Hoy no hay datos.</li><li><strong>Definir qué es éxito</strong> antes de añadir analítica, auditar con lectores de pantalla y revisar los derechos del audio y las imágenes inspirados en la serie.</li></ul></article>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="vivo">
+  <div class="wrap rv">
+    <p class="eyebrow">17 · Pruébala aquí</p>
     <h2 class="disp">Reúne las siete esferas <em>o entra por el atajo.</em></h2>
-    <p>La web es pública. Abre Capsule Corp, pulsa sobre el personaje y sigue la evolución; si tienes prisa, el botón del rayo de la barra te lleva al contacto.</p>
-    <div class="actions">
-      <a class="btn btn-gold" href="https://db.rodrigonegrete.es" target="_blank" rel="noopener">Abrir db.rodrigonegrete.es &#8599;<span class="sr"> (se abre en una pestaña nueva)</span></a>
-      <a class="btn btn-ghost" href="https://github.com/Ronegret/dragonball_porfolio_RN" target="_blank" rel="noopener">Ver el repositorio &#8599;<span class="sr"> (se abre en una pestaña nueva)</span></a>
+    <p class="intro">Pulsa sobre el personaje, sigue la evolución o abre una cápsula sin salir de esta página. Para ir directo al contacto, usa el botón del rayo de la barra.</p>
+    <div class="vivo">
+      <div class="vivo-box" data-live>
+        <img src="/assets/capsule-corp/web-hero.webp" width="1200" height="750" loading="lazy" decoding="async" alt="">
+        <button type="button" class="btn btn-gold">Cargar la web en vivo</button>
+      </div>
+      <div class="deep">
+        <a class="btn btn-ghost" href="https://db.rodrigonegrete.es/#poderes" target="_blank" rel="noopener">Poderes &#8599;</a>
+        <a class="btn btn-ghost" href="https://db.rodrigonegrete.es/#sagas" target="_blank" rel="noopener">Sagas &#8599;</a>
+        <a class="btn btn-ghost" href="https://db.rodrigonegrete.es/#shenron" target="_blank" rel="noopener">Invocar &#8599;</a>
+        <a class="btn btn-ghost" href="https://github.com/Ronegret/dragonball_porfolio_RN" target="_blank" rel="noopener">Ver el repositorio &#8599;</a>
+        <a class="btn btn-gold" href="https://db.rodrigonegrete.es" target="_blank" rel="noopener">Abrir db.rodrigonegrete.es &#8599;<span class="sr"> (se abre en una pestaña nueva)</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="share-sec" id="compartir" aria-labelledby="sh-h">
+  <div class="wrap">
+    <h2 class="disp" id="sh-h">¿Te sirvió? <em>Compártelo.</em></h2>
+    <p>Si conoces a alguien que quiere un portfolio con personalidad sin esconder el contacto, pásale este caso.</p>
+    <div class="share-row">
+      <button type="button" class="btn btn-gold" data-share>Compartir</button>
+      <button type="button" class="btn btn-ghost" data-copy>Copiar enlace</button>
+      <a class="btn btn-ghost" href="https://wa.me/?text=Capsule%20Corp%3A%20un%20CV%20que%20se%20juega%20en%20vez%20de%20leerse%20https%3A%2F%2Frodrigonegrete.es%2Fcapsule-corp%2F" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-ghost" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frodrigonegrete.es%2Fcapsule-corp%2F" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn btn-ghost" href="https://twitter.com/intent/tweet?text=Capsule%20Corp%3A%20un%20CV%20que%20se%20juega%20en%20vez%20de%20leerse&amp;url=https%3A%2F%2Frodrigonegrete.es%2Fcapsule-corp%2F" target="_blank" rel="noopener">X</a>
+      <a class="btn btn-ghost" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frodrigonegrete.es%2Fcapsule-corp%2F" target="_blank" rel="noopener">Facebook</a>
+    </div>
+    <p class="copied" role="status" aria-live="polite"></p>
+    <div class="share-row fin">
+      <a href="https://db.rodrigonegrete.es" target="_blank" rel="noopener" class="btn btn-gold">Visitar db.rodrigonegrete.es &#8599;</a>
+      <a href="/#contacto" class="btn btn-ghost">Hablemos</a>
+      <a href="/#proyectos" class="btn btn-ghost">Más proyectos</a>
     </div>
   </div>
 </section>
@@ -749,7 +908,21 @@ section.s{padding:var(--sec-y) var(--gutter)}
   function on(dm){return dm.dataset.on==='1'}
   function visible(el){return !!(el.offsetParent||el.getClientRects().length)}
 
-  /* 1 · selector de transformaciones */
+  /* web en vivo: el iframe solo se carga al pedirlo */
+  var live=d.querySelector('[data-live]');
+  if(live)live.querySelector('button').addEventListener('click',function(){var f=d.createElement('iframe');f.src='https://db.rodrigonegrete.es/';f.title='Capsule Corp en vivo';live.replaceChildren(f)});
+
+  /* compartir: menú nativo si existe; si no, copia el enlace y baja a los botones */
+  var url='https://rodrigonegrete.es/capsule-corp/',title='Capsule Corp: un CV que se juega en vez de leerse',st=d.querySelector('.copied');
+  function say(t){if(st){st.textContent=t;setTimeout(function(){st.textContent=''},3000)}}
+  function copy(){return (navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(function(){say('Enlace copiado ✓')},function(){prompt('Copia el enlace:',url)})}
+  d.querySelectorAll('[data-share]').forEach(function(b){b.addEventListener('click',function(){
+    if(navigator.share){navigator.share({title:title,text:'Así se hizo Capsule Corp, un CV que se juega.',url:url}).catch(function(){});return}
+    copy().then(function(){var c=d.getElementById('compartir');if(c)c.scrollIntoView({behavior:RM.matches?'auto':'smooth'})});
+  })});
+  d.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',copy)});
+
+  /* selector de transformaciones */
   (function(){
     var dm=d.getElementById('demo-evo'),st=d.getElementById('evo-stage'),im=d.getElementById('evo-img'),nm=d.getElementById('evo-name'),tx=d.getElementById('evo-stage-t');
     var tabs=[].slice.call(dm.querySelectorAll('[role=tab]'));
@@ -826,6 +999,5 @@ section.s{padding:var(--sec-y) var(--gutter)}
 })();
 </script>
 <script type="module" src="/src/case-fold.js"></script>
-<script type="module" src="/src/case-mobile.js"></script>
 </body>
 </html>

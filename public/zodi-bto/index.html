@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-cf-thread-only>
 <head>
   <meta charset="UTF-8"><style>@view-transition{navigation:auto}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -41,12 +41,13 @@
   <main>
     <section class="hero">
       <div class="hero-copy reveal">
-        <p class="eyebrow">Fase 0 de ZODI · Botpress · WordPress</p>
+        <p class="eyebrow">Caso de estudio · Fase 0 de ZODI · Botpress · WordPress</p>
         <h1>ZODI BTO: el chat que vino antes de la web.</h1>
         <p class="lead">Antes de hacer la web de ZODI, monté un chat de astrología con Botpress y lo puse dentro de una página de WordPress. Quería saber una cosa: si un chat de horóscopos podía tener carácter propio y no sonar a respuesta de plantilla.</p>
         <div class="hero-actions">
-          <a href="#decision" class="btn-primary">Ver cómo lo monté</a>
-          <a href="/zodi/" class="btn-secondary">Ver el caso de ZODI hoy</a>
+          <a href="https://zodi.aibueno.es" class="btn-primary" target="_blank" rel="noopener">Ver ZODI hoy ↗</a>
+          <a href="#problema" class="btn-secondary">Recorrer el caso ↓</a>
+          <button type="button" class="btn-secondary" data-share>Compartir el caso</button>
         </div>
       </div>
       <figure data-vt-hero class="oracle-card reveal">
@@ -58,12 +59,23 @@
       </figure>
     </section>
 
-    <section class="metric-strip reveal" aria-label="Datos del proyecto">
-      <article><span>Mi rol</span><strong>Todo</strong><p>Idea, personaje, textos y montaje del chat.</p></article>
-      <article><span>Herramientas</span><strong>Botpress</strong><p>Con WordPress y Elementor para la página.</p></article>
-      <article><span>Qué era</span><strong>Un chat</strong><p>Metido dentro de una web, sin cuentas de usuario.</p></article>
-      <article><span>Estado</span><strong>Cerrado</strong><p>Lo sustituyó la web actual de ZODI.</p></article>
-    </section>
+    <dl class="metric-strip reveal" aria-label="Datos del proyecto">
+      <div><dt>Mi rol</dt><dd><strong>Todo</strong><p>Idea, personaje, textos y montaje del chat.</p></dd></div>
+      <div><dt>Herramientas</dt><dd><strong>Botpress</strong><p>Con WordPress y Elementor para la página.</p></dd></div>
+      <div><dt>Qué era</dt><dd><strong>Un chat</strong><p>Metido dentro de una web, sin cuentas de usuario.</p></dd></div>
+      <div><dt>Estado</dt><dd><strong>Cerrado</strong><p>Lo sustituyó la web actual de ZODI.</p></dd></div>
+    </dl>
+
+    <nav class="z-toc" aria-label="Índice del caso">
+      <p class="eyebrow">Índice</p>
+      <ol>
+        <li><a href="#problema"><b>01</b> El problema</a></li>
+        <li><a href="#decision"><b>02</b> La decisión</a></li>
+        <li><a href="#montaje"><b>03</b> La prueba</a></li>
+        <li><a href="#resultado"><b>04</b> Resultado</a></li>
+        <li><a href="#en-vivo"><b>05</b> ZODI hoy</a></li>
+      </ol>
+    </nav>
 
     <section data-thread="problema" class="section split" id="problema">
       <div class="section-copy reveal">
@@ -107,18 +119,18 @@
         </div>
       </div>
       <div class="section-copy reveal">
-        <p class="eyebrow">03 · Cómo lo monté</p>
-        <h2>Botpress para el chat, WordPress para la página.</h2>
+        <p class="eyebrow">03 · La prueba</p>
+        <h2>Un chat pequeño en Botpress, dentro de una página de WordPress.</h2>
         <p>En Botpress organicé el chat por intenciones (de qué quiere hablar la persona), variables (lo que el chat recuerda) y respuestas. Después lo metí en una página hecha con WordPress y Elementor.</p>
         <p class="note">El cuadro de la izquierda es un esquema del flujo, no una conversación real guardada.</p>
         <div class="tool-row"><span>Botpress</span><span>WordPress</span><span>Elementor</span><span>Textos del personaje</span><span>Instrucciones para la IA</span></div>
       </div>
     </section>
 
-    <section data-thread="estado" data-fold="off" class="section comparison" id="despues">
+    <section data-thread="aprendido" class="section comparison" id="resultado">
       <div class="section-head reveal">
-        <p class="eyebrow">04 · Qué pasó después</p>
-        <h2>Del chat a la web: lo que cambió.</h2>
+        <p class="eyebrow">04 · Resultado</p>
+        <h2>El personaje funcionó; el chat suelto se quedó pequeño.</h2>
         <p class="lead">ZODI BTO se quedó pequeño. La idea del personaje siguió viva y creció en la web actual, <a href="https://zodi.aibueno.es" target="_blank" rel="noopener">zodi.aibueno.es</a>. Estos son los cambios que se pueden ver hoy.</p>
       </div>
       <div class="compare-table reveal" role="table" aria-label="ZODI BTO frente a ZODI hoy">
@@ -141,13 +153,18 @@
           <figcaption>Hoy: el personaje de la web.</figcaption>
         </figure>
       </div>
+      <div class="bto-learn reveal">
+        <article><span>Lo que funcionó</span><p>El personaje y la voz funcionaban mejor que cualquier truco técnico. Por eso pasaron a la web actual, donde la misma idea creció hasta tener cuatro tonos.</p></article>
+        <article><span>Lo que faltaba</span><p>Un chat suelto no tenía cuentas, ni historial, ni carta natal. Todo eso se resolvió en la web, con otras herramientas.</p></article>
+        <article><span>Lo que no tengo</span><p>No hay cifras de uso de esta fase. No guardé conversaciones ni medí visitas, así que no hablo de resultados con usuarios.</p></article>
+      </div>
     </section>
 
     <section class="section" id="en-vivo">
       <div class="section-head reveal">
-        <p class="eyebrow">05 · Pruébalo</p>
-        <h2>El chat ya no está. La web sí.</h2>
-        <p class="lead">ZODI BTO no sigue publicado. Lo que sí puedes abrir es la web que salió de él. No deja que otras webs la metan en un marco (es una medida de seguridad), así que aquí va una captura y los enlaces.</p>
+        <p class="eyebrow">05 · ZODI hoy</p>
+        <h2>El chat ya no está. Su evolución, sí.</h2>
+        <p class="lead">ZODI BTO no sigue publicado. Lo que sí puedes abrir es la web que salió de él, y leer <a href="/zodi/">el caso de ZODI</a>, que cuenta cómo creció. No deja que otras webs la metan en un marco (es una medida de seguridad), así que aquí va una captura y los enlaces.</p>
       </div>
       <div class="live">
         <div class="browser">
@@ -163,21 +180,11 @@
         <div class="deep">
           <a class="btn-secondary" href="https://zodi.aibueno.es/horoscopo" target="_blank" rel="noopener">Horóscopo de hoy ↗</a>
           <a class="btn-secondary" href="https://zodi.aibueno.es/compatibilidad" target="_blank" rel="noopener">Compatibilidad ↗</a>
+          <a class="btn-primary" href="/zodi/">Leer el caso de ZODI →</a>
         </div>
       </div>
     </section>
 
-    <section data-thread="aprendido" class="final-cta reveal" id="resultado">
-      <p class="eyebrow">06 · Resultado</p>
-      <h2>Lo que me llevé de esta fase.</h2>
-      <p>El personaje y la voz funcionaban mejor que cualquier truco técnico. Por eso pasaron a la web actual, donde la misma idea creció hasta tener cuatro tonos.</p>
-      <p>También vi los límites de un chat suelto: no había cuentas, ni historial, ni carta natal. Todo eso se resolvió en la web, con otras herramientas.</p>
-      <p class="honest"><b>Lo que no tengo:</b> no hay cifras de uso de esta fase. No guardé conversaciones ni medí visitas, así que no hablo de resultados con usuarios.</p>
-      <div class="hero-actions">
-        <a href="/zodi/" class="btn-primary">Ver el caso de ZODI hoy</a>
-        <a href="/#proyectos" class="btn-secondary">Volver a proyectos</a>
-      </div>
-    </section>
 
     <section class="share-sec" id="compartir" aria-labelledby="sh-h">
       <h2 id="sh-h">¿Te sirvió? Compártelo.</h2>
@@ -191,6 +198,11 @@
         <a class="btn-secondary" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frodrigonegrete.es%2Fzodi-bto%2F" target="_blank" rel="noopener">Facebook</a>
       </div>
       <p class="copied" role="status" aria-live="polite"></p>
+      <div class="share-row fin">
+        <a href="/zodi/" class="btn-primary">Ver el caso de ZODI hoy</a>
+        <a href="/#contacto" class="btn-secondary">Hablemos</a>
+        <a href="/#proyectos" class="btn-secondary">Más proyectos</a>
+      </div>
     </section>
   </main>
 
@@ -215,10 +227,10 @@
     document.querySelectorAll('[data-share]').forEach((b) => b.addEventListener('click', async () => {
       if (navigator.share) { try { await navigator.share({ title: document.title, text: 'ZODI BTO: el chat que vino antes de la web.', url: shareUrl }); } catch {} return; }
       await copyLink();
+      document.getElementById('compartir')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     }));
     document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', copyLink));
   </script>
 <script type="module" src="/src/case-fold.js"></script>
-<script type="module" src="/src/case-mobile.js"></script>
 </body>
 </html>

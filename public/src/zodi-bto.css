@@ -537,3 +537,28 @@ button.btn-primary, button.btn-secondary { font-family: inherit; cursor: pointer
   .live-go, .live-go:hover { top: auto; bottom: 1rem; transform: translateX(-50%); width: auto; }
   .deep a, .share-row > * { width: 100%; }
 }
+
+/* ── Caso al estándar de dic. 2026: datos en dl, índice y resultado en tres bloques ── */
+dl.metric-strip { margin-block: 0; }
+.metric-strip > div { border: 1px solid var(--line-2); border-radius: var(--radius); background: rgba(17, 19, 26, .74); box-shadow: 0 18px 50px rgba(0,0,0,.24); padding: 1.2rem; min-height: 170px; display: grid; align-content: start; gap: .55rem; }
+.metric-strip dt { color: var(--lime); font-family: "Space Mono", monospace; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+.metric-strip dd { margin: 0; display: grid; gap: .55rem; }
+.metric-strip dd p { margin: 0; }
+.z-toc { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; padding: 0 0 clamp(2.5rem, 5vw, 4rem); }
+.z-toc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .5rem; }
+.z-toc a { display: flex; gap: .5rem; align-items: baseline; min-height: 44px; padding: .6rem .8rem; border: 1px solid var(--line-2); border-radius: 12px; color: var(--cream); text-decoration: none; font-weight: 700; line-height: 1.3; background: rgba(255,255,255,.03); }
+.z-toc a:hover { border-color: var(--lime); color: var(--lime); }
+.z-toc b { color: var(--lime); font-family: "Space Mono", monospace; font-size: 12px; }
+.bto-learn { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 1.4rem; }
+.bto-learn article { border: 1px solid var(--line-2); border-radius: var(--radius); background: rgba(17, 19, 26, .74); padding: 1.2rem; }
+.bto-learn span { display: block; color: var(--lime); font-family: "Space Mono", monospace; font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .5rem; }
+.bto-learn p { margin: 0; color: var(--muted); }
+.share-row.fin { margin-top: 1.4rem; }
+@media (max-width: 920px) {
+  .z-toc ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bto-learn { grid-template-columns: 1fr; }
+}
+@media (max-width: 620px) {
+  .metric-strip > div { min-height: auto; }
+  .z-toc ol { grid-template-columns: 1fr; }
+}

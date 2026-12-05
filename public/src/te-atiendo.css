@@ -675,3 +675,39 @@ body {
 @media (max-width: 640px) { .ta-facts { grid-template-columns: 1fr; } .ta-share-row > * { width: 100%; } }
 .ta-screens { grid-template-columns: minmax(0, 1fr); max-width: 980px; margin-inline: auto; }
 .prototype-section .prototype-card { max-width: 520px; }
+
+/* caso al estándar (dic 2026): hechos, índice, color, pasos y resultados */
+.ta-nav-r { display: flex; gap: .6rem; align-items: center; }
+.ta-nav-r button, .hero-actions button { cursor: pointer; font-family: inherit; }
+.ta-facts-row { margin: 0; }
+.ta-facts-row div { min-height: 110px; display: grid; align-content: start; gap: .35rem; border: 1px solid var(--line); border-radius: 22px; padding: 1rem; background: linear-gradient(145deg, rgba(255,255,255,.9), rgba(255,193,7,.14)); }
+.ta-facts-row dt { color: var(--muted); font-size: 12px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; }
+.ta-facts-row dd { margin: 0; color: var(--black); font-family: var(--head); font-size: clamp(1.05rem, 1.6vw, 1.3rem); line-height: 1.2; font-weight: 700; }
+.ta-toc { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; padding: 0 0 clamp(2.5rem, 5vw, 3.5rem); }
+.ta-toc ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .55rem; }
+.ta-toc a { display: flex; gap: .6rem; align-items: baseline; min-height: 48px; padding: .7rem .9rem; border: 1px solid var(--line); border-radius: 14px; background: rgba(255,255,255,.85); font-weight: 700; font-size: 15px; line-height: 1.3; text-decoration: none; transition: border-color .2s ease, transform .2s ease; }
+.ta-toc a:hover { border-color: var(--black); transform: translateY(-2px); }
+.ta-toc b { font-family: var(--head); color: #8a6a00; }
+.ta-gap { margin-top: 1.25rem; border: 1px solid var(--line); border-left: 6px solid var(--yellow); border-radius: 20px; padding: 1.1rem 1.25rem; background: rgba(255,255,255,.9); }
+.ta-gap .eyebrow { margin-bottom: .4rem; }
+.ta-gap p:last-child { margin: 0; font-size: 1.1rem; font-weight: 700; color: var(--ink); }
+.ta-swatches { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-top: 1.5rem; }
+.ta-sw { border: 1px solid var(--line); border-radius: 18px; overflow: hidden; background: #fff; }
+.ta-sw span { display: block; height: 64px; background: var(--c); }
+.ta-sw b, .ta-sw code, .ta-sw p { display: block; padding: 0 1rem; }
+.ta-sw b { padding-top: .7rem; color: var(--black); }
+.ta-sw code { font-size: 14px; color: var(--muted); }
+.ta-sw p { margin: .35rem 0 .9rem; font-size: 14px !important; line-height: 1.5; }
+.ta-screens-2 { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr) !important; max-width: none !important; }
+.ta-proto { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 1rem; margin-top: 1.5rem; text-align: center; }
+.ta-proto p { margin: 0; }
+.ta-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; counter-reset: st; }
+.ta-steps li { counter-increment: st; border: 1px solid var(--line); border-radius: 20px; padding: 1rem 1.1rem; background: rgba(255,255,255,.9); }
+.ta-steps li::before { content: counter(st, decimal-leading-zero); display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; margin-bottom: .5rem; border-radius: 50%; background: var(--yellow); color: var(--black); font-size: 13px; font-weight: 900; }
+.ta-steps b { display: block; color: var(--black); }
+.ta-steps p { margin: .3rem 0 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.ta-learn ul { margin: .5rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: 15px; line-height: 1.55; }
+.ta-learn li + li { margin-top: .35rem; }
+.ta-share > p { max-width: 640px; margin: .75rem auto 0; color: var(--muted); }
+@media (max-width: 980px) { .ta-toc ol { grid-template-columns: repeat(3, minmax(0, 1fr)); } .ta-steps { grid-template-columns: 1fr 1fr; } .ta-screens-2 { grid-template-columns: 1fr !important; } }
+@media (max-width: 640px) { .ta-toc { width: calc(100vw - 28px); } .ta-toc ol, .ta-steps, .ta-swatches { grid-template-columns: 1fr; } .ta-nav-r { flex-direction: column; align-items: stretch; } .ta-proto .btn-primary { width: 100%; } }

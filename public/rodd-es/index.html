@@ -4,7 +4,7 @@
   <meta charset="UTF-8"><style>@view-transition{navigation:auto}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>RODD | Caso: una biblioteca de 287 efectos web que se prueban en vivo</title>
-  <meta name="description" content="RODD (rodd.es): biblioteca abierta de 287 efectos y animaciones web en seis familias, con prueba en vivo, playground, comando de instalación y crédito a cada autor. Caso de producto y diseño.">
+  <meta name="description" content="RODD (rodd.es): biblioteca abierta de 287 efectos y animaciones web en seis familias, con prueba en vivo, playground, comando de instalación y crédito a cada autor. Caso de producto: problema, decisiones, pruebas y resultado.">
   <meta name="author" content="Rodrigo Negrete">
   <meta name="theme-color" content="#07070A">
   <link rel="canonical" href="https://rodrigonegrete.es/rodd-es/">
@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/src/rodd-es.css">
+  <link rel="stylesheet" href="/src/rodd-es.css?v=2">
   <link rel="stylesheet" href="/src/case-bar.css">
   <link rel="stylesheet" href="/src/case-fold.css">
   <link rel="stylesheet" href="/src/case-transitions.css"><script src="/src/case-transitions.js" async blocking="render"></script>
@@ -36,7 +36,10 @@
   <nav class="r-nav" aria-label="Navegación del caso">
     <div class="wrap">
       <a class="r-back" href="/#proyectos">← Volver al portfolio</a>
-      <a class="btn primary" href="https://rodd.es" target="_blank" rel="noopener">Abrir rodd.es ↗</a>
+      <div class="r-nav-r">
+        <button type="button" class="btn secondary btn-sm" data-share>Compartir</button>
+        <a class="btn primary btn-sm" href="https://rodd.es" target="_blank" rel="noopener">Abrir rodd.es ↗</a>
+      </div>
     </div>
   </nav>
 
@@ -45,12 +48,13 @@
       <div class="wrap">
         <div class="hero-grid">
           <div>
-            <p class="eyebrow">Caso de producto · Web en vivo · rodd.es</p>
+            <p class="eyebrow">Caso de producto · Proyecto propio · rodd.es</p>
             <h1>RODD: efectos web que <em>pruebas antes</em> de instalar.</h1>
-            <p class="lead">RODD es una biblioteca abierta de 287 efectos y animaciones web. Cada uno se ve en vivo, se puede configurar y se instala con un comando. Y siempre dice quién lo hizo.</p>
+            <p class="lead">RODD es una biblioteca abierta de 287 efectos y animaciones web, explicada en español. Cada efecto se ve en vivo, se puede configurar y se instala con un comando. Y siempre dice quién lo hizo.</p>
             <div class="actions">
-              <a class="btn primary" href="https://rodd.es" target="_blank" rel="noopener">Abrir rodd.es ↗</a>
-              <a class="btn secondary" href="#decisiones">Ver las decisiones</a>
+              <a class="btn primary" href="https://rodd.es" target="_blank" rel="noopener">Ver la web en vivo ↗</a>
+              <a class="btn secondary" href="#problema">Recorrer el caso ↓</a>
+              <button type="button" class="btn secondary" data-share>Compartir el caso</button>
             </div>
           </div>
           <figure class="shot">
@@ -60,24 +64,37 @@
 
         <dl class="ficha" aria-label="Ficha del proyecto">
           <div><dt>Mi papel</dt><dd>Idea, diseño y desarrollo de la web, y 17 efectos propios</dd></div>
-          <div><dt>Qué es</dt><dd>Una biblioteca de efectos web en español, con crédito a cada autor</dd></div>
-          <div><dt>Hecha con</dt><dd>React y Vite. Tipos Geist e Instrument Serif</dd></div>
+          <div><dt>Catálogo</dt><dd>287 efectos en 6 familias, de 6 fuentes con crédito</dd></div>
+          <div><dt>Hecha con</dt><dd>React 19, Vite y TypeScript</dd></div>
           <div><dt>Estado</dt><dd>En línea en rodd.es, en 7 idiomas</dd></div>
         </dl>
-        <div class="stats" aria-label="RODD en cifras">
-          <div class="stat"><strong>287</strong><span>efectos en el catálogo</span></div>
-          <div class="stat"><strong>6</strong><span>familias de efectos</span></div>
-          <div class="stat"><strong>6</strong><span>fuentes, con crédito</span></div>
-          <div class="stat"><strong>1</strong><span>efecto en vivo a la vez</span></div>
-        </div>
       </div>
     </header>
+
+    <nav class="wrap toc" aria-label="Índice del caso">
+      <p class="eyebrow">Índice</p>
+      <ol>
+        <li><a href="#problema"><b>01</b> El problema</a></li>
+        <li><a href="#competencia"><b>02</b> Qué hay en español</a></li>
+        <li><a href="#publico"><b>03</b> Para quién</a></li>
+        <li><a href="#decisiones"><b>04</b> Seis decisiones</a></li>
+        <li><a href="#catalogo"><b>05</b> El catálogo</a></li>
+        <li><a href="#ficha"><b>06</b> La ficha</a></li>
+        <li><a href="#licencias"><b>07</b> Licencias y crédito</a></li>
+        <li><a href="#marca"><b>08</b> Color y tipografía</a></li>
+        <li><a href="#movil"><b>09</b> En el móvil</a></li>
+        <li><a href="#pruebas"><b>10</b> Las pruebas</a></li>
+        <li><a href="#proceso"><b>11</b> Cómo se hizo</a></li>
+        <li><a href="#resultados"><b>12</b> Resultados</a></li>
+        <li><a href="#en-vivo"><b>13</b> Pruébala aquí</a></li>
+      </ol>
+    </nav>
 
     <section data-thread="problema" id="problema">
       <div class="wrap split">
         <div>
           <p class="eyebrow">01 · El problema</p>
-          <h2>Los buenos efectos están repartidos y no se pueden probar.</h2>
+          <h2>Los buenos efectos están <em>repartidos</em> y no se pueden probar.</h2>
           <p>Hay librerías excelentes de efectos para la web. Pero cada una está en su web, casi siempre en inglés, y con su propia forma de instalar.</p>
           <p>Para saber si un efecto te sirve tienes que instalarlo primero. Y no siempre está claro qué puedes copiar y qué no: cada librería tiene su licencia.</p>
         </div>
@@ -88,28 +105,66 @@
       </div>
     </section>
 
-    <section data-thread="decision" id="decisiones">
+    <section data-thread="problema" id="competencia">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow">02 · Decisiones</p>
-          <h2>Seis decisiones que dan forma al producto.</h2>
+          <p class="eyebrow">02 · Qué hay en español</p>
+          <h2>Listas antiguas, <em>vídeos</em> y enlaces a webs en inglés.</h2>
+          <p>Antes de publicar revisé quién sale hoy en Google cuando alguien busca efectos y animaciones web en español. Es una revisión de los resultados de búsqueda de septiembre de 2026, no un estudio con volúmenes medidos.</p>
         </div>
         <div class="grid3">
-          <div class="card"><span class="k">Catálogo</span><h3>Seis familias y un código por efecto</h3><p>Tipografía, animaciones, componentes, microinteracciones, fondos y 3D. Cada efecto tiene un código, como RODD·TX·035, para buscarlo rápido.</p></div>
-          <div class="card"><span class="k">Rendimiento</span><h3>Un solo efecto en vivo a la vez</h3><p>La web nunca anima varios efectos pesados juntos. La propia web lo resume: «nunca se atasca».</p></div>
-          <div class="card"><span class="k">Playground</span><h3>La URL guarda tu versión</h3><p>Cambias el texto, los colores o la velocidad, y la dirección se actualiza. La compartes y la otra persona ve tu versión.</p></div>
-          <div class="card"><span class="k">Licencias</span><h3>Demo y comando, no siempre código</h3><p>Si la licencia no deja redistribuir el código, RODD enseña la demo y el comando oficial para instalarlo.</p></div>
-          <div class="card"><span class="k">Crédito</span><h3>Cada efecto dice quién lo hizo</h3><p>Hay una página de créditos. Si un autor pide que se retire su efecto, se retira en menos de 48 horas.</p></div>
-          <div class="card"><span class="k">Privacidad</span><h3>Sin cookies</h3><p>La web se anuncia «Sin cookies». No hay banner que aceptar antes de probar un efecto.</p></div>
+          <div class="card"><span class="k">Recopilatorios</span><h3>Listas de CodePen</h3><p>Páginas como «82 efectos de texto CSS animados», algunas de 2016. Se ven en una imagen, pero no se pueden tocar.</p></div>
+          <div class="card"><span class="k">Documentación</span><h3>MDN y blogs sueltos</h3><p>Explican cómo funciona una animación CSS, pero no ofrecen efectos listos para usar.</p></div>
+          <div class="card"><span class="k">Listas de librerías</span><h3>Enlaces a webs en inglés</h3><p>Artículos que mandan a Magic UI o Animate UI. Para el 3D con Spline, casi todo son vídeos de YouTube.</p></div>
+        </div>
+        <div class="gap">
+          <span class="k">El hueco</span>
+          <p>Nadie en español reunía cientos de efectos <b>en vivo, editables y con su instalación</b>, ordenados por uso. La desventaja también estaba clara: un dominio nuevo, sin enlaces de otras webs.</p>
         </div>
       </div>
     </section>
 
-    <section data-thread="decision">
+    <section data-thread="problema" id="publico">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow">El catálogo</p>
-          <h2>287 efectos en seis familias.</h2>
+          <p class="eyebrow">03 · Para quién</p>
+          <h2>Tres personas que buscan <em>un efecto</em> para su web.</h2>
+          <p>Perfiles de trabajo sacados del análisis de búsquedas y de las guías de la web. No son entrevistas: sirvieron para decidir qué tenía que resolver cada página.</p>
+        </div>
+        <div class="grid3">
+          <div class="card"><span class="k">Diseña o maqueta</span><h3>La que busca algo concreto</h3><p>Escribe «fondos animados para web» o «botones animados css». Quiere verlo funcionando y saber si encaja en su proyecto.</p><p><b>Necesita:</b> filtros por familia, la demo en vivo y el comando.</p></div>
+          <div class="card"><span class="k">Está aprendiendo</span><h3>El que empieza</h3><p>No conoce el nombre de lo que busca ni las palabras técnicas.</p><p><b>Necesita:</b> una guía de inicio y un glosario sin tecnicismos.</p></div>
+          <div class="card"><span class="k">Quiere 3D</span><h3>La que prueba Spline</h3><p>Ha visto escenas 3D en otras webs y no sabe cómo poner una en la suya.</p><p><b>Necesita:</b> ejemplos que funcionen y una guía paso a paso.</p></div>
+        </div>
+        <div class="gap">
+          <span class="k">El trabajo que hay que resolver</span>
+          <p>«Cuando busco un efecto para mi web, quiero verlo funcionando y cambiarlo antes de instalar nada, y saber si puedo usarlo.»</p>
+        </div>
+      </div>
+    </section>
+
+    <section data-thread="decision" id="decisiones">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">04 · Seis decisiones</p>
+          <h2>Seis decisiones que dan <em>forma</em> al producto.</h2>
+        </div>
+        <div class="grid3">
+          <div class="card"><span class="k">Catálogo</span><h3>Seis familias y un código por efecto</h3><p>Tipografía, animaciones, componentes, microinteracciones, fondos y 3D. Cada efecto tiene un código, como RODD·TX·035, que nunca se reasigna.</p></div>
+          <div class="card"><span class="k">Rendimiento</span><h3>Un solo efecto en vivo a la vez</h3><p>Las tarjetas enseñan una imagen fija. Solo se mueve el efecto que tiene el ratón encima. La propia web lo resume: «nunca se atasca».</p></div>
+          <div class="card"><span class="k">Playground</span><h3>La URL guarda tu versión</h3><p>Cambias el texto, los colores o la velocidad, y la dirección se actualiza. La compartes y la otra persona ve tu versión.</p></div>
+          <div class="card"><span class="k">Licencias</span><h3>Demo y comando, no siempre código</h3><p>Si la licencia no deja redistribuir el código, RODD enseña la demo y el comando oficial para instalarlo.</p></div>
+          <div class="card"><span class="k">Crédito</span><h3>Cada efecto dice quién lo hizo</h3><p>Hay una página de créditos. Si un autor pide que se retire su efecto, se retira en menos de 48 horas.</p></div>
+          <div class="card"><span class="k">Privacidad</span><h3>Sin cookies</h3><p>La web se anuncia «Sin cookies». No hay banner que aceptar antes de probar un efecto, y el contador de visitas no guarda direcciones IP.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section data-thread="decision" id="catalogo">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">05 · El catálogo</p>
+          <h2>287 efectos en <em>seis familias</em>.</h2>
           <p>Cada familia tiene su color. Así sabes en qué parte del catálogo estás sin leer nada.</p>
         </div>
         <ul class="fams">
@@ -120,18 +175,18 @@
           <li style="--c:#B8F35A"><b><code>BG</code>Fondos</b><span>65</span></li>
           <li style="--c:#F472B6"><b><code>SP</code>3D y Spline</b><span>20</span></li>
         </ul>
-        <figure class="shot" style="margin-top:1.5rem">
-          <img width="1440" height="900" loading="lazy" src="/assets/rodd-es/rodd-fondos.webp" alt="Página de la familia Fondos con filtros por librería y orden">
+        <figure style="margin-top:1.5rem">
+          <div class="shot"><img width="1440" height="900" loading="lazy" src="/assets/rodd-es/rodd-fondos.webp" alt="Página de la familia Fondos con filtros por librería y orden"></div>
+          <figcaption>La familia Fondos. Se filtra por librería de origen y se ordena de la A a la Z, por más vistos o por más gustados.</figcaption>
         </figure>
-        <figcaption>La familia Fondos. Se filtra por librería de origen y se ordena de la A a la Z, por más vistos o por más gustados.</figcaption>
       </div>
     </section>
 
-    <section data-thread="decision">
+    <section data-thread="decision" id="ficha">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow">La ficha de un efecto</p>
-          <h2>Ver, configurar, instalar. En ese orden.</h2>
+          <p class="eyebrow">06 · La ficha de un efecto</p>
+          <h2>Ver, configurar, instalar. <em>En ese orden.</em></h2>
           <p>Así se ve la ficha de Aurora Text, un efecto de Magic UI. Arriba está el efecto en vivo y sus controles. Debajo, cómo instalarlo y de quién es.</p>
         </div>
         <div class="grid2">
@@ -145,16 +200,24 @@
           </figure>
         </div>
         <code class="cmd">npx shadcn@latest add "https://magicui.design/r/aurora-text.json"</code>
+        <ul class="check" style="margin-top:1.4rem">
+          <li><b>Controles sacados del propio código.</b> Un script lee cada componente y crea sus controles: número, interruptor, color, paleta, lista de textos, selector y texto.</li>
+          <li><b>La demo oficial, sin tocarla.</b> Los cambios del playground llegan a la demo del autor sin modificar su código. El código que ves es el original.</li>
+        </ul>
       </div>
     </section>
 
-    <section data-thread="decision">
+    <section data-thread="decision" id="licencias">
       <div class="wrap split">
         <div>
-          <p class="eyebrow">De dónde salen</p>
-          <h2>Seis fuentes, todas con nombre.</h2>
+          <p class="eyebrow">07 · Licencias y crédito</p>
+          <h2>Seis fuentes, <em>todas con nombre</em>.</h2>
           <p>RODD no es autor de la mayoría de los efectos. Los reúne, los ordena y los explica. Esta es la lista de la página de créditos.</p>
-          <p class="honest">React Bits usa licencia MIT con Commons Clause. Por eso, en sus efectos, RODD enseña la demo y el comando de instalación, pero no el código.</p>
+          <p class="honest">Una primera versión presentaba los componentes de React Bits como «La librería RODD» y dejaba copiar su código. Su licencia, MIT con Commons Clause, prohíbe redistribuirlos. Se corrigió: ahora cada efecto se atribuye a su autor y en los de React Bits solo se enseñan la demo y el comando oficial.</p>
+          <ul class="check">
+            <li><b>Textos propios.</b> Las descripciones copiadas de la documentación de React Bits se quitaron. Quedan el nombre, el tipo y el valor por defecto, que salen del código.</li>
+            <li><b>Solo enlace cuando la licencia no deja más.</b> Aceternity UI prohíbe aparecer en webs de este tipo, así que solo se enlaza en la página de recursos.</li>
+          </ul>
         </div>
         <ul class="sources">
           <li><b>React Bits (David Haz)</b><span>200</span><small>MIT + Commons Clause</small></li>
@@ -167,75 +230,135 @@
       </div>
     </section>
 
-    <section data-thread="decision">
-      <div class="wrap split">
-        <div>
-          <p class="eyebrow">La marca</p>
-          <h2>«Precisión con <em>pulso</em>».</h2>
-          <p>Fondo casi negro para que el efecto sea lo único que brilla. Un violeta como señal, usado poco. Y tres tipos: Geist para la interfaz, Instrument Serif en cursiva para el acento y Geist Mono para los datos.</p>
-          <ul class="check">
-            <li><b>Contraste medido.</b> Hueso sobre tinta da 17,2:1. Violeta sobre tinta, 6,1:1. Los dos pasan el nivel AA.</li>
-            <li><b>Movimiento con medida.</b> Tres duraciones (180, 400 y 900 ms) y una sola curva para todo.</li>
-            <li><b>Respeta a quien no quiere movimiento.</b> Si el sistema pide menos animación, la web la reduce.</li>
-          </ul>
-          <div class="pal" aria-label="Paleta de RODD">
-            <div><i style="--c:#07070A"></i><b>Tinta</b><code>#07070A</code></div>
-            <div><i style="--c:#0D0D12"></i><b>Grafito</b><code>#0D0D12</code></div>
-            <div><i style="--c:#EDEDEA"></i><b>Hueso</b><code>#EDEDEA</code></div>
-            <div><i style="--c:#8A8A93"></i><b>Niebla</b><code>#8A8A93</code></div>
-            <div><i style="--c:#8B7BFF"></i><b>Violeta</b><code>#8B7BFF</code></div>
+    <section data-thread="decision" id="marca">
+      <div class="wrap">
+        <div class="split">
+          <div>
+            <p class="eyebrow">08 · Color y tipografía</p>
+            <h2>«Precisión con <em>pulso</em>».</h2>
+            <p>Fondo casi negro para que el efecto sea lo único que brilla. Un violeta como señal, usado poco. Y tres tipos: Geist para la interfaz, Instrument Serif en cursiva para el acento y Geist Mono para los datos y los códigos.</p>
+            <ul class="check">
+              <li><b>Contraste medido.</b> Hueso sobre tinta da 17,2:1. Violeta sobre tinta, 6,1:1. Los dos pasan el nivel AA.</li>
+              <li><b>Movimiento con medida.</b> Tres duraciones (180, 400 y 900 ms) y una sola curva para todo.</li>
+              <li><b>Respeta a quien no quiere movimiento.</b> Si el sistema pide menos animación, la web la reduce. La intro, en la que «RODD» sube letra a letra y la pantalla se abre en dos, se queda en un fundido corto.</li>
+            </ul>
+            <div class="pal" aria-label="Paleta de RODD">
+              <div><i style="--c:#07070A"></i><b>Tinta</b><code>#07070A</code></div>
+              <div><i style="--c:#0D0D12"></i><b>Grafito</b><code>#0D0D12</code></div>
+              <div><i style="--c:#EDEDEA"></i><b>Hueso</b><code>#EDEDEA</code></div>
+              <div><i style="--c:#8A8A93"></i><b>Niebla</b><code>#8A8A93</code></div>
+              <div><i style="--c:#8B7BFF"></i><b>Violeta</b><code>#8B7BFF</code></div>
+            </div>
           </div>
+          <figure>
+            <div class="shot"><img width="1440" height="900" loading="lazy" src="/assets/rodd-es/rodd-marca.webp" alt="Página de marca de rodd.es con la paleta y los contrastes"></div>
+            <figcaption>La página de marca es pública: rodd.es/marca.</figcaption>
+          </figure>
         </div>
-        <figure>
-          <div class="shot"><img width="1440" height="900" loading="lazy" src="/assets/rodd-es/rodd-marca.webp" alt="Página de marca de rodd.es con la paleta y los contrastes"></div>
-          <figcaption>La página de marca es pública: rodd.es/marca.</figcaption>
+        <figure style="margin-top:2rem">
+          <div class="shot"><img width="1448" height="1086" loading="lazy" src="/assets/rodd-es/roddfondo.webp" alt="Imagen de presentación de RODD: el logo, el lema Efectos y animaciones web en vivo, con código, y un portátil con la portada de la librería"></div>
+          <figcaption>Imagen de presentación para redes. Es una ilustración, no una captura de la web.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section data-thread="resultado">
+    <section data-thread="decision" id="movil">
+      <div class="wrap split">
+        <div>
+          <p class="eyebrow">09 · En el móvil</p>
+          <h2>El mismo catálogo, <em>en una mano</em>.</h2>
+          <p>En el móvil no hay ratón que pasar por encima de una tarjeta. Por eso la ficha es la que manda: el efecto en vivo arriba y, debajo, sus controles y cómo instalarlo.</p>
+          <ul class="check">
+            <li><b>El idioma, también en el menú del móvil.</b> Al cambiarlo, una cortina con el nombre del idioma tapa la web y la abre ya traducida.</li>
+            <li><b>Nada se activa solo.</b> Los cursores que cambian toda la página y los efectos que usan la cámara solo funcionan si los abres tú.</li>
+            <li><b>Fluidez medida.</b> En local, antes de publicar: 143 imágenes por segundo en móvil y 135 en escritorio.</li>
+          </ul>
+        </div>
+        <div class="mobiles">
+          <figure class="shot"><img width="390" height="844" loading="lazy" src="/assets/rodd-es/rodd-m-home.webp" alt="Portada de rodd.es en móvil"></figure>
+          <figure class="shot"><img width="390" height="844" loading="lazy" src="/assets/rodd-es/rodd-m-detalle.webp" alt="Ficha de un efecto en móvil"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section data-thread="resultado" id="pruebas">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow">03 · Resultado</p>
-          <h2>Una web en línea que puedes usar hoy.</h2>
-          <p>RODD está publicada en rodd.es. Tiene 287 efectos, cinco guías en español y siete idiomas en el selector: español, inglés, catalán, francés, italiano, alemán y portugués.</p>
-          <p>Las guías van de lo básico a lo práctico: tu primera escena en Spline, Spline frente a Three.js o vídeo, cómo elegir efecto, rendimiento y accesibilidad, y una lista de revisión.</p>
+          <p class="eyebrow">10 · Las pruebas</p>
+          <h2>Cada efecto se abre, <em>se pulsa</em> y se mira.</h2>
+          <p>Con cientos de efectos de varios autores, revisarlos a mano no era posible. Así que la web tiene sus propias pruebas automáticas.</p>
         </div>
-        <div class="split">
-          <div class="mobiles">
-            <figure class="shot"><img width="390" height="844" loading="lazy" src="/assets/rodd-es/rodd-m-home.webp" alt="Portada de rodd.es en móvil"></figure>
-            <figure class="shot"><img width="390" height="844" loading="lazy" src="/assets/rodd-es/rodd-m-detalle.webp" alt="Ficha de un efecto en móvil"></figure>
-          </div>
-          <figure>
-            <div class="shot"><img width="1440" height="900" loading="lazy" src="/assets/rodd-es/rodd-creditos.webp" alt="Página de créditos de rodd.es con las seis fuentes"></div>
-            <figcaption>La página de créditos, con cada fuente, su autor y su licencia.</figcaption>
-          </figure>
+        <ol class="steps">
+          <li><b>Abrir cada efecto</b><p>Se carga con la tarjeta gráfica real y las reglas de seguridad activas. Detecta errores y lienzos vacíos, y rehace la imagen fija de cada tarjeta.</p></li>
+          <li><b>Pulsarlo todo</b><p>Clic y arrastre en cada demo, y todos sus botones y enlaces. Nada debe cambiar de página solo ni quedarse bloqueado.</p></li>
+          <li><b>Pasar el ratón</b><p>Por cada tarjeta del catálogo, para avisar si alguna se queda en blanco.</p></li>
+          <li><b>Atacar el contador</b><p>El contador de visitas se probó en un servidor real: duplicados, claves falsas, inyección SQL, peticiones de otras webs y límite por minuto.</p></li>
+        </ol>
+        <div class="grid2" style="margin-top:1.5rem">
+          <div class="card"><span class="k">Lo que se retiró</span><h3>Seis efectos que no funcionaban para todos</h3><p>Ballpit, por un error de gráficos. ShapeWaves y AeroShards, porque necesitan WebGPU. FluidGlass y GhostCursor, que no se pintaban. Y un filtro de píxeles que salía en negro.</p></div>
+          <div class="card"><span class="k">Lo que se arregló</span><h3>Un fallo de seguridad en el enlace compartido</h3><p>La configuración que viaja en la URL se pasaba tal cual al efecto y permitía meter código. Ahora solo se aceptan los controles del playground, con su tipo, sus rangos, colores válidos y un máximo de 12 elementos.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section data-thread="resultado" id="proceso">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">11 · Cómo se hizo</p>
+          <h2>De una idea a <em>rodd.es</em>.</h2>
+        </div>
+        <ol class="steps">
+          <li><b>Reunir</b><p>Scripts que descargan React Bits, Magic UI, Eldora y Fancy, guardan sus imágenes en la propia web y asignan un código a cada efecto.</p></li>
+          <li><b>Revisar licencias</b><p>Fuente por fuente: qué se puede enseñar, qué se puede copiar y qué solo se puede enlazar.</p></li>
+          <li><b>Playground</b><p>Controles creados desde el código de cada componente y validados al llegar por la URL.</p></li>
+          <li><b>Probar</b><p>Las pruebas automáticas de cada efecto, y los seis que fallaban, fuera.</p></li>
+          <li><b>Para Google</b><p>306 páginas generadas con su HTML, título propio, mapa del sitio y un 404 de verdad.</p></li>
+          <li><b>Idiomas</b><p>Siete idiomas. Si a uno le falta una frase, la web no se compila.</p></li>
+          <li><b>Guías</b><p>Cinco guías en español, de la primera escena en Spline a una lista de revisión antes de publicar.</p></li>
+          <li><b>Publicar</b><p>Un comando prepara la web con sus cabeceras de seguridad, HTTPS y direcciones sin «www».</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section data-thread="resultado" id="resultados">
+      <div class="wrap">
+        <div class="head">
+          <p class="eyebrow">12 · Resultados y aprendizajes</p>
+          <h2>Lo que <em>salió</em> y lo que queda.</h2>
+        </div>
+        <div class="grid3">
+          <div class="card"><h3>Resultados</h3><ul class="check">
+            <li>Web en línea en rodd.es.</li>
+            <li>287 efectos en 6 familias, 17 de ellos míos.</li>
+            <li>6 fuentes con autor y licencia en cada ficha.</li>
+            <li>7 idiomas y 5 guías en español.</li>
+            <li>306 páginas que Google puede leer sin JavaScript.</li>
+            <li>6 efectos retirados tras las pruebas y 1 fallo de seguridad cerrado.</li>
+          </ul></div>
+          <div class="card"><h3>Aprendizajes</h3><ul class="check">
+            <li><b>Leer la licencia antes que el código.</b> Por React Bits, la ficha tuvo que funcionar también sin enseñar código.</li>
+            <li><b>El rendimiento es una decisión de diseño.</b> «Un efecto en vivo a la vez» cambia cómo se recorre el catálogo.</li>
+            <li><b>El crédito también es interfaz.</b> Por eso está en la ficha, no escondido al pie.</li>
+          </ul></div>
+          <div class="card"><h3>Siguiente ronda</h3><ul class="check">
+            <li>Conectar Search Console para saber por qué búsquedas aparece RODD.</li>
+            <li>Empezar por 3D con Spline y fondos, donde hay menos competencia.</li>
+            <li>Escribir más guías que respondan a una búsqueda concreta.</li>
+            <li>Conseguir los primeros enlaces desde otras webs.</li>
+          </ul></div>
         </div>
         <p class="honest">Aquí no doy cifras de uso. La web tiene un contador de visitas, pero cambia cada día y no lo he medido con un método que pueda enseñar.</p>
       </div>
     </section>
 
-    <section data-thread="aprendido">
+    <section class="live" id="en-vivo">
       <div class="wrap">
         <div class="head">
-          <p class="eyebrow">04 · Qué aprendí</p>
-          <h2>Tres cosas que haría igual.</h2>
-        </div>
-        <div class="grid3">
-          <div class="card"><h3>Leer la licencia antes que el código</h3><p>Una licencia puede cambiar el producto. Por React Bits, la ficha tuvo que funcionar también sin enseñar código.</p></div>
-          <div class="card"><h3>El rendimiento es una decisión de diseño</h3><p>«Un efecto en vivo a la vez» no es un ajuste técnico. Cambia cómo se recorre el catálogo.</p></div>
-          <div class="card"><h3>El crédito también es interfaz</h3><p>Decir de quién es cada efecto da confianza. Por eso está en la ficha, no escondido al pie.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section data-thread="estado" class="live" id="en-vivo">
-      <div class="wrap">
-        <div class="head">
-          <p class="eyebrow">Pruébala</p>
-          <h2>RODD está en línea.</h2>
+          <p class="eyebrow">13 · Pruébala aquí</p>
+          <h2>RODD está <em>en línea</em>.</h2>
           <p>La web no se deja incrustar en otras páginas, por seguridad. Ábrela en una pestaña nueva y prueba un efecto.</p>
         </div>
+        <figure class="shot live-shot"><img width="1440" height="900" loading="lazy" src="/assets/rodd-es/rodd-creditos.webp" alt="Página de créditos de rodd.es con las seis fuentes, su autor y su licencia"></figure>
         <div class="actions">
           <a class="btn primary" href="https://rodd.es" target="_blank" rel="noopener">Abrir rodd.es ↗</a>
         </div>
@@ -249,17 +372,24 @@
       </div>
     </section>
 
-    <section class="share" id="compartir" data-fold="off">
+    <section class="share" id="compartir" data-fold="off" aria-labelledby="sh-h">
       <div class="wrap">
-        <h2>¿Te sirvió? Compártelo.</h2>
+        <h2 id="sh-h">¿Te sirvió? <em>Compártelo</em>.</h2>
         <p>Si conoces a alguien que busque efectos para su web, pásale el caso o directamente rodd.es.</p>
         <div class="actions">
           <button type="button" class="btn primary" data-share>Compartir</button>
           <button type="button" class="btn secondary" data-copy>Copiar enlace</button>
           <a class="btn secondary" href="https://wa.me/?text=RODD%3A%20287%20efectos%20web%20que%20se%20prueban%20en%20vivo%20https%3A%2F%2Frodrigonegrete.es%2Frodd-es%2F" target="_blank" rel="noopener">WhatsApp</a>
           <a class="btn secondary" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frodrigonegrete.es%2Frodd-es%2F" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn secondary" href="https://twitter.com/intent/tweet?text=RODD%3A%20efectos%20web%20que%20pruebas%20antes%20de%20instalar&amp;url=https%3A%2F%2Frodrigonegrete.es%2Frodd-es%2F" target="_blank" rel="noopener">X</a>
+          <a class="btn secondary" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frodrigonegrete.es%2Frodd-es%2F" target="_blank" rel="noopener">Facebook</a>
         </div>
         <p class="copied" role="status" aria-live="polite"></p>
+        <div class="actions">
+          <a class="btn primary" href="https://rodd.es" target="_blank" rel="noopener">Visitar rodd.es ↗</a>
+          <a class="btn secondary" href="/#contacto">Hablemos</a>
+          <a class="btn secondary" href="/#proyectos">Más proyectos</a>
+        </div>
       </div>
     </section>
   </main>
@@ -273,7 +403,7 @@
 
 <script>
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); } }), { threshold: 0.12 });
-  document.querySelectorAll('.head, .card, .fams, .sources, .shot, .stat').forEach((el) => { el.classList.add('rv'); io.observe(el); });
+  document.querySelectorAll('.head, .card, .fams, .sources, .shot').forEach((el) => { el.classList.add('rv'); io.observe(el); });
 
   const url = 'https://rodrigonegrete.es/rodd-es/';
   const status = document.querySelector('.copied');
@@ -286,6 +416,5 @@
   document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', copy));
 </script>
 <script type="module" src="/src/case-fold.js"></script>
-<script type="module" src="/src/case-mobile.js"></script>
 </body>
 </html>
