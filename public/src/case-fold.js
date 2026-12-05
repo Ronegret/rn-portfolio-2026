@@ -118,7 +118,7 @@ function initFolds() {
     if (!s.id) s.id = `cf-s${++n}`;
     if (!h) return null;
     sectionsInfo.push({ s, title: h.textContent.replace(/\s+/g, ' ').trim() });
-    const p = planFor(cont, 320);
+    const p = planFor(cont, 460); // menos de ~460 px se lee sin plegar: cada «Leer más» es un toque más en el móvil
     const items = s.dataset.foldItems ? [...s.querySelectorAll(s.dataset.foldItems)].map((it) => {
       const ik = kids(it), hd = ik.findIndex((c) => heading(c));
       if (hd < 0) return null;
@@ -140,7 +140,9 @@ function initFolds() {
     subs.forEach((sf) => { sf.parent = f; });
   });
   const start = store.get() === 'completo';
-  folds.forEach((f) => { f.fold.classList.add('cf-inst'); if (start) setOpen(f, true, { instant: true }); });
+  // En Resumen, las tres primeras secciones salen abiertas: el caso arranca leyéndose, no pulsando
+  const lead = new Set(folds.filter((f) => !f.parent).slice(0, 3));
+  folds.forEach((f) => { f.fold.classList.add('cf-inst'); if (start || lead.has(f)) setOpen(f, true, { instant: true }); });
   requestAnimationFrame(() => folds.forEach((f) => f.fold.classList.remove('cf-inst')));
   buildBar(plans[0].s);
   buildIndex();
