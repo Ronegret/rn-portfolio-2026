@@ -360,7 +360,7 @@
           <div class="flow-arrow">→</div>
           <div class="flow-node gr">TV / móvil / Chromecast</div>
           <div class="flow-arrow">→</div>
-          <div class="flow-node">Realtime sync (Supabase)</div>
+          <div class="flow-node">Realtime sync (Firebase)</div>
           <div class="flow-arrow">→</div>
           <div class="flow-node hi">Preguntas en móviles de invitados</div>
         </div>
@@ -551,7 +551,7 @@
         <div class="step"><div class="step-icon">🎵</div><h4>Retirar Spotify como dependencia</h4><p>La v1 requería Premium del anfitrión: una barrera de entrada antes de poder jugar. En v2026 movimos la reproducción a un player integrado — cero cuenta externa, cero fricción para arrancar la partida.</p></div>
         <div class="step"><div class="step-icon">📺</div><h4>Modo TV como pantalla principal</h4><p>Detectada la necesidad en 3 partidas reales: todos miraban el móvil del anfitrión. Con el modo TV la sala tiene un "tablero central" — marcador, canción, ronda — visible por todos sin depender de un dispositivo.</p></div>
         <div class="step"><div class="step-icon">🎓</div><h4>Onboarding como tutorial</h4><p>El primer usuario no leía instrucciones. En v2026 el flujo de crear sala explica cada mecánica mientras se configura. La primera partida sale bien sin necesidad de tutorial aparte.</p></div>
-        <div class="step"><div class="step-icon">🔄</div><h4>Realtime sobre Supabase</h4><p>Sincronización de sala y puntuaciones en tiempo real. Latencia por debajo de 200 ms medido en partidas europeas. Auth simplificado sin custom backend.</p></div>
+        <div class="step"><div class="step-icon">🔄</div><h4>Realtime sobre Firebase</h4><p>Sincronización de sala y puntuaciones en tiempo real. Latencia por debajo de 200 ms medido en partidas europeas. Auth simplificado sin custom backend.</p></div>
         <div class="step"><div class="step-icon">🎮</div><h4>PIN sin registro</h4><p>Los invitados entran con un código de 6 dígitos. Sin cuenta, sin instalación. Reducir la fricción de entrada fue la decisión de UX más impactante del proyecto — se mantuvo intacta en la v2026.</p></div>
         <div class="step"><div class="step-icon">📦</div><h4>Catálogo servido en el propio producto</h4><p>Canciones pre-preparadas y servidas desde el CDN. Cero coste de licencias externas en runtime. Carga instantánea, sin API keys que gestionar.</p></div>
       </div>
@@ -570,7 +570,7 @@
       <div class="grid-4 rv">
         <div class="dp-card"><div class="card-icon">🎨</div><h4>UX/UI Design</h4><p>Investigación, wireframes, sistema de diseño, componentes interactivos y prototipo funcional. Figma como herramienta principal.</p></div>
         <div class="dp-card"><div class="card-icon">🏗️</div><h4>Arquitectura técnica</h4><p>Definición del stack, diseño de Firestore, flujos de datos, endpoints de API y estrategia de despliegue en Vercel.</p></div>
-        <div class="dp-card"><div class="card-icon">🔗</div><h4>Integraciones y APIs</h4><p>Spotify Web Playback SDK (PKCE), Firebase RT DB, Google Sign-In, scripts de importación de catálogo y Suno para audio generativo.</p></div>
+        <div class="dp-card"><div class="card-icon">🔗</div><h4>Integraciones y APIs</h4><p>Spotify Web Playback SDK en la primera versión (ya retirado), Firebase RT DB, Google Sign-In, scripts de importación de catálogo y Suno para audio generativo.</p></div>
         <div class="dp-card"><div class="card-icon">🚀</div><h4>Lanzamiento y branding</h4><p>Naming, identidad visual, materiales de comunicación, dominio play.dedicalo.es y estrategia de difusión inicial.</p></div>
       </div>
     </div>
