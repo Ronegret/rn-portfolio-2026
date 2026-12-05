@@ -16,7 +16,7 @@
   const live = document.querySelector('[data-live]');
   live?.querySelector('.live-go')?.addEventListener('click', () => {
     const f = document.createElement('iframe');
-    f.src = 'https://jukaatattoo.vercel.app/'; f.title = 'Jukaa Tattoo en vivo'; f.loading = 'eager';
+    f.src = 'https://jukaatattoo.rodd.es/'; f.title = 'Jukaa Tattoo en vivo'; f.loading = 'eager';
     live.replaceChildren(f);
   });
 
