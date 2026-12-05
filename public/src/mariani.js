@@ -34,6 +34,15 @@
   }));
   $$('[data-copy]').forEach((b) => b.addEventListener('click', copy));
 
+  // web en vivo: el iframe solo se carga cuando se pide, para no pesar al abrir el caso
+  const live = document.querySelector('[data-live]');
+  live?.querySelector('.live-go')?.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = 'https://mariani.rodd.es/'; f.title = 'Mariani Tasty’s en vivo'; f.loading = 'eager';
+    f.allow = 'microphone; clipboard-write';
+    live.replaceChildren(f);
+  });
+
   // azúcar glas: una onda y destellos en cada clic
   if (calm) return;
   const cols = ['#f7b6c4', '#c4466d', '#fbecd2', '#c5ead9', '#ffffff'];
