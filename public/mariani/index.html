@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Mariani Tasty’s | Caso UX/UI: pastelería chilena en Florida hecha con Claude</title>
+<meta name="description" content="Caso de estudio de Mariani Tasty’s, la web de una pastelera chilena en Winter Haven (Florida). Competencia, público, identidad, 87 tortas generadas con IA, configurador con precio al instante, asistente con voz y cómo se hizo con Claude y equipos de agentes.">
+<link rel="canonical" href="https://rodrigonegrete.es/mariani/">
+<meta name="theme-color" content="#fff9f6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Mariani Tasty’s | Una pastelería chilena en Florida, hecha con Claude">
+<meta property="og:description" content="87 tortas generadas con IA, precio al instante, una asistente que cotiza hablando y una web en español e inglés. Así se diseñó y se construyó.">
+<meta property="og:image" content="https://rodrigonegrete.es/assets/og/mariani.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo de Mariani Tasty’s, una pastelera sonriente con rodillo y batidor, junto a un muro de tortas y el título Una pastelería chilena en Florida, hecha con Claude.">
+<meta property="og:url" content="https://rodrigonegrete.es/mariani/">
+<meta property="og:site_name" content="Rodrigo Negrete">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mariani Tasty’s | Una pastelería chilena en Florida, hecha con Claude">
+<meta name="twitter:description" content="87 tortas IA, precio al instante y una asistente que cotiza hablando. Caso de estudio completo.">
+<meta name="twitter:image" content="https://rodrigonegrete.es/assets/og/mariani.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&amp;family=Nunito:wght@400;600;700;800&amp;family=Caveat:wght@600;700&amp;display=swap">
+<link rel="preload" as="image" href="/assets/mariani/marca/logo-badge.webp" fetchpriority="high">
+<link rel="stylesheet" href="/src/case-transitions.css">
+<link rel="stylesheet" href="/src/mariani.css">
+<script src="/src/case-transitions.js" async blocking="render"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='800' text-anchor='middle' fill='%23fff'%3ERN%3C/text%3E%3Ccircle cx='51' cy='13' r='5' fill='%23ff2d2d'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Mariani Tasty’s: caso de estudio UX/UI de una pastelería chilena en Florida hecha con Claude","inLanguage":"es","datePublished":"2026-12-05","image":"https://rodrigonegrete.es/assets/og/mariani.jpg","url":"https://rodrigonegrete.es/mariani/","author":{"@id":"https://rodrigonegrete.es/#person"},"about":{"@type":"WebSite","name":"Mariani Tasty’s","url":"https://mariani.rodd.es","inLanguage":["es","en"]}}</script>
+<script>document.documentElement.classList.add('js')</script>
+<script src="/src/mariani.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#indice">Saltar al índice</a>
+<nav class="top" aria-label="Caso">
+  <a href="/#proyectos">← Volver al portfolio</a>
+  <div class="top-r">
+    <button type="button" class="share-btn" data-share>Compartir</button>
+    <a href="https://mariani.rodd.es" target="_blank" rel="noopener" class="visit">Abrir mariani.rodd.es ↗</a>
+  </div>
+</nav>
+
+<header class="hero" data-vt-hero>
+  <div class="wrap hero-grid">
+    <div class="hero-in">
+      <img class="hero-logo" src="/assets/mariani/marca/logo-badge.webp" width="220" height="230" alt="Logo de Mariani Tasty’s: una pastelera de pelo negro con rodillo y batidor dentro de un marco ondulado, con el nombre en letras rosas">
+      <p class="kick">Caso de estudio · Cliente real · UX/UI · IA · 2026</p>
+      <h1>Mariani <em>Tasty’s</em></h1>
+      <p class="tag">Tortas que saben a <em>familia</em></p>
+      <p class="lead">La web de Mariana, pastelera chilena que hornea en casa en Winter Haven, Florida. Un catálogo de 87 tortas, un precio al instante para cada pedido y Mariani, una asistente que cotiza escribiendo o hablando, en español y en inglés.</p>
+      <div class="acts">
+        <a href="https://mariani.rodd.es" target="_blank" rel="noopener" class="btn btn-pink">Ver la web en vivo ↗</a>
+        <a href="#indice" class="btn btn-ghost">Recorrer el caso ↓</a>
+        <button type="button" class="btn btn-ghost" data-share>Compartir el caso</button>
+      </div>
+    </div>
+    <figure class="browser hero-v">
+      <span class="dots" aria-hidden="true"><i></i><i></i><i></i><b>mariani.rodd.es</b></span>
+      <video autoplay muted loop playsinline preload="metadata" poster="/assets/mariani/video/intro-poster.webp" width="1280" height="800" aria-label="Intro de la web: aparece el logo, las palabras Tortas para cumpleaños, bodas y toda la familia, un abanico de tortas y la portada con el muro de tortas">
+        <source src="/assets/mariani/video/intro.webm" type="video/webm"><source src="/assets/mariani/video/intro.mp4" type="video/mp4">
+      </video>
+    </figure>
+  </div>
+  <dl class="wrap facts">
+    <div><dt>Estado</dt><dd>Publicada en mariani.rodd.es</dd></div>
+    <div><dt>Catálogo</dt><dd>87 tortas en 8 categorías</dd></div>
+    <div><dt>Pedido</dt><dd>Precio al instante y WhatsApp</dd></div>
+    <div><dt>Idiomas</dt><dd>Español e inglés</dd></div>
+  </dl>
+  <p class="hint" aria-hidden="true">Haz clic en cualquier parte: salta azúcar glas, como en la web real.</p>
+</header>
+
+<main>
+  <section class="sec index" id="indice" aria-labelledby="indice-h">
+    <div class="wrap">
+      <p class="eyebrow">Índice</p>
+      <h2 id="indice-h">El caso, <em>en doce porciones</em></h2>
+      <ol class="toc">
+        <li><a href="#encargo"><b>01</b> El encargo</a></li>
+        <li><a href="#competencia"><b>02</b> La competencia</a></li>
+        <li><a href="#publico"><b>03</b> Para quién</a></li>
+        <li><a href="#recorrido"><b>04</b> El recorrido</a></li>
+        <li><a href="#identidad"><b>05</b> Identidad</a></li>
+        <li><a href="#tortas"><b>06</b> 87 tortas con IA</a></li>
+        <li><a href="#configurador"><b>07</b> El configurador</a></li>
+        <li><a href="#asistente"><b>08</b> Mariani, la asistente</a></li>
+        <li><a href="#movimiento"><b>09</b> Movimiento e intro</a></li>
+        <li><a href="#claude"><b>10</b> Cómo se hizo con Claude</a></li>
+        <li><a href="#movil"><b>11</b> En el móvil</a></li>
+        <li><a href="#resultados"><b>12</b> Resultados y aprendizajes</a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="encargo" aria-labelledby="encargo-h">
+    <div class="wrap two">
+      <div>
+        <p class="eyebrow">01 · El encargo</p>
+        <h2 id="encargo-h" class="rv">Una pastelera chilena, <em>un pedido</em> sin idas y vueltas</h2>
+        <p class="rv">Mariana hace tortas en su casa de Winter Haven, en el condado de Polk, cerca de Orlando. Sus clientes le escriben por Instagram o WhatsApp y cada pedido empieza igual: ¿cuánto cuesta?, ¿para cuántas personas?, ¿qué sabores tienes? Necesitaba una web que respondiera eso antes de que llegara el mensaje.</p>
+        <p class="rv">El encargo se resumió en cinco puntos:</p>
+      </div>
+      <ul class="brief rv-group">
+        <li class="rv"><b>Precio visible.</b> Que cualquiera sepa cuánto cuesta su torta antes de escribir, con el número de invitados como punto de partida.</li>
+        <li class="rv"><b>Bilingüe de verdad.</b> Español para la comunidad latina y la familia chilena, inglés para el resto de Florida. Se detecta solo y se cambia con un botón.</li>
+        <li class="rv"><b>Las tortas chilenas, en primera fila.</b> Mil hojas, lúcuma, hojarasca, alfajores y brazo de reina: lo que nadie más hace en la zona.</li>
+        <li class="rv"><b>Una marca con su cara.</b> El logo de Mariana con su rodillo y su batidor, colores claros y nada de marrón.</li>
+        <li class="rv"><b>Pedir sin fricción.</b> WhatsApp a un toque y una asistente que arma el presupuesto conversando.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec soft" id="competencia" aria-labelledby="comp-h">
+    <div class="wrap">
+      <p class="eyebrow">02 · La competencia</p>
+      <h2 id="comp-h" class="rv">Lo que encuentra quien busca <em>una torta en Polk</em></h2>
+      <p class="intro rv">Antes de diseñar revisamos las pastelerías de Winter Haven, Lakeland y Orlando, y lo que cobran por porción. La conclusión fue clara: casi nadie publica precios, nadie da un presupuesto al momento y el español aparece muy poco.</p>
+      <div class="rivals rv-group">
+        <article class="rival rv">
+          <p class="kind">Pastelerías con local</p>
+          <h3>Las conocidas de la zona</h3>
+          <p>Marcas premiadas, con catas y consultas, pero sin precios publicados ni pedido online. Todo empieza con «contáctanos».</p>
+        </article>
+        <article class="rival rv">
+          <p class="kind">Reposteras en casa</p>
+          <h3>Instagram y Zola</h3>
+          <p>Desde 60–100 USD. Viven en redes o en directorios de bodas, con un formulario genérico y galerías sin ordenar por ocasión.</p>
+        </article>
+        <article class="rival rv">
+          <p class="kind">Latinas en Orlando</p>
+          <h3>Lo más parecido</h3>
+          <p>Desde 4 USD por porción. Alguna anuncia «Hablamos español», pero ninguna es chilena ni enseña sus tortas típicas.</p>
+        </article>
+        <article class="rival rv">
+          <p class="kind">Supermercados</p>
+          <h3>Walmart y Publix</h3>
+          <p>El precio más bajo para tortas de plancha. Rápidas y baratas, sin nada personal.</p>
+        </article>
+      </div>
+      <div class="matrix-wrap rv">
+        <table class="matrix">
+          <caption>Qué ofrece cada tipo de competidor frente a Mariani Tasty’s</caption>
+          <thead><tr><th scope="col">Qué ofrece</th><th scope="col">Con local</th><th scope="col">En casa</th><th scope="col">Latinas</th><th scope="col">Mariani</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Precios publicados</th><td>No</td><td>A veces</td><td>A veces</td><td class="yes">Sí, en cada torta</td></tr>
+            <tr><th scope="row">Presupuesto al instante</th><td>No</td><td>No</td><td>No</td><td class="yes">Sí, por persona</td></tr>
+            <tr><th scope="row">WhatsApp directo</th><td>Rara vez</td><td>A veces</td><td>Sí</td><td class="yes">Sí</td></tr>
+            <tr><th scope="row">Web en español</th><td>No</td><td>No</td><td>Poco</td><td class="yes">ES y EN completos</td></tr>
+            <tr><th scope="row">Tortas chilenas</th><td>No</td><td>No</td><td>No</td><td class="yes">20 recetas</td></tr>
+            <tr><th scope="row">Galería por ocasión</th><td>Poco</td><td>No</td><td>No</td><td class="yes">8 categorías y buscador</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="gap rv">
+        <p class="gap-k">El hueco</p>
+        <p>No encontramos <b>ninguna pastelería chilena</b> en Orlando ni en Polk, y nadie junta <b>precio visible</b>, <b>presupuesto al momento</b> y <b>atención en español</b>. Polk tiene un 33 % de población hispana: ese es el sitio de Mariani.</p>
+      </div>
+      <div class="pricing rv-group">
+        <div class="price rv"><b>60 USD</b><span>torta de 6" para 10–12 personas, el punto de entrada</span></div>
+        <div class="price rv"><b>360 USD</b><span>tres pisos para 60–70 personas</span></div>
+        <div class="price rv"><b>5–6,50 USD</b><span>por porción en bodas, con un mínimo de 350</span></div>
+        <div class="price rv"><b>+20 %</b><span>en las chilenas, que llevan más horas de trabajo</span></div>
+      </div>
+      <p class="note">Precios calibrados con el mercado de Polk y Orlando en diciembre de 2026, a partir de menús publicados y directorios de bodas. No comparamos con ninguna pastelería por su nombre en la web.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="publico" aria-labelledby="pub-h">
+    <div class="wrap">
+      <p class="eyebrow">03 · Para quién</p>
+      <h2 id="pub-h" class="rv">Tres personas, <em>una misma pregunta</em>: ¿cuánto me va a costar?</h2>
+      <div class="people rv-group">
+        <article class="person rv">
+          <p class="age">34 años · Winter Haven</p>
+          <h3>Daniela, la mamá organizadora</h3>
+          <p>Prepara el cumple de su hija de cinco años. Quiere una torta de sirena para 25 niños y necesita saber el precio esta noche para cerrar el presupuesto de la fiesta.</p>
+          <p class="need">Necesita: ver diseños para niños, un precio claro y pedir por WhatsApp.</p>
+        </article>
+        <article class="person rv">
+          <p class="age">29 años · Lakeland</p>
+          <h3>Tyler y Ana, los novios</h3>
+          <p>Se casan en primavera, unos 120 invitados. Ella es chilena y quiere una mil hojas en la boda. Él habla inglés y compara precios por porción.</p>
+          <p class="need">Necesitan: precio por invitado, pisos según el número de personas y la web en inglés.</p>
+        </article>
+        <article class="person rv">
+          <p class="age">58 años · Orlando</p>
+          <h3>Patricia, la nostálgica</h3>
+          <p>Lleva veinte años fuera de Chile y echa de menos la torta de lúcuma de su madre. No le gusta rellenar formularios y prefiere hablar.</p>
+          <p class="need">Necesita: encontrar sus tortas de siempre y una forma de pedir conversando.</p>
+        </article>
+      </div>
+      <div class="jtbd rv">
+        <p class="gap-k">El trabajo que hay que resolver</p>
+        <p>«Cuando tengo una celebración, quiero elegir una torta, saber cuánto cuesta para mis invitados y encargarla en un minuto, en mi idioma.»</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec soft" id="recorrido" aria-labelledby="rec-h">
+    <div class="wrap">
+      <p class="eyebrow">04 · El recorrido</p>
+      <h2 id="rec-h" class="rv">Una página que <em>se come por capas</em></h2>
+      <p class="intro rv">Una sola página larga, ordenada como un pedido: primero antojarse, después elegir, luego saber el precio y por último pedir. Cada bloque responde a una duda antes de que llegue.</p>
+      <ol class="flow rv-group">
+        <li class="rv"><b>Intro</b>Logo, «Tortas para…» y un abanico de tortas en 5 s</li>
+        <li class="rv"><b>Portada</b>Muro infinito de tortas y dos botones: precio o Mariana</li>
+        <li class="rv"><b>Menú</b>87 tortas en 8 categorías, buscador y precio «desde»</li>
+        <li class="rv"><b>Tamaños</b>Cuántas porciones da cada torta, de 4 a 70 personas</li>
+        <li class="rv"><b>Chilenas</b>Las recetas de familia con su historia</li>
+        <li class="rv"><b>Galería</b>Ideas para inspirarse por ocasión</li>
+        <li class="rv"><b>Cómo funciona</b>Elegir, cotizar, confirmar y recoger</li>
+        <li class="rv"><b>Mariana</b>Quién hornea, con sus fotos reales</li>
+        <li class="rv"><b>Preguntas</b>Plazos, entregas, alérgenos y pagos</li>
+        <li class="rv"><b>Contacto</b>WhatsApp, Instagram y zona de entrega</li>
+        <li class="rv"><b>Carrito</b>Las tortas vuelan al carrito y se piden juntas</li>
+        <li class="rv"><b>Mariani</b>La asistente, siempre a un toque</li>
+      </ol>
+      <div class="shots rv-group">
+        <figure class="rv"><img src="/assets/mariani/pantallas/catalogo.webp" width="1440" height="900" loading="lazy" alt="Menú de Mariani Tasty’s: título Una torta para cada celebración, filtros redondos por categoría con su número de tortas y un buscador"><figcaption><b>Menú</b> con filtros por ocasión y buscador.</figcaption></figure>
+        <figure class="rv"><img src="/assets/mariani/pantallas/tamanos.webp" width="1440" height="900" loading="lazy" alt="Sección de tamaños: tarjetas con el diámetro de cada torta, las porciones que da y su precio"><figcaption><b>Tamaños</b>: porciones y precio de cada medida.</figcaption></figure>
+        <figure class="rv"><img src="/assets/mariani/pantallas/chilenas.webp" width="1440" height="900" loading="lazy" alt="Sección de tortas chilenas con fotos de mil hojas, lúcuma y otras recetas tradicionales"><figcaption><b>Chilenas</b>: las recetas de familia, con su historia.</figcaption></figure>
+        <figure class="rv"><img src="/assets/mariani/pantallas/proceso.webp" width="1440" height="900" loading="lazy" alt="Sección Cómo funciona con los pasos para encargar una torta"><figcaption><b>Cómo funciona</b>, en cuatro pasos.</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="identidad" aria-labelledby="id-h">
+    <div class="wrap">
+      <p class="eyebrow">05 · Identidad</p>
+      <h2 id="id-h" class="rv">Una marca con <em>la cara de Mariana</em></h2>
+      <div class="two logo-row">
+        <figure class="logo-card rv">
+          <img src="/assets/mariani/marca/logo-badge.webp" width="480" height="500" alt="Logo completo de Mariani Tasty’s: pastelera con gorro de chef, rodillo y batidor, fresas y espigas, dentro de un marco ondulado como el borde de una galleta" loading="lazy">
+        </figure>
+        <div>
+          <p class="rv">El logo ya existía: un retrato ilustrado de Mariana. Lo respetamos tal cual y construimos la web alrededor de él.</p>
+          <ul class="ticks rv-group">
+            <li class="rv"><b>El marco ondulado</b> del logo, como el borde de una galleta, se repite en la intro, donde se dibuja alrededor de la insignia.</li>
+            <li class="rv"><b>Su cara como avatar</b> de la asistente Mariani, para que el chat se sienta como hablar con ella.</li>
+            <li class="rv"><b>Rosa de las letras</b> como color principal y crema como fondo: dulce sin ser infantil.</li>
+            <li class="rv"><b>Fuera el marrón.</b> La primera versión usaba chocolate; la revisión de marca lo cambió por un ciruela más claro y amable.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub rv">Paleta: dulce, clara y con contraste</h3>
+      <div class="swatches rv-group">
+        <div class="sw rv" style="--c:#c4466d"><span class="chip"></span><b>Frambuesa</b><code>#C4466D</code><small>Botones principales y la palabra destacada de cada título.</small></div>
+        <div class="sw rv" style="--c:#5e2547"><span class="chip"></span><b>Ciruela</b><code>#5E2547</code><small>Titulares. Sustituyó al marrón chocolate de la primera versión.</small></div>
+        <div class="sw rv" style="--c:#f7b6c4"><span class="chip"></span><b>Rosa glaseado</b><code>#F7B6C4</code><small>Bordes, brillos y el azúcar que salta al hacer clic.</small></div>
+        <div class="sw rv" style="--c:#c5ead9"><span class="chip"></span><b>Menta</b><code>#C5EAD9</code><small>El botón de WhatsApp y los avisos amables.</small></div>
+        <div class="sw rv" style="--c:#fff9f6"><span class="chip line"></span><b>Crema</b><code>#FFF9F6</code><small>El fondo de toda la página, como papel de pastelería.</small></div>
+      </div>
+
+      <h3 class="sub rv">Tipografía: tres voces</h3>
+      <div class="types rv-group">
+        <div class="type rv"><p class="spec serif">Tortas que saben</p><b>Young Serif</b><small>Titulares. Redonda y con carácter, como un rótulo de pastelería de barrio.</small></div>
+        <div class="type rv"><p class="spec sans">Calcula tu precio</p><b>Nunito</b><small>Textos, botones y el configurador. Suave y muy legible en el móvil.</small></div>
+        <div class="type rv"><p class="spec script">a familia</p><b>Caveat</b><small>La palabra escrita a mano en cada título, como la firma de Mariana.</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec soft" id="tortas" aria-labelledby="tt-h">
+    <div class="wrap">
+      <p class="eyebrow">06 · 87 tortas con IA</p>
+      <h2 id="tt-h" class="rv">Un catálogo entero <em>antes de la primera foto</em></h2>
+      <p class="intro rv">Mariana todavía no tenía fotos de estudio de su trabajo. Para lanzar con un catálogo completo, las 87 tortas se generaron en local, en mi ordenador, con Z-Image-Turbo a través de Pinokio y un script que las pide en lote con la misma luz de ventana, el mismo mármol y el mismo encuadre. Están pensadas para irse sustituyendo por fotos reales.</p>
+      <div class="gallery rv-group">
+        <figure class="rv big"><img src="/assets/mariani/img/hero.webp" alt="Torta blanca de varios pisos con flores sobre mármol junto a una ventana" loading="lazy"><figcaption>Portada</figcaption></figure>
+        <figure class="rv"><img src="/assets/mariani/img/cl-mil-hojas.webp" alt="Torta mil hojas chilena cortada, con capas finas de hojaldre y manjar" loading="lazy"><figcaption>Mil hojas</figcaption></figure>
+        <figure class="rv"><img src="/assets/mariani/img/kids-sirena.webp" alt="Torta de sirena con escamas turquesa y una cola de fondant" loading="lazy"><figcaption>Sirena</figcaption></figure>
+        <figure class="rv"><img src="/assets/mariani/img/cumple-galaxia.webp" alt="Torta glaseada en tonos de galaxia violeta y azul con estrellas" loading="lazy"><figcaption>Galaxia</figcaption></figure>
+        <figure class="rv"><img src="/assets/mariani/img/boda-acuarela.webp" alt="Torta de boda de tres pisos con manchas de acuarela lila y flores" loading="lazy"><figcaption>Boda acuarela</figcaption></figure>
+        <figure class="rv"><img src="/assets/mariani/img/cl-lucuma.webp" alt="Torta de lúcuma chilena con crema color caramelo" loading="lazy"><figcaption>Lúcuma</figcaption></figure>
+        <figure class="rv"><img src="/assets/mariani/img/cel-quince.webp" alt="Torta de quinceañera de varios pisos lila con corona" loading="lazy"><figcaption>Quinceañera</figcaption></figure>
+        <figure class="rv"><img src="/assets/mariani/img/cumple-mariposas.webp" alt="Torta blanca con mariposas lilas y lavanda" loading="lazy"><figcaption>Mariposas</figcaption></figure>
+        <figure class="rv"><img src="/assets/mariani/img/us-red-velvet.webp" alt="Porción de torta red velvet con frosting blanco" loading="lazy"><figcaption>Red velvet</figcaption></figure>
+      </div>
+      <div class="cats rv-group">
+        <span class="rv">Infantiles <b>16</b></span><span class="rv">Cumpleaños <b>8</b></span><span class="rv">Edades especiales <b>8</b></span><span class="rv">Bodas <b>13</b></span><span class="rv">Celebraciones <b>7</b></span><span class="rv">Ocasiones <b>6</b></span><span class="rv">Chilenas <b>20</b></span><span class="rv">Americanas <b>9</b></span>
+      </div>
+      <p class="fix rv"><b>Una decisión de criterio:</b> el modelo tendía a poner globos en las tortas de cumpleaños. Ninguna torta los lleva: no es algo que Mariana haga, y una foto que promete lo que no se puede hornear genera reclamos.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="configurador" aria-labelledby="cf-h">
+    <div class="wrap">
+      <p class="eyebrow">07 · El configurador</p>
+      <h2 id="cf-h" class="rv">Del número de invitados <em>al precio por persona</em></h2>
+      <div class="two media-row">
+        <figure class="screen rv"><img src="/assets/mariani/pantallas/builder.webp" width="1440" height="900" loading="lazy" alt="Configurador de la torta Acuarela Pastel: foto de la torta, un deslizador de personas, opciones de bizcocho, relleno y cobertura, una porción dibujada con los colores elegidos y el precio de 550 dólares, unos 5,50 por persona"><figcaption>Cada torta abre su propio configurador: aquí, Acuarela Pastel a 550 USD, unos 5,50 por persona.</figcaption></figure>
+        <div>
+          <p class="rv">Es la pieza que responde la pregunta de siempre. Al tocar cualquier torta se abre un panel que pregunta primero lo que el cliente sí sabe: para cuántas personas es.</p>
+          <ul class="ticks rv-group">
+            <li class="rv"><b>Un deslizador de invitados</b> elige solo el tamaño. Por encima de 66 porciones pasa a precio por porción.</li>
+            <li class="rv"><b>Bodas de 50 a 300 invitados,</b> con 3 a 5 pisos según el número de personas.</li>
+            <li class="rv"><b>8 bizcochos, hasta 2 rellenos y 7 coberturas:</b> manjar, leche condensada de coco, mermeladas, maracuyá, lúcuma…</li>
+            <li class="rv"><b>Una porción dibujada en vivo</b> que cambia de color con cada elección: se ve la torta antes de pedirla.</li>
+            <li class="rv"><b>Precio total y por persona</b> al momento, con los recargos reales: fondant, chilenas y extras.</li>
+            <li class="rv"><b>Al carrito volando:</b> la foto viaja hasta el carrito con confeti y el pedido sale por WhatsApp ya redactado.</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fix rv"><b>Algo que se quitó:</b> la primera versión tenía una sección para «diseñar tu torta» desde cero. Se eliminó a petición del cliente: duplicaba el configurador y alargaba la página sin ayudar a decidir.</p>
+    </div>
+  </section>
+
+  <section class="sec soft" id="asistente" aria-labelledby="as-h">
+    <div class="wrap">
+      <p class="eyebrow">08 · Mariani, la asistente</p>
+      <h2 id="as-h" class="rv">Un presupuesto <em>en siete preguntas</em></h2>
+      <div class="two media-row">
+        <div>
+          <p class="rv">Mariani lleva la cara de Mariana y habla como ella. Pregunta la ocasión, las personas, el sabor y la fecha, y devuelve un precio aproximado que Mariana confirma después en persona.</p>
+          <ul class="ticks rv-group">
+            <li class="rv"><b>Respuestas con botones:</b> cada pregunta trae sus opciones para no tener que escribir.</li>
+            <li class="rv"><b>Se le puede hablar:</b> el micrófono usa la voz del navegador para escuchar y contestar en español o en inglés.</li>
+            <li class="rv"><b>Respeta los plazos:</b> pide al menos 7 días de antelación y lo explica si la fecha no llega.</li>
+            <li class="rv"><b>Termina en WhatsApp</b> con el resumen del pedido listo para enviar a Mariana.</li>
+          </ul>
+        </div>
+        <figure class="screen rv">
+          <video data-auto muted loop playsinline preload="none" poster="/assets/mariani/video/chat-poster.webp" width="1280" height="800" aria-label="Conversación con Mariani: elige Cumpleaños, el número de personas y el sabor, y la asistente calcula un precio aproximado">
+            <source src="/assets/mariani/video/chat.webm" type="video/webm"><source src="/assets/mariani/video/chat.mp4" type="video/mp4">
+          </video>
+          <figcaption>Conversación real con Mariani en mariani.rodd.es.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="movimiento" aria-labelledby="mv-h">
+    <div class="wrap">
+      <p class="eyebrow">09 · Movimiento e intro</p>
+      <h2 id="mv-h" class="rv">Cada clic <em>tiene su azúcar</em></h2>
+      <div class="two media-row">
+        <figure class="screen rv">
+          <video data-auto muted loop playsinline preload="none" poster="/assets/mariani/video/tour-poster.webp" width="1280" height="800" aria-label="Recorrido por la web: el muro de tortas se mueve, el cursor pasa por encima y muestra nombre y precio, y la página baja por el menú y los tamaños">
+            <source src="/assets/mariani/video/tour.webm" type="video/webm"><source src="/assets/mariani/video/tour.mp4" type="video/mp4">
+          </video>
+          <figcaption>Grabación real: el muro de tortas, el menú y los tamaños.</figcaption>
+        </figure>
+        <div>
+          <h3 class="sub small rv">La intro, en unos 5 segundos</h3>
+          <p class="rv">Se dibuja el marco ondulado alrededor del logo, las palabras rotan («Tortas para cumpleaños… bodas… quinceañeras… toda la familia»), se abre un abanico de cinco tortas y una barra dice «Horneando con amor». Sale como una cortina.</p>
+          <ul class="ticks rv-group">
+            <li class="rv">Botón «Saltar intro» siempre visible.</li>
+            <li class="rv">Con movimiento reducido no se anima.</li>
+          </ul>
+          <h3 class="sub small rv">El muro de tortas</h3>
+          <p class="rv">Tres columnas infinitas, la del centro en sentido contrario. Al pasar el ratón frenan y muestran el nombre y el precio; al hacer clic se abre el configurador.</p>
+        </div>
+      </div>
+      <div class="effects rv-group">
+        <div class="fx rv"><span class="ico">✦</span><b>Azúcar glas al hacer clic</b><p>Cada clic hace una onda y suelta destellos. Pruébalo en esta página.</p></div>
+        <div class="fx rv"><span class="ico">◎</span><b>Botones magnéticos</b><p>Los botones principales se acercan un poco al cursor.</p></div>
+        <div class="fx rv"><span class="ico">↗</span><b>Inclinación 3D</b><p>Las tortas del muro se inclinan siguiendo al ratón.</p></div>
+        <div class="fx rv"><span class="ico">❀</span><b>Confeti al carrito</b><p>La foto de la torta vuela hasta el carrito y lo celebra.</p></div>
+        <div class="fx rv"><span class="ico">≋</span><b>Scroll suave</b><p>Lenis y GSAP para que las secciones entren con calma.</p></div>
+        <div class="fx rv"><span class="ico">⌁</span><b>Iconos de línea</b><p>Los emojis se cambiaron por iconos dibujados con la misma línea.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec soft" id="claude" aria-labelledby="cl-h">
+    <div class="wrap">
+      <p class="eyebrow">10 · Cómo se hizo con Claude</p>
+      <h2 id="cl-h" class="rv">Un equipo de agentes <em>y un criterio</em></h2>
+      <p class="intro rv">La web se construyó con Claude Code dentro de Claude Desktop. Yo marqué la dirección, revisé cada entrega y tomé las decisiones de producto y diseño. Los agentes escribieron el código, generaron las fotos, lo probaron en el navegador y lo publicaron. Lo que la hizo mejorar fueron las rondas de revisión independiente.</p>
+      <ol class="steps rv-group">
+        <li class="rv"><b>Estudio de mercado</b><p>Competencia en Polk y Orlando, precios por porción, ley de repostería casera de Florida y un DAFO. Con eso se fijaron los precios del configurador.</p></li>
+        <li class="rv"><b>Primera versión</b><p>Intro con el logo, catálogo con carrito, configurador y la asistente Mariani, en español y en inglés.</p></li>
+        <li class="rv"><b>Revisión de tres agentes</b><p>Marca, UX y conversión revisaron por separado. Resultado: «torta» en vez de «tarta», el teléfono real, paleta sin marrón, Young Serif + Nunito + Caveat, menú flotante y botón de WhatsApp.</p></li>
+        <li class="rv"><b>Fotos de Mariana</b><p>Sus fotos reales en «Quién hornea», recortadas para no mostrar la cara de una menor. Solapes y cortes arreglados en el móvil.</p></li>
+        <li class="rv"><b>Revisión de tres especialistas</b><p>Iconos de línea en vez de emojis, botones magnéticos y errores de GSAP corregidos.</p></li>
+        <li class="rv"><b>Configurador y 87 tortas</b><p>Deslizador de invitados, bodas por pisos, bizcochos, rellenos y coberturas, y el catálogo ampliado a 8 categorías.</p></li>
+        <li class="rv"><b>Concurso de tres agencias</b><p>Tres agentes con perfil distinto (diseño visual, crecimiento y laboratorio de movimiento) propusieron la portada. Ganó el muro infinito de tortas.</p></li>
+        <li class="rv"><b>Publicación</b><p>Subdominio mariani.rodd.es, repositorio en GitHub conectado a Vercel: cada cambio se publica solo.</p></li>
+        <li class="rv"><b>Intro, icono y portada</b><p>La intro de 5 s con «Saltar», el icono para la pantalla de inicio y la imagen para compartir en redes.</p></li>
+      </ol>
+      <div class="tools rv">
+        <p class="gap-k">Herramientas</p>
+        <ul>
+          <li>Claude Code · Claude Desktop</li><li>Equipos de agentes revisores</li><li>Skill impeccable</li><li>Skill motionmaxxing</li><li>Pinokio · Z-Image-Turbo</li><li>GSAP · Lenis</li><li>Web Speech API</li><li>Playwright</li><li>HTML, CSS y JavaScript</li><li>GitHub</li><li>Vercel</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="movil" aria-labelledby="mo-h">
+    <div class="wrap">
+      <p class="eyebrow">11 · En el móvil</p>
+      <h2 id="mo-h" class="rv">Pensada para pedir <em>desde el sofá</em></h2>
+      <p class="intro rv">La mayoría de pedidos llegan desde Instagram, así que casi todo el mundo entra con el móvil. Se revisó vista por vista hasta que no quedó nada cortado ni solapado.</p>
+      <div class="mob rv-group">
+        <figure class="phone rv">
+          <video data-auto muted loop playsinline preload="none" poster="/assets/mariani/video/mob-poster.webp" width="390" height="844" aria-label="Recorrido de Mariani Tasty’s en un móvil">
+            <source src="/assets/mariani/video/mob.webm" type="video/webm"><source src="/assets/mariani/video/mob.mp4" type="video/mp4">
+          </video>
+        </figure>
+        <figure class="phone rv"><img src="/assets/mariani/pantallas/m-2.webp" width="390" height="844" loading="lazy" alt="Calculadora de tamaños en el móvil: deslizador de invitados en 24 y la recomendación de una torta de 8 pulgadas desde 90 dólares"></figure>
+        <figure class="phone rv"><img src="/assets/mariani/pantallas/m-3.webp" width="390" height="844" loading="lazy" alt="Así se calcula tu precio en el móvil: tamaño, sabores premium, decoración y entrega en cuatro pasos"></figure>
+        <figure class="phone rv"><img src="/assets/mariani/pantallas/m-6.webp" width="390" height="844" loading="lazy" alt="Fotos reales de Mariana decorando una torta en su cocina, vistas en el móvil"></figure>
+      </div>
+      <ul class="ticks two-col rv-group">
+        <li class="rv">Menú flotante tipo píldora que no tapa el contenido.</li>
+        <li class="rv">Botones de WhatsApp y de Mariani siempre a mano, sin pisarse.</li>
+        <li class="rv">Fotos en WebP y al tamaño en que se ven.</li>
+        <li class="rv">Datos de negocio (Bakery) para buscadores.</li>
+        <li class="rv">Icono propio para la pantalla de inicio en iOS y Android.</li>
+        <li class="rv">Todas las animaciones respetan el movimiento reducido.</li>
+      </ul>
+      <figure class="wide rv"><img src="/assets/mariani/pantallas/mariana.webp" width="1440" height="900" loading="lazy" alt="Sección Quién hornea con fotos reales de Mariana en su cocina"><figcaption>«Quién hornea»: las fotos reales de Mariana dan la confianza que no dan las fotos IA.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="sec soft" id="resultados" aria-labelledby="rs-h">
+    <div class="wrap">
+      <p class="eyebrow">12 · Resultados y aprendizajes</p>
+      <h2 id="rs-h" class="rv">Lo que <em>salió bien</em> y lo que queda</h2>
+      <div class="cols3 rv-group">
+        <div class="rv"><h3>Resultados</h3><ul class="ticks"><li>Web publicada en mariani.rodd.es con HTTPS.</li><li>87 tortas con precio visible y presupuesto al instante.</li><li>Pedido por configurador, chat, voz o WhatsApp.</li><li>Español e inglés completos.</li></ul></div>
+        <div class="rv"><h3>Aprendizajes</h3><ul class="ticks"><li>Las revisiones por separado (marca, UX, conversión) encuentran lo que una sola mirada no ve.</li><li>Poner el precio primero cambia la conversación: se pasa de «¿cuánto?» a «¿para cuándo?».</li><li>Las fotos IA sirven para lanzar; las reales dan la confianza.</li><li>Quitar una sección también es diseñar.</li></ul></div>
+        <div class="rv"><h3>Siguiente ronda</h3><ul class="ticks"><li>Sustituir las fotos IA por fotos reales de cada torta.</li><li>Confirmar con FDACS qué tortas refrigeradas puede vender desde casa.</li><li>Opiniones de clientes con foto.</li><li>Medir cuántos pedidos llegan desde la web.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="share-sec" id="compartir" aria-labelledby="sh-h">
+    <div class="wrap">
+      <img src="/assets/mariani/marca/logo-badge.webp" width="120" height="125" alt="" loading="lazy">
+      <h2 id="sh-h" class="rv">¿Te sirvió? <em>Compártelo</em></h2>
+      <p class="rv">Si conoces a alguien con un pequeño negocio que necesita una web que venda mientras trabaja, pásale este caso.</p>
+      <div class="share-row">
+        <button type="button" class="btn btn-pink" data-share>Compartir</button>
+        <button type="button" class="btn btn-line" data-copy>Copiar enlace</button>
+        <a class="btn btn-line" data-net="wa" href="https://wa.me/?text=Mariani%20Tasty%E2%80%99s%3A%20as%C3%AD%20se%20hizo%20la%20web%20de%20una%20pasteler%C3%ADa%20chilena%20en%20Florida%20https%3A%2F%2Frodrigonegrete.es%2Fmariani%2F" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn btn-line" data-net="li" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frodrigonegrete.es%2Fmariani%2F" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-line" data-net="x" href="https://twitter.com/intent/tweet?text=Mariani%20Tasty%E2%80%99s%3A%20una%20pasteler%C3%ADa%20chilena%20en%20Florida%2C%20hecha%20con%20Claude&amp;url=https%3A%2F%2Frodrigonegrete.es%2Fmariani%2F" target="_blank" rel="noopener">X</a>
+      </div>
+      <p class="copied" role="status" aria-live="polite"></p>
+      <div class="acts fin-acts">
+        <a href="https://mariani.rodd.es" target="_blank" rel="noopener" class="btn btn-pink">Visitar mariani.rodd.es ↗</a>
+        <a href="/#contacto" class="btn btn-ghost">Hablemos</a>
+        <a href="/#proyectos" class="btn btn-ghost">Más proyectos</a>
+      </div>
+    </div>
+  </section>
+</main>
+</body>
+</html>
