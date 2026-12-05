@@ -786,13 +786,14 @@ button.btn-ghost{border:1px solid var(--seam)}
   <div class="wrap rv">
     <p class="eyebrow">14 · Agencias, agentes y herramientas</p>
     <h2 class="disp">Yo decidía, <em>Claude Code construía.</em></h2>
-    <p class="intro">La web la programó Claude Code y yo dirigí cada decisión: el concepto, qué entraba, qué salía y cuándo algo estaba terminado. Aquí solo aparece lo que deja rastro en el repositorio.</p>
+    <p class="intro">La web la programó Claude Code y yo dirigí cada decisión: el concepto, qué entraba, qué salía y cuándo algo estaba terminado. Aquí aparece lo que deja rastro en el repositorio, más Gemini en Flow, que se usó fuera de él para crear las ilustraciones.</p>
     <div class="cols">
       <article class="card"><p class="k">Construcción</p><h3>Claude Code</h3><p>Los 49 commits del repositorio llevan la firma <code>Co-Authored-By</code> de Claude: 26 con Sonnet, 22 con Opus 5.5 y 1 con Opus 4.7.</p></article>
       <article class="card"><p class="k">Revisión</p><h3>Playwright, axe-core y Lighthouse</h3><p>El repo guarda registros de sesiones de Playwright del 22 de octubre. El README recoge la pasada de axe-core 4.10 y los resultados de Lighthouse móvil.</p></article>
       <article class="card"><p class="k">Vídeo</p><h3>Remotion</h3><p>El teaser y la imagen para compartir se programan en React y se renderizan desde la carpeta <code>remotion/</code>, aparte de la web.</p></article>
     </div>
     <ul class="l">
+      <li><strong>Gemini en Flow</strong> generó las ilustraciones; después se recortaron y limpiaron con los scripts de Python de abajo antes de entrar en la web.</li>
       <li><strong>Scripts de Python propios</strong> en <code>tools/</code>: recortan el fondo de las ilustraciones (<code>cutout.py</code>), limpian las siete esferas (<code>clean-balls.py</code>), generan las cápsulas de color (<code>build-capsules.py</code>) y descargan las fuentes para no depender de Google (<code>fetch-fonts.py</code>).</li>
       <li><strong>Vercel</strong> publica la web con su CSP estricta (<code>vercel.json</code>).</li>
     </ul>

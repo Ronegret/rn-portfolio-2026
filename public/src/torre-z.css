@@ -49,7 +49,7 @@ section { position:relative; overflow-x:clip; }
 .tz-flame.f1 { left:-14%; bottom:-6%; }
 .tz-flame.f2 { right:-12%; bottom:-4%; width:38%; }
 .tz-flame.f3 { left:30%; bottom:-14%; width:40%; opacity:.8; }
-.tz-chip { position:absolute; z-index:2; font:800 11px/1 var(--head); letter-spacing:.08em; text-transform:uppercase; color:var(--gold); background:rgba(7,6,32,.88); border:1px solid rgba(255,216,74,.4); border-radius:999px; padding:.5rem .8rem; box-shadow:0 8px 22px rgba(0,0,0,.45); white-space:nowrap; }
+.tz-chip { position:absolute; z-index:2; font:800 12px/1 var(--head); letter-spacing:.08em; text-transform:uppercase; color:var(--gold); background:rgba(7,6,32,.88); border:1px solid rgba(255,216,74,.4); border-radius:999px; padding:.5rem .8rem; box-shadow:0 8px 22px rgba(0,0,0,.45); white-space:nowrap; }
 .tz-chip.c1 { top:8%; left:-14%; }
 .tz-chip.c2 { top:42%; right:-16%; }
 .tz-chip.c3 { bottom:10%; left:-10%; }
@@ -287,3 +287,5 @@ html.rv-on .tz-rule.vis { animation: tz-rule-in .9s cubic-bezier(.22, 1, .36, 1)
   html.rv-on .tz-rule.vis { animation: none; }
   .tz-kibar span { animation: none; transform: scaleY(1); }
 }
+/* etiquetas de al menos 12 px (las heredadas de dedicalo-play.css bajaban a 11) */
+html .live-link, html .footer-link { font-size:12px; }
