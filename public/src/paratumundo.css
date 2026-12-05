@@ -129,7 +129,7 @@ img {
 .eyebrow {
   margin: 0 0 1rem;
   color: var(--clay);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: .18em;
   text-transform: uppercase;
@@ -594,7 +594,7 @@ h3 {
 @media (max-width: 640px) {
   .ptm-hero,
   .section {
-    width: min(var(--max), calc(100vw - 28px));
+    width: min(var(--max), calc(100% - 28px));
   }
 
   .ptm-nav {
@@ -685,3 +685,53 @@ body {
 .hero-copy { min-width: 0; }
 @media (min-width: 981px) { .hero-copy > h1 { font-size: clamp(3.15rem, 5.2vw, 5.6rem); overflow-wrap: break-word; } }
 .final-card .eyebrow { margin-bottom: .9rem; } /* auditoria 23-oct: el eyebrow tocaba el titular */
+
+/* Caso ampliado: ficha, hallazgos, decisiones, prototipo en vivo y compartir */
+.ptm-ficha {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem;
+  margin: 0 0 .9rem;
+}
+.ptm-ficha div { padding: 1rem; border: 1px solid var(--line); border-radius: 20px; background: rgba(255,255,255,.74); }
+.ptm-ficha dt { color: var(--clay); font-size: 12px; font-weight: 900; letter-spacing: .14em; text-transform: uppercase; }
+.ptm-ficha dd { margin: .3rem 0 0; color: var(--forest); font-weight: 700; line-height: 1.4; }
+
+.ptm-findings { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .9rem; margin-bottom: 1.5rem; }
+.ptm-findings article { padding: 1.2rem; border: 1px solid rgba(255,255,255,.18); border-radius: 20px; background: rgba(255,255,255,.08); }
+.ptm-findings strong { display: block; color: var(--sun); font-family: var(--head); font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.1; }
+.ptm-findings span { color: rgba(255,255,255,.86); font-weight: 700; }
+.ptm-more { margin-top: 1.5rem; }
+
+.ptm-cap { padding: .2rem 1rem 1rem; color: var(--muted); font-size: .95rem; }
+
+.ptm-decisions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.ptm-decisions article { padding: 1.4rem; border: 1px solid var(--line); border-radius: 22px; background: #fff; box-shadow: var(--shadow); }
+.ptm-decisions span { color: var(--clay); font-size: 12px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; }
+.ptm-decisions h3 { margin: .5rem 0; }
+.ptm-decisions p { margin: 0; color: var(--muted); }
+.ptm-honest { margin-top: 1.2rem; padding: .9rem 1.1rem; border-radius: 16px; background: var(--paper-2); color: var(--ink); }
+
+.ptm-live { display: grid; gap: 1rem; justify-items: center; }
+.ptm-live-box {
+  position: relative; width: 100%; aspect-ratio: 16 / 10; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 26px; background: #fff; box-shadow: var(--shadow);
+}
+.ptm-live-box img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.82); }
+.ptm-live-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.ptm-live-go { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); }
+.ptm-live-go:hover { transform: translate(-50%, calc(-50% - 3px)); }
+
+.final-card p + p { margin-top: .8rem; }
+.ptm-share { text-align: center; }
+.ptm-share > p { color: var(--muted); }
+.ptm-share .final-actions { justify-content: center; margin-top: 1.2rem; }
+.ptm-copied { min-height: 1.4em; color: var(--forest); font-weight: 800; }
+
+@media (max-width: 980px) {
+  .ptm-ficha, .ptm-findings { grid-template-columns: 1fr 1fr; }
+  .ptm-decisions { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .ptm-ficha { grid-template-columns: 1fr; }
+  .ptm-live-box { aspect-ratio: 3 / 4; }
+  .ptm-live-go { width: auto; white-space: nowrap; }
+}

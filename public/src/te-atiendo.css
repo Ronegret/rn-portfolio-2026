@@ -129,7 +129,7 @@ img {
 .eyebrow {
   margin: 0 0 1rem;
   color: var(--black);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 900;
   letter-spacing: .17em;
   text-transform: uppercase;
@@ -650,3 +650,28 @@ body {
 .hero-copy { min-width: 0; }
 @media (min-width: 981px) { .hero-copy > h1 { font-size: clamp(3rem, 5.2vw, 5.6rem); overflow-wrap: break-word; } }
 .final-card .eyebrow { margin-bottom: .9rem; } /* auditoria 23-oct: el eyebrow tocaba el titular */
+
+/* caso ampliado: contexto, datos de la encuesta, pantallas, aprendizajes y compartir */
+.ta-context { margin: 1rem 0 0; color: var(--muted); font-size: 14px; font-weight: 700; }
+.ta-note { margin-top: 1rem; font-size: 14px; }
+.check-list li b { color: var(--black); }
+.ta-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.ta-facts article { border: 1px solid var(--line); background: rgba(255,255,255,.9); border-radius: 20px; padding: 1rem 1.1rem; }
+.ta-facts strong { display: block; font-family: var(--head); font-size: clamp(1.8rem, 3vw, 2.4rem); line-height: 1; color: var(--black); }
+.ta-facts p { margin: .45rem 0 0; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.ta-screens { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.ta-screens figcaption { padding: .9rem 1rem 1rem; color: var(--ink); font-size: 14px; line-height: 1.5; }
+.prototype-section .section-head a { color: inherit; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.ta-learn { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .85rem; margin: 1.75rem 0 0; text-align: left; }
+.ta-learn article { border: 1px solid var(--line); border-radius: 20px; padding: 1rem 1.1rem; background: var(--paper); }
+.ta-learn strong { display: block; color: var(--black); }
+.ta-learn p { margin: .35rem 0 0 !important; font-size: 14px; }
+.ta-share { text-align: center; padding-top: 0; }
+.ta-share h2 { margin-inline: auto; font-size: clamp(1.6rem, 4vw, 2.4rem); }
+.ta-share-row { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; margin-top: 1.25rem; }
+.ta-share-row button { cursor: pointer; font-family: inherit; }
+.ta-copied { min-height: 1.4em; margin-top: .6rem; font-size: 14px; }
+@media (max-width: 980px) { .ta-screens, .ta-learn { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .ta-facts { grid-template-columns: 1fr; } .ta-share-row > * { width: 100%; } }
+.ta-screens { grid-template-columns: minmax(0, 1fr); max-width: 980px; margin-inline: auto; }
+.prototype-section .prototype-card { max-width: 520px; }

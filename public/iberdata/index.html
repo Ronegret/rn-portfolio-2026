@@ -17,6 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/src/ai-master-case.css">
+  <link rel="stylesheet" href="/src/iberdata.css">
 <link rel="stylesheet" href="/src/case-type.css">
 <link rel="stylesheet" href="/src/case-fold.css">
 <link rel="stylesheet" href="/src/case-bar.css">
@@ -41,15 +42,15 @@
     <div class="hero-grid">
       <div>
         <div class="brand-mark brand-wordmark">
-          <img width="952" height="379" class="brand-mark-img" src="/assets/iberdata/iberdata-logo-crop.webp" alt="Logo de Iberdata Servicios Integrales">
           <div class="brand-text"><span>Examen final EBIS · Julio 2026</span></div>
         </div>
-        <p class="eyebrow">Business case · CoE · Automatización empresarial</p>
-        <h1>Diseñar una Oficina de IA para una empresa de 450 empleados.</h1>
-        <p class="lead">Propuesta completa para crear un Centro de Excelencia de IA y Automatización, priorizar casos de uso, definir gobierno, arquitectura, sprints, KPIs, riesgos y dos soluciones piloto: soporte documental con LLM/RAG y automatización administrativa sin IA generativa.</p>
+        <p class="eyebrow">Caso de negocio · Oficina de IA · Automatización</p>
+        <h1>Una Oficina de IA para una empresa de 450 personas.</h1>
+        <p class="lead">Iberdata es la empresa del caso práctico del examen final. Mi propuesta: un equipo pequeño de IA y automatización, dos pilotos en 12 semanas y una regla para cada uno. IA donde hace falta entender texto. Reglas fijas donde basta con seguir pasos.</p>
+        <p class="ib-context">Trabajo escrito y firmado por mí, Rodrigo Negrete. Es una propuesta: no se ha implantado.</p>
         <div class="hero-actions">
-          <a class="btn-primary" href="#modelo">Ver modelo operativo</a>
-          <a class="btn-secondary" href="#roadmap">Ver roadmap</a>
+          <a class="btn-primary" href="#decisiones">Ver mis decisiones</a>
+          <a class="btn-secondary" href="#pruebas">Ver el documento</a>
         </div>
         <div class="brand-proof">
           <img width="1400" height="379" src="/assets/brand/ebis-logo.webp" alt="EBIS Business Techschool">
@@ -63,10 +64,10 @@
   </header>
 
   <div class="metric-strip">
-    <div class="metric"><strong>450</strong><span>empleados en el caso empresarial</span></div>
-    <div class="metric"><strong>4</strong><span>áreas de negocio implicadas</span></div>
-    <div class="metric"><strong>12</strong><span>semanas de plan de proyecto</span></div>
-    <div class="metric"><strong>10/10</strong><span>calificación máxima del examen</span></div>
+    <div class="metric"><strong>450</strong><span>empleados en el caso</span></div>
+    <div class="metric"><strong>1.200+</strong><span>consultas al mes en Operaciones, el único dato firme de partida</span></div>
+    <div class="metric"><strong>12</strong><span>semanas en 6 sprints de dos semanas</span></div>
+    <div class="metric"><strong>10/10</strong><span>nota del examen</span></div>
   </div>
 
   <main>
@@ -74,167 +75,171 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Reto empresarial</p>
-            <h2>Pasar de automatizaciones dispersas a una capacidad corporativa gobernada.</h2>
+            <p class="eyebrow">El reto</p>
+            <h2>Muchas automatizaciones sueltas y nadie al mando.</h2>
           </div>
-          <p>Iberdata ya automatizaba de forma informal: hojas de cálculo, macros, plantillas y atajos personales. El problema era convertir esa energía en un sistema seguro, medible y escalable.</p>
+          <p>En Iberdata cada área ya automatizaba a su manera: hojas de cálculo, macros, plantillas y atajos personales. Funcionaba, pero sin control, sin medida y sin saber quién respondía si algo fallaba.</p>
         </div>
         <div class="grid-3">
-          <article class="case-card"><span>01</span><h3>Gobierno</h3><p>Quién decide, quién valida, cómo se prioriza y qué controles se aplican antes de producción.</p></article>
-          <article class="case-card"><span>02</span><h3>Arquitectura</h3><p>Stack con n8n, Supabase, OpenAI API y Playwright, justificando alternativas y límites.</p></article>
-          <article class="case-card"><span>03</span><h3>Impacto</h3><p>Adopción, tiempos, errores, trazabilidad, ahorro operativo y riesgos de implantación.</p></article>
+          <article class="case-card"><span>01</span><h3>¿Quién decide?</h3><p>Quién aprueba, quién prioriza y qué se revisa antes de poner algo en marcha.</p></article>
+          <article class="case-card"><span>02</span><h3>¿Con qué se construye?</h3><p>Qué herramientas, por qué esas y qué hacer cuando no hay una conexión directa con el sistema.</p></article>
+          <article class="case-card"><span>03</span><h3>¿Cómo sabemos si sirve?</h3><p>Uso real, tiempo ahorrado, errores y coste. Medido, no supuesto.</p></article>
         </div>
-        <div class="case-deep-dive">
-          <div class="section-head compact">
-            <div>
-              <p class="eyebrow">Evidencia transformada en consultoría</p>
-              <h2>El examen se convierte en un caso empresarial legible.</h2>
-            </div>
-            <p>El contenido del informe se presenta como blueprint web: gobierno, priorización, arquitectura, pilotos, adopción y medición. Así se ve capacidad de resolver un problema real, no solo conocimiento teórico.</p>
+        <div class="priority-matrix" aria-label="Matriz de priorización">
+          <div class="matrix-axis top">Mucho impacto</div>
+          <div class="priority-cell highlight"><strong>Asistente de documentación</strong><span>Mucho valor. Necesita control de calidad y permisos.</span></div>
+          <div class="priority-cell"><strong>Registro de pedidos</strong><span>Ahorra trabajo, con reglas claras y poca ambigüedad.</span></div>
+          <div class="priority-cell"><strong>Macros que ya existen</strong><span>Ordenarlas, documentarlas y decidir si se migran o se retiran.</span></div>
+          <div class="priority-cell"><strong>Pruebas con IA</strong><span>Solo con un responsable, datos y una medida definida.</span></div>
+          <div class="matrix-axis bottom">Esfuerzo y riesgo bajo control</div>
+        </div>
+      </div>
+    </section>
+
+    <section data-thread="decision" class="section dark" id="decisiones">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Mis decisiones</p>
+            <h2>Cuatro decisiones y su porqué.</h2>
           </div>
-          <div class="corporate-blueprint">
-            <article class="blueprint-card executive">
-              <img width="952" height="379" src="/assets/iberdata/iberdata-logo-crop.webp" alt="Iberdata Servicios Integrales">
-              <div>
-                <span>Modelo objetivo</span>
-                <h3>Oficina de IA y Automatización</h3>
-                <p>Un CoE federado para pasar de iniciativas aisladas a un portfolio priorizado, medible y gobernado, con propietarios de negocio y control técnico.</p>
-              </div>
-            </article>
-            <div class="governance-radar" aria-label="Pilares del modelo de gobierno">
-              <div><strong>Negocio</strong><span>Owners, casos de uso y aceptación.</span></div>
-              <div><strong>CoE IA</strong><span>Método, patrones, datos y automatización.</span></div>
-              <div><strong>Riesgo</strong><span>DPO, CISO, permisos y trazabilidad.</span></div>
-              <div><strong>Medición</strong><span>KPIs, ROI, uso y calidad.</span></div>
-            </div>
-          </div>
-          <div class="priority-matrix" aria-label="Matriz de priorización Iberdata">
-            <div class="matrix-axis top">Impacto alto</div>
-            <div class="priority-cell highlight"><strong>RAG documental</strong><span>Alto valor, requiere control de calidad y permisos.</span></div>
-            <div class="priority-cell"><strong>Registro de pedidos</strong><span>Ahorro operativo, reglas claras y baja ambigüedad.</span></div>
-            <div class="priority-cell"><strong>Macros existentes</strong><span>Ordenar, documentar y decidir si migran o se retiran.</span></div>
-            <div class="priority-cell"><strong>Experimentos IA</strong><span>Entrar solo con sponsor, dato y métrica definida.</span></div>
-            <div class="matrix-axis bottom">Esfuerzo y riesgo controlados</div>
-          </div>
+          <p>El documento justifica cada elección. Estas son las que más pesan.</p>
+        </div>
+        <div class="decision-list ib-decisions">
+          <div class="decision"><strong>1 · Pedidos sin IA generativa</strong><span>El registro diario de pedidos sigue reglas fijas: descargar, validar, cruzar con datos maestros, dar de alta y conciliar. Un modelo de lenguaje no aporta nada ahí y añade riesgo. El flujo es determinista de principio a fin.</span></div>
+          <div class="decision"><strong>2 · Primero la conexión directa; el robot de pantalla, lo último</strong><span>Si el portal o el ERP tienen API, se usa la API. Playwright, que maneja la pantalla como una persona, solo entra si no hay otra opción, porque se rompe cuando cambia la interfaz.</span></div>
+          <div class="decision"><strong>3 · Un equipo pequeño a propósito</strong><span>Con dos casos en marcha no hace falta una estructura de veinte personas. Un equipo grande que no entrega en el primer trimestre pierde el apoyo del comité.</span></div>
+          <div class="decision"><strong>4 · Un plan B escrito antes de empezar</strong><span>Si al cerrar el Sprint 0 no hay API en el portal ni en el ERP y la documentación está peor de lo esperado, se construye solo la automatización de pedidos y el asistente espera hasta ordenar los documentos.</span></div>
         </div>
       </div>
     </section>
 
     <section data-thread="decision" class="section" id="modelo">
-      <div class="wrap split">
-        <div class="copy">
-          <p class="eyebrow">Modelo operativo</p>
-          <h2>Un CoE federado: método central, propiedad en negocio.</h2>
-          <p>La propuesta evita dos errores habituales: centralizar todo hasta crear cuello de botella o dejar que cada área automatice sin control. El CoE define método, seguridad, plataforma y medición; las áreas mantienen ownership del proceso, reglas y aceptación.</p>
-          <div class="stack">
-            <span>Intake</span><span>Scorecard</span><span>DPO/CISO</span><span>Process Owner</span><span>Runbooks</span><span>KPIs</span>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Modelo de trabajo</p>
+            <h2>El método en el centro; el proceso, en cada área.</h2>
           </div>
+          <p>Un Centro de Excelencia (CoE) pone método, plataforma, seguridad y medida. Cada área de negocio sigue siendo dueña de su proceso, sus reglas y su aceptación.</p>
         </div>
-        <div class="model-board" aria-label="Modelo operativo propuesto para Iberdata">
-          <img width="952" height="379" class="model-logo" src="/assets/iberdata/iberdata-logo-crop.webp" alt="Iberdata Servicios Integrales">
-          <div class="model-row">
-            <div class="model-node"><strong>CoE central</strong><span>Método, arquitectura, gobierno, seguridad y medición.</span></div>
-            <div class="model-node"><strong>Áreas de negocio</strong><span>Procesos, reglas, casos de prueba y aceptación.</span></div>
-            <div class="model-node"><strong>Comité IA</strong><span>Portfolio, presupuesto, priorización y puertas de decisión.</span></div>
-          </div>
-          <div class="model-row">
-            <div class="model-node"><strong>RAG documental</strong><span>Consulta interna con permisos, evaluación y trazabilidad.</span></div>
-            <div class="model-node"><strong>n8n + Supabase</strong><span>Orquestación, datos, logs y automatización de procesos.</span></div>
-            <div class="model-node"><strong>Roadmap 12 semanas</strong><span>Diagnóstico, diseño, construcción, adopción y producción.</span></div>
-          </div>
+        <p class="ib-rule"><b>Regla del modelo:</b> ninguna solución entra en producción sin un responsable del proceso, con nombre y apellidos, que firme la aceptación y se quede con el proceso.</p>
+        <div class="ib-table-wrap">
+          <table class="matrix">
+            <thead><tr><th>Rol</th><th>Qué hace</th><th>Dedicación</th></tr></thead>
+            <tbody>
+              <tr><td>Sponsor ejecutivo</td><td>Aprueba estrategia, presupuesto y prioridades.</td><td>Dirección General, puntual</td></tr>
+              <tr><td>Líder del CoE</td><td>Gestiona la cartera, prioriza, coordina sprints y controla el coste.</td><td>100 %</td></tr>
+              <tr><td>Arquitecto/a</td><td>Define arquitectura e integraciones. Firma el diseño antes de construir.</td><td>50 %</td></tr>
+              <tr><td>Desarrollador de automatización</td><td>Construye los flujos en n8n, las integraciones y los scripts de Playwright.</td><td>100 %</td></tr>
+              <tr><td>Ingeniero de IA</td><td>Diseña el asistente de documentación y su batería de pruebas.</td><td>60 %</td></tr>
+              <tr><td>Responsable del proceso</td><td>Aporta reglas y casos reales y firma la aceptación.</td><td>20 % durante su caso</td></tr>
+              <tr><td>DPO / CISO</td><td>Revisa privacidad, permisos, contratos y evidencias.</td><td>Puntual</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div data-carousel class="cf-tall" aria-label="Páginas del documento sobre el modelo de trabajo">
+          <figure><img src="/assets/iberdata/evidence-coe.webp" width="1045" height="1562" loading="lazy" decoding="async" alt="Página 3 del documento: diagrama del modelo federado, con el comité arriba, el Centro de Excelencia en el centro, control y adopción a los lados y las cuatro áreas de negocio debajo; y tabla de roles con su dedicación"><figcaption>Página 3 · Modelo federado y roles del CoE</figcaption></figure>
         </div>
       </div>
     </section>
 
-    <section data-thread="decision" class="section dark">
+    <section data-thread="decision" class="section alt" id="pruebas">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Dos pilotos</p>
-            <h2>IA donde aporta criterio; automatización donde manda la regla.</h2>
+            <p class="eyebrow">Piloto 1 · Asistente de documentación</p>
+            <h2>Responde con la fuente o no responde.</h2>
           </div>
-          <p>La propuesta separa una solución documental con LLM/RAG y una automatización administrativa determinista. Ese criterio es importante: no todo problema mejora metiendo IA generativa.</p>
+          <p>Un asistente que contesta preguntas de los empleados sobre manuales y procedimientos. Usa RAG: antes de responder busca los fragmentos de documentos que el empleado tiene permiso para ver.</p>
         </div>
-        <table class="matrix">
-          <thead><tr><th>Solución</th><th>Objetivo</th><th>Stack</th><th>Control clave</th></tr></thead>
-          <tbody>
-            <tr><td>Soporte documental LLM/RAG</td><td>Responder preguntas internas sobre manuales, procedimientos y documentación corporativa.</td><td>OpenAI API, embeddings, Supabase, n8n, control de permisos.</td><td>Respuestas con cita verificable, evaluación de calidad y permisos por documento.</td></tr>
-            <tr><td>Registro diario de pedidos</td><td>Reducir captura manual, errores y retrabajo en un proceso administrativo repetitivo.</td><td>n8n, API/HTTP, CSV/XLSX, Supabase, Playwright solo si no hay API.</td><td>Logs, reintentos, clasificación de excepciones y supervisión humana.</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section class="section alt">
-      <div class="wrap">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Capacidades demostradas</p>
-            <h2>El valor está en saber convertir IA en operación gobernada.</h2>
-          </div>
-          <p>Esta página vende una habilidad muy buscada: detectar oportunidades, diseñar el modelo operativo, elegir tecnología con criterio y preparar adopción real en una empresa.</p>
-        </div>
-        <div class="capability-grid corporate-capabilities">
-          <article class="capability-card"><span>01</span><h3>Consultoría de procesos</h3><p>Lectura de operaciones internas, cuellos de botella, dependencias y criterios de priorización.</p></article>
-          <article class="capability-card"><span>02</span><h3>Gobierno de IA</h3><p>Roles, comité, DPO/CISO, puertas de decisión, permisos y responsabilidad por caso de uso.</p></article>
-          <article class="capability-card"><span>03</span><h3>Arquitectura RAG</h3><p>Embeddings, base documental, trazabilidad, evaluación de respuesta y gestión de conocimiento.</p></article>
-          <article class="capability-card"><span>04</span><h3>Automatización no generativa</h3><p>Separación profesional entre tareas que necesitan IA y tareas que funcionan mejor con reglas.</p></article>
-          <article class="capability-card"><span>05</span><h3>Roadmap y adopción</h3><p>Sprints, usuarios piloto, UAT, formación, feedback y escalado progresivo.</p></article>
-          <article class="capability-card"><span>06</span><h3>Medición de negocio</h3><p>KPIs de tiempo, error, calidad, uso, coste y retorno para decidir continuidad.</p></article>
+        <ol class="ib-flow" aria-label="Cómo responde el asistente">
+          <li><b>El empleado pregunta</b>En lenguaje normal.</li>
+          <li><b>Se comprueba quién es</b>Su rol decide qué documentos puede ver.</li>
+          <li><b>Se buscan fragmentos</b>Solo entre los documentos permitidos.</li>
+          <li><b>¿Hay pruebas suficientes?</b>Si sí: respuesta breve con documento, sección y enlace. Si no: «No encuentro respuesta fiable en las fuentes autorizadas» y se pasa al responsable del área.</li>
+        </ol>
+        <p class="ib-note">Los permisos se aplican antes de buscar, nunca al mostrar. Cada consulta queda registrada: quién pregunta, qué documentos se usaron y qué versión.</p>
+        <div data-carousel class="cf-tall" aria-label="Páginas del documento sobre el asistente de documentación">
+          <figure><img src="/assets/iberdata/evidence-rag.webp" width="1045" height="1568" loading="lazy" decoding="async" alt="Página 12 del documento: arquitectura del asistente en dos carriles, indexación programada y consulta bajo demanda, con la decisión de si hay evidencia suficiente; y tabla del diseño con objetivo, fuentes, datos, entradas, salidas, trazabilidad, excepciones y supervisión humana"><figcaption>Página 12 · Arquitectura del asistente</figcaption></figure>
         </div>
       </div>
     </section>
 
-    <section data-thread="decision" class="section alt">
+    <section data-thread="decision" class="section">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Arquitectura</p>
-            <h2>La herramienta se elige por riesgo, escalabilidad, coste y valor.</h2>
+            <p class="eyebrow">Piloto 2 · Registro de pedidos</p>
+            <h2>Doce pasos fijos y un desvío para cada fallo.</h2>
           </div>
-          <p>El examen no se quedó en “usar IA”. Definió una arquitectura con criterios de adopción, seguridad, observabilidad y mantenimiento.</p>
+          <p>Cada día laborable, n8n descarga el fichero de pedidos y los da de alta en el ERP. Cada paso deja rastro, y cada fallo tiene un camino: reintentar, pasar a revisión humana o parar el lote.</p>
         </div>
-        <table class="matrix">
-          <thead><tr><th>Componente</th><th>Función</th><th>Decisión profesional</th></tr></thead>
-          <tbody>
-            <tr><td>n8n</td><td>Orquestador de procesos, programación, reintentos y manejo de errores.</td><td>Elegido por rapidez de implantación, trazabilidad y portabilidad.</td></tr>
-            <tr><td>Supabase</td><td>Base de datos, autenticación y reglas de acceso por rol/fila.</td><td>Permite control de datos, evidencias y escalabilidad sobre PostgreSQL.</td></tr>
-            <tr><td>OpenAI API</td><td>LLM, embeddings y generación de respuestas en el piloto RAG.</td><td>Se usa solo donde aporta comprensión semántica, no en tareas deterministas.</td></tr>
-            <tr><td>Playwright</td><td>Automatización de interfaz cuando no exista API disponible.</td><td>Tratado como último recurso por fragilidad y mantenimiento.</td></tr>
-            <tr><td>CoE</td><td>Método, estándares, intake, scorecard, revisión y portfolio.</td><td>Evita automatizaciones aisladas sin ownership, seguridad ni medición.</td></tr>
-          </tbody>
-        </table>
+        <ol class="ib-steps">
+          <li><b>0 · Arranque</b>Si ya hay otra ejecución activa, no arranca.</li>
+          <li><b>1-2 · Conectar y descargar</b>Por API; Playwright solo si el portal no ofrece otra vía.</li>
+          <li><b>3 · Revisar el fichero</b>Un fichero ya procesado se descarta: no se duplican pedidos.</li>
+          <li><b>4-5 · Normalizar y validar</b>Si falta un dato o no cuadra, va a revisión con su causa.</li>
+          <li><b>6-7 · Cruzar y dar de alta</b>Sin número de referencia del ERP, el pedido no cuenta como registrado.</li>
+          <li><b>8 · Conciliar</b>Si origen y ERP no cuadran, se bloquea el correo al cliente.</li>
+          <li><b>9-11 · Confirmar y cerrar</b>Correo al cliente e informe diario a Administración.</li>
+        </ol>
+        <div data-carousel class="cf-tall" aria-label="Páginas del documento sobre el registro de pedidos">
+          <figure><img src="/assets/iberdata/evidence-admin-flow.webp" width="1045" height="1519" loading="lazy" decoding="async" alt="Página 15 del documento: flujo de la automatización de pedidos en doce pasos, del disparador programado al cierre e informe diario, con los desvíos de excepción a la derecha"><figcaption>Página 15 · Flujo paso a paso</figcaption></figure>
+          <figure><img src="/assets/iberdata/evidence-admin-table.webp" width="1045" height="1570" loading="lazy" decoding="async" alt="Página 16 del documento: tabla de cada etapa del flujo de pedidos, qué ocurre y qué control aplica"><figcaption>Página 16 · Control de cada etapa</figcaption></figure>
+        </div>
       </div>
     </section>
 
-    <section data-thread="decision" class="section" id="roadmap">
+    <section data-thread="decision" class="section alt" id="roadmap">
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Roadmap</p>
-            <h2>12 semanas organizadas en sprints, entregables y puertas de decisión.</h2>
+            <p class="eyebrow">Plan</p>
+            <h2>12 semanas, 6 sprints, algo en producción antes de acabar.</h2>
           </div>
-          <p>La propuesta baja el business case a ejecución. Cada sprint tiene objetivo, validación y dependencias, lo que ayuda a que dirección, negocio y tecnología puedan avanzar sin ambigüedad.</p>
+          <p>Las dos soluciones van en paralelo porque comparten plataforma, identidad y base de datos. Lo que se separa es la validación: los usuarios y los criterios de aceptación son distintos.</p>
         </div>
         <div class="roadmap">
-          <article class="roadmap-step"><strong>S0</strong><h3>Diagnóstico</h3><p>Línea base, muestra real, usuarios piloto, datos y volumen.</p></article>
-          <article class="roadmap-step"><strong>S1</strong><h3>Diseño</h3><p>Intake, scorecard, arquitectura, permisos y riesgos.</p></article>
-          <article class="roadmap-step"><strong>S2</strong><h3>Construcción</h3><p>Flujos n8n, Supabase, RAG, pruebas y automatización.</p></article>
-          <article class="roadmap-step"><strong>S3</strong><h3>Excepciones</h3><p>Reintentos, logs, fallback, calidad y supervisión humana.</p></article>
-          <article class="roadmap-step"><strong>S4</strong><h3>Adopción</h3><p>Formación por rol, UAT, feedback y soporte operativo.</p></article>
-          <article class="roadmap-step"><strong>S5</strong><h3>Producción</h3><p>Go/no-go, métricas, runbooks y plan de escalado.</p></article>
+          <article class="roadmap-step"><strong>S0</strong><h3>Semanas 1-2</h3><p>Medir el punto de partida, decidir arquitectura y permisos. Sin línea base, no se pasa de sprint.</p></article>
+          <article class="roadmap-step"><strong>S1</strong><h3>Semanas 3-4</h3><p>El camino correcto de ambos pilotos, sin excepciones todavía.</p></article>
+          <article class="roadmap-step"><strong>S2</strong><h3>Semanas 5-6</h3><p>Excepciones, reintentos, permisos y citas obligatorias.</p></article>
+          <article class="roadmap-step"><strong>S3</strong><h3>Semanas 7-8</h3><p>Integración real y prueba con usuarios: al menos el 95 % de los casos críticos bien.</p></article>
+          <article class="roadmap-step"><strong>S4</strong><h3>Semanas 9-10</h3><p>Decisión de salir o no a producción, con plan de vuelta atrás probado.</p></article>
+          <article class="roadmap-step"><strong>S5+</strong><h3>Semanas 11-12</h3><p>Medir con datos reales, traspasar a operación y decidir la segunda ola.</p></article>
         </div>
-        <div class="case-deep-dive">
-          <div class="roadmap-detail-grid">
-            <article><strong>S0-S1</strong><h3>Diagnóstico y diseño</h3><p>Levantamiento de procesos, línea base, criterios de priorización, permisos, riesgos y arquitectura inicial.</p></article>
-            <article><strong>S2-S3</strong><h3>Construcción y excepciones</h3><p>RAG documental, automatización administrativa, logs, reintentos, pruebas y fallback con supervisión humana.</p></article>
-            <article><strong>S4-S5</strong><h3>Adopción y producción</h3><p>Usuarios piloto, UAT, formación por rol, go/no-go, runbooks, indicadores y plan de escalado.</p></article>
+        <div data-carousel class="cf-tall" aria-label="Páginas del documento sobre el plan">
+          <figure><img src="/assets/iberdata/evidence-roadmap.webp" width="1045" height="1570" loading="lazy" decoding="async" alt="Página 19 del documento: enfoque de implantación con 12 semanas, 6 sprints y 2 soluciones, y tabla de los sprints 0 y 1 con objetivo, entregables y validación"><figcaption>Página 19 · Enfoque y sprints 0-1</figcaption></figure>
+          <figure><img src="/assets/iberdata/evidence-sprints.webp" width="1045" height="1570" loading="lazy" decoding="async" alt="Página 20 del documento: tabla de los sprints 2 a 5 con objetivo, entregables y validación, y tabla de responsables, hitos y dependencias"><figcaption>Página 20 · Sprints 2-5 e hitos</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section data-thread="decision" class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Cómo se mide</p>
+            <h2>Objetivos, no resultados.</h2>
           </div>
-          <div class="control-table" aria-label="Controles profesionales del roadmap">
-            <div><span>Control</span><strong>Antes de automatizar</strong><p>Owner de negocio, datos disponibles, volumen, riesgo y KPI acordado.</p></div>
-            <div><span>Control</span><strong>Antes de IA generativa</strong><p>Necesidad semántica real, documentación fiable, permisos y evaluación de respuesta.</p></div>
-            <div><span>Control</span><strong>Antes de producción</strong><p>Logs, alertas, fallback, soporte, formación y decisión go/no-go.</p></div>
-          </div>
+          <p>Al empezar solo hay un dato firme: más de 1.200 consultas al mes en Operaciones. El resto se mide en el Sprint 0, antes de comprometer cifras. Fijar metas sobre datos inventados es la forma más rápida de perder credibilidad.</p>
+        </div>
+        <div class="ib-table-wrap">
+          <table class="matrix">
+            <thead><tr><th>Indicador</th><th>Punto de partida</th><th>Objetivo en la propuesta</th></tr></thead>
+            <tbody>
+              <tr><td>Tiempo de respuesta</td><td>Por medir en el Sprint 0</td><td>Asistente: menos de 60 s. Pedidos: al menos un 70 % menos de tiempo en el tramo automatizado.</td></tr>
+              <tr><td>Errores</td><td>Por extraer del ERP y del soporte</td><td>Al menos un 80 % menos de errores por copia manual. El 100 % de los pedidos, conciliados antes de confirmar.</td></tr>
+              <tr><td>Uso</td><td>0 % antes del lanzamiento</td><td>Al menos el 60 % de los usuarios activos el segundo mes, con una utilidad de 4 sobre 5 o más.</td></tr>
+              <tr><td>Cobertura del asistente</td><td>Desconocida</td><td>Al menos el 60 % de las consultas resueltas sin escalar y con cita.</td></tr>
+              <tr><td>Coste por operación</td><td>No calculado</td><td>Coste por pedido y por consulta, revisado cada mes, con alerta si se desvía.</td></tr>
+              <tr><td>Ahorro</td><td>Sin medir</td><td>Recuperar la inversión en menos de 12 meses en el escenario base.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div data-carousel class="cf-tall" aria-label="Páginas del documento sobre beneficios e indicadores">
+          <figure><img src="/assets/iberdata/evidence-benefits.webp" width="1045" height="1570" loading="lazy" decoding="async" alt="Página 23 del documento: beneficios esperados en eficiencia, calidad, control y escalabilidad, y primera parte de la tabla de indicadores con línea base y objetivo"><figcaption>Página 23 · Beneficios e indicadores</figcaption></figure>
+          <figure><img src="/assets/iberdata/evidence-kpis.webp" width="1045" height="1570" loading="lazy" decoding="async" alt="Página 24 del documento: resto de la tabla de indicadores y fórmulas del modelo de retorno: horas liberadas, beneficio, retorno del primer año y plazo de recuperación"><figcaption>Página 24 · Indicadores y fórmulas de retorno</figcaption></figure>
         </div>
       </div>
     </section>
@@ -243,34 +248,76 @@
       <div class="wrap">
         <div class="section-head">
           <div>
-            <p class="eyebrow">Riesgos y controles</p>
-            <h2>Un buen proyecto de IA también dice qué puede salir mal.</h2>
+            <p class="eyebrow">Riesgos</p>
+            <h2>Nueve riesgos, cada uno con su control.</h2>
           </div>
-          <p>El caso incluye riesgos genéricos de IA y riesgos concretos de este diseño. Presentarlos así demuestra criterio de implementación, no solo entusiasmo por herramientas.</p>
+          <p>Cinco riesgos de cualquier proyecto de IA y automatización, más cuatro de este diseño. Cada uno tiene un control, un sprint donde se construye y un indicador que dice si funciona.</p>
         </div>
         <div class="risk-grid">
-          <article class="risk-card"><strong>Privacidad</strong><p>Mitigar con clasificación documental, permisos, mínimo privilegio y segregación de funciones.</p></article>
-          <article class="risk-card"><strong>Calidad RAG</strong><p>Evaluar respuestas, exigir citas verificables y controlar documentación obsoleta.</p></article>
-          <article class="risk-card"><strong>Dependencia</strong><p>Documentación obligatoria, revisión por pares y componentes portables sobre PostgreSQL.</p></article>
-          <article class="risk-card"><strong>Adopción</strong><p>Usuarios piloto, comunicación antes de construir y canal de feedback conectado al backlog.</p></article>
-          <article class="risk-card"><strong>Fragilidad UI</strong><p>Playwright solo cuando no hay API, con pruebas, logs y mantenimiento explícito.</p></article>
-          <article class="risk-card"><strong>ROI</strong><p>Hipótesis sustituidas por datos reales al cerrar Sprint 0 y medir línea base.</p></article>
+          <article class="risk-card"><strong>Datos viejos o malos</strong><p>Impacto alto, probabilidad alta. Catálogo de documentos con dueño, versión y fecha de vigencia.</p></article>
+          <article class="risk-card"><strong>Fuga de información</strong><p>Impacto muy alto. Permisos por rol y por fila antes de buscar, y pruebas con usuarios de distinto rol.</p></article>
+          <article class="risk-card"><strong>Respuestas inventadas</strong><p>Impacto alto. Citas obligatorias, umbral de relevancia y derecho a no responder.</p></article>
+          <article class="risk-card"><strong>Automatización frágil</strong><p>Impacto alto. API primero, pruebas programadas y procedimiento manual de respaldo.</p></article>
+          <article class="risk-card"><strong>Caída del ERP o del portal</strong><p>Impacto alto. Cola que no pierde pedidos, reintentos limitados y plan manual temporal.</p></article>
+          <article class="risk-card"><strong>Pedidos duplicados o perdidos</strong><p>Impacto alto, probabilidad baja. Doble control de duplicados y conciliación antes de confirmar.</p></article>
+          <article class="risk-card"><strong>Poco uso</strong><p>Usuarios piloto desde el Sprint 0, formación por rol y canal de opinión.</p></article>
+          <article class="risk-card"><strong>Gasto de API mayor del previsto</strong><p>Coste por operación, límites de uso y alertas de presupuesto.</p></article>
+          <article class="risk-card"><strong>Depender de una persona o proveedor</strong><p>Documentación obligatoria, revisión por pares y piezas portables sobre PostgreSQL.</p></article>
+        </div>
+        <div data-carousel class="cf-tall" aria-label="Páginas del documento sobre riesgos">
+          <figure><img src="/assets/iberdata/evidence-risks.webp" width="1045" height="1519" loading="lazy" decoding="async" alt="Página 27 del documento: matriz de riesgos con impacto, probabilidad, mitigación y responsable"><figcaption>Página 27 · Matriz de riesgos</figcaption></figure>
+          <figure><img src="/assets/iberdata/evidence-governance.webp" width="1045" height="1570" loading="lazy" decoding="async" alt="Página 28 del documento: mapa que une cada riesgo con su control, el sprint donde se construye y el indicador que lo verifica, y la recomendación al comité"><figcaption>Página 28 · Del riesgo al indicador, y recomendación al comité</figcaption></figure>
         </div>
       </div>
     </section>
 
-    <section class="section dark">
+    <section data-thread="estado" class="section dark">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Estado actual</p>
+            <h2>Una propuesta con nota máxima, no un sistema en marcha.</h2>
+          </div>
+          <p>El examen se calificó con un 10/10. Nada de esto se ha construido ni medido en una empresa: las cifras de arriba son objetivos de la propuesta, no resultados.</p>
+        </div>
+        <div class="ib-learn">
+          <article><strong>Lo que pide al comité</strong><p>Aprobar el CoE y la primera ola de 12 semanas, con una condición: revisar al cerrar el Sprint 0 la línea base y si de verdad hay API en el portal y en el ERP.</p></article>
+          <article><strong>Lo que aprendí</strong><p>Un RAG bien programado sobre documentos desordenados da respuestas malas con mucha seguridad. Por eso el primer trabajo no es técnico: decidir qué documento es el oficial, quién lo mantiene y quién puede verlo.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ib-share" id="compartir" aria-labelledby="sh-h">
       <div class="footer-cta">
-        <p class="eyebrow">Uso en candidatura</p>
-        <h2>Un caso ideal para AI Automation, Process Automation y AI Product.</h2>
-        <p>Iberdata permite mostrar que puedo diseñar soluciones de IA desde negocio, gobierno, procesos, tecnología, medición y adopción. No es solo saber usar herramientas: es saber dónde encajan y cómo se controlan.</p>
-        <div class="actions" style="justify-content:center">
-          <a class="btn-primary" href="/#proyectos">Volver a proyectos</a>
+        <h2 id="sh-h">¿Te sirvió? Compártelo</h2>
+        <div class="actions ib-share-row">
+          <button type="button" class="btn-primary" data-share>Compartir</button>
+          <button type="button" class="btn-secondary" data-copy>Copiar enlace</button>
+          <a class="btn-secondary" href="https://wa.me/?text=Iberdata%3A%20propuesta%20de%20una%20Oficina%20de%20IA%20para%20una%20empresa%20de%20450%20personas%20https%3A%2F%2Frodrigonegrete.es%2Fiberdata%2F" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn-secondary" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frodrigonegrete.es%2Fiberdata%2F" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <p class="ib-copied" role="status" aria-live="polite"></p>
+        <div class="actions ib-share-row">
+          <a class="btn-secondary" href="/#proyectos">Volver a proyectos</a>
           <a class="btn-secondary" href="/just-enjoy/">Ver caso Just Enjoy</a>
         </div>
       </div>
     </section>
   </main>
+<script>
+  // compartir: menú nativo si existe; si no, copia el enlace
+  (() => {
+    const url = 'https://rodrigonegrete.es/iberdata/';
+    const status = document.querySelector('.ib-copied');
+    const say = (t) => { status.textContent = t; setTimeout(() => { status.textContent = ''; }, 3000); };
+    const copy = async () => { try { await navigator.clipboard.writeText(url); say('Enlace copiado ✓'); } catch { prompt('Copia el enlace:', url); } };
+    document.querySelectorAll('[data-share]').forEach((b) => b.addEventListener('click', async () => {
+      if (navigator.share) { try { await navigator.share({ title: document.title, text: 'Propuesta de una Oficina de IA para una empresa de 450 personas.', url }); } catch {} return; }
+      copy();
+    }));
+    document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', copy));
+  })();
+</script>
 <script type="module" src="/src/case-fold.js"></script>
 <script type="module" src="/src/case-mobile.js"></script>
 </body>

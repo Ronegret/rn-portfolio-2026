@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8"><style>@view-transition{navigation:auto}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ZODI case study: proceso creativo, UX/UI, investigación de mercado, herramientas IA, automatizaciones, APIs y producto PWA con identidad neón.">
-  <title>ZODI | AI Product, UX/UI & Creative Process</title>
+  <meta name="description" content="Caso de estudio de ZODI: una web de astrología con IA que calcula tu carta natal real y te habla en el tono que elijas. Problema, decisiones de producto, cuatro tonos, 18 lecturas, identidad visual, planes y la web en vivo.">
+  <title>ZODI | Caso de estudio: astrología con IA que te habla claro</title>
   <link rel="canonical" href="https://rodrigonegrete.es/zodi/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="ZODI | AI Product, UX/UI &amp; Creative Process">
-  <meta property="og:description" content="ZODI case study: proceso creativo, UX/UI, investigación de mercado, herramientas IA, automatizaciones, APIs y producto PWA con identidad neón.">
+  <meta property="og:title" content="ZODI | Astrología con IA que te habla claro">
+  <meta property="og:description" content="Carta natal real, 18 lecturas con IA y un oráculo que responde en cuatro tonos: suave, directo, brutal o sarcástico. Así se diseñó ZODI.">
   <meta property="og:image" content="https://rodrigonegrete.es/assets/og/zodi.jpg">
   <meta property="og:url" content="https://rodrigonegrete.es/zodi/">
   <meta name="twitter:card" content="summary_large_image">
@@ -27,11 +27,11 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Portada: ZODI | AI Product, UX/UI &amp; Creative Process">
+  <meta property="og:image:alt" content="ZODI, el personaje encapuchado con máscara de sonrisa verde neón">
   <meta property="og:site_name" content="Rodrigo Negrete">
   <meta property="og:locale" content="es_ES">
-  <meta name="twitter:title" content="ZODI | AI Product, UX/UI &amp; Creative Process">
-  <meta name="twitter:description" content="ZODI case study: proceso creativo, UX/UI, investigación de mercado, herramientas IA, automatizaciones, APIs y producto PWA con identidad neón.">
+  <meta name="twitter:title" content="ZODI | Astrología con IA que te habla claro">
+  <meta name="twitter:description" content="Carta natal real, 18 lecturas con IA y un oráculo que responde en cuatro tonos. Así se diseñó ZODI.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='800' text-anchor='middle' fill='%23fff'%3ERN%3C/text%3E%3Ccircle cx='51' cy='13' r='5' fill='%23ff2d2d'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -39,280 +39,193 @@
   <header class="z-hero">
     <nav class="z-nav">
       <a href="/#proyectos" class="back-link">Volver al portfolio</a>
-      <a href="https://zodi.aibueno.es" target="_blank" rel="noopener" class="live-link">Ver web ZODI</a>
+      <a href="https://zodi.aibueno.es" target="_blank" rel="noopener" class="live-link">Abrir la web ↗</a>
     </nav>
 
     <div class="hero-grid">
       <div class="hero-copy">
-        <a href="https://zodi.aibueno.es" target="_blank" rel="noopener" class="z-logo-link" aria-label="Abrir web ZODI">
+        <a href="https://zodi.aibueno.es" target="_blank" rel="noopener" class="z-logo-link" aria-label="Abrir la web de ZODI">
           <img src="/assets/zodi/zodi-logo-240.webp" srcset="/assets/zodi/zodi-logo-240.webp 240w, /assets/zodi/zodi-logo-480.webp 480w" sizes="120px" alt="Logo ZODI" class="z-logo" width="640" height="427" fetchpriority="high">
         </a>
-        <p class="eyebrow">AI Product · UX/UI · Marca viral</p>
-        <h1>Un oráculo moderno con IA, humor ácido y estética callejera.</h1>
-        <p class="hero-lead">ZODI fusiona horóscopo, tarot, numerología, comunidad y un chat-oráculo personalizado en una experiencia PWA con identidad neón, tono propio y modelo freemium.</p>
+        <p class="eyebrow">Caso de estudio · Producto con IA · UX/UI · En producción</p>
+        <h1>Un astrólogo de bolsillo que te habla claro.</h1>
+        <p class="hero-lead">ZODI es una web de astrología con IA. Calcula tu carta natal real, te cuenta cómo viene tu día y responde lo que le preguntes. Tú eliges el tono: suave, directo, brutal o sarcástico.</p>
         <div class="hero-actions">
-          <a href="https://zodi.aibueno.es" target="_blank" rel="noopener" class="btn-primary">Abrir ZODI <span aria-hidden="true">-></span></a>
-          <a href="#proceso" class="btn-secondary">Ver proceso creativo</a>
+          <a href="https://zodi.aibueno.es" target="_blank" rel="noopener" class="btn-primary">Abrir zodi.aibueno.es ↗</a>
+          <a href="#problema" class="btn-secondary">Leer el caso ↓</a>
+          <button type="button" class="btn-secondary" data-share>Compartir</button>
         </div>
       </div>
       <figure class="hero-art tarot-frame">
-        <img src="/assets/zodi/Hero-principal-portada-800.webp" srcset="/assets/zodi/Hero-principal-portada-480.webp 480w, /assets/zodi/Hero-principal-portada-800.webp 800w, /assets/zodi/Hero-principal-portada-1120.webp 1120w, /assets/zodi/Hero-principal-portada.webp 1672w" sizes="(max-width: 640px) calc(100vw - 28px), (max-width: 980px) calc(100vw - 96px), 560px" alt="Oráculo cyberpunk ZODI" width="1672" height="941" fetchpriority="high">
+        <img src="/assets/zodi/Hero-principal-portada-800.webp" srcset="/assets/zodi/Hero-principal-portada-480.webp 480w, /assets/zodi/Hero-principal-portada-800.webp 800w, /assets/zodi/Hero-principal-portada-1120.webp 1120w, /assets/zodi/Hero-principal-portada.webp 1672w" sizes="(max-width: 640px) calc(100vw - 28px), (max-width: 980px) calc(100vw - 96px), 560px" alt="ZODI, el personaje encapuchado con máscara de sonrisa verde neón, rodeado de los signos del zodiaco" width="1672" height="941" fetchpriority="high">
       </figure>
     </div>
 
     <div class="metric-strip">
-      <div><strong>17+</strong><span>tipos de lectura</span></div>
-      <div><strong>4</strong><span>tonos de respuesta</span></div>
-      <div><strong>PWA</strong><span>app móvil incluida</span></div>
-      <div><strong>IA</strong><span>oráculo personalizado</span></div>
+      <div><strong>18</strong><span>lecturas con IA, más el oráculo</span></div>
+      <div><strong>4</strong><span>tonos para la misma respuesta</span></div>
+      <div><strong>31</strong><span>cartas: 22 arcanos y 9 propias</span></div>
+      <div><strong>12</strong><span>horóscopos diarios sin cuenta</span></div>
     </div>
   </header>
 
   <main>
-    <section data-thread="problema" class="section">
+    <!-- 01 · Problema -->
+    <section class="section" id="problema">
       <div class="section-head">
-        <p class="eyebrow">Brief del producto</p>
-        <h2>No queríamos otra app de horóscopo genérico.</h2>
-        <p>El reto era diseñar un producto místico, social y divertido que pudiera competir con apps de astrología existentes, pero con una diferencia clara: abarcar muchas consultas en un solo ecosistema y hablar con una personalidad memorable.</p>
+        <p class="eyebrow">01 · El problema</p>
+        <h2>Las apps de horóscopo dicen lo mismo a todo el mundo.</h2>
+        <p>El horóscopo de siempre trata igual a todos los Leo del planeta. Habla con frases que no comprometen a nada y se consulta una vez. ZODI parte de otra pregunta: ¿qué pasa si la lectura sale de tu carta real y te la cuentan como te la contaría un amigo sincero?</p>
       </div>
       <div class="feature-grid">
         <article class="feature-card">
-          <h3>Todo en una experiencia</h3>
-          <p>Horóscopo, tarot, carta natal, numerología, sueños, compatibilidad, runas, cristales, roast astrológico y predicciones personalizadas.</p>
+          <h3>Tu signo a secas no basta</h3>
+          <p>El signo solar es una doceava parte del cielo. Con fecha, hora y lugar de nacimiento se puede calcular la carta completa: Luna, ascendente, casas y aspectos.</p>
         </article>
         <article class="feature-card">
-          <h3>Tono callejero y viral</h3>
-          <p>Una voz sin postureo espiritual: divertida, directa, sarcástica cuando toca y diseñada para ser compartible.</p>
+          <h3>Frases de sobre de azúcar</h3>
+          <p>«Hoy es un buen día para el amor» no ayuda a nadie. La lectura tiene que decir algo concreto, aunque escueza un poco.</p>
         </article>
         <article class="feature-card">
-          <h3>IA que responde a tu contexto</h3>
-          <p>El oráculo ZODI permite hacer preguntas personales y recibir respuestas adaptadas al perfil, consulta y tono elegido.</p>
+          <h3>Una consulta y adiós</h3>
+          <p>Si solo hay un horóscopo diario, no hay motivo para volver. Hacía falta variedad de lecturas, un historial y alguien a quien preguntar.</p>
         </article>
       </div>
-      <div class="role-panel">
-        <div>
-          <span>Mi rol</span>
-          <strong>UX/UI, estrategia, IA aplicada, automatizaciones, copy y dirección creativa.</strong>
-        </div>
-        <div>
-          <span>Objetivo</span>
-          <strong>Crear una marca-producto capaz de diferenciarse, retener usuarios y demostrar pensamiento de producto.</strong>
-        </div>
-        <div>
-          <span>Valor del caso</span>
-          <strong>Investigación, prototipado, herramientas IA, APIs, marketing, narrativa y ejecución visual aplicadas a un producto real.</strong>
-        </div>
-      </div>
+      <dl class="facts">
+        <div><dt>Mi rol</dt><dd>Producto, UX/UI, textos de la interfaz, dirección creativa e integración de IA</dd></div>
+        <div><dt>Qué es</dt><dd>Web de astrología con cuentas, lecturas con IA, oráculo y comunidad</dd></div>
+        <div><dt>Hecho con</dt><dd>Astro · Supabase · APIs de IA (OpenAI y Gemini) · Claude Code y Codex</dd></div>
+        <div><dt>En vivo</dt><dd><a href="https://zodi.aibueno.es" target="_blank" rel="noopener">zodi.aibueno.es ↗</a></dd></div>
+      </dl>
     </section>
 
-    <section data-thread="problema" class="section dark-band" id="proceso">
-      <div class="section-head">
-        <p class="eyebrow">Proceso creativo</p>
-        <h2>Investigación, competencia, FODA y mucha iteración.</h2>
-      </div>
-      <div class="process-timeline">
-        <article class="process-step">
-          <span>01</span>
-          <h3>Estudio de mercado</h3>
-          <p>Revisamos apps similares, propuestas de valor, modelos de suscripción, onboarding, comunidad, tipos de lectura y puntos donde la experiencia se volvía genérica.</p>
-        </article>
-        <article class="process-step">
-          <span>02</span>
-          <h3>Benchmark y comparativas</h3>
-          <p>Analizamos fortalezas y debilidades de competidores para detectar oportunidades: más personalidad, más variedad, mejores rituales de retención y una capa social.</p>
-        </article>
-        <article class="process-step">
-          <span>03</span>
-          <h3>FODA + entrevistas</h3>
-          <p>Tradujimos entrevistas, hipótesis y análisis FODA en decisiones: tono, frecuencia de uso, sistema de puntos, planes premium y consultas personalizadas.</p>
-        </article>
-        <article class="process-step">
-          <span>04</span>
-          <h3>Brainstorming de producto</h3>
-          <p>Exploramos funcionalidades, límites, posibles mejoras y qué podía hacer que la web fuera útil, divertida y adictiva sin perder buen gusto.</p>
-        </article>
-        <article class="process-step">
-          <span>05</span>
-          <h3>Trabajo colaborativo</h3>
-          <p>Organización de tareas, feedback y seguimiento con Slack, documentación viva y ciclos cortos de mejora para alinear diseño, IA, copy y desarrollo.</p>
-        </article>
-      </div>
-    </section>
-
-    <section data-thread="decision" class="section">
-      <div class="section-head">
-        <p class="eyebrow">Decisiones UX/UI</p>
-        <h2>Lo importante no era decorar: era diseñar un sistema con personalidad y uso recurrente.</h2>
-        <p>Para vender mejor el proyecto, el caso muestra cómo se pasó de investigación a decisiones concretas: tono, onboarding, estructura de contenidos, monetización, comunidad, PWA y un oráculo con respuestas personalizadas.</p>
-      </div>
-      <div class="decision-grid">
-        <article>
-          <span>01</span>
-          <h3>Onboarding con perfil astral</h3>
-          <p>El usuario no entra a una web genérica: construye una identidad dentro del producto. Eso permite personalización, recomendaciones y mayor sensación de pertenencia.</p>
-        </article>
-        <article>
-          <span>02</span>
-          <h3>Lenguaje directo</h3>
-          <p>La marca evita sonar como todas las apps espirituales. El tono ácido, callejero y divertido crea recuerdo, diferenciación y potencial viral.</p>
-        </article>
-        <article>
-          <span>03</span>
-          <h3>Retención diaria</h3>
-          <p>Lectura diaria, puntos, rachas, comunidad y contenido compartible convierten una consulta puntual en un ritual de uso frecuente.</p>
-        </article>
-        <article>
-          <span>04</span>
-          <h3>IA como experiencia</h3>
-          <p>La IA no aparece como una etiqueta: se integra en el oráculo, el tono, las lecturas y la respuesta contextual para que el usuario perciba valor real.</p>
-        </article>
-      </div>
-    </section>
-<figure class="cf-breath" style="--pos:50% 30%"><div class="cf-bi"><img src="/assets/zodi/ZODI-con-cartas-flotando-1024.webp" srcset="/assets/zodi/ZODI-con-cartas-flotando-640.webp 640w, /assets/zodi/ZODI-con-cartas-flotando-1024.webp 1024w, /assets/zodi/ZODI-con-cartas-flotando.webp 1448w" sizes="(max-width: 640px) 140vw, 100vw" width="1448" height="1086" loading="lazy" decoding="async" alt="ZODI, el personaje encapuchado con máscara de sonrisa verde neón, con cartas de tarot flotando alrededor de su mano"></div><figcaption>Fuente: ilustración de marca de ZODI (assets del propio caso).</figcaption></figure>
-
-    <section data-thread="decision" class="section">
+    <!-- 02 · Decisión: carta real -->
+    <section class="section" id="carta">
       <div class="split">
         <div>
-          <p class="eyebrow">Dirección visual</p>
-          <h2>Neón, tarot, calle y humor con criterio.</h2>
-          <p>La marca tenía que sentirse mística y digital, pero no solemne. Se diseñó alrededor de contraste alto, negro profundo, verdes ácidos, morados neón, cartas propias, avatares por signo y personajes con energía cyberpunk.</p>
-          <ul class="check-list">
-            <li>Identidad visual reconocible y compartible.</li>
-            <li>Copywriting con tono ácido, humano y viral.</li>
-            <li>UI pensada para PWA y uso recurrente.</li>
-            <li>Componentes flexibles para lecturas, planes, comunidad y oráculo.</li>
-          </ul>
+          <p class="eyebrow">02 · Decisión</p>
+          <h2>Empezar por tu carta real, no por tu signo.</h2>
+          <p>El registro pide tres datos: fecha, hora y lugar de nacimiento. Con eso ZODI calcula dónde estaba cada planeta el día que naciste. Todas las lecturas parten de ahí.</p>
+          <p>Pedir la hora y el lugar es más fricción. Por eso la web lo explica antes de pedirlo, en sus preguntas frecuentes: «¿Por qué piden fecha, hora y lugar de nacimiento?».</p>
+          <ol class="steps">
+            <li><b>Crea tu cuenta gratis.</b> Sin tarjeta.</li>
+            <li><b>Completa tu perfil astral.</b> Fecha, hora y lugar.</li>
+            <li><b>Elige qué consultar.</b> 18 lecturas y el oráculo.</li>
+            <li><b>Elige tu tono.</b> Y cámbialo cuando quieras.</li>
+            <li><b>Guarda lo que resuena.</b> Tu historial queda a mano.</li>
+          </ol>
         </div>
-        <figure class="tarot-frame">
-          <img src="/assets/zodi/ZODI-senalando-al-usuario-1024.webp" srcset="/assets/zodi/ZODI-senalando-al-usuario-640.webp 640w, /assets/zodi/ZODI-senalando-al-usuario-1024.webp 1024w, /assets/zodi/ZODI-senalando-al-usuario.webp 1536w" sizes="(max-width: 640px) calc(100vw - 28px), (max-width: 980px) calc(100vw - 96px), 560px" width="1536" height="1024" loading="lazy" decoding="async" alt="ZODI apuntando al usuario">
+        <figure class="tarot-frame shot shot-phone">
+          <img src="/assets/zodi/web/horoscopo-leo.webp" width="780" height="1688" loading="lazy" decoding="async" alt="Página del horóscopo de hoy de Leo en el móvil: ilustración del león con chaqueta de cuero y el texto del día">
+          <figcaption>El horóscopo de cada signo se lee gratis y sin cuenta. Al final invita a crear tu carta: «Este horóscopo vale para cualquier Leo del planeta».</figcaption>
         </figure>
       </div>
     </section>
 
-    <section data-thread="decision" class="section cards-section">
+    <!-- 03 · Decisión: el tono -->
+    <section class="section dark-band" id="tonos">
       <div class="section-head">
-        <p class="eyebrow">Sistema de contenido</p>
-        <h2>17 lecturas y 4 tonos para personalizar la experiencia.</h2>
-        <p>La arquitectura de contenido permite empezar gratis, elegir tipo de lectura y ajustar cómo quieres recibir la respuesta: suave, directa, brutal o sarcástica.</p>
+        <p class="eyebrow">03 · Decisión</p>
+        <h2>El mismo mensaje, en cuatro tonos. Tú eliges.</h2>
+        <p>El humor ácido es la marca de ZODI, pero no a todo el mundo le apetece a todas horas. Por eso el tono es un ajuste, no una imposición. Esta es la demo que hay en la portada de la web, con el mismo consejo de amor para Leo:</p>
       </div>
+      <div class="tones">
+        <figure><figcaption>Suave</figcaption><blockquote>«Hoy tu corazón pide calma, Leo. Si esa persona no responde, no es por ti: date un respiro, mira una peli y deja que las cosas lleguen a su ritmo.»</blockquote></figure>
+        <figure><figcaption>Directo</figcaption><blockquote>«Leo, deja de mirar el móvil esperando ese mensaje. Si te importa, escribe tú. Si no contesta, ya tienes tu respuesta.»</blockquote></figure>
+        <figure><figcaption>Brutal</figcaption><blockquote>«Tres días esperando a que te escriba. Spoiler: no lo va a hacer. Tu Venus merece a alguien que conteste antes que tu banco.»</blockquote></figure>
+        <figure><figcaption>Sarcástico</figcaption><blockquote>«Venus se ha puesto en modo ahorro y tú en modo detective de "última conexión". Gran plan, Leo. Muy maduro todo.»</blockquote></figure>
+      </div>
+      <p class="note">Los cuatro textos están copiados de la demo de zodi.aibueno.es. El consejo es el mismo; cambia cuánto duele.</p>
+    </section>
+
+    <!-- 04 · Decisión: muchas lecturas, una puerta -->
+    <section class="section" id="lecturas">
+      <div class="section-head">
+        <p class="eyebrow">04 · Decisión</p>
+        <h2>18 lecturas y un oráculo para lo que no cabe en ninguna.</h2>
+        <p>Cada lectura responde a una pregunta distinta: cómo viene mi semana, somos compatibles, qué significa este sueño. Todas usan tu carta y todas explican qué son antes de darte el resultado. Así nadie necesita saber qué es un ascendente.</p>
+      </div>
+      <figure class="tarot-frame shot">
+        <img src="/assets/zodi/web/lecturas.webp" width="1217" height="1139" loading="lazy" decoding="async" alt="Rejilla de la web con las 18 lecturas: horóscopo de hoy, semana, mes, carta natal, tránsitos, tarot, compatibilidad, sueños, numerología, biorritmo, horóscopo chino, roast astral, cruz celta, runas, cristal, nombre y apellidos, lectura de mano, horóscopo maya y el oráculo">
+        <figcaption>La sección «Todo lo que puedes consultar» de la web en vivo. Cada tarjeta lleva una etiqueta corta (Diario, Match, Sin piedad) y una frase con el tono de la marca.</figcaption>
+      </figure>
       <div class="reading-grid">
-        <article><img src="/assets/zodi/Horoscopo-diario-800.webp" srcset="/assets/zodi/Horoscopo-diario-400.webp 400w, /assets/zodi/Horoscopo-diario-800.webp 800w, /assets/zodi/Horoscopo-diario.webp 1402w" sizes="(max-width: 640px) calc(100vw - 28px), (max-width: 980px) 50vw, 300px" width="1402" height="1122" loading="lazy" decoding="async" alt="Horóscopo personal"><h3>Horóscopo personal</h3><p>Amor, dinero, trabajo, energía y señales útiles para el día.</p></article>
-        <article><img src="/assets/zodi/Tarot-acido-800.webp" srcset="/assets/zodi/Tarot-acido-400.webp 400w, /assets/zodi/Tarot-acido-800.webp 800w, /assets/zodi/Tarot-acido.webp 1254w" sizes="(max-width: 640px) calc(100vw - 28px), (max-width: 980px) 50vw, 300px" width="1254" height="1254" loading="lazy" decoding="async" alt="Tarot ácido"><h3>Tarot y tiradas</h3><p>Situación, bloqueo, consejo y esa verdad incómoda que ya intuías.</p></article>
-        <article><img src="/assets/zodi/Numerologia-800.webp" srcset="/assets/zodi/Numerologia-400.webp 400w, /assets/zodi/Numerologia-800.webp 800w, /assets/zodi/Numerologia.webp 1254w" sizes="(max-width: 640px) calc(100vw - 28px), (max-width: 980px) 50vw, 300px" width="1254" height="1254" loading="lazy" decoding="async" alt="Numerología profunda"><h3>Numerología</h3><p>Camino vital, vibración del nombre, ciclos y patrones.</p></article>
-        <article><img src="/assets/zodi/Consejo-cosmico-sin-filtro-800.webp" srcset="/assets/zodi/Consejo-cosmico-sin-filtro-400.webp 400w, /assets/zodi/Consejo-cosmico-sin-filtro-800.webp 800w, /assets/zodi/Consejo-cosmico-sin-filtro.webp 1536w" sizes="(max-width: 640px) calc(100vw - 28px), (max-width: 980px) 50vw, 300px" width="1536" height="1024" loading="lazy" decoding="async" alt="Consejo cósmico sin filtro"><h3>Consejo sin filtro</h3><p>Lecturas con carácter para responder preguntas personales.</p></article>
+        <article><img src="/assets/zodi/Horoscopo-diario-800.webp" width="1402" height="1122" loading="lazy" decoding="async" alt="Ilustración del horóscopo diario de ZODI"><h3>Horóscopo personal</h3><p>Hoy, la semana y el mes, con tus tránsitos reales.</p></article>
+        <article><img src="/assets/zodi/Tarot-acido-800.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Ilustración del tarot ácido de ZODI"><h3>Tarot y cruz celta</h3><p>Una, tres o diez cartas, según el tamaño de la pregunta.</p></article>
+        <article><img src="/assets/zodi/Numerologia-800.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="Ilustración de numerología de ZODI"><h3>Numerología</h3><p>Camino de vida, año personal y lo que vibra tu nombre.</p></article>
+        <article><img src="/assets/zodi/Horoscopo-chino-400.webp" width="400" height="400" loading="lazy" decoding="async" alt="Ilustración del horóscopo chino de ZODI"><h3>Horóscopo chino</h3><p>Tu animal y tu elemento, con el Año Nuevo Lunar real.</p></article>
       </div>
     </section>
 
-    <section data-thread="decision" class="section universe-section">
+    <!-- 05 · Decisión: tarot propio -->
+    <section class="section tarot-section" id="tarot">
       <div class="section-head">
-        <p class="eyebrow">Universo ZODI</p>
-        <h2>Un ecosistema místico, social y personalizado.</h2>
-        <p>El producto no se limita a una lectura diaria: combina astrología, tarot, numerología, runas, lectura de mano, compatibilidades, comunidad y chat para que la experiencia tenga profundidad y motivos reales para volver.</p>
+        <p class="eyebrow">05 · Decisión</p>
+        <h2>Un mazo con cartas que no existen en ningún otro.</h2>
+        <p>El tarot de ZODI tiene los 22 arcanos mayores de siempre y nueve Arcanos ZODI propios. Hablan de cosas de hoy: La Red Flag, El Ex que Vuelve, La Mala Idea. Cada una trae una frase corta que se puede compartir.</p>
       </div>
-      <div class="zodiac-orbit" aria-hidden="true">
-        <span>♈</span><span>☾</span><span>☉</span><span>♓</span><span>✦</span><span>ᚱ</span><span>♏</span><span>♊</span>
+      <div class="tarot-row" aria-label="Algunos Arcanos ZODI">
+        <img src="/assets/zodi/La-Red-Flag-360.webp" width="1055" height="1491" loading="lazy" decoding="async" alt="Carta ZODI La Red Flag">
+        <img src="/assets/zodi/El-Karma-360.webp" width="1055" height="1491" loading="lazy" decoding="async" alt="Carta ZODI El Karma">
+        <img src="/assets/zodi/La-Verdad-360.webp" width="1055" height="1491" loading="lazy" decoding="async" alt="Carta ZODI La Verdad">
+        <img src="/assets/zodi/El-Destino-360.webp" width="1055" height="1491" loading="lazy" decoding="async" alt="Carta ZODI El Destino">
+        <img src="/assets/zodi/El-Ego-360.webp" width="1055" height="1491" loading="lazy" decoding="async" alt="Carta ZODI El Ego">
+        <img src="/assets/zodi/La-Mala-Idea-360.webp" width="1055" height="1491" loading="lazy" decoding="async" alt="Carta ZODI La Mala Idea">
+        <img src="/assets/zodi/La-Venganza-Cosmica-360.webp" width="1055" height="1491" loading="lazy" decoding="async" alt="Carta ZODI La Venganza Cósmica">
       </div>
-      <div class="universe-grid">
-        <article class="mystic-card tarot-mini">
-          <span>Tarot</span>
-          <h3>Tiradas con tono propio</h3>
-          <p>Lecturas visuales para amor, decisiones, bloqueos, energía del día y preguntas personales.</p>
-        </article>
-        <article class="mystic-card horoscope-mini">
-          <span>Horóscopo</span>
-          <h3>Predicciones diarias</h3>
-          <p>Amor, dinero, trabajo, energía y señales útiles con una voz directa y reconocible.</p>
-        </article>
-        <article class="mystic-card rune-mini">
-          <span>Runas</span>
-          <h3>Símbolos y guía rápida</h3>
-          <p>Consultas breves para decisiones, intuición, protección y mensajes simbólicos.</p>
-        </article>
-        <article class="mystic-card palm-mini">
-          <span>Lectura de mano</span>
-          <h3>Interpretación personal</h3>
-          <p>Una capa visual y cercana para explorar rasgos, caminos y patrones de personalidad.</p>
-        </article>
-        <article class="mystic-card natal-mini">
-          <span>Carta natal</span>
-          <h3>Mapa astral del usuario</h3>
-          <p>Base para personalizar lecturas, compatibilidades y respuestas del oráculo.</p>
-        </article>
-        <article class="mystic-card social-mini">
-          <span>Comunidad</span>
-          <h3>Chat, amigos y compatibilidad</h3>
-          <p>Espacio social para hablar con amigos, comparar signos, ver compatibilidades y compartir lecturas.</p>
-        </article>
-      </div>
+      <ul class="check-list">
+        <li>«Esa señal que ignoras no es un detalle. Es la película entera.» (La Red Flag)</li>
+        <li>«Te apetece muchísimo. Por eso mismo, espera 24 horas.» (La Mala Idea)</li>
+        <li>«No hace falta que te vengues: el universo ya tiene tu caso.» (La Venganza Cósmica)</li>
+      </ul>
     </section>
-<figure class="cf-breath" style="--pos:50% 20%;--pos-m:100% 20%"><div class="cf-bi"><img src="/assets/zodi/ZODI-riendose-con-sarcasmo-1024.webp" srcset="/assets/zodi/ZODI-riendose-con-sarcasmo-640.webp 640w, /assets/zodi/ZODI-riendose-con-sarcasmo-1024.webp 1024w, /assets/zodi/ZODI-riendose-con-sarcasmo.webp 1536w" sizes="(max-width: 640px) 140vw, 100vw" width="1536" height="1024" loading="lazy" decoding="async" alt="ZODI sentado entre cartas de tarot junto al mensaje «¿Creías que la vida sería fácil? Jajaja… qué inocente»"></div><figcaption>Fuente: ilustración de marca de ZODI (assets del propio caso).</figcaption></figure>
 
-    <section data-thread="decision" class="section dark-band">
+    <!-- 06 · Identidad -->
+    <section class="section" id="identidad">
       <div class="section-head">
-        <p class="eyebrow">Herramientas utilizadas</p>
-        <h2>IA, código, diseño, automatización y marketing trabajando juntos.</h2>
+        <p class="eyebrow">06 · Identidad</p>
+        <h2>Neón sobre negro, y un violeta solo para leer.</h2>
+        <p>La marca mezcla tarot, calle y pantalla de móvil a oscuras. Los colores salen de las variables de la web en vivo. El contraste está medido sobre el fondo #060608.</p>
       </div>
-      <div class="tool-matrix">
-        <div class="tool-card">
-          <h3>IA & ideación</h3>
-          <p>Claude, ChatGPT, Gemini, OpenAI, análisis comparativos, brainstorming asistido, arquitectura de prompts y definición de personalidad.</p>
-        </div>
-        <div class="tool-card">
-          <h3>Desarrollo & ejecución</h3>
-          <p>Codex, Claude Code, Visual Studio Code, Antigravity, APIs de OpenAI/Gemini y flujos de integración para construir la experiencia.</p>
-        </div>
-        <div class="tool-card">
-          <h3>Producto & marketing</h3>
-          <p>FODA, entrevistas, investigación de competencia, modelo freemium, planes premium, referidos, PWA, comunidad y retención por rachas.</p>
-        </div>
-        <div class="tool-card">
-          <h3>Comunicación & gestión</h3>
-          <p>Slack para coordinación, revisión de avances, feedback rápido y alineación de decisiones entre estrategia, diseño, IA, copy y ejecución técnica.</p>
-        </div>
-        <div class="tool-card">
-          <h3>Creatividad generativa</h3>
-          <p>Suno para exploración creativa, generación de ideas de tono, assets conceptuales, narrativa de marca y pruebas de viralidad.</p>
-        </div>
+      <div class="swatches">
+        <div class="sw" style="--c:#060608"><span class="chip"></span><b>Fondo</b><code>#060608</code><small>Casi negro. Todo brilla encima.</small></div>
+        <div class="sw" style="--c:#b8ff17"><span class="chip"></span><b>Ácido</b><code>#B8FF17</code><small>Botones y marca. 16,7:1 sobre el fondo.</small></div>
+        <div class="sw" style="--c:#9b4dff"><span class="chip"></span><b>Violeta</b><code>#9B4DFF</code><small>Brillos y bordes. 4,7:1: no se usa para texto pequeño.</small></div>
+        <div class="sw" style="--c:#b98aff"><span class="chip"></span><b>Violeta texto</b><code>#B98AFF</code><small>La versión clara para letras: 7,8:1.</small></div>
+        <div class="sw" style="--c:#ff2bd6"><span class="chip"></span><b>Rosa</b><code>#FF2BD6</code><small>Acentos puntuales. 6,3:1.</small></div>
+        <div class="sw" style="--c:#f0f0eb"><span class="chip"></span><b>Tinta</b><code>#F0F0EB</code><small>Texto principal. 17,7:1.</small></div>
       </div>
-    </section>
-
-    <section data-thread="decision" class="section proof-section">
-      <div class="section-head">
-        <p class="eyebrow">Estrategia de producto</p>
-        <h2>Del concepto a una experiencia completa: investigación, IA, comunidad y marca.</h2>
-      </div>
-      <div class="proof-grid">
-        <article>
-          <strong>Investigación</strong>
-          <p>Benchmark de apps místicas, estudio de competencia, análisis de propuestas de valor, revisión de flujos y detección de oportunidades.</p>
-        </article>
-        <article>
-          <strong>Producto</strong>
-          <p>Definición de funcionalidades, modelo freemium, rituales de retención, comunidad, referidos, planes premium y experiencia PWA.</p>
-        </article>
-        <article>
-          <strong>IA aplicada</strong>
-          <p>Prompts, personalidad del oráculo, respuestas por tono, uso de APIs de OpenAI/Gemini y automatizaciones para cargar contexto.</p>
-        </article>
-        <article>
-          <strong>Marketing</strong>
-          <p>Narrativa viral, copywriting, audio branding, humor, assets compartibles, diferenciación de marca y estrategia para redes.</p>
-        </article>
+      <div class="split">
+        <div>
+          <h3>Tipografía</h3>
+          <p>Syne para los titulares, ancha y con carácter. Plus Jakarta Sans para leer. JetBrains Mono para las etiquetas cortas. Las tres se sirven desde el propio dominio.</p>
+          <h3 style="margin-top:1.6rem">Personaje y signos</h3>
+          <p>ZODI es un personaje encapuchado con máscara de sonrisa. Cada signo tiene su avatar y su ilustración, con la misma paleta. Así una captura de ZODI se reconoce aunque no se vea el logo.</p>
+          <div class="avatars">
+            <img src="/assets/zodi/Avatar_Aries-400.webp" width="400" height="400" loading="lazy" decoding="async" alt="Avatar del signo Aries en estilo ZODI">
+            <img src="/assets/zodi/Avatar_Escorpio-400.webp" width="400" height="400" loading="lazy" decoding="async" alt="Avatar del signo Escorpio en estilo ZODI">
+            <img src="/assets/zodi/Avatar_Piscis-400.webp" width="400" height="400" loading="lazy" decoding="async" alt="Avatar del signo Piscis en estilo ZODI">
+          </div>
+        </div>
+        <figure class="tarot-frame">
+          <img src="/assets/zodi/ZODI-senalando-al-usuario-1024.webp" width="1536" height="1024" loading="lazy" decoding="async" alt="ZODI señalando de frente al usuario: silueta encapuchada con sonrisa verde neón sobre un fondo oscuro con luna y rayos">
+        </figure>
       </div>
     </section>
 
-    <section data-thread="decision" class="section music-section" id="musica">
+    <!-- 07 · Audio -->
+    <section class="section music-section" id="musica">
       <div class="music-card">
         <div>
-          <p class="eyebrow">Audio branding</p>
-          <h2>La canción de ZODI también construye marca.</h2>
-          <p>La música se usó como extensión de personalidad: callejera, neón, divertida y memorable. No es solo decoración; ayuda a que el producto tenga una identidad reconocible y viral.</p>
+          <p class="eyebrow">07 · Sonido</p>
+          <h2>La marca también suena.</h2>
+          <p>«ZODI te lo dijo» es la canción de la marca. En la portada de la web hay un botón para escucharla. Aquí puedes darle al vinilo.</p>
         </div>
         <div class="vinyl-player">
           <div class="turntable" aria-hidden="true">
             <span class="vinyl-disc">
               <span class="vinyl-label">
-                <img src="/assets/zodi/zodi-logo-240.webp" srcset="/assets/zodi/zodi-logo-240.webp 240w, /assets/zodi/zodi-logo-480.webp 480w" sizes="120px" width="640" height="427" loading="lazy" decoding="async" alt="Logo de ZODI en el vinilo">
+                <img src="/assets/zodi/zodi-logo-240.webp" width="640" height="427" loading="lazy" decoding="async" alt="">
               </span>
             </span>
             <span class="tonearm"></span>
@@ -322,10 +235,10 @@
           </div>
           <div class="track-copy">
             <strong>ZODI te lo dijo</strong>
-            <span>Canción de marca · mood viral</span>
+            <span>Canción de la marca</span>
           </div>
           <div class="music-controls">
-            <button class="vinyl-play" type="button" aria-label="Reproducir canción de ZODI">
+            <button class="vinyl-play" type="button" aria-label="Reproducir la canción de ZODI">
               <span class="play-icon" aria-hidden="true"></span>
             </button>
             <div class="track-line">
@@ -336,73 +249,96 @@
         </div>
       </div>
     </section>
-<figure class="cf-breath" style="--pos:50% 35%"><div class="cf-bi"><img src="/assets/zodi/ZODI-senalando-al-usuario-1024.webp" srcset="/assets/zodi/ZODI-senalando-al-usuario-640.webp 640w, /assets/zodi/ZODI-senalando-al-usuario-1024.webp 1024w, /assets/zodi/ZODI-senalando-al-usuario.webp 1536w" sizes="(max-width: 640px) 140vw, 100vw" width="1536" height="1024" loading="lazy" decoding="async" alt="ZODI señalando de frente al usuario: silueta encapuchada con sonrisa verde neón sobre un fondo oscuro con luna y rayos"></div><figcaption>Fuente: ilustración de marca de ZODI (assets del propio caso).</figcaption></figure>
 
-    <section data-thread="decision" class="section">
-      <div class="split reverse">
-        <div>
-          <p class="eyebrow">Oráculo ZODI</p>
-          <h2>Chat personalizado conectado a perfil, tono y automatizaciones.</h2>
-          <p>El corazón del producto es un sistema de chat donde el usuario puede preguntar cualquier cosa y recibir una respuesta personalizada. El flujo combina perfil astral, intención de consulta, tono seleccionado y automatizaciones para cargar el contexto del oráculo.</p>
-          <div class="flow">
-            <span>Perfil</span><span>Consulta</span><span>Tono</span><span>API IA</span><span>Respuesta ZODI</span>
-          </div>
-        </div>
-        <figure class="tarot-frame">
-          <img src="/assets/zodi/ZODI-con-energia-en-la-mano-1024.webp" srcset="/assets/zodi/ZODI-con-energia-en-la-mano-640.webp 640w, /assets/zodi/ZODI-con-energia-en-la-mano-1024.webp 1024w, /assets/zodi/ZODI-con-energia-en-la-mano.webp 1536w" sizes="(max-width: 640px) calc(100vw - 28px), (max-width: 980px) calc(100vw - 96px), 560px" width="1536" height="1024" loading="lazy" decoding="async" alt="ZODI con energía en la mano">
-        </figure>
-      </div>
-    </section>
-
-    <section data-thread="decision" class="section tarot-section">
+    <!-- 08 · Confianza y planes -->
+    <section class="section" id="planes">
       <div class="section-head">
-        <p class="eyebrow">Tarot propio</p>
-        <h2>Cartas con personalidad de marca.</h2>
+        <p class="eyebrow">08 · Confianza y planes</p>
+        <h2>Gratis para probarlo todo. Sin tarjeta.</h2>
+        <p>Una app que pide tu hora de nacimiento tiene que ganarse la confianza. Por eso los primeros 30 días son completos y gratis, y no se pide tarjeta en ningún momento.</p>
       </div>
-      <div class="tarot-row" aria-label="Cartas de tarot ZODI">
-        <img src="/assets/zodi/La-Red-Flag-360.webp" srcset="/assets/zodi/La-Red-Flag-360.webp 360w, /assets/zodi/La-Red-Flag.webp 1055w" sizes="(max-width: 640px) 138px, 170px" width="1055" height="1491" loading="lazy" decoding="async" alt="Carta ZODI La Red Flag">
-        <img src="/assets/zodi/El-Karma-360.webp" srcset="/assets/zodi/El-Karma-360.webp 360w, /assets/zodi/El-Karma.webp 1055w" sizes="(max-width: 640px) 138px, 170px" width="1055" height="1491" loading="lazy" decoding="async" alt="Carta ZODI El Karma">
-        <img src="/assets/zodi/La-Verdad-360.webp" srcset="/assets/zodi/La-Verdad-360.webp 360w, /assets/zodi/La-Verdad.webp 1055w" sizes="(max-width: 640px) 138px, 170px" width="1055" height="1491" loading="lazy" decoding="async" alt="Carta ZODI La Verdad">
-        <img src="/assets/zodi/El-Destino-360.webp" srcset="/assets/zodi/El-Destino-360.webp 360w, /assets/zodi/El-Destino.webp 1055w" sizes="(max-width: 640px) 138px, 170px" width="1055" height="1491" loading="lazy" decoding="async" alt="Carta ZODI El Destino">
-        <img src="/assets/zodi/El-Ego-360.webp" srcset="/assets/zodi/El-Ego-360.webp 360w, /assets/zodi/El-Ego.webp 1055w" sizes="(max-width: 640px) 138px, 170px" width="1055" height="1491" loading="lazy" decoding="async" alt="Carta ZODI El Ego">
-        <img src="/assets/zodi/La-Mala-Idea-360.webp" srcset="/assets/zodi/La-Mala-Idea-360.webp 360w, /assets/zodi/La-Mala-Idea.webp 1055w" sizes="(max-width: 640px) 138px, 170px" width="1055" height="1491" loading="lazy" decoding="async" alt="Carta ZODI La Mala Idea">
-        <img src="/assets/zodi/La-Venganza-Cosmica-360.webp" srcset="/assets/zodi/La-Venganza-Cosmica-360.webp 360w, /assets/zodi/La-Venganza-Cosmica.webp 1055w" sizes="(max-width: 640px) 138px, 170px" width="1055" height="1491" loading="lazy" decoding="async" alt="Carta ZODI La Venganza Cósmica">
-      </div>
-    </section>
-
-    <section data-thread="decision" class="section">
-      <div class="section-head">
-        <p class="eyebrow">Retención y negocio</p>
-        <h2>Gratis para entrar, profundidad para quedarse.</h2>
-      </div>
-      <div class="business-grid">
-        <article><strong>Freemium</strong><span>Lectura diaria, feed, puntos y rachas.</span></article>
-        <article><strong>ZODI Pro</strong><span>Lecturas ilimitadas, tonos completos y respuestas extensas.</span></article>
-        <article><strong>PWA</strong><span>Instalable en móvil para uso recurrente diario.</span></article>
-        <article><strong>Referidos</strong><span>Gemas, embajadores y crecimiento social.</span></article>
-      </div>
-    </section>
-
-    <section data-thread="estado" class="section final-cta">
-      <figure>
-        <img src="/assets/zodi/ZODI-riendose-con-sarcasmo-1024.webp" srcset="/assets/zodi/ZODI-riendose-con-sarcasmo-640.webp 640w, /assets/zodi/ZODI-riendose-con-sarcasmo-1024.webp 1024w, /assets/zodi/ZODI-riendose-con-sarcasmo.webp 1536w" sizes="(max-width: 640px) calc(100vw - 28px), (max-width: 980px) calc(100vw - 96px), 560px" width="1536" height="1024" loading="lazy" decoding="async" alt="ZODI riéndose con sarcasmo">
+      <figure class="tarot-frame shot">
+        <img src="/assets/zodi/web/planes.webp" width="1217" height="610" loading="lazy" decoding="async" alt="Sección de planes de la web: 30 días con todo gratis y, después, una cuenta gratis con 5 lecturas y 15 mensajes al día">
+        <figcaption>La sección de planes en vivo. Los planes de pago todavía no se publican: la web promete avisar «con tiempo».</figcaption>
       </figure>
-      <div>
-        <p class="eyebrow">Resultado</p>
-        <h2>Una marca-producto que demuestra UX, IA, código y marketing.</h2>
-        <p>ZODI muestra mi capacidad para investigar, conceptualizar, diseñar, escribir, automatizar, conectar APIs y construir una experiencia con personalidad propia.</p>
-        <a href="https://zodi.aibueno.es" target="_blank" rel="noopener" class="btn-primary">Ver web en producción</a>
+      <div class="business-grid">
+        <article><strong>30 días con todo</strong><span>40 lecturas con IA y 60 mensajes con el oráculo al día.</span></article>
+        <article><strong>Después, gratis</strong><span>5 lecturas y 15 mensajes al día. Carta, historial y comunidad siempre gratis.</span></article>
+        <article><strong>Sin tarjeta</strong><span>«Nunca te cobramos nada sin que lo pidas: no pedimos tarjeta.»</span></article>
+        <article><strong>Aviso claro</strong><span>Las lecturas son entretenimiento, las genera una IA y no sustituyen consejo médico, legal, financiero ni psicológico.</span></article>
       </div>
+    </section>
+
+    <!-- 09 · En vivo -->
+    <section class="section" id="en-vivo">
+      <div class="section-head">
+        <p class="eyebrow">09 · Pruébala</p>
+        <h2>La web, en vivo.</h2>
+        <p>ZODI no deja que otras webs la metan en un marco (es una medida de seguridad), así que aquí va una captura y los enlaces directos. El horóscopo y la compatibilidad se pueden usar sin cuenta.</p>
+      </div>
+      <div class="live">
+        <div class="browser">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i><b>zodi.aibueno.es</b></span>
+          <a class="live-box" href="https://zodi.aibueno.es" target="_blank" rel="noopener">
+            <picture>
+              <source media="(max-width: 640px)" srcset="/assets/zodi/web/portada-movil.webp" width="780" height="1560">
+              <img src="/assets/zodi/web/portada.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Portada de zodi.aibueno.es: El universo tiene mensajes para ti, con el personaje ZODI y los avatares de los signos">
+            </picture>
+            <span class="btn-primary live-go">Abrir la web ↗</span>
+          </a>
+        </div>
+        <div class="deep">
+          <a class="btn-secondary" href="https://zodi.aibueno.es/horoscopo" target="_blank" rel="noopener">Horóscopo de hoy ↗</a>
+          <a class="btn-secondary" href="https://zodi.aibueno.es/compatibilidad" target="_blank" rel="noopener">Compatibilidad ↗</a>
+          <a class="btn-secondary" href="https://zodi.aibueno.es/#tarot" target="_blank" rel="noopener">Tarot ZODI ↗</a>
+          <a class="btn-secondary" href="https://zodi.aibueno.es/#consultas" target="_blank" rel="noopener">Lecturas ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · Resultado -->
+    <section class="section" id="resultado">
+      <div class="section-head">
+        <p class="eyebrow">10 · Resultado</p>
+        <h2>Lo que está publicado y lo que aún no sé.</h2>
+      </div>
+      <div class="proof-grid">
+        <article><strong>En producción</strong><p>La web funciona en zodi.aibueno.es, con cuentas, perfil astral y páginas legales: privacidad, términos, cookies y aviso legal.</p></article>
+        <article><strong>18 + 1</strong><p>Dieciocho lecturas con IA y el oráculo de consulta libre, todas con la carta del usuario delante.</p></article>
+        <article><strong>4 tonos</strong><p>Suave, directo, brutal y sarcástico, con una demo en la portada que se prueba sin registrarse.</p></article>
+        <article><strong>Puerta abierta</strong><p>Horóscopo diario de los 12 signos y compatibilidad, gratis y sin cuenta.</p></article>
+      </div>
+      <p class="honest"><b>Lo que aún no sé:</b> este caso no tiene cifras de uso ni pruebas con usuarios documentadas. Lo que se puede comprobar es el producto publicado. Medir cuánta gente completa su perfil astral y vuelve al día siguiente es lo primero que toca.</p>
+      <div class="decision-grid">
+        <article><span>Aprendizaje</span><h3>El tono es un ajuste</h3><p>Una voz fuerte diferencia, pero cansa. Dejar elegirla convierte el riesgo de la marca en una opción del usuario.</p></article>
+        <article><span>Aprendizaje</span><h3>Explicar antes de pedir</h3><p>La hora de nacimiento es un dato delicado. Contar para qué sirve, antes del formulario, es parte del diseño.</p></article>
+        <article><span>De dónde viene</span><h3>Primero fue un chat</h3><p>ZODI empezó como un prototipo conversacional en Botpress. <a href="/zodi-bto/">Así fue esa primera etapa ↗</a></p></article>
+      </div>
+    </section>
+
+    <section class="share-sec" id="compartir" aria-labelledby="sh-h">
+      <img src="/assets/zodi/zodi-logo-240.webp" width="240" height="160" alt="" loading="lazy" decoding="async">
+      <h2 id="sh-h">¿Te sirvió? Compártelo.</h2>
+      <p>Si conoces a alguien que diseña productos con IA o con mucha personalidad de marca, pásale este caso.</p>
+      <div class="share-row">
+        <button type="button" class="btn-primary" data-share>Compartir</button>
+        <button type="button" class="btn-secondary" data-copy>Copiar enlace</button>
+        <a class="btn-secondary" href="https://wa.me/?text=ZODI%3A%20as%C3%AD%20se%20dise%C3%B1%C3%B3%20una%20web%20de%20astrolog%C3%ADa%20con%20IA%20https%3A%2F%2Frodrigonegrete.es%2Fzodi%2F" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn-secondary" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frodrigonegrete.es%2Fzodi%2F" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn-secondary" href="https://twitter.com/intent/tweet?text=ZODI%3A%20astrolog%C3%ADa%20con%20IA%20que%20te%20habla%20claro&amp;url=https%3A%2F%2Frodrigonegrete.es%2Fzodi%2F" target="_blank" rel="noopener">X</a>
+        <a class="btn-secondary" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frodrigonegrete.es%2Fzodi%2F" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <p class="copied" role="status" aria-live="polite"></p>
     </section>
   </main>
 
   <footer class="z-footer">
     <a href="/#proyectos" class="back-link">Volver al portfolio</a>
-    <span>Fuente de producto: <a href="https://zodi.aibueno.es" target="_blank" rel="noopener">zodi.aibueno.es</a></span>
+    <span>Web en vivo: <a href="https://zodi.aibueno.es" target="_blank" rel="noopener">zodi.aibueno.es</a></span>
   </footer>
 
   <script>
-    const revealTargets = document.querySelectorAll('.hero-copy, .hero-art, .metric-strip > div, .section-head, .feature-card, .role-panel > div, .process-timeline article, .decision-grid article, .universe-grid article, .zodiac-orbit span, .proof-grid article, .split > *, .reading-grid article, .tool-matrix > div, .music-card > *, .business-grid article, .tarot-row img, .final-cta > *');
+    const revealTargets = document.querySelectorAll('.hero-copy, .hero-art, .metric-strip > div, .section-head, .feature-card, .facts > div, .tones figure, .split > *, .reading-grid article, .proof-grid article, .decision-grid article, .business-grid article, .sw, .shot, .music-card > *');
     revealTargets.forEach((el, index) => {
       el.classList.add('reveal');
       el.style.transitionDelay = `${Math.min(index % 5, 4) * 55}ms`;
@@ -435,6 +371,18 @@
         progress.style.width = `${percent}%`;
       });
     }
+
+    // compartir (como en el caso Mariani): menú nativo del móvil si existe; si no, copia el enlace y baja a los botones
+    const shareUrl = 'https://rodrigonegrete.es/zodi/';
+    const shareStatus = document.querySelector('.copied');
+    const say = (t) => { if (shareStatus) { shareStatus.textContent = t; setTimeout(() => { shareStatus.textContent = ''; }, 3000); } };
+    const copyLink = async () => { try { await navigator.clipboard.writeText(shareUrl); say('Enlace copiado ✓'); } catch { prompt('Copia el enlace:', shareUrl); } };
+    document.querySelectorAll('[data-share]').forEach((b) => b.addEventListener('click', async () => {
+      if (navigator.share) { try { await navigator.share({ title: document.title, text: 'Así se diseñó ZODI, astrología con IA que te habla claro.', url: shareUrl }); } catch {} return; }
+      await copyLink();
+      document.getElementById('compartir')?.scrollIntoView({ behavior: 'smooth' });
+    }));
+    document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', copyLink));
   </script>
 <script type="module" src="/src/case-fold.js"></script>
 <script type="module" src="/src/case-mobile.js"></script>

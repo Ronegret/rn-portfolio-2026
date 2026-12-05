@@ -3,23 +3,23 @@
 <head>
   <meta charset="UTF-8"><style>@view-transition{navigation:auto}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Caso de estudio Estudio CCSE: herramienta digital para preparar el examen de nacionalidad española con contenido verificado, simulador y UX accesible.">
-  <title>Estudio CCSE | UX/UI Case Study</title>
+  <meta name="description" content="Estudio CCSE: simulador gratis del examen de nacionalidad española. 330 preguntas, tests de 25, 15 aciertos para aprobar y el motivo de cada respuesta. Caso de estudio de producto y UX.">
+  <title>Estudio CCSE | Caso de estudio UX/UI</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%238B1A24'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-size='24' font-weight='800' text-anchor='middle' fill='%23D4AF37'%3ECCSE%3C/text%3E%3C/svg%3E">
   <link rel="canonical" href="https://rodrigonegrete.es/ccse/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="Estudio CCSE | UX/UI Case Study">
-  <meta property="og:description" content="Caso de estudio Estudio CCSE: herramienta digital para preparar el examen de nacionalidad española con contenido verificado, simulador y UX accesible.">
+  <meta property="og:title" content="Estudio CCSE | Caso de estudio UX/UI">
+  <meta property="og:description" content="Simulador gratis del examen de nacionalidad española: 330 preguntas, tests de 25 y el motivo de cada respuesta.">
   <meta property="og:image" content="https://rodrigonegrete.es/assets/ccse/og.jpg">
   <meta property="og:url" content="https://rodrigonegrete.es/ccse/">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Estudio CCSE: caso de estudio UX/UI de un simulador del examen de nacionalidad española">
+  <meta property="og:image:alt" content="Estudio CCSE: simulador gratis del examen de nacionalidad española, 15 de 25 para aprobar">
   <meta property="og:site_name" content="Rodrigo Negrete">
   <meta property="og:locale" content="es_ES">
-  <meta name="twitter:title" content="Estudio CCSE | UX/UI Case Study">
-  <meta name="twitter:description" content="Caso de estudio Estudio CCSE: herramienta digital para preparar el examen de nacionalidad española con contenido verificado, simulador y UX accesible.">
+  <meta name="twitter:title" content="Estudio CCSE | Caso de estudio UX/UI">
+  <meta name="twitter:description" content="Simulador gratis del examen de nacionalidad española: 330 preguntas, tests de 25 y el motivo de cada respuesta.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://rodrigonegrete.es/assets/ccse/og.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,18 +42,18 @@
 
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow">EdTech / UX/UI / herramienta social</p>
-        <h1>Estudio CCSE: preparar la nacionalidad con menos fricción y más confianza.</h1>
-        <p class="hero-lead">Una herramienta digital creada para estudiar el examen CCSE de nacionalidad española con preguntas verificadas, simulación realista y una experiencia clara en cualquier dispositivo.</p>
+        <p class="eyebrow">Caso de estudio · Producto propio · EdTech</p>
+        <h1>Estudio CCSE: practicar la nacionalidad con respuestas que se pueden comprobar.</h1>
+        <p class="hero-lead">Un simulador gratis del examen CCSE, la prueba de conocimientos del Instituto Cervantes para la nacionalidad española. Haces tests de 25 preguntas al azar y, si fallas, ves al momento la respuesta buena y el motivo.</p>
         <div class="hero-actions">
-          <a href="#simulador" class="btn-primary">Ver herramienta</a>
-          <a href="#proceso" class="btn-secondary">Ver proceso UX</a>
+          <a href="#simulador" class="btn-primary">Probar el simulador aquí</a>
+          <a href="#decisiones" class="btn-secondary">Ver las decisiones</a>
         </div>
       </div>
       <div data-vt-hero class="hero-panel">
         <div class="exam-card">
           <span class="seal">CCSE</span>
-          <p>Tu camino hacia la ciudadanía, simplificado.</p>
+          <p>15 aciertos de 25 para aprobar.</p>
           <div class="answer-list" aria-hidden="true">
             <span class="is-ok"></span>
             <span></span>
@@ -64,130 +64,171 @@
     </div>
 
     <div class="metrics-strip">
-      <div><strong>Verificado</strong><span>enfoque en respuestas contrastadas</span></div>
-      <div><strong>Mobile</strong><span>estudio desde cualquier lugar</span></div>
-      <div><strong>GitHub</strong><span>acceso público y gratuito</span></div>
-      <div><strong>UX</strong><span>menos carga cognitiva</span></div>
+      <div><strong>330</strong><span>preguntas en el banco</span></div>
+      <div><strong>25</strong><span>preguntas al azar por test</span></div>
+      <div><strong>15</strong><span>aciertos para aprobar</span></div>
+      <div><strong>0</strong><span>cuentas, instalaciones o pagos</span></div>
     </div>
   </header>
 
   <main>
-    <section data-thread="problema" class="section">
+    <section data-thread="problema" class="section" id="problema">
       <div class="section-head">
-        <p class="eyebrow">Problema</p>
-        <h2>Estudiar para una prueba oficial no debería generar dudas sobre si el material es correcto.</h2>
-        <p>Durante mi propio proceso de nacionalidad detecté que muchas soluciones existentes eran confusas, visualmente saturadas o tenían errores en preguntas y respuestas. En una prueba importante, la experiencia debe transmitir precisión, calma y control.</p>
+        <p class="eyebrow">01 · El problema</p>
+        <h2>Si dudas de la respuesta, no estás estudiando: estás adivinando.</h2>
+        <p>Lo viví en mi propio proceso de nacionalidad. Las webs para practicar que encontré eran confusas, estaban llenas de anuncios o tenían preguntas con respuestas que no cuadraban. Ante un trámite importante, eso genera justo lo contrario de lo que necesitas: dudas.</p>
       </div>
       <div class="problem-grid">
         <article>
           <span>01</span>
-          <h3>Confianza</h3>
-          <p>El usuario necesita saber que está practicando con información fiable y actualizada.</p>
+          <h3>No sabes si es correcto</h3>
+          <p>Una respuesta marcada como buena, sin explicación, te obliga a creer o a buscar por tu cuenta.</p>
         </article>
         <article>
           <span>02</span>
-          <h3>Claridad</h3>
-          <p>Preguntas, respuestas y feedback tienen que leerse rápido, sin elementos que distraigan.</p>
+          <h3>No se parece al examen</h3>
+          <p>Listas de preguntas sin límite ni nota. No te dicen si hoy aprobarías o no.</p>
         </article>
         <article>
           <span>03</span>
-          <h3>Accesibilidad</h3>
-          <p>La herramienta debe funcionar en móvil, tablet y escritorio, con texto legible y controles claros.</p>
+          <h3>Se estudia en el móvil</h3>
+          <p>En el metro o en una pausa. Botones pequeños y pantallas cargadas hacen que lo dejes.</p>
         </article>
+      </div>
+      <dl class="facts">
+        <div><dt>Rol</dt><dd>Producto, UX/UI y front-end, de principio a fin</dd></div>
+        <div><dt>Origen</dt><dd>Mi propia preparación para el examen</dd></div>
+        <div><dt>Hecho con</dt><dd>Un solo archivo HTML, CSS y JavaScript, sin servidor. Gemini para procesar el material</dd></div>
+        <div><dt>Código</dt><dd><a href="https://github.com/Ronegret/EstudioCCSE" target="_blank" rel="noopener">github.com/Ronegret/EstudioCCSE ↗</a></dd></div>
+      </dl>
+    </section>
+
+    <section data-thread="decision" class="section dark-band" id="decisiones">
+      <div class="section-head">
+        <p class="eyebrow">02 · Las decisiones</p>
+        <h2>Cinco decisiones, cada una contra uno de esos problemas.</h2>
+      </div>
+      <div class="process-grid">
+        <article>
+          <span>Confianza</span>
+          <h3>Cada respuesta trae su motivo</h3>
+          <p>Las 330 preguntas tienen una explicación escrita. Si fallas, ves la buena y el porqué, y puedes contrastarlo con el manual oficial.</p>
+        </article>
+        <article>
+          <span>Como el examen</span>
+          <h3>25 al azar, 15 para aprobar</h3>
+          <p>Mismo formato que la prueba real, con cronómetro y una barra de 25 tramos que dice cuánto te queda.</p>
+        </article>
+        <article>
+          <span>Aprender del fallo</span>
+          <h3>Repasar solo lo que fallaste</h3>
+          <p>Al terminar, un botón te lanza un test solo con tus fallos. El resumen enseña tu respuesta, la buena y el motivo.</p>
+        </article>
+        <article>
+          <span>Ritmo</span>
+          <h3>El acierto avanza solo, el fallo espera</h3>
+          <p>Si aciertas, pasa a la siguiente en 1,4 segundos. Si fallas, no avanza hasta que pulsas «Entendido, siguiente».</p>
+        </article>
+        <article>
+          <span>Sin barreras</span>
+          <h3>Sin cuentas y sin perder el test</h3>
+          <p>El nombre solo sirve para el ranking. Todo se guarda en tu navegador: si cierras, puedes continuar donde lo dejaste.</p>
+        </article>
+      </div>
+    </section>
+
+    <section data-thread="decision" class="section" id="pantallas">
+      <div class="section-head">
+        <p class="eyebrow">03 · La prueba, en el móvil</p>
+        <h2>Así se ve en un teléfono de 390 px.</h2>
+        <p>Capturas reales del simulador. Botones a todo el ancho, una pregunta por pantalla y colores que no dependen solo del tono: el fallo lleva una cruz y el acierto un visto.</p>
+      </div>
+      <div class="shots">
+        <figure>
+          <img src="/assets/ccse/movil-inicio.webp" width="520" height="693" loading="lazy" decoding="async" alt="Pantalla de inicio del simulador: título Test CCSE, tres cifras (25 preguntas al azar, 15 aciertos para aprobar, 330 en el banco), campo para el nombre y botón Empezar test">
+          <figcaption><b>Inicio.</b> Las reglas del examen, antes de empezar. Debajo, un aviso: los resultados se guardan solo en tu dispositivo.</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/ccse/movil-fallo.webp" width="520" height="800" loading="lazy" decoding="async" alt="Pregunta «¿Desde qué año es rey Felipe VI?» respondida mal: la opción elegida en naranja con una cruz, la correcta en verde con un visto y un recuadro con la respuesta correcta y el motivo">
+          <figcaption><b>Fallo.</b> La respuesta buena, el motivo y un solo botón para seguir. Aquí se aprende.</figcaption>
+        </figure>
+        <figure>
+          <img src="/assets/ccse/movil-resultado.webp" width="520" height="1125" loading="lazy" decoding="async" alt="Pantalla de resultado: marcador circular con 3 de 25, la palabra Suspenso, el tiempo total, el botón Repasar mis 22 fallos y la lista de fallos con su motivo">
+          <figcaption><b>Resultado.</b> Nota, tiempo, cuántos aciertos faltaron y el botón para repasar solo los fallos. Este test lo hice fallando a propósito.</figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="section simulator-section" id="simulador">
       <div class="section-head">
-        <p class="eyebrow">Herramienta en vivo</p>
-        <h2>Simulador integrado para practicar como si fuera un examen real.</h2>
-        <p>La página incluye la herramienta funcionando en vivo. El objetivo es demostrar una solución funcional, no solo una maqueta visual.</p>
+        <p class="eyebrow">04 · Pruébalo aquí</p>
+        <h2>El simulador, funcionando dentro del caso.</h2>
+        <p>No es una maqueta: es la misma herramienta publicada. Haz un test entero sin salir de esta página.</p>
       </div>
       <div class="browser-mockup">
         <div class="browser-bar">
           <span></span><span></span><span></span>
-          <strong>Cuestionario CCSE en vivo</strong>
+          <strong>Test CCSE en vivo</strong>
         </div>
         <iframe src="/ccse-test/index.html" title="Simulador Estudio CCSE" loading="lazy"></iframe>
       </div>
+      <div class="hero-actions"><a href="/ccse-test/" target="_blank" rel="noopener" class="btn-primary">Abrir a pantalla completa ↗</a></div>
     </section>
 
-    <section data-thread="decision" class="section dark-band" id="proceso">
-      <div class="section-head">
-        <p class="eyebrow">Proceso UX</p>
-        <h2>De una necesidad personal a una herramienta de ayuda comunitaria.</h2>
-      </div>
-      <div class="process-grid">
-        <article>
-          <span>Empatía</span>
-          <h3>Detectar la inseguridad del usuario</h3>
-          <p>El contexto de uso es sensible: el usuario estudia para un trámite importante. Por eso prioricé seguridad, precisión y facilidad de uso.</p>
-        </article>
-        <article>
-          <span>Definición</span>
-          <h3>Reducir carga cognitiva</h3>
-          <p>La interfaz separa pregunta, opciones y resultado para que estudiar no dependa de descifrar una pantalla compleja.</p>
-        </article>
-        <article>
-          <span>IA aplicada</span>
-          <h3>Verificación del contenido</h3>
-          <p>Usé Gemini para revisar y procesar el material, acelerando la validación del banco de preguntas y respuestas.</p>
-        </article>
-        <article>
-          <span>Implementación</span>
-          <h3>Publicación abierta</h3>
-          <p>GitHub Pages permite acceso gratuito, rápido y sin instalación para cualquier persona que necesite practicar.</p>
-        </article>
-      </div>
-    </section>
-
-    <section data-thread="decision" class="section">
+    <section data-thread="decision" class="section" id="contenido">
       <div class="split">
         <div>
-          <p class="eyebrow">Decisiones UI</p>
-          <h2>Una estética institucional, serena y fácil de estudiar.</h2>
-          <p>La dirección visual usa borgoña, dorado suave y fondos claros para comunicar seriedad sin volver la herramienta fría. Los componentes se diseñan para lectura sostenida: contraste alto, jerarquía simple y acciones visibles.</p>
-          <ul class="check-list">
-            <li>Preguntas y respuestas con jerarquía clara.</li>
-            <li>Feedback rápido para aprender del error.</li>
-            <li>Controles grandes y fáciles de pulsar en móvil.</li>
-            <li>Estilo sobrio alineado con el contexto institucional.</li>
-          </ul>
+          <p class="eyebrow">05 · El contenido y el color</p>
+          <h2>La IA ayudó a ordenar. La explicación deja comprobarlo.</h2>
+          <p>Usé Gemini para procesar el material del examen y redactar las explicaciones. Por eso decidí que ninguna respuesta saliera sin su motivo: así cualquiera puede contrastarla con el <a href="https://examenes.cervantes.es/es/ccse/preparar-prueba" target="_blank" rel="noopener">material oficial del Instituto Cervantes ↗</a>. Algunas explicaciones citan el manual CCSE 2025 de forma literal.</p>
+          <p>El color es institucional sin ser frío: burdeos y oro sobre crema. Medí el contraste de cada pareja de colores.</p>
         </div>
-        <div class="ui-stack" aria-hidden="true">
-          <div class="question-card">
-            <span>Pregunta 01</span>
-            <strong>La Constitución española fue aprobada en...</strong>
-            <p class="option is-selected">1978</p>
-            <p class="option">1982</p>
-            <p class="option">1992</p>
-          </div>
-          <div class="mini-score">Correcto</div>
-        </div>
+        <ul class="palette" aria-label="Paleta de color con contraste">
+          <li style="--c:#8B1A24;--t:#fff"><b>#8B1A24</b><span>Burdeos. Botones. Texto blanco encima: 9,2 a 1</span></li>
+          <li style="--c:#D4AF37;--t:#2b2527"><b>#D4AF37</b><span>Oro. Botón de repaso. Texto oscuro encima: 7,2 a 1</span></li>
+          <li style="--c:#FBF7EF;--t:#2b2527"><b>#FBF7EF</b><span>Crema. Fondo. Texto #2B2527 encima: 14,1 a 1</span></li>
+          <li style="--c:#DCFCE7;--t:#15803D"><b>#15803D</b><span>Acierto, sobre verde claro: 4,6 a 1</span></li>
+          <li style="--c:#FFEDD5;--t:#C2410C"><b>#C2410C</b><span>Fallo, sobre naranja claro: 4,5 a 1</span></li>
+        </ul>
       </div>
     </section>
 
-    <section data-thread="decision" class="section tools-section">
+    <section data-thread="resultado" class="section" id="resultado">
       <div class="section-head">
-        <p class="eyebrow">Stack utilizado</p>
-        <h2>Herramientas simples, resultado funcional.</h2>
+        <p class="eyebrow">06 · Resultado</p>
+        <h2>Lo que hay publicado hoy.</h2>
       </div>
-      <div class="tool-grid">
-        <span>GitHub Pages</span>
-        <span>Gemini AI</span>
-        <span>HTML5</span>
-        <span>CSS3</span>
-        <span>JavaScript</span>
-        <span>Elementor</span>
+      <div class="metrics-strip results">
+        <div><strong>330</strong><span>preguntas, todas con su explicación</span></div>
+        <div><strong>1</strong><span>archivo HTML que funciona sin servidor</span></div>
+        <div><strong>3</strong><span>pantallas: inicio, pregunta y resultado con repaso</span></div>
+        <div><strong>0</strong><span>datos que salen del navegador de quien lo usa</span></div>
+      </div>
+      <p class="honest"><b>Lo que aún no sé:</b> el simulador no lleva analítica y todo se guarda en el móvil de cada persona, así que no sé cuánta gente lo usa ni cuántos aprueban. El repositorio de GitHub no tiene estrellas todavía. Estas cifras hablan del producto, no de su éxito.</p>
+      <div class="process-grid next">
+        <article><span>Siguiente</span><h3>Medir sin datos personales</h3><p>Un contador de tests terminados que no guarde quién los hizo.</p></article>
+        <article><span>Siguiente</span><h3>Probarlo con cinco personas</h3><p>Gente que prepare el examen ahora, con una tarea: «haz un test y repasa tus fallos».</p></article>
+        <article><span>Siguiente</span><h3>Fechar el contenido</h3><p>Mostrar qué edición del manual cubre el banco, para saber cuándo toca actualizarlo.</p></article>
       </div>
     </section>
 
-    <section data-thread="estado" class="section final-cta">
-      <div>
-        <p class="eyebrow">Resultado</p>
-        <h2>Un caso que muestra empatía, IA aplicada y ejecución técnica.</h2>
-        <p>Estudio CCSE transforma una necesidad personal en una herramienta útil para otras personas. Es un proyecto pequeño en escala, pero valioso para demostrar criterio UX, capacidad de resolver problemas reales y sensibilidad hacia el usuario.</p>
-        <a href="/ccse-test/" target="_blank" rel="noopener" class="btn-primary">Abrir herramienta</a>
+    <section class="section share-sec" id="compartir">
+      <div class="section-head">
+        <p class="eyebrow">Compartir</p>
+        <h2>¿Conoces a alguien que prepare la nacionalidad?</h2>
+        <p>El simulador es gratis y no pide registro. Pásale el enlace.</p>
+      </div>
+      <div class="share-row">
+        <button type="button" class="btn-primary" data-share>Compartir</button>
+        <button type="button" class="btn-secondary" data-copy>Copiar enlace</button>
+        <a class="btn-secondary" href="https://wa.me/?text=Estudio%20CCSE%3A%20simulador%20gratis%20del%20examen%20de%20nacionalidad%20espa%C3%B1ola%20https%3A%2F%2Frodrigonegrete.es%2Fccse%2F" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn-secondary" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frodrigonegrete.es%2Fccse%2F" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="copied" role="status" aria-live="polite"></p>
+      <div class="hero-actions">
+        <a href="/ccse-test/" target="_blank" rel="noopener" class="btn-primary">Abrir el simulador ↗</a>
+        <a href="/#contacto" class="btn-secondary">Hablemos</a>
+        <a href="/#proyectos" class="btn-secondary">Más proyectos</a>
       </div>
     </section>
   </main>
@@ -198,7 +239,7 @@
   </footer>
 
   <script>
-    const revealTargets = document.querySelectorAll('.hero-copy, .hero-panel, .metrics-strip > div, .section-head, .problem-grid article, .browser-mockup, .process-grid article, .split > *, .tool-grid span, .final-cta > div');
+    const revealTargets = document.querySelectorAll('.hero-copy, .hero-panel, .metrics-strip > div, .section-head, .problem-grid article, .browser-mockup, .process-grid article, .split > *, .shots figure');
     revealTargets.forEach((el, index) => {
       el.classList.add('reveal');
       el.style.transitionDelay = `${Math.min(index % 4, 3) * 65}ms`;
@@ -211,6 +252,15 @@
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
     revealTargets.forEach((el) => observer.observe(el));
+
+    // compartir: menú nativo si existe; si no, copia el enlace
+    const url = 'https://rodrigonegrete.es/ccse/', said = document.querySelector('.copied');
+    const copy = async () => { try { await navigator.clipboard.writeText(url); said.textContent = 'Enlace copiado.'; } catch { said.textContent = url; } };
+    document.querySelectorAll('[data-share]').forEach((b) => b.addEventListener('click', async () => {
+      if (navigator.share) { try { await navigator.share({ title: document.title, text: 'Simulador gratis del examen de nacionalidad española.', url }); } catch {} return; }
+      copy();
+    }));
+    document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', copy));
   </script>
 <script type="module" src="/src/case-fold.js"></script>
 <script type="module" src="/src/case-mobile.js"></script>

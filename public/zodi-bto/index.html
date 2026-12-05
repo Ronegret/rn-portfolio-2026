@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8"><style>@view-transition{navigation:auto}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="ZODI BTO case study: prototipo conversacional con Botpress, UX writing, personalidad de marca, memoria contextual y terminal de consulta astral.">
-  <title>ZODI BTO | Prototipo conversacional IA</title>
+  <meta name="description" content="ZODI BTO fue la primera versión de ZODI: un chat de astrología hecho con Botpress dentro de una web de WordPress. Aquí cuento qué probé, cómo lo monté y qué cambió en la web actual.">
+  <title>ZODI BTO | La primera versión de ZODI, un chat con Botpress</title>
   <link rel="canonical" href="https://rodrigonegrete.es/zodi-bto/">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="ZODI BTO | Prototipo conversacional IA">
-  <meta property="og:description" content="ZODI BTO case study: prototipo conversacional con Botpress, UX writing, personalidad de marca, memoria contextual y terminal de consulta astral.">
+  <meta property="og:title" content="ZODI BTO | La primera versión de ZODI, un chat con Botpress">
+  <meta property="og:description" content="Un chat de astrología con personaje propio, hecho con Botpress y WordPress. El primer paso antes de la web actual de ZODI.">
   <meta property="og:image" content="https://rodrigonegrete.es/assets/og/zodi-bto.jpg">
   <meta property="og:url" content="https://rodrigonegrete.es/zodi-bto/">
   <meta name="twitter:card" content="summary_large_image">
@@ -24,122 +24,173 @@
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Portada: ZODI BTO | Prototipo conversacional IA">
+  <meta property="og:image:alt" content="Portada: ZODI BTO, la primera versión de ZODI">
   <meta property="og:site_name" content="Rodrigo Negrete">
   <meta property="og:locale" content="es_ES">
-  <meta name="twitter:title" content="ZODI BTO | Prototipo conversacional IA">
-  <meta name="twitter:description" content="ZODI BTO case study: prototipo conversacional con Botpress, UX writing, personalidad de marca, memoria contextual y terminal de consulta astral.">
+  <meta name="twitter:title" content="ZODI BTO | La primera versión de ZODI, un chat con Botpress">
+  <meta name="twitter:description" content="Un chat de astrología con personaje propio, hecho con Botpress y WordPress. El primer paso antes de la web actual de ZODI.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='800' text-anchor='middle' fill='%23fff'%3ERN%3C/text%3E%3Ccircle cx='51' cy='13' r='5' fill='%23ff2d2d'/%3E%3C/svg%3E">
 <style>:where(img[width][height]){height:auto}</style></head>
 <body>
   <div class="cosmic-grid" aria-hidden="true"></div>
   <header class="nav">
     <a href="/#proyectos" class="back-link">Volver al portfolio</a>
+    <a href="https://zodi.aibueno.es" class="live-link" target="_blank" rel="noopener">Ver ZODI hoy ↗</a>
   </header>
 
   <main>
     <section class="hero">
       <div class="hero-copy reveal">
-        <p class="eyebrow">Prototipo conversacional · Botpress · IA aplicada</p>
-        <h1>ZODI BTO: el primer oráculo conversacional antes del producto completo.</h1>
-        <p class="lead">Diseñé este prototipo para validar algo clave: si una experiencia mística podía sentirse cercana, honesta y con personalidad propia sin caer en respuestas genéricas. Fue la base conversacional que después evolucionó hacia el ecosistema ZODI actual.</p>
+        <p class="eyebrow">Fase 0 de ZODI · Botpress · WordPress</p>
+        <h1>ZODI BTO: el chat que vino antes de la web.</h1>
+        <p class="lead">Antes de hacer la web de ZODI, monté un chat de astrología con Botpress y lo puse dentro de una página de WordPress. Quería saber una cosa: si un chat de horóscopos podía tener carácter propio y no sonar a respuesta de plantilla.</p>
         <div class="hero-actions">
-          <a href="#proceso" class="btn-primary">Ver proceso UX</a>
-          <a href="/zodi/" class="btn-secondary">Ver ZODI actual</a>
+          <a href="#decision" class="btn-primary">Ver cómo lo monté</a>
+          <a href="/zodi/" class="btn-secondary">Ver el caso de ZODI hoy</a>
         </div>
       </div>
       <figure data-vt-hero class="oracle-card reveal">
-        <img width="1024" height="1024" src="/assets/zodi-bto/zodi-bto-avatar.jpg" alt="Avatar original de ZODI BTO">
+        <img width="1024" height="1024" src="/assets/zodi-bto/zodi-bto-avatar.jpg" alt="Primer avatar de ZODI BTO: un hombre con barba, cartas de tarot y una cerveza">
         <figcaption>
-          <span>Insight central</span>
-          <strong>La magia no estaba en “responder”, estaba en construir una voz memorable.</strong>
+          <span>El primer personaje</span>
+          <strong>Un tarotista de barrio, con cartas en una mano y una cerveza en la otra.</strong>
         </figcaption>
       </figure>
     </section>
 
-    <section class="metric-strip reveal" aria-label="Resumen del proyecto">
-      <article><span>01</span><strong>UX conversacional</strong><p>Flujos, tono, memoria contextual y respuestas por intención.</p></article>
-      <article><span>02</span><strong>Botpress</strong><p>Prototipo funcional con terminal de consulta embebido.</p></article>
-      <article><span>03</span><strong>Marca</strong><p>Identidad oscura, callejera y honesta para diferenciarse.</p></article>
-      <article><span>04</span><strong>Aprendizaje</strong><p>Validó la dirección para crear el ZODI PWA actual.</p></article>
+    <section class="metric-strip reveal" aria-label="Datos del proyecto">
+      <article><span>Mi rol</span><strong>Todo</strong><p>Idea, personaje, textos y montaje del chat.</p></article>
+      <article><span>Herramientas</span><strong>Botpress</strong><p>Con WordPress y Elementor para la página.</p></article>
+      <article><span>Qué era</span><strong>Un chat</strong><p>Metido dentro de una web, sin cuentas de usuario.</p></article>
+      <article><span>Estado</span><strong>Cerrado</strong><p>Lo sustituyó la web actual de ZODI.</p></article>
     </section>
 
-    <section data-thread="problema" class="section split" id="proceso">
+    <section data-thread="problema" class="section split" id="problema">
       <div class="section-copy reveal">
-        <p class="eyebrow">El reto</p>
-        <h2>Romper la frialdad de la tecnología mística tradicional.</h2>
-        <p>ZODI BTO nació como una prueba de producto: antes de construir una plataforma grande, necesitaba validar si el usuario conectaba con un oráculo digital que hablara con calle, criterio y humor, pero sin perder precisión ni respeto por la consulta.</p>
-        <p>La hipótesis fue clara: una experiencia de IA se vuelve más recordable cuando combina utilidad, tono propio y pequeñas señales de personalización.</p>
+        <p class="eyebrow">01 · El problema</p>
+        <h2>Los horóscopos online suenan todos igual.</h2>
+        <p>La mayoría de webs de horóscopo dan frases blandas que valen para cualquiera. Y los chats con IA, si no les das dirección, responden como un asistente de atención al cliente.</p>
+        <p>Antes de gastar tiempo en una web grande, quise probar algo pequeño: un chat con un personaje claro, una voz propia y unas reglas sobre qué decir y qué no.</p>
       </div>
       <div class="signal-panel reveal">
-        <span class="panel-tag">Decisión UX</span>
-        <h3>No diseñé un chatbot “asistente”. Diseñé un personaje interactivo.</h3>
+        <span class="panel-tag">Lo que quería comprobar</span>
+        <h3>¿Puede un chat de astrología tener personalidad sin perder el respeto por quien pregunta?</h3>
         <ul>
-          <li>Voz honesta, directa y cercana.</li>
-          <li>Analogías modernas para explicar ideas astrológicas.</li>
-          <li>Memoria contextual para recordar detalles personales.</li>
-          <li>Terminal embebido como ritual de consulta, no como widget genérico.</li>
+          <li>Que hable claro, sin frases de sobre de azúcar.</li>
+          <li>Que explique la astrología con ejemplos de la vida normal.</li>
+          <li>Que recuerde lo que le has contado en la misma charla.</li>
         </ul>
       </div>
     </section>
 
-    <section data-thread="decision" class="section dark-band">
+    <section data-thread="decision" class="section dark-band" id="decision">
       <div class="section-head reveal">
-        <p class="eyebrow">Proceso demostrable</p>
-        <h2>De idea mística a sistema conversacional usable.</h2>
+        <p class="eyebrow">02 · La decisión</p>
+        <h2>Un personaje, no un asistente.</h2>
+        <p class="lead">La primera decisión fue de diseño, no técnica: ZODI no iba a ser un ayudante neutro. Iba a ser alguien con forma de hablar.</p>
       </div>
       <div class="process-grid">
-        <article class="reveal"><span>01</span><strong>Concepto</strong><p>Definí el arquetipo: tarotista con experiencia + amigo que dice la verdad sin rodeos.</p></article>
-        <article class="reveal"><span>02</span><strong>UX writing</strong><p>Trabajé tono, frases, límites, tipos de respuesta y personalidad para evitar texto plano.</p></article>
-        <article class="reveal"><span>03</span><strong>Botpress</strong><p>Organicé intents, variables, memoria, respuestas y experiencia embebida en WordPress.</p></article>
-        <article class="reveal"><span>04</span><strong>Validación</strong><p>El prototipo permitió detectar qué debía crecer: lecturas, tonos, comunidad y modelo premium.</p></article>
+        <article class="reveal"><span>01</span><strong>El personaje</strong><p>Un tarotista con experiencia que, además, es ese amigo que te dice la verdad sin rodeos.</p></article>
+        <article class="reveal"><span>02</span><strong>La voz</strong><p>Frases cortas, humor, y comparaciones con cosas de todos los días para explicar ideas de astrología.</p></article>
+        <article class="reveal"><span>03</span><strong>Los límites</strong><p>Qué tipo de respuesta da a cada pregunta y qué temas no toca, para que no suene a texto plano.</p></article>
+        <article class="reveal"><span>04</span><strong>La memoria</strong><p>Guardar datos que la persona da en el chat, como su signo, para usarlos en las respuestas siguientes.</p></article>
       </div>
     </section>
 
-    <section data-thread="decision" class="section split reverse">
+    <section data-thread="decision" class="section split reverse" id="montaje">
       <div class="terminal-card reveal">
-        <div class="terminal-top"><span></span><span></span><span></span><strong>terminal-zodi</strong></div>
+        <div class="terminal-top"><span></span><span></span><span></span><strong>esquema del flujo</strong></div>
         <div class="terminal-lines">
-          <p><b>usuario</b> pregunta por amor, trabajo o señales personales.</p>
-          <p><b>ZODI</b> interpreta intención, contexto y tono.</p>
-          <p><b>sistema</b> devuelve respuesta con personalidad, no plantilla.</p>
+          <p><b>1 · intención</b> la persona pregunta por amor, trabajo o una señal.</p>
+          <p><b>2 · variables</b> el chat guarda su signo y lo que ya ha contado.</p>
+          <p><b>3 · respuesta</b> ZODI contesta con su voz, usando esos datos.</p>
         </div>
       </div>
       <div class="section-copy reveal">
-        <p class="eyebrow">Arquitectura</p>
-        <h2>El valor estaba en el criterio, no solo en conectar una IA.</h2>
-        <p>La capa técnica fue Botpress, WordPress y Elementor, pero el aprendizaje más importante fue de producto: una IA sin dirección editorial se vuelve intercambiable. ZODI BTO demostró que tono, límites, memoria y flujo de consulta son decisiones UX.</p>
-        <div class="tool-row"><span>Botpress</span><span>WordPress</span><span>Elementor</span><span>UX Writing</span><span>Prompting</span></div>
+        <p class="eyebrow">03 · Cómo lo monté</p>
+        <h2>Botpress para el chat, WordPress para la página.</h2>
+        <p>En Botpress organicé el chat por intenciones (de qué quiere hablar la persona), variables (lo que el chat recuerda) y respuestas. Después lo metí en una página hecha con WordPress y Elementor.</p>
+        <p class="note">El cuadro de la izquierda es un esquema del flujo, no una conversación real guardada.</p>
+        <div class="tool-row"><span>Botpress</span><span>WordPress</span><span>Elementor</span><span>Textos del personaje</span><span>Instrucciones para la IA</span></div>
       </div>
     </section>
 
-    <section data-thread="estado" class="section comparison">
+    <section data-thread="estado" data-fold="off" class="section comparison" id="despues">
       <div class="section-head reveal">
-        <p class="eyebrow">Evolución de producto</p>
-        <h2>ZODI BTO no compite con ZODI actual: explica el camino.</h2>
+        <p class="eyebrow">04 · Qué pasó después</p>
+        <h2>Del chat a la web: lo que cambió.</h2>
+        <p class="lead">ZODI BTO se quedó pequeño. La idea del personaje siguió viva y creció en la web actual, <a href="https://zodi.aibueno.es" target="_blank" rel="noopener">zodi.aibueno.es</a>. Estos son los cambios que se pueden ver hoy.</p>
       </div>
-      <div class="compare-grid">
-        <article class="reveal">
-          <h3>ZODI BTO</h3>
-          <p>Prototipo conversacional para validar voz, interacción, terminal, memoria y primeras reglas del oráculo.</p>
-          <ul><li>Botpress</li><li>Chat embebido</li><li>Personalidad</li><li>Prueba de concepto</li></ul>
-        </article>
-        <article class="reveal featured">
-          <h3>ZODI actual</h3>
-          <p>Producto digital completo con PWA, lecturas, comunidad, compatibilidades, carta natal, tarot, tonos y modelo freemium.</p>
-          <ul><li>PWA</li><li>OpenAI/Gemini</li><li>Comunidad</li><li>Monetización</li></ul>
-          <a href="/zodi/" class="btn-primary">Ver caso completo</a>
-        </article>
+      <div class="compare-table reveal" role="table" aria-label="ZODI BTO frente a ZODI hoy">
+        <div class="ct-row ct-head" role="row"><span role="columnheader">Qué</span><span role="columnheader">ZODI BTO</span><span role="columnheader">ZODI hoy</span></div>
+        <div class="ct-row" role="row"><span role="rowheader">Formato</span><span role="cell">Un chat dentro de una página</span><span role="cell">Una web con cuentas de usuario</span></div>
+        <div class="ct-row" role="row"><span role="rowheader">Voz</span><span role="cell">Una sola voz</span><span role="cell">4 tonos a elegir: suave, directo, brutal o sarcástico</span></div>
+        <div class="ct-row" role="row"><span role="rowheader">Qué ofrece</span><span role="cell">Una conversación</span><span role="cell">18 tipos de lectura con IA y un oráculo de pregunta libre</span></div>
+        <div class="ct-row" role="row"><span role="rowheader">Datos de partida</span><span role="cell">Lo que cuentas en el chat</span><span role="cell">Tu carta natal, con fecha, hora y lugar de nacimiento</span></div>
+        <div class="ct-row" role="row"><span role="rowheader">Hecho con</span><span role="cell">Botpress, WordPress y Elementor</span><span role="cell">Astro y Supabase</span></div>
+        <div class="ct-row" role="row"><span role="rowheader">Personaje</span><span role="cell">Tarotista con barba y cerveza</span><span role="cell">Personaje ilustrado nuevo, con avatares para cada signo</span></div>
+      </div>
+      <div class="evolution reveal">
+        <figure>
+          <img src="/assets/zodi-bto/zodi-bto-avatar.jpg" width="1024" height="1024" loading="lazy" decoding="async" alt="Avatar de ZODI BTO">
+          <figcaption>Antes: el avatar del chat.</figcaption>
+        </figure>
+        <span class="evo-arrow" aria-hidden="true">→</span>
+        <figure>
+          <img src="/assets/zodi/Hero-principal-portada-480.webp" width="480" height="270" loading="lazy" decoding="async" alt="Personaje actual de ZODI en la portada de la web">
+          <figcaption>Hoy: el personaje de la web.</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section data-thread="aprendido" class="final-cta reveal">
-      <p class="eyebrow">Aprendizaje clave</p>
-      <h2>Este prototipo demuestra cómo pienso antes de escalar un producto.</h2>
-      <p>Empiezo por validar una experiencia pequeña, observo dónde hay tracción, convierto aprendizajes en producto y luego diseño un sistema más ambicioso. El valor está en esa evolución: no solo una interfaz, sino un producto que crece por etapas.</p>
+    <section class="section" id="en-vivo">
+      <div class="section-head reveal">
+        <p class="eyebrow">05 · Pruébalo</p>
+        <h2>El chat ya no está. La web sí.</h2>
+        <p class="lead">ZODI BTO no sigue publicado. Lo que sí puedes abrir es la web que salió de él. No deja que otras webs la metan en un marco (es una medida de seguridad), así que aquí va una captura y los enlaces.</p>
+      </div>
+      <div class="live">
+        <div class="browser">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i><b>zodi.aibueno.es</b></span>
+          <a class="live-box" href="https://zodi.aibueno.es" target="_blank" rel="noopener">
+            <picture>
+              <source media="(max-width: 620px)" srcset="/assets/zodi/web/portada-movil.webp" width="780" height="1560">
+              <img src="/assets/zodi/web/portada.webp" width="1440" height="900" loading="lazy" decoding="async" alt="Portada de zodi.aibueno.es: El universo tiene mensajes para ti">
+            </picture>
+            <span class="btn-primary live-go">Abrir la web ↗</span>
+          </a>
+        </div>
+        <div class="deep">
+          <a class="btn-secondary" href="https://zodi.aibueno.es/horoscopo" target="_blank" rel="noopener">Horóscopo de hoy ↗</a>
+          <a class="btn-secondary" href="https://zodi.aibueno.es/compatibilidad" target="_blank" rel="noopener">Compatibilidad ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section data-thread="aprendido" class="final-cta reveal" id="resultado">
+      <p class="eyebrow">06 · Resultado</p>
+      <h2>Lo que me llevé de esta fase.</h2>
+      <p>El personaje y la voz funcionaban mejor que cualquier truco técnico. Por eso pasaron a la web actual, donde la misma idea creció hasta tener cuatro tonos.</p>
+      <p>También vi los límites de un chat suelto: no había cuentas, ni historial, ni carta natal. Todo eso se resolvió en la web, con otras herramientas.</p>
+      <p class="honest"><b>Lo que no tengo:</b> no hay cifras de uso de esta fase. No guardé conversaciones ni medí visitas, así que no hablo de resultados con usuarios.</p>
       <div class="hero-actions">
+        <a href="/zodi/" class="btn-primary">Ver el caso de ZODI hoy</a>
         <a href="/#proyectos" class="btn-secondary">Volver a proyectos</a>
       </div>
+    </section>
+
+    <section class="share-sec" id="compartir" aria-labelledby="sh-h">
+      <h2 id="sh-h">¿Te sirvió? Compártelo.</h2>
+      <p>Si conoces a alguien que está montando su primer chat con IA, pásale este caso.</p>
+      <div class="share-row">
+        <button type="button" class="btn-primary" data-share>Compartir</button>
+        <button type="button" class="btn-secondary" data-copy>Copiar enlace</button>
+        <a class="btn-secondary" href="https://wa.me/?text=ZODI%20BTO%3A%20el%20chat%20que%20vino%20antes%20de%20la%20web%20https%3A%2F%2Frodrigonegrete.es%2Fzodi-bto%2F" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn-secondary" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frodrigonegrete.es%2Fzodi-bto%2F" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn-secondary" href="https://twitter.com/intent/tweet?text=ZODI%20BTO%3A%20un%20chat%20de%20astrolog%C3%ADa%20con%20personaje%20propio&amp;url=https%3A%2F%2Frodrigonegrete.es%2Fzodi-bto%2F" target="_blank" rel="noopener">X</a>
+        <a class="btn-secondary" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frodrigonegrete.es%2Fzodi-bto%2F" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <p class="copied" role="status" aria-live="polite"></p>
     </section>
   </main>
 
@@ -156,6 +207,16 @@
       el.style.transitionDelay = `${Math.min(index % 4, 3) * 80}ms`;
       observer.observe(el);
     });
+
+    const shareUrl = 'https://rodrigonegrete.es/zodi-bto/';
+    const shareStatus = document.querySelector('.copied');
+    const say = (t) => { if (shareStatus) { shareStatus.textContent = t; setTimeout(() => { shareStatus.textContent = ''; }, 3000); } };
+    const copyLink = async () => { try { await navigator.clipboard.writeText(shareUrl); say('Enlace copiado ✓'); } catch { prompt('Copia el enlace:', shareUrl); } };
+    document.querySelectorAll('[data-share]').forEach((b) => b.addEventListener('click', async () => {
+      if (navigator.share) { try { await navigator.share({ title: document.title, text: 'ZODI BTO: el chat que vino antes de la web.', url: shareUrl }); } catch {} return; }
+      await copyLink();
+    }));
+    document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', copyLink));
   </script>
 <script type="module" src="/src/case-fold.js"></script>
 <script type="module" src="/src/case-mobile.js"></script>

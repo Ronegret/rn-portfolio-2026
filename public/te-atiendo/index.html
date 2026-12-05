@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8"><style>@view-transition{navigation:auto}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Case study de Te Atiendo: UX research, gastro-tech, encuestas, benchmarking, DAFO, journey map, arquitectura de información, gamificación y prototipo Figma.">
+  <meta name="description" content="Te Atiendo: app para que el comensal valore la atención en mesa y el restaurante reconozca a su equipo. Encuesta de 20 respuestas, priorización, arquitectura y pantallas del prototipo.">
   <title>Te Atiendo | UX/UI Gastro-Tech</title>
   <link rel="canonical" href="https://rodrigonegrete.es/te-atiendo/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Te Atiendo | UX/UI Gastro-Tech">
-  <meta property="og:description" content="Case study de Te Atiendo: UX research, gastro-tech, encuestas, benchmarking, DAFO, journey map, arquitectura de información, gamificación y prototipo Figma.">
+  <meta property="og:description" content="Te Atiendo: app para que el comensal valore la atención en mesa y el restaurante reconozca a su equipo. Encuesta de 20 respuestas, priorización, arquitectura y pantallas del prototipo.">
   <meta property="og:image" content="https://rodrigonegrete.es/assets/og/te-atiendo.jpg">
   <meta property="og:url" content="https://rodrigonegrete.es/te-atiendo/">
   <meta name="twitter:card" content="summary_large_image">
@@ -28,7 +28,7 @@
   <meta property="og:site_name" content="Rodrigo Negrete">
   <meta property="og:locale" content="es_ES">
   <meta name="twitter:title" content="Te Atiendo | UX/UI Gastro-Tech">
-  <meta name="twitter:description" content="Case study de Te Atiendo: UX research, gastro-tech, encuestas, benchmarking, DAFO, journey map, arquitectura de información, gamificación y prototipo Figma.">
+  <meta name="twitter:description" content="Te Atiendo: app para que el comensal valore la atención en mesa y el restaurante reconozca a su equipo. Encuesta de 20 respuestas, priorización, arquitectura y pantallas del prototipo.">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='800' text-anchor='middle' fill='%23fff'%3ERN%3C/text%3E%3Ccircle cx='51' cy='13' r='5' fill='%23ff2d2d'/%3E%3C/svg%3E">
 <style>:where(img[width][height]){height:auto}</style></head>
 <body>
@@ -37,30 +37,31 @@
   <header class="ta-hero">
     <nav class="ta-nav">
       <a href="/#proyectos" class="ghost-link">Volver al portfolio</a>
-      <a href="#prototipo" class="solid-link">Ver prototipo</a>
+      <a href="#pantallas" class="solid-link">Ver pantallas</a>
     </nav>
 
     <div class="hero-layout">
       <div class="hero-copy">
-        <p class="eyebrow">UX Strategy · Gastro-Tech · Service Design</p>
-        <h1>Te Atiendo: convertir la atención en mesa en una experiencia medible.</h1>
-        <p class="hero-lead">Una herramienta pensada para restaurantes que necesitan mejorar coordinación, reconocimiento del staff y feedback en tiempo real sin añadir más fricción operativa.</p>
+        <p class="eyebrow">Estrategia UX · Hostelería · Diseño de servicio</p>
+        <h1>Te Atiendo: que el comensal valore la atención y el camarero lo note.</h1>
+        <p class="hero-lead">Una app para restaurantes con tres puertas: el camarero organiza sus mesas, el cliente valora el servicio con un QR y el administrador ve los datos y reconoce a su equipo.</p>
+        <p class="ta-context">Proyecto final de bootcamp (PFB) · dos semanas, del 1 al 14 de marzo · investigación, arquitectura y prototipo en Figma.</p>
         <div class="hero-actions">
           <a href="#research" class="btn-primary">Ver investigación</a>
-          <a href="#producto" class="btn-secondary">Ver solución</a>
+          <a href="#pantallas" class="btn-secondary">Ver pantallas</a>
         </div>
       </div>
 
       <figure class="hero-device">
-        <img width="1280" height="720" src="/assets/te-atiendo/ta001.avif" alt="Pantalla principal del prototipo Te Atiendo">
+        <img width="1280" height="720" src="/assets/te-atiendo/ta001.avif" alt="Portada de Te Atiendo en un portátil: un camarero con guante blanco sostiene una bandeja con el logo del mayordomo">
       </figure>
     </div>
 
     <div class="metric-strip">
-      <article><strong>20</strong><span>encuestas y entrevistas</span></article>
-      <article><strong>90%</strong><span>valora puntuar el servicio (de las 20 respuestas)</span></article>
-      <article><strong>10</strong><span>entregables de proceso</span></article>
-      <article><strong>Figma</strong><span>prototipo navegable</span></article>
+      <article><strong>20</strong><span>respuestas a una encuesta de 11 preguntas</span></article>
+      <article><strong>90%</strong><span>quiere poder calificar la atención al acabar</span></article>
+      <article><strong>95%</strong><span>usaría una app para ver mesas libres y reservar</span></article>
+      <article><strong>3</strong><span>perfiles en la app: camarero, administrador y cliente por QR</span></article>
     </div>
   </header>
 
@@ -68,29 +69,29 @@
     <section data-thread="problema" class="section intro" id="research">
       <div class="section-head">
         <p class="eyebrow">Problema</p>
-        <h2>La hostelería necesita servicio ágil, equipos motivados y datos útiles.</h2>
+        <h2>En sala, el buen servicio se nota pero no se mide.</h2>
       </div>
       <div class="intro-grid">
-        <p>En un restaurante, la calidad de la experiencia depende de muchas microdecisiones: tiempos de espera, disponibilidad de mesas, trato del camarero, comunicación entre sala y cocina, y percepción del comensal. Te Atiendo se diseñó para ordenar ese ecosistema.</p>
-        <p>El foco del proyecto fue crear una solución que no castigue al staff con más tareas administrativas. La herramienta debía apoyar el trabajo real: facilitar gestión, visibilizar rendimiento y convertir el feedback del cliente en una señal accionable.</p>
+        <p>La experiencia en un restaurante depende de muchos detalles: la espera, la mesa, el trato del camarero y cómo se habla sala con cocina. El cliente lo vive, pero su opinión casi nunca llega al camarero que le atendió.</p>
+        <p>La condición del proyecto fue no cargar más al equipo. La app tenía que ayudar durante el servicio y convertir la opinión del cliente en algo útil: reconocimiento para el camarero y datos para el restaurante.</p>
       </div>
     </section>
 
     <section data-thread="problema" class="section band">
       <div class="split">
         <div>
-          <p class="eyebrow">Discovery</p>
-          <h2>Research para detectar oportunidades en la interacción staff-cliente.</h2>
-          <p>Se trabajó una auditoría inicial con investigación de mercado, benchmarking y análisis DAFO. El objetivo era entender dónde se pierde valor en la experiencia de servicio y qué funcionalidades podían mejorar la operación sin complicar el día a día.</p>
+          <p class="eyebrow">Plan de trabajo</p>
+          <h2>Dos semanas, de los objetivos a la presentación.</h2>
+          <p>El plan iba por fases: objetivos y encuesta, competencia y DAFO, perfiles de usuario, recorrido del cliente, ideas, arquitectura, prototipo, test de usabilidad y presentación.</p>
           <div class="insight-list">
-            <article><span>01</span><strong>Feedback en tiempo real</strong><p>El comensal puede valorar la atención cuando la experiencia todavía está fresca.</p></article>
-            <article><span>02</span><strong>Reconocimiento del staff</strong><p>La gamificación ayuda a motivar al equipo y hace visible la excelencia.</p></article>
-            <article><span>03</span><strong>Gestión bajo presión</strong><p>La interfaz debe ser rápida, clara y útil durante el servicio.</p></article>
+            <article><span>01</span><strong>Opinión en el momento</strong><p>El cliente valora cuando todavía recuerda cómo le atendieron.</p></article>
+            <article><span>02</span><strong>Reconocer al equipo</strong><p>Premios y ranking para que valorar sea una buena noticia para el camarero, no un control.</p></article>
+            <article><span>03</span><strong>Rápida bajo presión</strong><p>Pantallas que se entienden de un vistazo en mitad del servicio.</p></article>
           </div>
         </div>
         <div class="image-stack">
-          <figure class="image-panel"><img width="1398" height="740" src="/assets/te-atiendo/ta002.webp" alt="Roadmap de Te Atiendo: línea de tiempo del 1 al 14 de marzo con las fases del proceso, de objetivos y encuestas a testeo de usabilidad y presentación"></figure>
-          <figure class="image-panel"><img width="527" height="261" src="/assets/te-atiendo/ta003.webp" alt="Plan de investigación de Te Atiendo"></figure>
+          <figure class="image-panel"><img width="1398" height="740" loading="lazy" decoding="async" src="/assets/te-atiendo/ta002.webp" alt="Plan de Te Atiendo: línea de tiempo del 1 al 14 de marzo con las fases del proceso, de objetivos y encuestas a testeo de usabilidad y presentación"></figure>
+          <figure class="image-panel"><img width="527" height="261" loading="lazy" decoding="async" src="/assets/te-atiendo/ta003.webp" alt="Plan de investigación de Te Atiendo"></figure>
         </div>
       </div>
     </section>
@@ -98,16 +99,16 @@
     <section data-thread="problema" class="section">
       <div class="split reverse">
         <figure class="image-panel">
-          <img width="2048" height="1002" src="/assets/te-atiendo/ta004.webp" alt="Benchmarking de competencia en Te Atiendo">
+          <img width="2048" height="1002" loading="lazy" decoding="async" src="/assets/te-atiendo/ta004.webp" alt="Tabla de competencia de Te Atiendo">
         </figure>
         <div>
-          <p class="eyebrow">Benchmarking</p>
-          <h2>Analizar soluciones existentes para diseñar una ventaja propia.</h2>
-          <p>El estudio de competencia permitió identificar patrones útiles y carencias en herramientas del sector: muchas optimizan gestión, pero pocas conectan satisfacción del cliente, motivación del staff y datos de rendimiento en una misma experiencia.</p>
+          <p class="eyebrow">Competencia</p>
+          <h2>Muchas apps gestionan el restaurante. Pocas escuchan al cliente.</h2>
+          <p>Las herramientas del sector ayudan con mesas, pedidos y cobros. Lo que faltaba era unir tres cosas en un mismo sitio: la opinión del cliente, la motivación del camarero y los datos para el restaurante.</p>
           <ul class="check-list">
-            <li>Detectar oportunidades de diferenciación en gratificación inmediata.</li>
-            <li>Priorizar funciones que aporten claridad al servicio en sala.</li>
-            <li>Diseñar una propuesta con valor para negocio, equipo y cliente final.</li>
+            <li>Buscar una diferencia: reconocimiento inmediato para el camarero.</li>
+            <li>Dar prioridad a lo que ayuda en sala durante el servicio.</li>
+            <li>Que cada función sirva a uno de los tres: negocio, equipo o cliente.</li>
           </ul>
         </div>
       </div>
@@ -116,166 +117,194 @@
     <section data-thread="problema" class="section dark-section">
       <div class="split">
         <div>
-          <p class="eyebrow">SWOT Analysis</p>
-          <h2>La estrategia diferencial: gamificar la excelencia operativa.</h2>
-          <p>El DAFO reveló una oportunidad potente: convertir la valoración del servicio en una señal positiva para el equipo. En lugar de usar el feedback solo como control, Te Atiendo lo usa como motor de reconocimiento, aprendizaje y mejora continua.</p>
+          <p class="eyebrow">DAFO</p>
+          <h2>La oportunidad: usar la valoración para premiar, no para vigilar.</h2>
+          <p>El DAFO dejó clara la apuesta. Si la valoración solo sirve para controlar, el equipo la rechaza. Si sirve para reconocer, el camarero tiene un motivo para pedirla.</p>
           <ul class="check-list on-dark">
-            <li>Premios mensuales y niveles de rendimiento.</li>
-            <li>Historial profesional visible para camareros.</li>
-            <li>Datos para que el restaurante detecte patrones de calidad.</li>
+            <li>Premios mensuales y niveles.</li>
+            <li>Historial profesional visible para el camarero.</li>
+            <li>Datos para que el restaurante vea qué funciona.</li>
           </ul>
         </div>
         <figure class="image-panel light">
-          <img width="1100" height="505" src="/assets/te-atiendo/ta005.webp" alt="Matriz DAFO de Te Atiendo">
+          <img width="1100" height="505" loading="lazy" decoding="async" src="/assets/te-atiendo/ta005.webp" alt="Matriz DAFO de Te Atiendo">
         </figure>
       </div>
     </section>
 
-    <section data-thread="problema" class="section band">
+    <section data-thread="problema" class="section band" id="encuesta">
       <div class="section-head centered">
         <p class="eyebrow">Voz del usuario</p>
-        <h2>La investigación confirmó que el comensal quiere participar si el gesto es sencillo.</h2>
-        <p>Las encuestas y entrevistas ayudaron a validar la intención de puntuar el servicio, entender qué información genera confianza y detectar necesidades como disponibilidad de mesas en tiempo real.</p>
+        <h2>Lo que dijeron las 20 respuestas.</h2>
+        <p>Una encuesta online de 11 preguntas. Son pocas respuestas: sirven para orientar decisiones, no para probar que la app se usaría.</p>
       </div>
       <div class="research-grid">
-        <figure class="image-panel"><img width="1400" height="788" src="/assets/te-atiendo/a006.webp" alt="Gráficas de encuesta de Te Atiendo"></figure>
-        <figure class="image-panel wide"><img width="1690" height="2560" src="/assets/te-atiendo/ta007-scaled.webp" alt="Hallazgos de investigación de Te Atiendo"></figure>
+        <div class="ta-facts">
+          <article><strong>90%</strong><p>quiere poder calificar la atención del camarero al terminar.</p></article>
+          <article><strong>95%</strong><p>usaría una app para ver mesas libres y reservar.</p></article>
+          <article><strong>70%</strong><p>se apuntaría a un programa de fidelización del restaurante.</p></article>
+          <article><strong>45%</strong><p>prefiere pedir al camarero antes que desde el móvil.</p></article>
+          <article><strong>45%</strong><p>se animaría a valorar a cambio de descuentos en otra visita.</p></article>
+          <article><strong>60%</strong><p>no quiere recibir ofertas de trabajo de restaurantes en una app.</p></article>
+        </div>
+        <figure class="image-panel wide"><img width="1690" height="2560" loading="lazy" decoding="async" src="/assets/te-atiendo/ta007-scaled.webp" alt="Encuesta online de Te Atiendo: las 11 preguntas a la izquierda y las gráficas de las 20 respuestas a la derecha"></figure>
       </div>
     </section>
 
     <section data-thread="problema" class="section">
       <div class="section-head">
-        <p class="eyebrow">Audiencia</p>
-        <h2>Personas para equilibrar tres intereses: restaurante, staff y comensal.</h2>
+        <p class="eyebrow">Para quién</p>
+        <h2>Dos personas: quien usa la app en sala y quien decide comprarla.</h2>
       </div>
       <div class="persona-grid">
         <article class="persona-card">
           <div>
-            <p class="eyebrow">User persona</p>
-            <h3>Qué necesita quien usa la app en un contexto real de servicio.</h3>
+            <p class="eyebrow">Usuaria</p>
+            <h3>Qué necesita quien usa la app durante el servicio.</h3>
           </div>
-          <img width="1100" height="619" src="/assets/te-atiendo/ta009.webp" alt="User persona de Te Atiendo">
+          <img width="1100" height="619" loading="lazy" decoding="async" src="/assets/te-atiendo/ta009.webp" alt="Perfil de usuaria de Te Atiendo">
         </article>
         <article class="persona-card">
           <div>
-            <p class="eyebrow">Buyer persona</p>
-            <h3>Qué valora quien decide implantar la solución en el negocio.</h3>
+            <p class="eyebrow">Compradora</p>
+            <h3>Qué valora quien decide implantarla en el negocio.</h3>
           </div>
-          <img width="1100" height="748" src="/assets/te-atiendo/ta010.webp" alt="Buyer persona de Te Atiendo">
+          <img width="1100" height="748" loading="lazy" decoding="async" src="/assets/te-atiendo/ta010.webp" alt="Perfil de compradora de Te Atiendo">
         </article>
       </div>
     </section>
 
     <section data-thread="problema" class="section dark-section">
       <div class="section-head centered">
-        <p class="eyebrow">Experience mapping</p>
-        <h2>Journey map para entender emociones, fricción y oportunidades de servicio.</h2>
-        <p>El recorrido de Claudia López permitió visualizar momentos críticos: llegada, espera, atención, valoración, cierre y recuerdo de la experiencia. Cada fase se tradujo en decisiones de interfaz y producto.</p>
+        <p class="eyebrow">Recorrido del cliente</p>
+        <h2>Dónde se gana y dónde se pierde a un cliente.</h2>
+        <p>El recorrido de Claudia López marca los momentos clave: llegada, espera, atención, valoración, cierre y recuerdo. Cada fase dio una decisión de producto.</p>
       </div>
       <div class="journey-stack">
-        <img width="1100" height="846" src="/assets/te-atiendo/ta011.webp" alt="Journey map de Te Atiendo parte uno">
-        <img width="1100" height="1199" src="/assets/te-atiendo/ta012.webp" alt="Journey map de Te Atiendo parte dos">
+        <img width="1100" height="846" loading="lazy" decoding="async" src="/assets/te-atiendo/ta011.webp" alt="Recorrido del cliente en Te Atiendo, primera parte">
+        <img width="1100" height="1199" loading="lazy" decoding="async" src="/assets/te-atiendo/ta012.webp" alt="Recorrido del cliente en Te Atiendo, segunda parte">
       </div>
     </section>
 
-    <section data-thread="problema" class="section">
+    <section data-thread="decision" class="section">
       <div class="split reverse">
         <figure class="image-panel">
-          <img width="1100" height="778" src="/assets/te-atiendo/ta013.webp" alt="Mapa de empatía de Te Atiendo">
+          <img width="1100" height="778" loading="lazy" decoding="async" src="/assets/te-atiendo/ta013.webp" alt="Mapa de empatía del equipo de sala en Te Atiendo">
         </figure>
         <div>
-          <p class="eyebrow">Empathy map</p>
-          <h2>Diseñar para el staff, no contra el staff.</h2>
-          <p>El mapa de empatía ayudó a entender qué dice, piensa, hace y siente el equipo de sala. Esta lectura evitó plantear una herramienta pesada y orientó el diseño hacia una experiencia de apoyo real.</p>
+          <p class="eyebrow">Mapa de empatía</p>
+          <h2>Diseñar para el camarero, no contra él.</h2>
+          <p>El mapa de empatía recoge qué dice, piensa, hace y siente el equipo de sala. De ahí salió una regla: nada que le quite tiempo en mitad del servicio.</p>
+        </div>
+      </div>
+    </section>
+
+    <section data-thread="decision" class="section band" id="producto">
+      <div class="split">
+        <div>
+          <p class="eyebrow">Priorización</p>
+          <h2>Qué entra en la primera versión y qué se queda fuera.</h2>
+          <p>Las ideas de la lluvia de ideas se ordenaron por impacto y esfuerzo. Lo imprescindible es pequeño: valorar el servicio con un QR, una nota general, comentarios sobre el camarero y el análisis de esas valoraciones.</p>
+          <ul class="check-list">
+            <li><b>Debe tener:</b> valoración por QR, nota general, comentarios sobre el camarero y análisis.</li>
+            <li><b>Debería tener:</b> preguntas por aspecto del servicio, fidelización, propina digital y formación.</li>
+            <li><b>Fuera:</b> ofertas de empleo, comunidad y pedidos del cliente desde la app.</li>
+          </ul>
+          <p class="ta-note">La encuesta apoya esos recortes: el 60 % no quiere ofertas de trabajo en una app y el 45 % prefiere pedir al camarero.</p>
+        </div>
+        <div class="image-stack">
+          <figure class="image-panel"><img width="1100" height="696" loading="lazy" decoding="async" src="/assets/te-atiendo/ta017.webp" alt="Matriz de priorización de Te Atiendo por impacto y esfuerzo: debe tener, debería tener, podría tener y no se hará"></figure>
+          <figure class="image-panel"><img width="1100" height="1171" loading="lazy" decoding="async" src="/assets/te-atiendo/ta016.webp" alt="Lluvia de ideas de Te Atiendo"></figure>
+        </div>
+      </div>
+    </section>
+
+    <section data-thread="decision" class="section">
+      <div class="split reverse">
+        <figure class="image-panel">
+          <img width="1100" height="783" loading="lazy" decoding="async" src="/assets/te-atiendo/ta018.webp" alt="Arquitectura de información de Te Atiendo: un acceso que se divide en camarero, administrador y cliente por QR, con sus pantallas">
+        </figure>
+        <div>
+          <p class="eyebrow">Arquitectura de información</p>
+          <h2>Un acceso, tres caminos.</h2>
+          <p>Tras el login, cada perfil ve solo lo suyo:</p>
+          <ul class="check-list">
+            <li><b>Camarero:</b> mesas asignadas y su estado, pedidos, menú, historial, reservas, ranking y premios.</li>
+            <li><b>Administrador:</b> panel de control, mesas, personal, menú, promociones, informes, formaciones y valoraciones.</li>
+            <li><b>Cliente por QR:</b> valorar al camarero, comentario opcional, ver el menú y avisar de que va a pagar.</li>
+          </ul>
         </div>
       </div>
     </section>
 
     <section data-thread="decision" class="section band">
       <div class="section-head centered">
-        <p class="eyebrow">Business architecture</p>
-        <h2>Modelo de negocio y propuesta de valor conectados al producto.</h2>
+        <p class="eyebrow">Modelo de negocio</p>
+        <h2>Quién paga y qué recibe a cambio.</h2>
       </div>
       <div class="double-grid">
-        <figure class="image-panel"><img width="1100" height="549" src="/assets/te-atiendo/ta014.webp" alt="Business Model Canvas de Te Atiendo"></figure>
-        <figure class="image-panel"><img width="1100" height="489" src="/assets/te-atiendo/ta015.webp" alt="Value Proposition Canvas de Te Atiendo"></figure>
+        <figure class="image-panel"><img width="1100" height="549" loading="lazy" decoding="async" src="/assets/te-atiendo/ta014.webp" alt="Lienzo del modelo de negocio de Te Atiendo"></figure>
+        <figure class="image-panel"><img width="1100" height="489" loading="lazy" decoding="async" src="/assets/te-atiendo/ta015.webp" alt="Lienzo de la propuesta de valor de Te Atiendo"></figure>
       </div>
     </section>
 
-    <section data-thread="decision" class="section" id="producto">
-      <div class="split">
-        <div>
-          <p class="eyebrow">Ideación + Arquitectura</p>
-          <h2>Del brainstorming al MVP: funciones claras para operar mejor.</h2>
-          <p>La ideación aterrizó un sistema transparente para comensales y motivador para camareros: evaluaciones, premios, propinas digitales, fidelización y certificaciones de nivel basadas en historial profesional.</p>
-          <div class="tool-row">
-            <span>Figma</span>
-            <span>UX Research</span>
-            <span>Service Design</span>
-            <span>Gamificación</span>
-            <span>IA aplicada</span>
-          </div>
-        </div>
-        <div class="image-stack">
-          <figure class="image-panel"><img width="1100" height="1171" src="/assets/te-atiendo/ta016.webp" alt="Brainstorming de Te Atiendo"></figure>
-          <figure class="image-panel"><img width="1100" height="696" src="/assets/te-atiendo/ta017.webp" alt="Sistema de evaluación en restaurante"></figure>
-        </div>
+    <section data-thread="estado" class="section dark-section" id="pantallas">
+      <div class="section-head centered">
+        <p class="eyebrow">Pantallas del prototipo</p>
+        <h2>Así se ve la app.</h2>
+        <p>Primero eliges perfil: administrador o camarero. El administrador entra a su centro de control y el camarero a sus mesas.</p>
       </div>
-    </section>
-
-    <section data-thread="decision" class="section band">
-      <div class="split reverse">
-        <figure class="image-panel">
-          <img width="1100" height="783" src="/assets/te-atiendo/ta018.webp" alt="Arquitectura de información de Te Atiendo">
-        </figure>
-        <div>
-          <p class="eyebrow">Information architecture</p>
-          <h2>Card sorting para que la gestión sea intuitiva bajo presión.</h2>
-          <p>La jerarquía de información se validó pensando en contextos de alta carga: pantallas que deben entenderse rápido, categorías reconocibles y rutas cortas para completar acciones.</p>
-        </div>
-      </div>
-    </section>
-
-    <section data-thread="estado" class="section">
-      <div class="split">
-        <div>
-          <p class="eyebrow">Roadmap</p>
-          <h2>Una visión de producto con recorrido más allá del prototipo.</h2>
-          <p>La evolución futura contempla propinas digitales nativas, programas de fidelización, ranking profesional, certificaciones por nivel y analíticas para ayudar al restaurante a mejorar su servicio con datos.</p>
-        </div>
-        <figure class="image-panel">
-          <img width="1000" height="667" src="/assets/te-atiendo/ta019.webp" alt="Roadmap y futuribles de Te Atiendo">
+      <div class="ta-screens">
+        <figure class="image-panel light">
+          <img width="1000" height="667" loading="lazy" decoding="async" src="/assets/te-atiendo/ta019.webp" alt="Pantallas del prototipo de Te Atiendo: inicio del administrador «¡Hola! Claudia» con accesos a panel de control, QR cliente, ranking de camareros, ofertas, formaciones e informes; inicio del camarero «¡Hola! Jaime»; y la pantalla de elegir perfil">
+          <figcaption>Inicio del administrador («¡Hola! Claudia»): panel de control, QR del cliente, ranking de camareros, ofertas, formaciones e informes. Abajo, el inicio del camarero («¡Hola! Jaime»).</figcaption>
         </figure>
       </div>
     </section>
 
     <section data-thread="estado" class="section prototype-section" id="prototipo">
       <div class="section-head centered">
-        <p class="eyebrow">High fidelity prototype</p>
-        <h2>Prototipo final interactivo en Figma.</h2>
-        <p>La solución se llevó a una maqueta navegable para enseñar flujo, jerarquía visual y lógica de producto.</p>
+        <p class="eyebrow">Prototipo en Figma</p>
+        <h2>El prototipo navegable.</h2>
+        <p>El archivo de Figma es privado: al abrirlo, Figma pide iniciar sesión. Si quieres verlo, <a href="/#contacto">pídeme acceso</a>. Las pantallas de arriba son del mismo prototipo.</p>
       </div>
       <a class="prototype-card" href="https://www.figma.com/proto/waIyAzwBG3zSgRcVXZRQnv/Rodrigo.Negrete_PFB-%F0%9F%9F%A1-TE_ATIENDO?page-id=163%3A300&type=design&node-id=163-314&viewport=865%2C1109%2C0.51&t=ubfOu8v9wHieWH8x-1&scaling=min-zoom&starting-point-node-id=163%3A314" target="_blank" rel="noopener">
-        <img width="1000" height="1500" src="/assets/te-atiendo/ta020.webp" alt="Preview del prototipo Figma de Te Atiendo">
-        <span>Abrir prototipo interactivo</span>
+        <img width="1000" height="1500" loading="lazy" decoding="async" src="/assets/te-atiendo/ta020.webp" alt="Dos móviles del prototipo: pantalla de carga con el logo del mayordomo y pantalla para elegir perfil, Administrador o Camarero">
+        <span>Abrir en Figma (pide acceso)</span>
       </a>
     </section>
 
     <section data-thread="estado" class="section final-section">
       <div class="final-card">
-        <p class="eyebrow">Resultado</p>
-        <h2>Un caso que demuestra research, service design y visión de producto.</h2>
-        <p>Te Atiendo presenta una solución con valor real para hostelería: mejora la experiencia del comensal, reconoce al staff y entrega datos al negocio. Es un proyecto potente para mostrar criterio UX/UI, investigación, estrategia y capacidad de convertir problemas operativos en producto digital.</p>
+        <p class="eyebrow">Estado actual</p>
+        <h2>Un prototipo bien fundado, todavía sin probar con restaurantes.</h2>
+        <p>Te Atiendo se quedó en prototipo de Figma. Tiene investigación, priorización, arquitectura y pantallas. No tiene usuarios reales ni datos de uso.</p>
+        <div class="ta-learn">
+          <article><strong>Lo que me llevo</strong><p>Escribir qué se queda fuera, con el dato de la encuesta al lado, ordena la primera versión.</p></article>
+          <article><strong>Lo que corregiría</strong><p>La arquitectura aún tiene una caja «Pedido» en el camino del cliente, aunque la priorización dejó fuera los pedidos desde la app.</p></article>
+          <article><strong>Lo siguiente</strong><p>Probar el QR de valoración en un restaurante real y medir cuántas mesas lo usan.</p></article>
+        </div>
         <div class="final-actions">
           <a href="/#proyectos" class="btn-secondary">Volver a proyectos</a>
-          <a href="#prototipo" class="btn-primary">Ver prototipo</a>
+          <a href="#encuesta" class="btn-primary">Ver la encuesta</a>
         </div>
       </div>
+    </section>
+
+    <section class="section ta-share" id="compartir" aria-labelledby="sh-h">
+      <h2 id="sh-h">¿Te sirvió? Compártelo</h2>
+      <div class="ta-share-row">
+        <button type="button" class="btn-primary" data-share>Compartir</button>
+        <button type="button" class="btn-secondary" data-copy>Copiar enlace</button>
+        <a class="btn-secondary" href="https://wa.me/?text=Te%20Atiendo%3A%20caso%20UX%20de%20una%20app%20para%20valorar%20la%20atenci%C3%B3n%20en%20restaurantes%20https%3A%2F%2Frodrigonegrete.es%2Fte-atiendo%2F" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn-secondary" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frodrigonegrete.es%2Fte-atiendo%2F" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+      <p class="ta-copied" role="status" aria-live="polite"></p>
     </section>
   </main>
 
   <script>
-    const revealTargets = document.querySelectorAll('.hero-copy, .hero-device, .metric-strip article, .section-head, .split > *, .intro-grid p, .insight-list article, .research-grid figure, .persona-card, .journey-stack img, .double-grid figure, .prototype-card, .final-card');
+    const revealTargets = document.querySelectorAll('.hero-copy, .hero-device, .metric-strip article, .section-head, .split > *, .intro-grid p, .insight-list article, .research-grid > *, .persona-card, .journey-stack img, .double-grid figure, .ta-screens figure, .prototype-card, .final-card');
     revealTargets.forEach((el, index) => {
       el.classList.add('reveal');
       el.style.transitionDelay = `${Math.min(index % 5, 4) * 65}ms`;
@@ -290,6 +319,17 @@
     }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
 
     revealTargets.forEach((el) => observer.observe(el));
+
+    // compartir: menú nativo si existe; si no, copia el enlace
+    const shareUrl = 'https://rodrigonegrete.es/te-atiendo/';
+    const status = document.querySelector('.ta-copied');
+    const say = (t) => { status.textContent = t; setTimeout(() => { status.textContent = ''; }, 3000); };
+    const copy = async () => { try { await navigator.clipboard.writeText(shareUrl); say('Enlace copiado ✓'); } catch { prompt('Copia el enlace:', shareUrl); } };
+    document.querySelectorAll('[data-share]').forEach((b) => b.addEventListener('click', async () => {
+      if (navigator.share) { try { await navigator.share({ title: document.title, text: 'Te Atiendo: una app para valorar la atención en restaurantes.', url: shareUrl }); } catch {} return; }
+      copy();
+    }));
+    document.querySelectorAll('[data-copy]').forEach((b) => b.addEventListener('click', copy));
   </script>
 <script type="module" src="/src/case-fold.js"></script>
 <script type="module" src="/src/case-mobile.js"></script>
