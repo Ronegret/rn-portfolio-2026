@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Jukaa Tattoo | Caso UX/UI: la web de un tatuador de anime en Santiago, hecha con Claude</title>
+<meta name="description" content="Caso de estudio de Jukaa Tattoo, tatuador de anime y cartoon a todo color en Maipú (Santiago de Chile): auditoría de la web vieja, estudio de competencia, concurso entre tres propuestas, el «Tomo 01» de un manga, galería con visor, cotizador a WhatsApp, Instagram automático y rendimiento medido.">
+<link rel="canonical" href="https://rodrigonegrete.es/jukaa/">
+<meta name="theme-color" content="#F3EFE6">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Jukaa Tattoo | Anime a todo color, hecho con Claude">
+<meta property="og:description" content="De una plantilla oscura de 9,4 MB a un tomo de manga de 956 KB en el móvil. Concurso de tres propuestas, cotizador a WhatsApp e Instagram automático. Caso de estudio completo.">
+<meta property="og:image" content="https://rodrigonegrete.es/assets/og/jukaa.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Página de manga con tres tatuajes de Jukaa: Goku a color, Wolverine y Majin Buu aún en gris, el sello BZZZZ! y el título Anime a todo color, hecho con Claude.">
+<meta property="og:url" content="https://rodrigonegrete.es/jukaa/">
+<meta property="og:site_name" content="Rodrigo Negrete">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jukaa Tattoo | Anime a todo color, hecho con Claude">
+<meta name="twitter:description" content="Un tomo de manga para un tatuador de anime: la aguja pone el color, el cotizador escribe el WhatsApp e Instagram se actualiza solo.">
+<meta name="twitter:image" content="https://rodrigonegrete.es/assets/og/jukaa.jpg">
+<link rel="preload" as="font" type="font/woff2" href="/assets/jukaa/fonts/archivo-latin.woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/jukaa/obra/02-800.webp" fetchpriority="high">
+<link rel="stylesheet" href="/src/case-transitions.css">
+<link rel="stylesheet" href="/src/case-fold.css">
+<link rel="stylesheet" href="/src/jukaa.css?v=1">
+<script src="/src/case-transitions.js" async blocking="render"></script>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='800' text-anchor='middle' fill='%23fff'%3ERN%3C/text%3E%3Ccircle cx='51' cy='13' r='5' fill='%23ff2d2d'/%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Jukaa Tattoo: caso de estudio UX/UI de la web de un tatuador de anime en Santiago, hecha con Claude","inLanguage":"es","datePublished":"2026-12-05","image":"https://rodrigonegrete.es/assets/og/jukaa.jpg","url":"https://rodrigonegrete.es/jukaa/","author":{"@id":"https://rodrigonegrete.es/#person"},"about":{"@type":"WebSite","name":"Jukaa Tattoo","url":"https://jukaatattoo.rodd.es","inLanguage":"es-CL"}}</script>
+<script>document.documentElement.classList.add('js')</script>
+<script src="/src/jukaa.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip" href="#cliente">Saltar al caso</a>
+<nav class="top" aria-label="Caso">
+  <a href="/#proyectos">← Volver al portfolio</a>
+  <div class="top-r">
+    <button type="button" class="btn btn-sm" data-share>Compartir</button>
+    <a href="https://jukaatattoo.rodd.es" target="_blank" rel="noopener" class="btn btn-sm btn-red">Abrir la web ↗</a>
+  </div>
+</nav>
+
+<header class="hero" data-vt-hero>
+  <p class="lomo"><span>Tomo 01</span><span>Caso de estudio</span><span>Cliente real</span><span>UX/UI · 2026</span></p>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="kick"><i>Jukaa</i> · Tatuador en Maipú, Santiago de Chile</p>
+      <h1>Jukaa <span>Tattoo</span></h1>
+      <p class="tag">Anime a todo <em>color</em>, en tu piel.</p>
+      <p class="lead">La web nueva de un tatuador que solo hace anime y cartoon a todo color. La vieja hablaba en inglés de «Elite Tattoo Art» y prometía blackwork. La nueva es el primer tomo de un manga: papel, tinta y un rojo de sello. El color lo ponen sus tatuajes.</p>
+      <div class="acts">
+        <a href="https://jukaatattoo.rodd.es" target="_blank" rel="noopener" class="btn btn-red">Ver la web en vivo ↗</a>
+        <a href="#cliente" class="btn">Recorrer el caso ↓</a>
+        <button type="button" class="btn" data-share>Compartir el caso</button>
+      </div>
+    </div>
+    <div class="pagina" data-momento role="group" aria-label="Tres tatuajes de Jukaa en una página de manga: la aguja pasa y les pone color">
+      <figure class="vineta vineta--a">
+        <img class="gris" src="/assets/jukaa/obra/02-800.webp" width="800" height="1106" alt="" fetchpriority="high">
+        <div class="trama" aria-hidden="true"></div>
+        <img class="color" src="/assets/jukaa/obra/02-800.webp" width="800" height="1106" alt="Tatuaje a color de Goku (Dragon Ball) lanzando un ataque">
+        <span class="aguja" aria-hidden="true"></span>
+      </figure>
+      <figure class="vineta vineta--b">
+        <img class="gris" src="/assets/jukaa/obra/01-480.webp" width="480" height="640" alt="">
+        <div class="trama" aria-hidden="true"></div>
+        <img class="color" src="/assets/jukaa/obra/01-480.webp" width="480" height="640" alt="Tatuaje a color de Wolverine (Marvel) con su nombre en letras amarillas">
+        <span class="aguja" aria-hidden="true"></span>
+      </figure>
+      <figure class="vineta vineta--c">
+        <img class="gris" src="/assets/jukaa/obra/10-480.webp" width="480" height="644" alt="">
+        <div class="trama" aria-hidden="true"></div>
+        <img class="color" src="/assets/jukaa/obra/10-480.webp" width="480" height="644" alt="Tatuaje a color de Majin Buu (Dragon Ball) con la frase LEVEL UP">
+        <span class="aguja" aria-hidden="true"></span>
+      </figure>
+      <span class="ono" aria-hidden="true">BZZZZ!</span>
+      <button type="button" class="otra" data-otra>Ver la aguja otra vez</button>
+    </div>
+  </div>
+  <dl class="wrap facts">
+    <div><dt>Cliente</dt><dd>Jukaa · Maipú, Santiago</dd></div>
+    <div><dt>Instagram</dt><dd>@jukaatattoo · 9,9 mil seguidores</dd></div>
+    <div><dt>Peso en el móvil</dt><dd>De 9,4 MB a 956 KB</dd></div>
+    <div><dt>Contacto</dt><dd>Cotizador que escribe el WhatsApp</dd></div>
+  </dl>
+</header>
+
+<nav class="wrap toc" aria-label="Índice del caso">
+  <p class="eyebrow">Índice</p>
+  <ol>
+    <li><a href="#cliente"><b>01</b> El cliente</a></li>
+    <li><a href="#vieja"><b>02</b> La web vieja</a></li>
+    <li><a href="#competencia"><b>03</b> Competencia</a></li>
+    <li><a href="#concurso"><b>04</b> Tres propuestas</a></li>
+    <li><a href="#direccion"><b>05</b> Tomo 01</a></li>
+    <li><a href="#galeria"><b>06</b> Galería y visor</a></li>
+    <li><a href="#cotizador"><b>07</b> Cotizador</a></li>
+    <li><a href="#instagram"><b>08</b> Instagram solo</a></li>
+    <li><a href="#movil"><b>09</b> En el móvil</a></li>
+    <li><a href="#rendimiento"><b>10</b> Medido</a></li>
+    <li><a href="#falta"><b>11</b> Qué falta</a></li>
+    <li><a href="#vivo"><b>12</b> Pruébala aquí</a></li>
+  </ol>
+</nav>
+
+<main>
+  <!-- 01 -->
+  <section class="sec" id="cliente" data-thread="problema" aria-labelledby="cl-h">
+    <div class="wrap">
+      <p class="eyebrow">01 · El cliente y el problema</p>
+      <h2 id="cl-h">Un tatuador de anime <em>con una web</em> que no hablaba de anime</h2>
+      <p class="intro">Jukaa tatúa en Maipú, en Santiago de Chile. Su bio de Instagram lo dice en una línea: «Full color, Anime · colores for life». Tiene 9,9 mil seguidores y casi todos sus clientes llegan desde ahí.</p>
+      <div class="two">
+        <ul class="cards">
+          <li><b>Lo que hace.</b> Dragon Ball, Naruto, Marvel, Los Simpson. Línea negra gruesa, color saturado y letras dentro del dibujo: «HOKAGE», «LEVEL UP».</li>
+          <li><b>Lo que decía su web.</b> «Realismo anime y blackwork», en una plantilla oscura con verde lima y títulos en inglés.</li>
+          <li><b>Lo que pasaba.</b> Quien buscaba color no lo encontraba en el texto. Quien buscaba blackwork se iba a decepcionar.</li>
+        </ul>
+        <div class="quote">
+          <p class="k">El encargo</p>
+          <p>Una web que diga en cinco segundos qué hace, ponga sus tatuajes delante y deje cotizar sin cinco mensajes de ida y vuelta por DM.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="sec alt" id="vieja" data-thread="problema" aria-labelledby="vi-h">
+    <div class="wrap">
+      <p class="eyebrow">02 · Auditoría de la web vieja</p>
+      <h2 id="vi-h">Una plantilla <em>de 12,9 MB</em> sin un solo h1</h2>
+      <p class="intro">Tres agentes la revisaron por separado: marca, conversión y rendimiento. Coincidieron en lo grave. Estas son las mismas portadas, antes y después.</p>
+      <div class="ab">
+        <figure class="panel"><span class="ab-k">Antes</span><img src="/assets/jukaa/pantallas/vieja.webp" width="1200" height="750" loading="lazy" alt="Portada de la web vieja: foto del tatuador en blanco y negro muy oscurecida, el nombre JUKAATATTOO en serif cursiva y un botón verde lima RESERVAR"><figcaption>Foto oscura, verde lima y ningún tatuaje a la vista.</figcaption></figure>
+        <figure class="panel"><span class="ab-k ab-new">Después</span><img src="/assets/jukaa/pantallas/hero.webp" width="1200" height="750" loading="lazy" alt="Portada nueva: titular Anime a todo color, en tu piel y una página de manga con tres tatuajes a color y el sello BZZZZ!"><figcaption>El estilo dicho arriba y tres tatuajes en la primera pantalla.</figcaption></figure>
+      </div>
+      <div class="ab ab-mob">
+        <figure class="panel phone"><span class="ab-k">Antes</span><img src="/assets/jukaa/pantallas/vieja-movil.webp" width="390" height="722" loading="lazy" alt="Web vieja en el móvil: fondo negro y el nombre del tatuador, sin tatuajes"></figure>
+        <figure class="panel phone"><span class="ab-k ab-new">Después</span><img src="/assets/jukaa/pantallas/m-hero.webp" width="390" height="844" loading="lazy" alt="Web nueva en el móvil: el titular, los botones Cotiza tu personaje y Ver obras, y el Goku asomando abajo"></figure>
+      </div>
+      <h3 class="sub">Lo que encontraron</h3>
+      <ul class="finds">
+        <li><b>12,9 MB</b> en el ordenador y 9,4 MB en el móvil. Dos vídeos de 7,4 MB se descargaban solos al abrir.</li>
+        <li><b>Sin h1.</b> La página empezaba en un h3, «THE SENSEI». Google no sabía de qué iba.</li>
+        <li><b>En inglés y genérica.</b> «ELITE TATTOO ART» repetido 15 veces en una cinta, «FINAL PROTOCOL // INIT SESSION».</li>
+        <li><b>Prometía blackwork.</b> Ninguno de sus 23 tatuajes lo es.</li>
+        <li><b>Obras con nombres inventados.</b> Una Lisa Simpson se llamaba «Cyber» o «Mecha».</li>
+        <li><b>El primer tatuaje, a 2.900 px.</b> En el móvil la página medía 21.700 px.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="sec" id="competencia" data-thread="problema" aria-labelledby="co-h">
+    <div class="wrap">
+      <p class="eyebrow">03 · Estudio de competencia</p>
+      <h2 id="co-h">Ningún especialista en anime <em>tiene web propia</em></h2>
+      <p class="intro">Se revisaron las webs de tatuadores premiadas del mundo y los competidores de Santiago. En Santiago ninguno publica precios, casi todos cotizan por DM y no encontramos ningún especialista en anime con web propia.</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>Webs de referencia y qué se tomó de cada una</caption>
+          <thead><tr><th scope="col">Web</th><th scope="col">Reconocimiento</th><th scope="col">Lo que se adaptó</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Monolith Studio (Brooklyn)</th><td>Awwwards, web del día</td><td>Galería que se filtra por estilo y serie</td></tr>
+            <tr><th scope="row">Pasha Ink (Los Ángeles)</th><td>Awwwards, mención</td><td>El proceso explicado en cuatro pasos</td></tr>
+            <tr><th scope="row">Rui (Nueva York)</th><td>Awwwards, mención</td><td>Menú de cuatro entradas y elegir la zona del cuerpo</td></tr>
+            <tr><th scope="row">CAOS Art Tattoo (Santiago)</th><td>El mejor formulario local</td><td>Preguntas útiles: zona, tamaño en cm, color y días</td></tr>
+            <tr><th scope="row">Negative Tattoo (Santiago)</th><td>Anime, viral con un Goku</td><td>Sin web propia: solo Instagram y fichas en directorios</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="gap">
+        <p class="k">El hueco</p>
+        <p>No hay ninguna web de referencia de un tatuador <b>especializado en anime a color</b>. Y nadie en Santiago resuelve la cotización: todos piden «escríbeme al DM» sin decir qué datos mandar.</p>
+      </div>
+      <h3 class="sub">Los errores que se evitaron</h3>
+      <ul class="finds">
+        <li>Hablar de uno mismo con palabras huecas en lugar de enseñar el trabajo.</li>
+        <li>Prometer estilos que no se hacen.</li>
+        <li>Plantilla oscura con Instagram incrustado: lenta en el móvil y con un fondo que apaga el color.</li>
+        <li>Webs abandonadas: dos de las premiadas ya no cargan y otra acabó en una web de apuestas.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="sec alt" id="concurso" data-thread="decision" aria-labelledby="cn-h">
+    <div class="wrap">
+      <p class="eyebrow">04 · Concurso de tres agencias</p>
+      <h2 id="cn-h">Tres prototipos <em>y un jurado</em> que los abrió todos</h2>
+      <p class="intro">Tres agentes de IA con perfil de agencia hicieron cada uno un prototipo completo. Un cuarto agente, el jurado, los abrió en ordenador y en móvil, pulsó cada filtro, envió el cotizador vacío y lleno, y puntuó ocho criterios del 1 al 10.</p>
+      <div class="car" data-carousel aria-label="Las tres propuestas">
+        <figure><img src="/assets/jukaa/pantallas/con-vineta.webp" width="1200" height="750" loading="lazy" alt="Propuesta Tomo / Viñeta: papel, tinta negra, titular enorme y una página de manga con tres tatuajes y BZZZZ!"><figcaption><b>Tomo / Viñeta.</b> Un manga impreso: solo los tatuajes van a color.</figcaption></figure>
+        <figure><img src="/assets/jukaa/pantallas/con-poster.webp" width="1200" height="750" loading="lazy" alt="Propuesta Póster pop: fondo rosa saturado, titular ANIME A TODO COLOR y el Goku como cartel de estreno"><figcaption><b>Póster pop.</b> Cada obra como el cartel de un estreno.</figcaption></figure>
+        <figure><img src="/assets/jukaa/pantallas/con-tinta.webp" width="1200" height="750" loading="lazy" alt="Propuesta Estudio de tinta: fondo crema, titular azul y el Goku dentro de una lámina de acetato de animación"><figcaption><b>Estudio de tinta.</b> Cada obra como una lámina de animación.</figcaption></figure>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl score">
+          <caption>Notas del jurado (1 = muy mal, 10 = excelente)</caption>
+          <thead><tr><th scope="col">Criterio</th><th scope="col">Viñeta</th><th scope="col">Póster</th><th scope="col">Tinta</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Fiel a su trabajo y a su público</th><td class="win">8</td><td class="win">8</td><td>6</td></tr>
+            <tr><th scope="row">Espectacular y memorable</th><td class="win">8</td><td>7</td><td>5</td></tr>
+            <tr><th scope="row">Modernismo y tipografía</th><td class="win">8</td><td class="win">8</td><td>7</td></tr>
+            <tr><th scope="row">El tatuaje como protagonista</th><td class="win">8</td><td>7</td><td>6</td></tr>
+            <tr><th scope="row">Llegar a cotizar por WhatsApp</th><td>7</td><td class="win">8</td><td>7</td></tr>
+            <tr><th scope="row">Móvil</th><td class="win">8</td><td>7</td><td>5</td></tr>
+            <tr><th scope="row">Accesibilidad y rendimiento</th><td>6</td><td class="win">8</td><td>6</td></tr>
+            <tr><th scope="row">Mantenimiento con Instagram</th><td class="win">8</td><td>7</td><td>7</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row">Total sobre 80</th><td class="win">61</td><td>60</td><td>49</td></tr></tfoot>
+        </table>
+      </div>
+      <div class="gap">
+        <p class="k">La decisión</p>
+        <p>Gana <b>Viñeta</b> como base: es la única donde el tatuaje es lo único a color. De las otras dos se injertaron cuatro ideas: el visor con «Quiero uno así» y la disciplina técnica de Póster; la casilla de mayoría de edad y las fichas con zona del cuerpo de Tinta.</p>
+      </div>
+      <h3 class="sub">Lo que se descartó</h3>
+      <ul class="finds">
+        <li>La cortinilla de Póster: tapaba toda la pantalla justo al llegar desde Instagram.</li>
+        <li>Los marcos de color saturado de Póster: competían con el color del tatuaje.</li>
+        <li>La línea de Tinta, sacada con un filtro: dejaba sucia la línea limpia de Jukaa.</li>
+        <li>El vídeo de Viñeta que se reproducía solo y sin controles.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="sec" id="direccion" data-thread="decision" aria-labelledby="di-h">
+    <div class="wrap">
+      <p class="eyebrow">05 · La dirección ganadora</p>
+      <h2 id="di-h">El primer tomo <em>de un manga</em> impreso</h2>
+      <p class="intro">En un manga solo la portada va a color. Aquí pasa lo mismo: la página es papel y tinta, y el color lo ponen los tatuajes. Un solo rojo, el del sello, para los botones y los acentos.</p>
+      <div class="swatches">
+        <div class="sw" style="--c:#F3EFE6"><span></span><b>Papel</b><code>#F3EFE6</code><p>Fondo. Tinta encima: 16,3:1.</p></div>
+        <div class="sw" style="--c:#121212"><span></span><b>Tinta</b><code>#121212</code><p>Texto y bordes de viñeta de 3 px.</p></div>
+        <div class="sw" style="--c:#C21F14"><span></span><b>Rojo sello</b><code>#C21F14</code><p>Botones y acentos. Blanco encima: 6,0:1.</p></div>
+      </div>
+      <div class="types">
+        <div class="ty"><p class="k">Titulares</p><p class="ty-a">Archivo al 62 %</p><p>Estrecha, peso 900 y en mayúsculas. Se lee «manga» sin disfrazarse.</p></div>
+        <div class="ty"><p class="k">Onomatopeyas</p><p class="ty-b">BZZZZ!</p><p>Dela Gothic One, solo para el sonido de la máquina.</p></div>
+      </div>
+      <h3 class="sub">El momento de la aguja</h3>
+      <p class="narrow">Es la única animación de la portada. Las tres viñetas salen en gris con trama. Una línea roja, la aguja, las recorre de derecha a izquierda, en el orden de lectura del manga, y deja el color detrás. Termina en menos de 3 segundos con un «BZZZZ!» de sello. Si el sistema pide menos movimiento, todo sale ya a color. Arriba, en la portada de este caso, puedes volver a verla.</p>
+      <div class="frames">
+        <figure><img src="/assets/jukaa/pantallas/momento-0.webp" width="600" height="522" loading="lazy" alt="Las tres viñetas en blanco y negro con trama de puntos"><figcaption>0,3 s · en gris</figcaption></figure>
+        <figure><img src="/assets/jukaa/pantallas/momento-1.webp" width="600" height="522" loading="lazy" alt="Goku ya a color y la aguja roja pasando por Wolverine, con el sello BZZZZ!"><figcaption>1,5 s · la aguja pasa</figcaption></figure>
+        <figure><img src="/assets/jukaa/pantallas/momento-2.webp" width="600" height="522" loading="lazy" alt="Las tres viñetas a color: Goku, Wolverine y Majin Buu"><figcaption>4 s · todo a color</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="sec alt" id="galeria" data-thread="decision" aria-labelledby="ga-h">
+    <div class="wrap">
+      <p class="eyebrow">06 · Galería y visor</p>
+      <h2 id="ga-h">Cada tatuaje, <em>una viñeta</em></h2>
+      <p class="intro">Doce obras reales con su nombre de verdad. Se filtran por serie y cada una abre un visor con la ficha: personaje, serie y zona del cuerpo.</p>
+      <div class="two">
+        <figure class="panel"><img src="/assets/jukaa/pantallas/galeria.webp" width="1200" height="750" loading="lazy" alt="Galería filtrada por Dragon Ball: Vegeta, Gogeta y Broly en viñetas con borde negro"><figcaption>Filtro «Dragon Ball». Un aviso para lectores de pantalla dice «Mostrando 3 obras de Dragon Ball».</figcaption></figure>
+        <figure class="panel"><img src="/assets/jukaa/pantallas/visor.webp" width="1200" height="750" loading="lazy" alt="Visor abierto con el tatuaje de Minato de Naruto en grande, la ficha y el botón Quiero uno así"><figcaption>El visor: foto grande, ficha y «Quiero uno así», que rellena el cotizador.</figcaption></figure>
+      </div>
+      <ul class="finds">
+        <li>El foco va al botón de cerrar, Escape cierra y el foco vuelve a la obra.</li>
+        <li>Imágenes en 480, 800 y 1400 px: el móvil descarga solo la que necesita.</li>
+        <li>La galería está en el HTML, no se monta con JavaScript: Google la lee.</li>
+        <li>Pie de página: «Los personajes pertenecen a sus autores; aquí se muestran como trabajo realizado».</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section class="sec" id="cotizador" data-thread="decision" aria-labelledby="ct-h">
+    <div class="wrap">
+      <p class="eyebrow">07 · Cotizador a WhatsApp</p>
+      <h2 id="ct-h">Cinco preguntas <em>y el mensaje</em> ya escrito</h2>
+      <p class="intro">Personaje, zona, tamaño en centímetros, color y días. Mientras se rellena, un globo de diálogo enseña el mensaje. Al enviar se abre WhatsApp con todo escrito. La web no guarda ningún dato.</p>
+      <div class="two">
+        <figure class="panel"><img src="/assets/jukaa/pantallas/cotizador.webp" width="1200" height="750" loading="lazy" alt="Cotizador relleno con Goku Super Saiyajin, zona Muslo y 22 cm, y el globo con el mensaje para WhatsApp"><figcaption>El globo se actualiza con cada respuesta.</figcaption></figure>
+        <div class="msg" aria-label="Ejemplo del mensaje que llega a WhatsApp">
+          <p class="k">Lo que recibe Jukaa</p>
+          <p>¡Hola Jukaa! Quiero cotizar un tatuaje.</p>
+          <p>• Personaje / serie: Goku Super Saiyajin, Dragon Ball<br>• Zona: Pantorrilla<br>• Tamaño: unos 22 cm<br>• Color: Full color<br>• Días que me acomodan: sábado<br>• Tengo 18 años o más</p>
+          <p>Te mando las referencias por aquí.</p>
+        </div>
+      </div>
+      <ul class="finds">
+        <li><b>Obligatorio solo lo justo:</b> personaje, zona y mayoría de edad. Los días, no.</li>
+        <li><b>Errores con texto</b> y el foco en el primer campo que falta. Si falta algo, WhatsApp no se abre.</li>
+        <li><b>Ayuda de medida:</b> «Un antebrazo completo son unos 20 a 25 cm».</li>
+        <li><b>Probado en cuatro casos:</b> vacío, sin la edad, completo y con tildes y emojis en el personaje.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 08 -->
+  <section class="sec alt" id="instagram" data-thread="decision" aria-labelledby="ig-h">
+    <div class="wrap">
+      <p class="eyebrow">08 · Instagram automático</p>
+      <h2 id="ig-h">Sube una foto <em>y sale en la web</em> al día siguiente</h2>
+      <p class="intro">Jukaa publica en Instagram, no en una web. Así que la web se actualiza sola. El visitante nunca carga nada de Meta: las fotos se sirven desde el propio sitio.</p>
+      <figure class="panel wide"><img src="/assets/jukaa/pantallas/instagram.webp" width="1200" height="750" loading="lazy" alt="Sección Recién salido de la camilla con seis fotos de Instagram en viñetas con borde negro"><figcaption>«Recién salido de la camilla»: las seis últimas publicaciones.</figcaption></figure>
+      <ol class="steps">
+        <li><b>Behold</b><p>Un servicio gratuito conecta la cuenta de Instagram y da sus últimas fotos en un archivo de datos.</p></li>
+        <li><b>GitHub Action</b><p>Una vez al día descarga ese archivo, guarda las fotos en el proyecto y publica. Solo si hay fotos nuevas.</p></li>
+        <li><b>Lista de ocultar</b><p>Un archivo con las publicaciones que no deben salir nunca: fotos personales o con menores.</p></li>
+        <li><b>Respaldo</b><p>Si algo falla, no se toca nada y se quedan las últimas fotos buenas. Si Behold cambia, la misma tarea puede usar la API oficial de Meta.</p></li>
+      </ol>
+      <div class="gap">
+        <p class="k">Por qué así</p>
+        <p>La API antigua de Instagram para cuentas personales cerró en diciembre de 2024. Los widgets gratuitos meten su marca, cookies y scripts de terceros. Descargando el feed una vez al día, el plan gratuito de Behold no se agota.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 -->
+  <section class="sec" id="movil" data-thread="decision" aria-labelledby="mo-h">
+    <div class="wrap">
+      <p class="eyebrow">09 · En el móvil</p>
+      <h2 id="mo-h">Pensada para quien llega <em>desde la bio</em></h2>
+      <p class="intro">Casi todo el mundo entra desde el enlace de Instagram, con el móvil. El Goku asoma en la primera pantalla y el botón de cotizar está siempre arriba.</p>
+      <div class="mob">
+        <figure class="panel phone"><img src="/assets/jukaa/pantallas/m-hero.webp" width="390" height="844" loading="lazy" alt="Portada en el móvil con el titular y la página de manga"></figure>
+        <figure class="panel phone"><img src="/assets/jukaa/pantallas/m-obras.webp" width="390" height="844" loading="lazy" alt="Galería en el móvil con los filtros por serie"></figure>
+        <figure class="panel phone"><img src="/assets/jukaa/pantallas/m-cotizar.webp" width="390" height="844" loading="lazy" alt="Cotizador en el móvil con el campo de personaje y las zonas del cuerpo"></figure>
+      </div>
+      <ul class="finds">
+        <li>Botones y enlaces de 44 px de alto como mínimo.</li>
+        <li>Sin nada que se salga del ancho a 390 px ni a 1440 px.</li>
+        <li>El vídeo del proceso no se reproduce solo: tiene controles y no se descarga hasta que se pide.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="sec alt" id="rendimiento" data-thread="resultado" aria-labelledby="re-h">
+    <div class="wrap">
+      <p class="eyebrow">10 · Rendimiento y accesibilidad</p>
+      <h2 id="re-h">Lo que pesa, <em>medido</em></h2>
+      <p class="intro">Medido con Playwright en un móvil de 390 px con pantalla x3 y en un ordenador de 1440 px, con la web servida en local.</p>
+      <div class="stats">
+        <div class="stat"><b>644 KB</b><p>al abrir en el móvil</p></div>
+        <div class="stat"><b>956 KB</b><p>tras recorrerla entera en el móvil (antes 9,4 MB)</p></div>
+        <div class="stat"><b>0</b><p>peticiones a otros dominios: ni fuentes ni Instagram</p></div>
+        <div class="stat"><b>0</b><p>fallos de accesibilidad en axe-core</p></div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>Mediciones de la web final</caption>
+          <thead><tr><th scope="col">Prueba</th><th scope="col">Móvil 390</th><th scope="col">Ordenador 1440</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Peso al abrir</th><td>644 KB</td><td>661 KB</td></tr>
+            <tr><th scope="row">Peso tras recorrerla</th><td>956 KB</td><td>907 KB</td></tr>
+            <tr><th scope="row">Saltos de diseño (CLS)</th><td>0,0009</td><td>0,0013</td></tr>
+            <tr><th scope="row">Errores de consola</th><td>0</td><td>0</td></tr>
+            <tr><th scope="row">Elementos fuera del ancho</th><td>0</td><td>0</td></tr>
+            <tr><th scope="row">Encabezados h1</th><td>1</td><td>1</td></tr>
+            <tr><th scope="row">Imágenes sin texto alternativo</th><td>0</td><td>0</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Las 12 obras abren el visor y rellenan el cotizador. Con «menos movimiento» activado, las viñetas salen a color desde el principio. Falta medir en red 4G real y en un iPhone.</p>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="sec" id="falta" data-thread="estado" aria-labelledby="fa-h">
+    <div class="wrap">
+      <p class="eyebrow">11 · Qué falta</p>
+      <h2 id="fa-h">Lo que depende <em>de Jukaa</em></h2>
+      <p class="intro">La web está hecha. Lo que queda no se puede hacer sin él, y nada se publica a medias.</p>
+      <div class="cols">
+        <div class="col"><h3>Conectar Instagram</h3><ul class="finds"><li>Pasar la cuenta a profesional (Creador). Es gratis.</li><li>Autorizar Behold con su propia sesión. Nadie más ve su contraseña.</li><li>Hasta entonces, la web enseña seis fotos de respaldo.</li></ul></div>
+        <div class="col"><h3>Confirmar datos</h3><ul class="finds"><li>El número de WhatsApp, que salía de la web vieja: mandarse un mensaje de prueba desde el cotizador.</li><li>La zona del cuerpo de cada obra, deducida de las fotos.</li><li>Si quiere publicar dirección, horario o abono. Hoy dice «te lo paso por WhatsApp».</li></ul></div>
+        <div class="col"><h3>Después</h3><ul class="finds"><li>Probar el recorrido completo en un iPhone y un Android desde la bio de Instagram.</li><li>Medir cuántas cotizaciones llegan desde la web.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section class="sec alt" id="vivo" aria-labelledby="li-h">
+    <div class="wrap">
+      <p class="eyebrow">12 · Pruébala aquí</p>
+      <h2 id="li-h">La web, <em>en vivo</em> dentro del caso</h2>
+      <p class="intro">Filtra la galería, abre una obra o prueba el cotizador sin salir de esta página. O ábrela en otra pestaña.</p>
+      <div class="live">
+        <div class="live-box" data-live>
+          <img src="/assets/jukaa/pantallas/hero.webp" width="1200" height="750" loading="lazy" alt="">
+          <button type="button" class="btn btn-red live-go">Cargar la web en vivo</button>
+        </div>
+        <div class="deep">
+          <a class="btn" href="https://jukaatattoo.rodd.es/#obras" target="_blank" rel="noopener">Obras ↗</a>
+          <a class="btn" href="https://jukaatattoo.rodd.es/#proceso" target="_blank" rel="noopener">Cómo trabajo ↗</a>
+          <a class="btn" href="https://jukaatattoo.rodd.es/#instagram" target="_blank" rel="noopener">Instagram ↗</a>
+          <a class="btn" href="https://jukaatattoo.rodd.es/#cotizar" target="_blank" rel="noopener">Cotizar ↗</a>
+          <a class="btn btn-red" href="https://jukaatattoo.rodd.es" target="_blank" rel="noopener">Abrir jukaatattoo.rodd.es ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="share-sec" id="compartir" aria-labelledby="sh-h">
+    <div class="wrap">
+      <p class="ono ono-sm" aria-hidden="true">FIN!</p>
+      <h2 id="sh-h">¿Te sirvió? <em>Compártelo</em></h2>
+      <p>Si conoces a alguien que vive de Instagram y necesita una web que cotice por él, pásale este caso.</p>
+      <div class="share-row">
+        <button type="button" class="btn btn-red" data-share>Compartir</button>
+        <button type="button" class="btn" data-copy>Copiar enlace</button>
+        <a class="btn" href="https://wa.me/?text=Jukaa%20Tattoo%3A%20as%C3%AD%20se%20hizo%20la%20web%20de%20un%20tatuador%20de%20anime%20en%20Santiago%20https%3A%2F%2Frodrigonegrete.es%2Fjukaa%2F" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frodrigonegrete.es%2Fjukaa%2F" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://twitter.com/intent/tweet?text=Jukaa%20Tattoo%3A%20anime%20a%20todo%20color%2C%20hecho%20con%20Claude&amp;url=https%3A%2F%2Frodrigonegrete.es%2Fjukaa%2F" target="_blank" rel="noopener">X</a>
+        <a class="btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frodrigonegrete.es%2Fjukaa%2F" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <p class="copied" role="status" aria-live="polite"></p>
+      <div class="share-row fin">
+        <a href="https://jukaatattoo.rodd.es" target="_blank" rel="noopener" class="btn btn-red">Visitar jukaatattoo.rodd.es ↗</a>
+        <a href="/#contacto" class="btn">Hablemos</a>
+        <a href="/#proyectos" class="btn">Más proyectos</a>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module" src="/src/case-fold.js"></script>
+</body>
+</html>

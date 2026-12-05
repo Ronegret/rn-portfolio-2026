@@ -17,6 +17,7 @@ Idiomas del sitio: español, catalán e inglés. El contenido de cada caso de es
 - [Copeteo](https://rodrigonegrete.es/copeteo/): coctelería de bolsillo en español; marcas lo que tienes en casa y te dice qué cócteles puedes preparar, con laboratorio de mezclas y 694 fotos IA revisadas.
 - [ISA](https://rodrigonegrete.es/isa/): web real de una terapeuta de medicina tradicional china a domicilio en Jaén; identidad yin-yang, pétalos que siguen al cursor, contenido para aprender y reservas por chat y voz.
 - [Mariani Tasty’s](https://rodrigonegrete.es/mariani/): web real de una pastelera chilena en Winter Haven (Florida); 87 tortas generadas con IA en local, configurador con precio por invitado al instante y una asistente que cotiza por chat y voz, en español e inglés.
+- [Jukaa Tattoo](https://rodrigonegrete.es/jukaa/): web real de un tatuador de anime y cartoon a todo color en Maipú (Santiago de Chile); tres propuestas y un jurado de agentes, el «Tomo 01» de un manga, cotizador que escribe el WhatsApp e Instagram que se actualiza solo.
 - [Invitoo](https://rodrigonegrete.es/invitoo/): invitaciones de boda digitales con IA.
 - [Just Enjoy](https://rodrigonegrete.es/just-enjoy/): planificador de viajes con agentes y automatización (TFM del máster en equipo; parte de Rodrigo: frontend, diseño UX/UI e interfaces y parte de la automatización en n8n).
 - [PDF Rodd](https://rodrigonegrete.es/pdf-rodd/): editor de PDF en el navegador.
