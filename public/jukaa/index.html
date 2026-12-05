@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-cf-thread-only>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -94,21 +94,23 @@
     <li><a href="#cliente"><b>01</b> El cliente</a></li>
     <li><a href="#vieja"><b>02</b> La web vieja</a></li>
     <li><a href="#competencia"><b>03</b> Competencia</a></li>
-    <li><a href="#concurso"><b>04</b> Tres propuestas</a></li>
-    <li><a href="#direccion"><b>05</b> Tomo 01</a></li>
-    <li><a href="#galeria"><b>06</b> Galería y visor</a></li>
-    <li><a href="#trayectoria"><b>07</b> Quién es Jukaa</a></li>
-    <li><a href="#cotizador"><b>08</b> Cotizador</a></li>
-    <li><a href="#instagram"><b>09</b> Instagram solo</a></li>
-    <li><a href="#movil"><b>10</b> En el móvil</a></li>
-    <li><a href="#rendimiento"><b>11</b> Medido</a></li>
-    <li><a href="#falta"><b>12</b> Qué falta</a></li>
-    <li><a href="#vivo"><b>13</b> Pruébala aquí</a></li>
+    <li><a href="#publico"><b>04</b> Para quién</a></li>
+    <li><a href="#concurso"><b>05</b> Tres propuestas</a></li>
+    <li><a href="#direccion"><b>06</b> Tomo 01</a></li>
+    <li><a href="#galeria"><b>07</b> Galería y visor</a></li>
+    <li><a href="#trayectoria"><b>08</b> Quién es Jukaa</a></li>
+    <li><a href="#cotizador"><b>09</b> Cotizador</a></li>
+    <li><a href="#instagram"><b>10</b> Instagram solo</a></li>
+    <li><a href="#movil"><b>11</b> En el móvil</a></li>
+    <li><a href="#rendimiento"><b>12</b> Medido</a></li>
+    <li><a href="#equipo"><b>13</b> Agentes y skills</a></li>
+    <li><a href="#proceso"><b>14</b> Cómo se hizo</a></li>
+    <li><a href="#resultados"><b>15</b> Resultados</a></li>
+    <li><a href="#vivo"><b>16</b> Pruébala aquí</a></li>
   </ol>
 </nav>
 
 <main>
-  <!-- 01 -->
   <section class="sec" id="cliente" data-thread="problema" aria-labelledby="cl-h">
     <div class="wrap">
       <p class="eyebrow">01 · El cliente y el problema</p>
@@ -128,7 +130,6 @@
     </div>
   </section>
 
-  <!-- 02 -->
   <section class="sec alt" id="vieja" data-thread="problema" aria-labelledby="vi-h">
     <div class="wrap">
       <p class="eyebrow">02 · Auditoría de la web vieja</p>
@@ -154,7 +155,6 @@
     </div>
   </section>
 
-  <!-- 03 -->
   <section class="sec" id="competencia" data-thread="problema" aria-labelledby="co-h">
     <div class="wrap">
       <p class="eyebrow">03 · Estudio de competencia</p>
@@ -187,10 +187,26 @@
     </div>
   </section>
 
-  <!-- 04 -->
-  <section class="sec alt" id="concurso" data-thread="decision" aria-labelledby="cn-h">
+  <section class="sec alt" id="publico" data-thread="problema" aria-labelledby="pu-h">
     <div class="wrap">
-      <p class="eyebrow">04 · Concurso de tres agencias</p>
+      <p class="eyebrow">04 · Para quién</p>
+      <h2 id="pu-h">Tres visitantes, <em>una misma duda</em>: ¿me lo hace a color?</h2>
+      <p class="intro">Perfiles de trabajo sacados de su Instagram y del estudio de competencia. No son entrevistas: sirvieron para decidir qué tenía que resolver cada pantalla.</p>
+      <div class="cols">
+        <div class="col"><p class="k">Llega desde la bio</p><h3>El fan de una serie</h3><p>Vio un Goku en un reel y quiere a su personaje favorito. Entra con el móvil y decide en segundos si sigue.</p><p><b>Necesita:</b> ver obras de su serie, a color, nada más entrar.</p></div>
+        <div class="col"><p class="k">Compara estudios</p><h3>El que no se decide</h3><p>Duda entre varios tatuadores de Santiago que solo cotizan por DM y no dicen qué datos mandar.</p><p><b>Necesita:</b> pruebas de nivel, como premios y jurados, y una forma clara de pedir precio.</p></div>
+        <div class="col"><p class="k">Ya es cliente</p><h3>El que vuelve</h3><p>Ya lleva un tatuaje de Jukaa y quiere otro personaje o ampliar el que tiene.</p><p><b>Necesita:</b> cotizar rápido, sin repetir la conversación desde cero.</p></div>
+      </div>
+      <div class="gap">
+        <p class="k">El trabajo que hay que resolver</p>
+        <p>«Cuando veo un tatuaje de anime que me encanta, quiero saber si este tatuador puede hacer el mío a color y cuánto me costaría, sin cinco mensajes de ida y vuelta.»</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="concurso" data-thread="decision" aria-labelledby="cn-h">
+    <div class="wrap">
+      <p class="eyebrow">05 · Concurso de tres agencias</p>
       <h2 id="cn-h">Tres prototipos <em>y un jurado</em> que los abrió todos</h2>
       <p class="intro">Tres agentes de IA con perfil de agencia hicieron cada uno un prototipo completo. Un cuarto agente, el jurado, los abrió en ordenador y en móvil, pulsó cada filtro, envió el cotizador vacío y lleno, y puntuó ocho criterios del 1 al 10.</p>
       <div class="car" data-carousel aria-label="Las tres propuestas">
@@ -229,10 +245,9 @@
     </div>
   </section>
 
-  <!-- 05 -->
-  <section class="sec" id="direccion" data-thread="decision" aria-labelledby="di-h">
+  <section class="sec alt" id="direccion" data-thread="decision" aria-labelledby="di-h">
     <div class="wrap">
-      <p class="eyebrow">05 · La dirección ganadora</p>
+      <p class="eyebrow">06 · La dirección ganadora</p>
       <h2 id="di-h">El primer tomo <em>de un manga</em> impreso</h2>
       <p class="intro">En un manga solo la portada va a color. Aquí pasa lo mismo: la página es papel y tinta, y el color lo ponen los tatuajes. Un solo rojo, el del sello, para los botones y los acentos.</p>
       <div class="swatches">
@@ -263,10 +278,9 @@
     </div>
   </section>
 
-  <!-- 06 -->
-  <section class="sec alt" id="galeria" data-thread="decision" aria-labelledby="ga-h">
+  <section class="sec" id="galeria" data-thread="decision" aria-labelledby="ga-h">
     <div class="wrap">
-      <p class="eyebrow">06 · Galería y visor</p>
+      <p class="eyebrow">07 · Galería y visor</p>
       <h2 id="ga-h">Cada tatuaje, <em>una viñeta</em></h2>
       <p class="intro">Veinticinco obras reales con su nombre de verdad: doce de la web vieja y trece sacadas de su Instagram. Se filtran por serie y cada una abre un visor con la ficha: personaje, serie y zona del cuerpo.</p>
       <div class="two">
@@ -282,10 +296,9 @@
     </div>
   </section>
 
-  <!-- 07 -->
   <section class="sec alt" id="trayectoria" data-thread="decision" aria-labelledby="tr-h">
     <div class="wrap">
-      <p class="eyebrow">07 · Quién es Jukaa</p>
+      <p class="eyebrow">08 · Quién es Jukaa</p>
       <h2 id="tr-h">El mejor argumento <em>estaba en su Instagram</em></h2>
       <p class="intro">La primera versión enseñaba los tatuajes pero no a quien los hace. Al ponerla delante del cliente faltaba lo que más vende: quién es Jukaa y por qué es de los mejores. En Google no hay nada sobre él, así que la historia salió de sus 178 publicaciones, desde junio de 2020.</p>
       <div class="two">
@@ -313,10 +326,9 @@
     </div>
   </section>
 
-  <!-- 08 -->
   <section class="sec" id="cotizador" data-thread="decision" aria-labelledby="ct-h">
     <div class="wrap">
-      <p class="eyebrow">08 · Cotizador a WhatsApp</p>
+      <p class="eyebrow">09 · Cotizador a WhatsApp</p>
       <h2 id="ct-h">Cinco preguntas <em>y el mensaje</em> ya escrito</h2>
       <p class="intro">Personaje, zona, tamaño en centímetros, color y días. Mientras se rellena, un globo de diálogo enseña el mensaje. Al enviar se abre WhatsApp con todo escrito. La web no guarda ningún dato.</p>
       <div class="two">
@@ -337,10 +349,9 @@
     </div>
   </section>
 
-  <!-- 09 -->
   <section class="sec alt" id="instagram" data-thread="decision" aria-labelledby="ig-h">
     <div class="wrap">
-      <p class="eyebrow">09 · Instagram automático</p>
+      <p class="eyebrow">10 · Instagram automático</p>
       <h2 id="ig-h">Sube una foto <em>y sale en la web</em> al día siguiente</h2>
       <p class="intro">Jukaa publica en Instagram, no en una web. Así que la web se actualiza sola. El visitante nunca carga nada de Meta: las fotos se sirven desde el propio sitio.</p>
       <figure class="panel wide"><img src="/assets/jukaa/pantallas/instagram.webp" width="1200" height="750" loading="lazy" alt="Sección Recién salido de la camilla con seis fotos de Instagram en viñetas con borde negro"><figcaption>«Recién salido de la camilla»: las seis últimas publicaciones.</figcaption></figure>
@@ -357,10 +368,9 @@
     </div>
   </section>
 
-  <!-- 10 -->
   <section class="sec" id="movil" data-thread="decision" aria-labelledby="mo-h">
     <div class="wrap">
-      <p class="eyebrow">10 · En el móvil</p>
+      <p class="eyebrow">11 · En el móvil</p>
       <h2 id="mo-h">Pensada para quien llega <em>desde la bio</em></h2>
       <p class="intro">Casi todo el mundo entra desde el enlace de Instagram, con el móvil. El Goku asoma en la primera pantalla y el botón de cotizar está siempre arriba.</p>
       <div class="mob">
@@ -390,10 +400,9 @@
     </div>
   </section>
 
-  <!-- 11 -->
   <section class="sec alt" id="rendimiento" data-thread="resultado" aria-labelledby="re-h">
     <div class="wrap">
-      <p class="eyebrow">11 · Rendimiento y accesibilidad</p>
+      <p class="eyebrow">12 · Rendimiento y accesibilidad</p>
       <h2 id="re-h">Lo que pesa, <em>medido</em></h2>
       <p class="intro">Medido con Playwright en un móvil de 390 px con pantalla x3 y en un ordenador de 1440 px, con la web servida en local.</p>
       <div class="stats">
@@ -421,24 +430,60 @@
     </div>
   </section>
 
-  <!-- 12 -->
-  <section class="sec" id="falta" data-thread="estado" aria-labelledby="fa-h">
+  <section class="sec" id="equipo" data-thread="resultado" aria-labelledby="eq-h">
     <div class="wrap">
-      <p class="eyebrow">12 · Qué falta</p>
-      <h2 id="fa-h">Lo que depende <em>de Jukaa</em></h2>
-      <p class="intro">La web está hecha. Lo que queda no se puede hacer sin él, y nada se publica a medias.</p>
+      <p class="eyebrow">13 · Agencias, agentes y skills</p>
+      <h2 id="eq-h">Un equipo de IA <em>con roles distintos</em></h2>
+      <p class="intro">La web la construyó Claude Code y yo dirigí cada decisión. En cada fase, agentes de IA independientes la revisaron por separado y sin tocar los archivos. Solo entró lo que se podía comprobar en una captura o en una medición.</p>
       <div class="cols">
-        <div class="col"><h3>Conectar Instagram</h3><ul class="finds"><li>Pasar la cuenta a profesional (Creador). Es gratis.</li><li>Autorizar Behold con su propia sesión. Nadie más ve su contraseña.</li><li>Hasta entonces, la web enseña seis fotos de respaldo.</li></ul></div>
-        <div class="col"><h3>Confirmar datos</h3><ul class="finds"><li>El número de WhatsApp, que salía de la web vieja: mandarse un mensaje de prueba desde el cotizador.</li><li>La zona del cuerpo de cada obra, deducida de las fotos.</li><li>La trayectoria: la segunda categoría de su doble primer lugar en Maipú Terror 2024, el nombre de dos expos donde fue jurado y si quiere que salga su hijo.</li><li>Si quiere publicar dirección, horario o abono. Hoy dice «te lo paso por WhatsApp».</li></ul></div>
-        <div class="col"><h3>Después</h3><ul class="finds"><li>Probar el recorrido completo en un iPhone y un Android desde la bio de Instagram.</li><li>Medir cuántas cotizaciones llegan desde la web.</li></ul></div>
+        <div class="col"><p class="k">Ronda 1 · Auditoría</p><h3>Tres especialistas</h3><p>Marca, conversión y rendimiento revisaron la web vieja. Coincidieron en lo grave: 12,9 MB, ningún h1, textos en inglés y una promesa de blackwork que no se cumplía.</p></div>
+        <div class="col"><p class="k">Ronda 2 · Concurso</p><h3>Tres agencias y un jurado</h3><p>Cada agencia hizo un prototipo completo: Viñeta, Póster y Tinta. El jurado los abrió en ordenador y móvil, probó cada filtro y el cotizador, y puntuó ocho criterios sobre 80.</p></div>
+        <div class="col"><p class="k">Ronda 3 · Revisión final</p><h3>UX/UI y pruebas en móvil</h3><p>Dos agentes en cinco móviles de 320 a 430 px. De ahí salieron la galería corta, el rojo con más contraste y la página que ya no se mueve de lado.</p></div>
+      </div>
+      <h3 class="sub">Skills y herramientas</h3>
+      <ul class="finds">
+        <li><b>animate.</b> Guía de movimiento basada en la filosofía de Emil Kowalski: curvas y duraciones medidas, y una versión quieta para quien pide menos movimiento.</li>
+        <li><b>Claude in Chrome.</b> Leyó sus 178 publicaciones de Instagram una a una para sacar su trayectoria, con una sesión ya iniciada en el navegador.</li>
+        <li><b>Playwright.</b> Capturas, pesos, saltos de diseño y las pruebas en cinco tamaños de móvil.</li>
+        <li><b>axe-core.</b> La revisión automática de accesibilidad: 0 fallos.</li>
+        <li><b>Behold y GitHub Actions.</b> El Instagram que se actualiza solo una vez al día.</li>
+        <li><b>Vercel.</b> Cada cambio subido a GitHub se publica solo en jukaatattoo.rodd.es.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec alt" id="proceso" data-thread="resultado" aria-labelledby="pr-h">
+    <div class="wrap">
+      <p class="eyebrow">14 · Cómo se hizo</p>
+      <h2 id="pr-h">De la web vieja <em>a jukaatattoo.rodd.es</em></h2>
+      <ol class="steps">
+        <li><b>Auditoría</b><p>Tres agentes revisan la web vieja: 12,9 MB, sin h1, en inglés y prometiendo blackwork.</p></li>
+        <li><b>Estudio</b><p>Webs premiadas y competidores de Santiago. El hueco: nadie especializado en anime con web propia.</p></li>
+        <li><b>Concurso</b><p>Tres prototipos y un jurado. Gana Viñeta con 61 de 80, con cuatro ideas de las otras dos.</p></li>
+        <li><b>Construcción</b><p>Galería de 25 obras con visor, cotizador a WhatsApp e Instagram automático.</p></li>
+        <li><b>Movimiento</b><p>La aguja que pinta las viñetas, la intro de 5 segundos y una onomatopeya por capítulo.</p></li>
+        <li><b>Publicación</b><p>jukaatattoo.rodd.es con HTTPS en Vercel. El subdominio dejó Hostinger y pasó a apuntar a la web nueva.</p></li>
+        <li><b>Quién es Jukaa</b><p>Su trayectoria, sacada de 178 publicaciones: premios, jurados y un menú que la vende.</p></li>
+        <li><b>Móvil de verdad</b><p>El menú, el movimiento lateral y las imágenes guardadas, arreglados tras probarla en un móvil real.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="resultados" data-thread="resultado" aria-labelledby="rs-h">
+    <div class="wrap">
+      <p class="eyebrow">15 · Resultados y aprendizajes</p>
+      <h2 id="rs-h">Lo que <em>salió bien</em> y lo que queda</h2>
+      <div class="cols">
+        <div class="col"><h3>Resultados</h3><ul class="finds"><li>Web publicada en jukaatattoo.rodd.es con HTTPS.</li><li>De 9,4 MB a 956 KB en el móvil, sin pedir nada a otros dominios.</li><li>25 obras reales con su nombre, serie y zona del cuerpo.</li><li>Un cotizador que deja el WhatsApp escrito.</li><li>8 primeros lugares y 11 podios contados en la portada, el menú y Google.</li><li>0 fallos de accesibilidad y 0 movimiento lateral en cinco móviles.</li></ul></div>
+        <div class="col"><h3>Aprendizajes</h3><ul class="finds"><li>El mejor argumento de venta no estaba ni en la web vieja ni en Google: estaba en su Instagram.</li><li>Un concurso entre tres prototipos decide mejor que discutir una sola idea.</li><li>Probar en el móvil real del cliente encuentra fallos que las pruebas automáticas no ven, como los archivos viejos guardados.</li><li>Una imagen cambiada necesita un nombre nuevo, o el móvil sigue enseñando la anterior.</li></ul></div>
+        <div class="col"><h3>Lo que depende de Jukaa</h3><ul class="finds"><li>Pasar Instagram a cuenta profesional y autorizar Behold con su propia sesión. Hasta entonces, la web enseña seis fotos de respaldo.</li><li>Confirmar el WhatsApp con un mensaje de prueba desde el cotizador.</li><li>Confirmar la zona del cuerpo de cada obra, deducida de las fotos.</li><li>Confirmar la trayectoria: la segunda categoría de su doble primer lugar en Maipú Terror 2024, el nombre de dos expos donde fue jurado y si quiere que salga su hijo.</li><li>Decidir si publica dirección, horario o abono. Hoy dice «te lo paso por WhatsApp».</li><li>Probar el recorrido desde la bio en un iPhone y un Android, y medir cuántas cotizaciones llegan.</li></ul></div>
       </div>
     </div>
   </section>
 
-  <!-- 13 -->
   <section class="sec alt" id="vivo" aria-labelledby="li-h">
     <div class="wrap">
-      <p class="eyebrow">13 · Pruébala aquí</p>
+      <p class="eyebrow">16 · Pruébala aquí</p>
       <h2 id="li-h">La web, <em>en vivo</em> dentro del caso</h2>
       <p class="intro">Filtra la galería, abre una obra o prueba el cotizador sin salir de esta página. O ábrela en otra pestaña.</p>
       <div class="live">
