@@ -195,8 +195,8 @@
     let en = false;
     try { en = localStorage.getItem('rn-lang') === 'en'; } catch (e) { /* modo privado */ }
     const t = en
-      ? { h: 'Does this way of working fit your team?', p: 'I’m looking for my next role as an AI Product Designer. If this case is the kind of work you need, let’s talk.', a: 'Let’s talk', cv: 'View CV' }
-      : { h: '¿Te encaja cómo trabajo?', p: 'Busco mi próximo reto como AI Product Designer. Si este caso es el tipo de trabajo que necesitas, hablemos.', a: 'Hablemos', cv: 'Ver CV' };
+      ? { h: 'Want to know more about this project?', p: 'If you have questions about this case or how I built it, write to me.', a: 'Let’s talk', cv: 'View CV' }
+      : { h: '¿Quieres saber más de este proyecto?', p: 'Si tienes preguntas sobre este caso o sobre cómo lo hice, escríbeme.', a: 'Hablemos', cv: 'Ver CV' };
     const st = document.createElement('style');
     st.textContent = '.rn-cta{max-width:920px;margin:72px auto 96px;padding:40px clamp(20px,5vw,48px);border:1px solid color-mix(in srgb,currentColor 20%,transparent);border-radius:20px;text-align:center;color:inherit;font:inherit;box-sizing:border-box;width:calc(100% - 32px)}'
       + '.rn-cta h2{font-size:clamp(1.4rem,3vw,2rem);line-height:1.2;margin:0 0 10px}'

@@ -14,7 +14,7 @@
     <meta property="og:site_name" content="Rodrigo Negrete Portfolio">
     <meta property="og:url" content="https://rodrigonegrete.es/pdf-rodd/">
     <meta property="og:title" content="PDF Rodd — Editor PDF online gratuito">
-    <meta property="og:description" content="Editor PDF en navegador para editar texto, firmar, resaltar, borrar, comprimir y exportar documentos de forma rÃ¡pida.">
+    <meta property="og:description" content="Editor PDF en navegador para editar texto, firmar, resaltar, borrar, comprimir y exportar documentos de forma rápida.">
     <meta property="og:image" content="https://rodrigonegrete.es/assets/og/pdf.jpg">
     <meta property="og:image:secure_url" content="https://rodrigonegrete.es/assets/seo/rodrigo-negrete-og.png">
     <meta property="og:image:type" content="image/jpeg">
@@ -195,7 +195,7 @@
             <i class="ph ph-text-t text-xl"></i>
         </button>
         <button onclick="runOcrOnCurrentPage()" id="tool-ocr" class="tool-btn w-10 h-10 flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 border border-transparent flex-shrink-0" title="Reconocer texto escaneado con OCR">
-            <i class="ph ph-scan-text text-xl"></i>
+            <i class="ph ph-scan text-xl"></i>
         </button>
         <button onclick="toggleTool('highlight')" id="tool-highlight" class="tool-btn w-10 h-10 flex items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 border border-transparent flex-shrink-0" title="Resaltar">
             <i class="ph ph-highlighter text-xl"></i>
@@ -567,7 +567,7 @@
     };
 
     window.changeZoom = async (delta) => {
-        const newScale = Math.max(0.75, Math.min(2.5, state.scale + delta));
+        const newScale = Math.max(0.4, Math.min(2.5, state.scale + delta));
         if (newScale !== state.scale) {
             if(state.canvas) state.pageData[state.currentPage] = capturePageState();
             state.scale = newScale;
@@ -662,6 +662,8 @@
 
         try {
             const page = await state.pdfDoc.getPage(state.currentPage);
+            // en móvil la primera vista se ajusta al ancho de la pantalla; luego manda el zoom del usuario
+            if (window.innerWidth < 768 && !state.fitDone) { state.fitDone = true; state.scale = Math.max(0.4, Math.min(1, (window.innerWidth - 24) / page.getViewport({ scale: 1 }).width)); }
             const viewport = page.getViewport({ scale: state.scale });
             state.pageViewInfo = page.view;
 
@@ -907,7 +909,7 @@
 
             state.isHistoryProcessing = false;
             if (!added.length) {
-                setStatus('OCR no encontrÃ³ texto claro en esta pÃ¡gina');
+                setStatus('OCR no encontró texto claro en esta página');
                 return;
             }
 
@@ -917,7 +919,7 @@
             setStatus(`OCR listo: ${added.length} bloque${added.length === 1 ? '' : 's'} editable${added.length === 1 ? '' : 's'}`);
         } catch (error) {
             console.error(error);
-            setStatus('OCR fallÃ³. Prueba con un PDF mÃ¡s nÃ­tido.');
+            setStatus('OCR falló. Prueba con un PDF más nítido.');
         } finally {
             state.isOcrRunning = false;
         }
