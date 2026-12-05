@@ -27,16 +27,16 @@
     <meta name="twitter:image" content="https://rodrigonegrete.es/assets/og/pdf.jpg">
     
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="/PDF/vendor/tailwind-play.js"></script>
     
     <!-- Librerías Core -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+    <script src="/PDF/vendor/pdf.min.js"></script>
+    <script src="/PDF/vendor/fabric.min.js"></script>
     <!-- Fork de pdf-lib (MIT) que abre PDFs protegidos contra modificación (facturas, etc.) -->
     <script src="/PDF/vendor/pdf-lib-cantoo-2.11.1.min.js"></script>
     
     <!-- Iconos Phosphor -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="/PDF/vendor/phosphor/style.css">
 
     <script>
         tailwind.config = {
@@ -328,7 +328,7 @@
 
 <script>
     // Configuración Base
-    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+    pdfjsLib.GlobalWorkerOptions.workerSrc = '/PDF/vendor/pdf.worker.min.js';
     
     // Estado Global
     const state = {
