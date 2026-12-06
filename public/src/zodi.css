@@ -1000,3 +1000,8 @@ button.btn-secondary, button.btn-primary { font: inherit; font-weight: 900; curs
   .z-toc { width: calc(100% - 28px); }
   .z-toc ol { grid-template-columns: 1fr; }
 }
+
+/* Revisión 6-dic: la banda de «Cuatro tonos» va de borde a borde y su contenido se alinea con las demás secciones */
+.section.dark-band { width: 100%; max-width: none; padding-inline: max(var(--gutter), calc((100% - var(--max)) / 2)); }
+/* La barra de arriba lleva fondo: el texto ya no pasa por debajo de «Volver» y «Abrir la web» */
+.z-nav { top: 0; left: 0; right: 0; padding: 12px 16px; pointer-events: auto; background: rgba(6, 6, 8, .88); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
