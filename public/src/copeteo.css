@@ -54,7 +54,7 @@ p{margin:0 0 1em;max-width:var(--t-measure)}
 .btn:active{transform:scale(.97)}
 
 /* nav fija */
-.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:flex-end;padding:16px max(16px,env(safe-area-inset-right));pointer-events:none}
+.top{position:absolute;inset:0 0 auto;z-index:50;display:flex;justify-content:flex-end;padding:16px max(16px,env(safe-area-inset-right));pointer-events:none}
 .top>*{pointer-events:auto}
 .visit{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:rgba(11,9,10,.72);border:1px solid var(--line2);color:var(--cream);font:600 .9rem/1 var(--f-s);text-decoration:none;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .visit:hover{border-color:var(--gold)}
