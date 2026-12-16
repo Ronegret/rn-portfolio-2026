@@ -37,7 +37,7 @@ document.querySelectorAll('.pv[data-live]').forEach((pv) => {
   const scr = pv.querySelector('.pv-screen'), vid = pv.querySelector('video'), card = pv.closest('.bfeat') || pv;
   const play = pv.querySelector('.pv-play'), exit = pv.querySelector('.pv-exit'), load = pv.querySelector('.pv-load');
   // En móvil y tablet, el clip: la web entera dentro de la portada duplica la memoria de la pestaña y Chrome móvil la cerraba
-  let fr = null, timer = 0, gone = 0, inView = false, wanted = !still, failed = !allowed || matchMedia('(pointer: coarse), (max-width: 900px)').matches;
+  let fr = null, timer = 0, gone = 0, inView = false, wanted = !still, failed = !allowed || document.documentElement.classList.contains('ligero') || matchMedia('(pointer: coarse), (max-width: 900px)').matches;
   const held = () => !!pv.closest('[data-tj-hold]');
   if (still) pv.classList.add('is-still');
   new ResizeObserver(() => pv.style.setProperty('--s', (scr.clientWidth / W).toFixed(4))).observe(scr);
@@ -80,6 +80,8 @@ document.querySelectorAll('.pv[data-live]').forEach((pv) => {
     if (inView && !held() && !document.hidden) { clearTimeout(gone); idle(mount, { timeout: 1500 }); if (failed && wanted) clip(true); }
     else { clip(false); clearTimeout(gone); gone = setTimeout(drop, held() || document.hidden ? 0 : 4000); } // margen para no recargar al rozar el borde
   };
+
+  addEventListener('rn-ligero', () => { if (pv.classList.contains('is-on')) return; failed = true; drop(); sync(); }, { once: true }); // equipo lento: el clip, no la web entera (salvo si la está usando)
 
   const enter = () => {
     if (!fr) return;
