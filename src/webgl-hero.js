@@ -195,4 +195,4 @@ async function init() {
   if (!document.hidden) start();
 }
 
-if (canvas && hero) init();
+if (canvas && hero && !root.classList.contains('ligero')) { init(); addEventListener('rn-ligero', () => renderer ? shutdown() : (dead = true), { once: true }); }

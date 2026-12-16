@@ -144,6 +144,7 @@ let raf = 0, last = 0, lastMove = 0, on = false, px = -1, py = -1, mdx = 0, mdy 
 function frame(now) {
   raf = 0;
   if (D.hidden || !on) return;
+  if (root.classList.contains('ligero')) { on = false; cv.style.display = 'none'; return; }
   const dt = Math.min((now - last) / 1000, 1 / 60); last = now;
   size();
   if (moved) {

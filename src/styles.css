@@ -3040,3 +3040,12 @@ html.cv-off main > section.sec { content-visibility: visible; }
 [data-theme="cyber"] .ag-ctx a { color: #c45cff; }
 [data-theme="cyber"] .nav-cta { color: #fff; }
 .lang-trigger { white-space: nowrap; flex-shrink: 0; }
+
+/* ═══ MODO LIGERO (public/src/ligero.js): solo en equipos que van a tirones. Fuera fondo animado y cristales; los paneles pasan a fondo casi opaco ═══ */
+html.ligero #bg-cv, html.ligero #lr-canvas { display: none; }
+html.ligero[data-theme="cyber"] :is(.bc, .lab-card, .pcard, .sc, .lab-feat) { background: #101015; }
+html.ligero #nav.scrolled .nav-links { background: color-mix(in srgb, var(--bg) 94%, transparent); }
+html.ligero .cert-lb-head { background: #08090f; }
+html.ligero :is(body, .ambient, .orb, .neon-line, .fx-glow, .c-aurora, .av-wrap, .pv, .cin-mesh i, .bc-tag-hi)::before,
+html.ligero :is(.ambient, .orb, .neon-line, .fx-glow, .c-aurora, .cin-mesh i, .bc-tag-hi)::after,
+html.ligero :is(.ambient, .orb, .neon-line, .fx-glow, .av-wrap, .cin-mesh i) { animation: none !important; }

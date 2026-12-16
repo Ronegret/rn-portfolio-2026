@@ -20,10 +20,11 @@
     @font-face { font-family: 'Space Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(/fonts/space-mono-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
     @font-face { font-family: 'Space Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url(/fonts/space-mono-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
   </style>
-  <link rel="stylesheet" href="/src/zodi.css?v=3">
+  <link rel="stylesheet" href="/src/zodi.css?v=4">
 <link rel="stylesheet" href="/src/case-type.css">
 <link rel="stylesheet" href="/src/case-fold.css">
 <link rel="stylesheet" href="/src/case-transitions.css"><script src="/src/case-transitions.js" async blocking="render"></script>
+<script src="/src/ligero.js?v=1" async></script>
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -371,7 +372,7 @@
         <div><strong>241</strong><span>pruebas de principio a fin que pasan</span></div>
       </div>
       <div class="z-cols z-results">
-        <article><span>Resultados</span><ul class="check-list"><li>La web funciona en zodi.aibueno.es, con cuentas, perfil astral y páginas legales.</li><li>Horóscopo de los 12 signos y compatibilidad, gratis y sin cuenta.</li><li>Una demo de los cuatro tonos que se prueba sin registrarse.</li><li>241 pruebas de principio a fin en móvil, tablet y escritorio, con revisión de accesibilidad (12/10/2026).</li><li>13 problemas de un recorrido en móvil, resueltos.</li></ul></article>
+        <article><span>Resultados</span><ul class="check-list"><li>Este caso se mueve a 60 imágenes por segundo con el procesador frenado 4 veces; antes, entre 37 y 45. Cambié desenfoques y filtros a pantalla completa por degradados que se ven casi igual.</li><li>La web funciona en zodi.aibueno.es, con cuentas, perfil astral y páginas legales.</li><li>Horóscopo de los 12 signos y compatibilidad, gratis y sin cuenta.</li><li>Una demo de los cuatro tonos que se prueba sin registrarse.</li><li>241 pruebas de principio a fin en móvil, tablet y escritorio, con revisión de accesibilidad (12/10/2026).</li><li>13 problemas de un recorrido en móvil, resueltos.</li></ul></article>
         <article><span>Aprendizajes</span><ul class="check-list"><li><b>El tono es un ajuste.</b> Una voz fuerte diferencia, pero cansa. Dejar elegirla convierte el riesgo de la marca en una opción del usuario.</li><li><b>Explicar antes de pedir.</b> La hora de nacimiento es un dato delicado. Contar para qué sirve, antes del formulario, es parte del diseño.</li><li><b>La jerga echa.</b> Cada término de astrología necesita su versión en palabras normales.</li></ul></article>
         <article><span>Siguiente ronda</span><ul class="check-list"><li>Probar el recorrido con personas reales: cinco sesiones de 15 minutos.</li><li>Medir cuántas personas completan el alta, hacen su primera lectura el primer día y vuelven al siguiente.</li><li>Compartir una lectura como imagen.</li><li>Un correo diario con el horóscopo.</li></ul></article>
       </div>
@@ -447,10 +448,6 @@
       });
     }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
     revealTargets.forEach((el) => observer.observe(el));
-
-    window.addEventListener('scroll', () => {
-      document.documentElement.style.setProperty('--scroll-y', `${Math.min(window.scrollY / 18, 120)}px`);
-    }, { passive: true });
 
     const vinylButton = document.querySelector('.vinyl-play');
     const zodiAudio = document.querySelector('.music-controls audio');

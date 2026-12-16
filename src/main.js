@@ -163,7 +163,7 @@ try {
   // el fluido (WebGL) solo con raton en escritorio, sin reduced-motion ni ahorro de datos; se carga en la 1.ª pointermove
   const fluidOk = !reduced && !navigator.connection?.saveData && innerWidth > 1024 && matchMedia('(hover:hover) and (pointer:fine)').matches;
   const loadFluid = e => {
-    if(e.pointerType !== 'mouse' || mode !== 'fluido') return;
+    if(e.pointerType !== 'mouse' || mode !== 'fluido' || document.documentElement.classList.contains('ligero')) return;
     document.removeEventListener('pointermove', loadFluid);
     import('./cursor-fluid.js').catch(()=>{});
   };
@@ -513,6 +513,7 @@ try {
   const OP={saas:.55,editorial:.88,cyber:1,diario:.88,hud:.75};
   let raf,t=0;
   function draw(ts){
+    if(document.documentElement.classList.contains('ligero')) return; // modo ligero: el lienzo se oculta en styles.css
     if(document.body.classList.contains('is-scrolling')) {
       raf=requestAnimationFrame(draw);
       return;

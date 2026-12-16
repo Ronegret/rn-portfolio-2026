@@ -94,6 +94,7 @@ setTimeout(done,1500)})(document);
 
 <!-- Transiciones de pagina: logica compartida con los casos (public/src/case-transitions.js), inline para estar lista antes del primer pintado -->
 <script is:inline set:html={vtCore}></script>
+<script is:inline src="/src/ligero.js?v=1" async></script>
 <script is:inline>try{if((sessionStorage.getItem('rn-vt')||'').includes('back')){var l=document.createElement('link');l.rel='expect';l.href='#proyectos';l.setAttribute('blocking','render');document.head.appendChild(l)}}catch(e){}</script>
 </head>
 <body>
