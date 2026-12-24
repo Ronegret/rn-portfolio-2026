@@ -150,7 +150,7 @@
     const side = (e) => (e.clientX - cv.getBoundingClientRect().left < cv.clientWidth / 2 ? 0 : 1);
     cv.addEventListener('pointerdown', (e) => { cv.setPointerCapture(e.pointerId); cv._s = side(e); press(cv._s, true); });
     const up = () => { if (cv._s != null && playing) fl[cv._s].up = false; cv._s = null; };
-    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+    cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);   // pointercancel llega cuando el dedo se convierte en scroll
     if (calm) { btn.hidden = false; }
   }
 
