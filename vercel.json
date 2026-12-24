@@ -109,6 +109,8 @@
     { "source": "/jukaa/", "destination": "/jukaa/index.html" },
     { "source": "/JUKAA", "destination": "/jukaa/index.html" },
     { "source": "/JUKAA/", "destination": "/jukaa/index.html" },
+    { "source": "/flipera", "destination": "/flipera/index.html" },
+    { "source": "/flipera/", "destination": "/flipera/index.html" },
     { "source": "/invitoo", "destination": "/invitoo/index.html" },
     { "source": "/invitoo/", "destination": "/invitoo/index.html" },
     { "source": "/Invitoo", "destination": "/invitoo/index.html" },

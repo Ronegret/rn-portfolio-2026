@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es" data-cf-thread-only>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Flipera | Caso UX/UI: un salón de pinball 3D para el navegador, hecho con Claude</title>
+<meta name="description" content="Caso de estudio de Flipera, un juego de pinball 3D gratis para el navegador: investigación de Pinball FX y otros pinballs, 24 mesas con color, tipografía y mecánica propias, un lenguaje de luces común, fallos y soluciones medidas, accesibilidad, rendimiento y apps para móvil.">
+<link rel="canonical" href="https://rodrigonegrete.es/flipera/">
+<meta name="theme-color" content="#08070d">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Flipera | 24 mesas de pinball 3D, hecho con Claude">
+<meta property="og:description" content="Un salón de pinball 3D para el navegador: investigación de la competencia, 24 mesas con mundo propio, física a 1.200 pasos por segundo, ranking compartido y juego sin internet. Caso de estudio completo.">
+<meta property="og:image" content="https://rodrigonegrete.es/assets/og/flipera.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logotipo de Flipera con la ele convertida en un flipper rojo y una bola de acero, el lema Una más y lo dejo y siete portadas de mesas sobre un salón de luces de neón.">
+<meta property="og:url" content="https://rodrigonegrete.es/flipera/">
+<meta property="og:site_name" content="Rodrigo Negrete">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Flipera | 24 mesas de pinball 3D, hecho con Claude">
+<meta name="twitter:description" content="Así se diseñó un salón de pinball 3D para el navegador: investigación, color, 24 mesas, fallos y soluciones medidas.">
+<meta name="twitter:image" content="https://rodrigonegrete.es/assets/og/flipera.jpg">
+<link rel="preload" as="font" type="font/woff2" href="/assets/flipera/fonts/unbounded.woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/flipera/art/salon.webp" fetchpriority="high">
+<link rel="stylesheet" href="/src/case-transitions.css">
+<link rel="stylesheet" href="/src/case-fold.css">
+<link rel="stylesheet" href="/src/flipera.css?v=1">
+<script src="/src/case-transitions.js" async blocking="render"></script>
+<script src="/src/ligero.js?v=1" async></script>
+<link rel="icon" type="image/svg+xml" href="/assets/flipera/logo.svg">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Flipera: caso de estudio UX/UI de un salón de pinball 3D para el navegador, hecho con Claude","inLanguage":"es","datePublished":"2026-12-24","image":"https://rodrigonegrete.es/assets/og/flipera.jpg","url":"https://rodrigonegrete.es/flipera/","author":{"@id":"https://rodrigonegrete.es/#person"},"about":{"@type":"VideoGame","name":"Flipera","url":"https://flipera.rodd.es","genre":"Pinball","gamePlatform":["Navegador","Android","iOS"],"inLanguage":"es","isAccessibleForFree":true}}</script>
+<script>document.documentElement.classList.add('js')</script>
+<script src="/src/flipera.js?v=1" defer></script>
+</head>
+<body>
+<a class="skip" href="#encargo">Saltar al caso</a>
+<div class="prog" aria-hidden="true"></div>
+<nav class="top" aria-label="Caso">
+  <a href="/#proyectos">← Volver al portfolio</a>
+  <div class="top-r">
+    <button type="button" class="btn btn-sm" data-share>Compartir</button>
+    <a href="https://flipera.rodd.es" target="_blank" rel="noopener" class="btn btn-sm btn-gold">Jugar ↗</a>
+  </div>
+</nav>
+
+<header class="hero" data-vt-hero>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <p class="kick">Caso de estudio · Proyecto propio · Juego · 2026</p>
+    <h1 class="marca" aria-label="Flipera">f<span class="l" aria-hidden="true"><i></i><b></b></span>ipera<span class="bola" aria-hidden="true"></span></h1>
+    <p class="tag">Una más y lo dejo.</p>
+    <p class="lead">Un salón de pinball 3D que se juega gratis en el navegador: 24 mesas con su propio mundo, música, tipografía y mecánica, un ranking compartido y una sección especial de banderas. Nació de una idea, «un Psycho Pinball moderno», y se construyó en tres días con Claude Code y un equipo de agentes de IA.</p>
+    <div class="acts">
+      <a href="https://flipera.rodd.es" target="_blank" rel="noopener" class="btn btn-gold">Jugar en flipera.rodd.es ↗</a>
+      <a href="#encargo" class="btn">Recorrer el caso ↓</a>
+      <button type="button" class="btn" data-share>Compartir el caso</button>
+    </div>
+    <div class="abanico" aria-hidden="true">
+      <img src="/assets/flipera/art/barcelona-thumb.webp" width="208" height="304" alt="" style="--i:-3">
+      <img src="/assets/flipera/art/heroes-thumb.webp" width="208" height="304" alt="" style="--i:-2">
+      <img src="/assets/flipera/art/chile-thumb.webp" width="208" height="304" alt="" style="--i:-1">
+      <img src="/assets/flipera/art/circo-thumb.webp" width="208" height="304" alt="" style="--i:0">
+      <img src="/assets/flipera/art/gorila-thumb.webp" width="208" height="304" alt="" style="--i:1">
+      <img src="/assets/flipera/art/gamer-thumb.webp" width="208" height="304" alt="" style="--i:2">
+      <img src="/assets/flipera/art/abismo-thumb.webp" width="208" height="304" alt="" style="--i:3">
+    </div>
+    <dl class="facts">
+      <div><dt>Qué es</dt><dd>Pinball 3D gratis, sin anuncios</dd></div>
+      <div><dt>Mesas</dt><dd>24 de dos plantas + Banderas</dd></div>
+      <div><dt>Dónde</dt><dd>Navegador, Android e iPhone</dd></div>
+      <div><dt>Hecho en</dt><dd>3 días · 29 versiones · 71 pruebas</dd></div>
+    </dl>
+  </div>
+</header>
+
+<nav class="wrap toc" aria-label="Índice del caso">
+  <p class="eyebrow">Índice</p>
+  <ol>
+    <li><a href="#encargo"><b>01</b> El encargo</a></li>
+    <li><a href="#competencia"><b>02</b> Competencia</a></li>
+    <li><a href="#densidad"><b>03</b> Mesas con capas</a></li>
+    <li><a href="#maquinas"><b>04</b> Máquinas reales</a></li>
+    <li><a href="#publico"><b>05</b> Para quién</a></li>
+    <li><a href="#marca"><b>06</b> Marca</a></li>
+    <li><a href="#color"><b>07</b> Color y letra</a></li>
+    <li><a href="#luces"><b>08</b> Lenguaje de luces</a></li>
+    <li><a href="#mesas"><b>09</b> 24 tableros</a></li>
+    <li><a href="#mini"><b>10</b> Mini mesa jugable</a></li>
+    <li><a href="#banderas"><b>11</b> Banderas</a></li>
+    <li><a href="#producto"><b>12</b> El producto</a></li>
+    <li><a href="#fallos"><b>13</b> Fallos y soluciones</a></li>
+    <li><a href="#accesibilidad"><b>14</b> Accesibilidad</a></li>
+    <li><a href="#rendimiento"><b>15</b> Medido</a></li>
+    <li><a href="#herramientas"><b>16</b> Herramientas</a></li>
+    <li><a href="#comparativa"><b>17</b> Frente a la competencia</a></li>
+    <li><a href="#proceso"><b>18</b> Cómo se hizo</a></li>
+    <li><a href="#resultados"><b>19</b> Resultados</a></li>
+    <li><a href="#vivo"><b>20</b> Juégalo aquí</a></li>
+  </ol>
+</nav>
+
+<main>
+  <section class="sec" id="encargo" data-thread="problema" aria-labelledby="en-h">
+    <div class="wrap rv">
+      <p class="eyebrow">01 · El encargo y el problema</p>
+      <h2 id="en-h">Un pinball moderno <em>que se pudiera publicar</em></h2>
+      <p class="intro">La idea de partida fue una frase: «un juego moderno basado en Psycho Pinball, con gráficos de alto nivel». Psycho Pinball es de Codemasters, así que desde el primer minuto se decidió tomar su espíritu, una feria loca y con humor, y no su contenido.</p>
+      <div class="two">
+        <ul class="cards">
+          <li><b>Lo que se pedía.</b> Muchas mesas para elegir, cada una con su escenario: circo, vikingos, Chile, Barcelona, rock, los 90, techno… y otras inspiradas en series y videojuegos conocidos.</li>
+          <li><b>El riesgo.</b> Nueve de los temas pedidos tienen dueño. Copiar sus personajes impediría publicar el juego en una tienda o incluso en la web.</li>
+          <li><b>La decisión.</b> Se hacen como género o ambiente, con nombres, personajes, arte y música originales. «Dragon Ball» pasa a ser Lucha Galáctica, con una luchadora enmascarada en un ring sobre los anillos de un planeta.</li>
+        </ul>
+        <div class="quote">
+          <p class="k">El reto real</p>
+          <p>Que cada mesa se sienta distinta de verdad, se vea bien en un móvil, cargue rápido y no copie a nadie. Y que se entienda sin manual: el pinball tiene muchas reglas y la mayoría de juegos no las explican.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="competencia" data-thread="problema" aria-labelledby="co-h">
+    <div class="wrap rv">
+      <p class="eyebrow">02 · Estudio de competencia</p>
+      <h2 id="co-h">Qué hacen bien <em>y mal</em> los pinballs digitales</h2>
+      <p class="intro">Un agente de investigación revisó reseñas, foros de jugadores y las guías oficiales de las mesas. La pregunta era concreta: cómo se mueve la cámara, cuánto cabe en una mesa y qué molesta a los jugadores.</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>Juegos de referencia y lo que se aprendió de cada uno</caption>
+          <thead><tr><th scope="col">Juego</th><th scope="col">Lo que se encontró</th><th scope="col">Qué hizo Flipera</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Pinball FX</th><td>Ocho vistas de cámara y una manual. La favorita de los jugadores nunca pierde los flippers; otra se inclina con la bola y los saca de cuadro. <a href="https://digitalpinballfans.com/threads/thoughts-on-views-angles.13687/" target="_blank" rel="noopener">Foro de jugadores</a></td><td>Una cámara que sigue la bola sin perder nunca los flippers, y «Cámara cerca / lejos» en la pausa</td></tr>
+            <tr><th scope="row">Pinball M</th><td>Con la cámara lejana se pierde el detalle; con la cercana hay que memorizar la mesa. <a href="https://waytoomany.games/2024/01/04/review-pinball-m/" target="_blank" rel="noopener">Reseña</a></td><td>La cámara se aleja sola en multibola y se acerca cuando hay una sola bola</td></tr>
+            <tr><th scope="row">Demon's Tilt</th><td>Un seguimiento demasiado pegado a la bola mareaba; lo arreglaron con un bloqueo de cámara. <a href="https://steamcommunity.com/app/422510/discussions/3/3454730619129344461" target="_blank" rel="noopener">Steam</a></td><td>Movimiento de cámara suave y, con «reducir movimiento», se respeta la vista elegida</td></tr>
+            <tr><th scope="row">Pinball Arcade</th><td>Muchos jugadores fijan la cámara y apagan la de multibola. <a href="https://digitalpinballfans.com/threads/best-camera-angle-per-table.8715" target="_blank" rel="noopener">Foro</a></td><td>La vista elegida se recuerda durante toda la partida</td></tr>
+            <tr><th scope="row">Ernest Adams (diseñador)</th><td>Hay que enseñar al menos tres cuartos de la mesa. <a href="https://gamedeveloper.com/design/designer-s-notebook-the-unique-design-challenge-of-pinball-simulations" target="_blank" rel="noopener">Game Developer</a></td><td>Encuadre que siempre muestra la zona de los flippers y la mayor parte del tablero</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="gap">
+        <p class="k">El hueco</p>
+        <p>Los pinballs buenos se instalan, se pagan por mesa y explican poco. No encontramos ninguno gratis, en español, que se juegue en el navegador del móvil, guarde un ranking compartido y funcione sin internet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="densidad" data-thread="problema" aria-labelledby="de-h">
+    <div class="wrap rv">
+      <p class="eyebrow">03 · Mesas con más cosas</p>
+      <h2 id="de-h">Lo que llena una mesa <em>son las capas</em>, no el largo</h2>
+      <p class="intro">La petición fue «mesas con más cosas, como Pinball FX, y más alargadas». Contando las piezas en las guías oficiales se vio que las mesas de Pinball FX miden unos 1,7 de largo por 1 de ancho; la de Flipera ya medía 2 a 1. Su densidad no sale del largo, sale de los pisos: niveles superiores, mini mesas y agujeros conectados.</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>Piezas contadas en dos mesas de Pinball FX (mínimos: las guías no lo listan todo)</caption>
+          <thead><tr><th scope="col">Mesa</th><th scope="col">Rampas</th><th scope="col">Órbitas</th><th scope="col">Agujeros</th><th scope="col">Lo que la hace densa</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="https://www.pinballfx.com/press/table_guides/Sorcerers%20Lair%20Table%20Guide%20By%20ShoryukenToTheChin.pdf" target="_blank" rel="noopener">Sorcerer's Lair</a></th><td>4</td><td>2 + 1 mini</td><td>2</td><td>Nivel superior con 2 flippers y una sub-mesa de 5 tiros</td></tr>
+            <tr><th scope="row"><a href="https://www.pinballfx.com/press/table_guides/BioLab_Table_Guide_By_ShoryukenToTheChin.pdf" target="_blank" rel="noopener">BioLab</a></th><td>2</td><td>2 + 3 mini</td><td>2 (+3 de habilidad)</td><td>Dos mini mesas inclinables, un imán y un flipper alto</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="sub">¿La zona nueva arriba o abajo? Se midió antes de construir</h3>
+      <p class="narrow">Un agente de ingeniería copió el motor y simuló las dos opciones con un bot que juega solo: 18 mesas y 12 bolas por mesa. Antes midió 1.025 golpes de flipper para saber hasta dónde llega la bola. Cuanto más lejos está un tiro, menos veces llega.</p>
+      <div class="bars" aria-label="Porcentaje de golpes de flipper que llegan a cada altura de la mesa">
+        <div class="bar"><span>A 53 cm del flipper</span><i style="--v:71"></i><b>71 %</b></div>
+        <div class="bar"><span>A 75 cm</span><i style="--v:37"></i><b>37 %</b></div>
+        <div class="bar"><span>A 109 cm</span><i style="--v:18"></i><b>18 %</b></div>
+        <div class="bar"><span>A 131 cm</span><i style="--v:13"></i><b>13 %</b></div>
+      </div>
+      <div class="bars" aria-label="Tiros a rampa por bola según dónde va la zona nueva">
+        <div class="bar"><span>Rampas por bola, hoy</span><i style="--v:100"></i><b>1,19</b></div>
+        <div class="bar hi"><span>Con la zona nueva encima</span><i style="--v:85"></i><b>1,01</b></div>
+        <div class="bar"><span>Con la zona nueva debajo</span><i style="--v:56"></i><b>0,67</b></div>
+      </div>
+      <div class="gap">
+        <p class="k">La decisión</p>
+        <p>Una <b>planta alta encima</b> del tablero, con flippers propios. Ponerla debajo habría alejado todos los tiros y casi partido por la mitad los aciertos en rampas y órbitas. Perder la bola arriba solo la devuelve abajo: se arriesga sin castigo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="maquinas" data-thread="problema" aria-labelledby="ma-h">
+    <div class="wrap rv">
+      <p class="eyebrow">04 · Máquinas reales</p>
+      <h2 id="ma-h">Lo que hace <em>memorable</em> una máquina de verdad</h2>
+      <p class="intro">Con nueve fotos de referencia del cliente, otro agente estudió máquinas físicas: qué piezas recuerda la gente después de jugar. Y, para la sección especial, las máquinas de «6 bolas» con banderas de los salones de Chile.</p>
+      <div class="cols">
+        <div class="col"><p class="k">Rampas de alambre</p><h3>La bola por el aire</h3><p>Como la montaña rusa de doble rizo de Oktoberfest. En Flipera, siete mesas tienen rampa de alambre (oro en Reino y Cuento, cobre en Chile) y las rampas son un 45 % más altas.</p></div>
+        <div class="col"><p class="k">Candado a la vista</p><h3>Ver las bolas guardadas</h3><p>El barril de Oktoberfest o el rascacielos de Godzilla, que se derrumba planta a planta. En Flipera hay una vitrina sobre el candado: se ven las tres bolas antes de la multibola.</p></div>
+        <div class="col"><p class="k">Juguetes que tragan</p><h3>Figuras que se comen la bola</h3><p>Como el castillo de Medieval Madness. Aquí: la rana de Reino, el géiser de Chile, las torres de trencadís de Barcelona o el pez abisal de Fosa Azul.</p></div>
+      </div>
+      <h3 class="sub">Las máquinas de 6 bolas con banderas</h3>
+      <ul class="finds">
+        <li><b>Cómo funcionan.</b> No tienen flippers: se lanza con un resorte y la fuerza decide el camino. Cada agujero vale dos banderas y un número. <a href="https://tiltforums.com/t/is-this-a-bingo-machine/2010" target="_blank" rel="noopener">Tilt Forums</a></li>
+        <li><b>Ayudas.</b> Los agujeros que completarían un premio parpadean y hay números enlazados.</li>
+        <li><b>Un límite legal.</b> Con dinero son juego de azar. Flipera es solo por puntos: sin monedas, sin compras, sin futbolistas, escudos ni la marca «Mundial».</li>
+        <li><b>Lo que no estaba documentado</b> (qué países van en cada agujero o cuánto paga cada uno) se diseñó desde cero y se ajustó con simulaciones.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="publico" data-thread="problema" aria-labelledby="pu-h">
+    <div class="wrap rv">
+      <p class="eyebrow">05 · Para quién</p>
+      <h2 id="pu-h">Tres jugadores <em>y un mismo deseo</em>: una partida más</h2>
+      <p class="intro">Perfiles de trabajo sacados de la competencia y de lo que pedía el encargo. No son entrevistas: sirvieron para decidir qué tenía que resolver cada pantalla.</p>
+      <div class="cols">
+        <div class="col"><p class="k">Cinco minutos libres</p><h3>El que juega en el móvil</h3><p>Abre el enlace en el metro o en una espera. No quiere instalar nada ni leer reglas.</p><p><b>Necesita:</b> que cargue rápido, que la mesa ocupe la pantalla y que se entienda tocando.</p></div>
+        <div class="col"><p class="k">Quiere ganar</p><h3>El que compite</h3><p>Repite la misma mesa para subir en el ranking y enseñárselo a sus amigos.</p><p><b>Necesita:</b> un ranking por mesa y por tipo de partida, y saber qué tiro da más puntos.</p></div>
+        <div class="col"><p class="k">Nostalgia</p><h3>El de los salones</h3><p>Jugó a máquinas de verdad y a Psycho Pinball. Nota enseguida si una bola flota o si la física hace trampas.</p><p><b>Necesita:</b> una bola que pese, rampas creíbles y la máquina de banderas de su barrio.</p></div>
+      </div>
+      <div class="gap">
+        <p class="k">El trabajo que hay que resolver</p>
+        <p>«Cuando tengo un rato, quiero una partida que me enganche al primer minuto y me deje con ganas de otra, sin instalar nada ni aprender reglas.» De ahí sale el lema: <b>una más y lo dejo</b>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="marca" data-thread="decision" aria-labelledby="mc-h">
+    <div class="wrap rv">
+      <p class="eyebrow">06 · Marca y portada</p>
+      <h2 id="mc-h">Una ele que es <em>un flipper</em></h2>
+      <p class="intro">Flipera viene de «flipper», como se llama al pinball en buena parte de Europa. En el logo la ele es un flipper rojo con su eje dorado, y una bola de acero cae sobre ella. La portada no lleva personajes: solo el logo, el lema y un salón de luces de neón.</p>
+      <div class="two">
+        <figure class="panel"><img src="/assets/flipera/pantallas/portada.webp" width="1200" height="750" loading="lazy" alt="Portada de Flipera: el logo con la ele en forma de flipper rojo y la bola de acero, el lema Una más y lo dejo en dorado y los botones Jugar, Ranking, Controles, Jugar sin internet y Sección especial Banderas sobre un salón de neón"><figcaption>La portada final. El botón principal es el único dorado.</figcaption></figure>
+        <ul class="cards">
+          <li><b>Sin personajes en la portada.</b> La primera versión los llevaba y parecía poco profesional. Ahora el protagonista es el salón.</li>
+          <li><b>El icono.</b> De seis propuestas se eligió una bola de acero con un destello rosa y dorado. Una se descartó porque recordaba a la seta de un fontanero famoso.</li>
+          <li><b>Una bola que se ve rodar.</b> Acero de verdad, sin aro negro, con sombra y reflejos que cambian con cada golpe.</li>
+          <li><b>El lema.</b> «Una más y lo dejo» resume a quién va dirigido el juego.</li>
+        </ul>
+      </div>
+      <h3 class="sub">La paleta de la marca</h3>
+      <div class="swatches">
+        <div class="sw" style="--c:#08070d"><span></span><div><b>Sala</b><code>#08070D</code><p>Fondo de todo el juego.</p></div></div>
+        <div class="sw" style="--c:#fbf4e6"><span></span><div><b>Crema de luz</b><code>#FBF4E6</code><p>Texto. Sobre la sala: 18:1.</p></div></div>
+        <div class="sw" style="--c:#ffc23d"><span></span><div><b>Dorado</b><code>#FFC23D</code><p>La acción principal y el eje del flipper.</p></div></div>
+        <div class="sw" style="--c:#ff4d5e"><span></span><div><b>Flipper</b><code>#FF4D5E</code><p>Acento por defecto. Cada mesa pone el suyo.</p></div></div>
+        <div class="sw" style="--c:#35c8ff"><span></span><div><b>Brillo</b><code>#35C8FF</code><p>El foco de teclado y los reflejos.</p></div></div>
+      </div>
+      <div class="types">
+        <div class="ty"><p class="k">Títulos y números</p><p class="ty-a">Unbounded</p><p>Redonda, ancha y pesada, como las letras de una máquina. Cifras de ancho fijo para que el marcador no baile.</p></div>
+        <div class="ty"><p class="k">Texto e instrucciones</p><p class="ty-b">Onest</p><p>Limpia y muy legible en tamaños pequeños, para el marcador del móvil y las reglas.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="color" data-thread="decision" aria-labelledby="cl-h">
+    <div class="wrap rv">
+      <p class="eyebrow">07 · Color y tipografía por mesa</p>
+      <h2 id="cl-h">Cinco colores <em>y una letra</em> por mundo</h2>
+      <p class="intro">Cada mesa tiene cinco colores con un papel fijo: el mueble, el acento, el metal, la luz clara y el brillo. Así todas se ven distintas pero se leen igual. Y cada una tiene su propia tipografía, su forma de lámpara y su frase de bola extra.</p>
+      <div class="pals">
+        <div class="pal"><b>Circo Locura</b><ul style="--n:5"><li style="--c:#7a1020"></li><li style="--c:#ff3b3b"></li><li style="--c:#ffc23d"></li><li style="--c:#fff0d2"></li><li style="--c:#4fe3ff"></li></ul><small>Letra Rye · lámpara estrella</small></div>
+        <div class="pal"><b>Chile de Punta a Punta</b><ul><li style="--c:#12356e"></li><li style="--c:#d52b1e"></li><li style="--c:#e0a043"></li><li style="--c:#fffaf0"></li><li style="--c:#7fd8ff"></li></ul><small>Alfa Slab One · «Dale nomás»</small></div>
+        <div class="pal"><b>Barcelona Modernista</b><ul><li style="--c:#124a6e"></li><li style="--c:#f0643c"></li><li style="--c:#f2b632"></li><li style="--c:#fff3dc"></li><li style="--c:#3fe0c5"></li></ul><small>Griffy · azulejo · «Torna-hi»</small></div>
+        <div class="pal"><b>Lucha Galáctica</b><ul><li style="--c:#2a1a78"></li><li style="--c:#ff3d7f"></li><li style="--c:#ffc93c"></li><li style="--c:#fff4e6"></li><li style="--c:#3fe6d0"></li></ul><small>Dela Gothic One</small></div>
+        <div class="pal"><b>Perreo Intenso</b><ul><li style="--c:#3a0a5e"></li><li style="--c:#ff1f8f"></li><li style="--c:#ffc530"></li><li style="--c:#fff0fa"></li><li style="--c:#20f0ff"></li></ul><small>Tilt Neon</small></div>
+        <div class="pal"><b>Búnker Techno</b><ul><li style="--c:#15181c"></li><li style="--c:#e8ff3a"></li><li style="--c:#9aa5ad"></li><li style="--c:#f2f5f2"></li><li style="--c:#ff2438"></li></ul><small>Michroma</small></div>
+        <div class="pal"><b>Modo Gamer</b><ul><li style="--c:#14102b"></li><li style="--c:#b14dff"></li><li style="--c:#3dff9e"></li><li style="--c:#f3f0ff"></li><li style="--c:#1fd4ff"></li></ul><small>Audiowide · «Continuar»</small></div>
+      </div>
+      <p class="note">Las 24 tipografías salen de Fontsource y viajan con el juego: no se pide nada a Google Fonts. Ejemplos: Creepster en el autocine zombi, Press Start 2P en Zona 90, Metal Mania en el garaje de rock, Cinzel Decorative en el baile real.</p>
+      <h3 class="sub">Lo que se aprobó y lo que se rechazó al ver cada mesa</h3>
+      <div class="si-no">
+        <div class="col ok"><h3>Se quedó</h3><ul class="finds"><li>Tono alegre: «es un juego». Nada de personajes tristes.</li><li>Personas como protagonistas cuando el tema lo pide; al principio había animales y objetos y se leían como mascotas genéricas.</li><li>Chile con un cóndor con camiseta roja, la Costanera, los moáis, Valparaíso y Torres del Paine.</li><li>Barcelona con un lagarto de Gaudí con gafas, la Sagrada Família, el Tibidabo y la Torre Glòries.</li></ul></div>
+        <div class="col no"><h3>Se descartó</h3><ul class="finds"><li>El huaso de Chile: al cliente le parecía mexicano.</li><li>Fondos prestados de otra mesa mientras se pintaba el propio: el ring de Lucha detrás de Cuento Encantado.</li><li>Bordes y restos blancos alrededor de los personajes.</li><li>Rasgos registrados aunque se pidiera parecido: se explicó por qué y se rediseñaron cuatro mesas.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="luces" data-thread="decision" aria-labelledby="lu-h">
+    <div class="wrap rv">
+      <p class="eyebrow">08 · Un lenguaje de luces común</p>
+      <h2 id="lu-h">Cambia la mesa, <em>no cambia lo que significa</em> cada luz</h2>
+      <p class="intro">El mayor problema de los pinballs es que no se sabe qué hacer. Por eso el color de las luces significa lo mismo en las 24 mesas: aprendes una y sabes leer todas. Además, el panel de la derecha siempre dice en una frase qué tiro toca ahora.</p>
+      <div class="luces">
+        <div class="luz" style="--c:#ffc400"><span class="lamp"></span><b>Amarillo</b><p>El tiro que toca ahora</p></div>
+        <div class="luz" style="--c:#2fc8ff"><span class="lamp"></span><b>Azul</b><p>La mecánica propia de la mesa</p></div>
+        <div class="luz" style="--c:#fbf4e6"><span class="lamp"></span><b>Crema</b><p>Ya conseguido</p></div>
+        <div class="luz" style="--c:#3dff86"><span class="lamp"></span><b>Verde</b><p>Rescate y bola salvada</p></div>
+        <div class="luz" style="--c:#b77bff"><span class="lamp"></span><b>Violeta</b><p>Retos de la planta alta</p></div>
+      </div>
+      <div class="two" style="margin-top:2rem">
+        <figure class="panel"><img src="/assets/flipera/pantallas/chile.webp" width="1200" height="750" loading="lazy" alt="Partida en Chile de Punta a Punta: a la izquierda el marcador con 20.400 copihues y el ranking; a la derecha el objetivo Golpea una diana, la palabra CONDOR de la multibola con una letra encendida, la mecánica azul Ruta por Chile y las pruebas"><figcaption>El panel derecho: objetivo en una frase, letras de la multibola y la mecánica azul de la mesa.</figcaption></figure>
+        <ul class="cards">
+          <li><b>Una palabra de 6 letras por mesa.</b> PAYASO, CONDOR, GORILA, TECHNO… Cada letra es un tiro y, con las seis, sale la multibola.</li>
+          <li><b>La multibola siempre a la vista.</b> Las letras y la cuenta, por ejemplo 1/6, no se esconden nunca.</li>
+          <li><b>Las pruebas numeradas.</b> Tres por mesa, con el mismo círculo 1-2-3 en el tablero y en el panel.</li>
+          <li><b>La unidad de cada mesa.</b> No se ganan «puntos»: se ganan vigas, copihues, teselas o suspiros.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="mesas" data-thread="decision" aria-labelledby="me-h">
+    <div class="wrap rv">
+      <p class="eyebrow">09 · Distintos tipos de tablero</p>
+      <h2 id="me-h">24 mesas, <em>24 mundos</em> con reglas propias</h2>
+      <p class="intro">Todas comparten la estructura, dos plantas, palabra de multibola y tres pruebas, pero cada una tiene una mecánica propia (la luz azul), sus piezas, su música y su arte.</p>
+      <ul class="mesas">
+        <li><img src="/assets/flipera/art/circo-thumb.webp" width="208" height="304" loading="lazy" alt=""><span>Circo Locura</span></li>
+        <li><img src="/assets/flipera/art/torneo-thumb.webp" width="208" height="304" loading="lazy" alt=""><span>Lucha Galáctica</span></li>
+        <li><img src="/assets/flipera/art/heroes-thumb.webp" width="208" height="304" loading="lazy" alt=""><span>Guardia Meteoro</span></li>
+        <li><img src="/assets/flipera/art/gorila-thumb.webp" width="208" height="304" loading="lazy" alt=""><span>Gorila en la Obra</span></li>
+        <li><img src="/assets/flipera/art/reino-thumb.webp" width="208" height="304" loading="lazy" alt=""><span>Reino Saltarín</span></li>
+        <li><img src="/assets/flipera/art/cuento-thumb.webp" width="208" height="304" loading="lazy" alt=""><span>Cuento Encantado</span></li>
+        <li><img src="/assets/flipera/art/horda-thumb.webp" width="208" height="304" loading="lazy" alt=""><span>Autocine Zombi</span></li>
+        <li><img src="/assets/flipera/art/fosil-thumb.webp" width="208" height="304" loading="lazy" alt=""><span>Isla Fósil</span></li>
+        <li><img src="/assets/flipera/art/multiverso-thumb.webp" width="208" height="304" loading="lazy" alt=""><span>Multiverso Loco</span></li>
+        <li><img src="/assets/flipera/art/criaturas-thumb.webp" width="208" height="304" loading="lazy" alt=""><span>Liga Salvaje</span></li>
+        <li><img src="/assets/flipera/art/barrio-thumb.webp" width="208" height="304" loading="lazy" alt=""><span>Barrio Patas Arriba</span></li>
+        <li><img src="/assets/flipera/art/baile-thumb.webp" width="208" height="304" loading="lazy" alt=""><span>Baile Real</span></li>
+        <li><img src="/assets/flipera/art/drakar-thumb.webp" width="208" height="304" loading="lazy" alt=""><span>Furia del Norte</span></li>
+        <li><img src="/assets/flipera/art/chile-thumb.webp" width="208" height="304" loading="lazy" alt=""><span>Chile de Punta a Punta</span></li>
+        <li><img src="/assets/flipera/art/barcelona-thumb.webp" width="208" height="304" loading="lazy" alt=""><span>Barcelona Modernista</span></li>
+        <li><img src="/assets/flipera/art/mundo-thumb.webp" width="208" height="304" loading="lazy" alt=""><span>Atlas del Mundo</span></li>
+        <li><img src="/assets/flipera/art/perreo-thumb.webp" width="208" height="304" loading="lazy" alt=""><span>Perreo Intenso</span></li>
+        <li><img src="/assets/flipera/art/noventas-thumb.webp" width="208" height="304" loading="lazy" alt=""><span>Zona 90</span></li>
+        <li><img src="/assets/flipera/art/rock-thumb.webp" width="208" height="304" loading="lazy" alt=""><span>Garage del Trueno</span></li>
+        <li><img src="/assets/flipera/art/bunker-thumb.webp" width="208" height="304" loading="lazy" alt=""><span>Búnker Techno</span></li>
+        <li><img src="/assets/flipera/art/abismo-thumb.webp" width="208" height="304" loading="lazy" alt=""><span>Fosa Azul</span></li>
+        <li><img src="/assets/flipera/art/taller-thumb.webp" width="208" height="304" loading="lazy" alt=""><span>Taller Nitro</span></li>
+        <li><img src="/assets/flipera/art/patin-thumb.webp" width="208" height="304" loading="lazy" alt=""><span>Patinete City</span></li>
+        <li><img src="/assets/flipera/art/gamer-thumb.webp" width="208" height="304" loading="lazy" alt=""><span>Modo Gamer</span></li>
+      </ul>
+      <h3 class="sub">Dos plantas en cada mesa</h3>
+      <div class="plantas">
+        <figure class="panel planta"><img src="/assets/flipera/art/chile-playfield.webp" width="560" height="1144" loading="lazy" alt="Tablero ilustrado de la planta baja de Chile: el mapa del país con Santiago, Valparaíso, los moáis y Torres del Paine"><figcaption><b>Planta baja.</b> Los tiros de siempre: rampas, órbitas, dianas, bumpers y el candado.</figcaption></figure>
+        <figure class="panel planta"><img src="/assets/flipera/art/chile-deck.webp" width="560" height="680" loading="lazy" alt="Tablero de la planta alta de Chile, Rapa Nui, con moáis, el mar y un volcán"><figcaption><b>Planta alta, Rapa Nui.</b> Se sube con el lanzador, las órbitas o el foso. Tiene flippers propios y cuatro retos violetas.</figcaption></figure>
+      </div>
+      <h3 class="sub">Cuatro mesas de ejemplo</h3>
+      <div class="ej">
+        <figure class="panel"><img src="/assets/flipera/pantallas/gorila.webp" width="1200" height="750" loading="lazy" alt="Partida en Gorila en la Obra: mesa de obra con vigas amarillas, barriles, una grúa y el gorila con casco y chaleco naranja a la izquierda"><figcaption>Gorila en la Obra, con la rampa de vigas y los barriles.</figcaption></figure>
+        <div><h3>Gorila en la Obra</h3><p class="lema">«El capataz tira barriles»</p><p class="narrow">Un homenaje al género de plataformas con gorila, sin copiar a nadie: un capataz con casco en una obra. Su mecánica azul, «Barril loco», pide cuatro golpes al barril para que se desboque. La planta alta es el último andamio. El agente de revisión le dio un 8 de 10 desde la primera versión, pero pidió más luz: era casi negra.</p></div>
+      </div>
+      <div class="ej">
+        <figure class="panel"><img src="/assets/flipera/pantallas/baile.webp" width="1200" height="750" loading="lazy" alt="Partida en Baile Real: salón de baile violeta con una pareja bailando un vals en el centro, corazones como dianas y la pareja de época a la izquierda"><figcaption>Baile Real: corazones en lugar de dianas y un vals en el centro.</figcaption></figure>
+        <div><h3>Baile Real</h3><p class="lema">«Un escándalo por vals»</p><p class="narrow">El ambiente de las series de época, sin sus personajes. La mecánica es un vals entre dos salones y la unidad de puntos son suspiros. Corrección temprana: la primera heroína llevaba peluca empolvada del siglo XVIII, una época que no tocaba.</p></div>
+      </div>
+      <div class="ej">
+        <figure class="panel"><img src="/assets/flipera/pantallas/gamer.webp" width="1200" height="750" loading="lazy" alt="Partida en Modo Gamer: mesa morada y verde con un mando gigante en el centro, la palabra GAMERS y una jugadora con auriculares de gato a la izquierda"><figcaption>Modo Gamer: un mando gigante como tablero.</figcaption></figure>
+        <div><h3>Modo Gamer</h3><p class="lema">«Cinco minutos y ceno»</p><p class="narrow">Su mecánica azul es un truco secreto: abajo, izquierda, derecha y arriba, hecho con la bola. Su portada tuvo que repintarse porque, mientras se pintaba, había quedado con el ring de otra mesa detrás. Desde entonces, una prueba automática falla si una mesa usa el arte de otra.</p></div>
+      </div>
+      <div class="ej">
+        <figure class="panel"><img src="/assets/flipera/pantallas/bunker.webp" width="1200" height="750" loading="lazy" alt="Partida en Búnker Techno: mesa amarilla y negra con altavoces, luces de láser, la palabra TECHNO y un DJ con gafas de sol a la izquierda"><figcaption>Búnker Techno: amarillo ácido sobre negro.</figcaption></figure>
+        <div><h3>Búnker Techno</h3><p class="lema">«Aquí no hay relojes»</p><p class="narrow">Un secuenciador que va al ritmo de la música: los tiros valen más si caen a tiempo. Es la mesa de paleta más extrema, amarillo ácido sobre gris, y la que mejor demuestra que el lenguaje de luces sigue leyéndose con cualquier fondo.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="mini" data-thread="decision" aria-labelledby="mi-h">
+    <div class="wrap rv">
+      <p class="eyebrow">10 · Sección animada · Juega una mini mesa</p>
+      <h2 id="mi-h">Así se siente <em>un buen flipper</em></h2>
+      <div class="mini">
+        <div class="mini-box">
+          <canvas id="mini-cv" width="380" height="560" role="img" aria-label="Mini mesa de pinball jugable: tres bumpers, tres calles con luz, dos tirachinas rojos y dos flippers. Se mueve sola en modo demo hasta que pulsas una flecha o tocas la mesa."></canvas>
+          <button type="button" class="mini-play" hidden><span>Jugar la mini mesa</span></button>
+          <div class="mini-hud" aria-live="polite"><span id="mini-score">0</span><small id="mini-msg"></small><small id="mini-balls">Modo demo</small></div>
+        </div>
+        <div>
+          <p class="narrow">Una versión de bolsillo para probar aquí mismo. Mientras no la tocas se juega sola. Pulsa una flecha o toca una mitad de la mesa y tienes tres bolas.</p>
+          <div class="keys" aria-label="Controles"><kbd>← o Z</kbd><kbd>→ o M</kbd><kbd>Toca cada mitad</kbd></div>
+          <ul class="finds">
+            <li><b>Bumpers en amarillo</b> cuando los golpeas; <b>calles en crema</b> cuando las cruzas. Completa las tres y la mesa destella en violeta: +5.000.</li>
+            <li><b>El flipper empuja con su velocidad.</b> Golpea la bola con la punta y sale más fuerte que con la base. Es la sensación que el juego real cuida a 1.200 pasos de física por segundo.</li>
+            <li><b>Solo se mueve cuando la ves.</b> Si bajas o cambias de pestaña, se para. Con «reducir movimiento» no arranca sola.</li>
+          </ul>
+          <p class="note">Es una simplificación en 2D hecha para este caso, no el motor de Flipera. El juego de verdad tiene rampas en 3D, dos plantas, imanes y multibola.</p>
+        </div>
+      </div>
+      <h3 class="sub">La cámara: lo que se aprendió de la competencia, aplicado</h3>
+      <ul class="finds">
+        <li>Sigue a la bola y se aleja con varias bolas, pero <b>nunca saca los flippers de cuadro</b>.</li>
+        <li>Botón «Cámara cerca / lejos» en la partida y en la pausa, que se recuerda.</li>
+        <li>En el móvil, la mesa ocupa todo el ancho y el marcador baja a una franja fina arriba.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="banderas" data-thread="decision" aria-labelledby="ba-h">
+    <div class="wrap rv">
+      <p class="eyebrow">11 · Sección especial</p>
+      <h2 id="ba-h">Banderas: la máquina de 6 bolas <em>del barrio</em>, rehecha</h2>
+      <p class="intro">Sin flippers. Se lanza con un resorte y una barra de fuerza, y la bola cae entre clavos hasta uno de 16 agujeros. Cada agujero enciende banderas de ocho países; con cuatro banderas de un país, cobras su premio.</p>
+      <div class="two">
+        <figure class="panel"><img src="/assets/flipera/pantallas/banderas.webp" width="1200" height="750" loading="lazy" alt="Banderas: tablero ilustrado con la Torre Eiffel, el Coliseo, el Big Ben y un autobús rojo, 16 agujeros con banderas, la tabla de países con sus multiplicadores a la izquierda y la ruleta de números enlazados"><figcaption>El tablero con los 8 países y la ruleta de números enlazados.</figcaption></figure>
+        <figure class="panel"><img src="/assets/flipera/pantallas/banderas-reglas.webp" width="1200" height="750" loading="lazy" alt="Pantalla de inicio de Banderas: Gratis, solo por puntos, la regla en una línea, Ver todas las reglas y el ranking de Banderas"><figcaption>Las reglas en una línea, y el resto plegado.</figcaption></figure>
+      </div>
+      <h3 class="sub">Cómo se ajustó con 1.500 partidas simuladas</h3>
+      <div class="bars" aria-label="Porcentaje de tiros que entran en un agujero">
+        <div class="bar"><span>Tiros que entraban sin imán</span><i style="--v:93"></i><b>93 %</b></div>
+        <div class="bar hi"><span>Con un imán en cada agujero</span><i style="--v:67"></i><b>67 %</b></div>
+        <div class="bar"><span>Partidas con bola gratis, antes</span><i style="--v:84"></i><b>84 %</b></div>
+        <div class="bar hi"><span>Partidas con bola gratis, ahora</span><i style="--v:27.5"></i><b>27,5 %</b></div>
+      </div>
+      <ul class="finds" style="margin-top:1.6rem">
+        <li><b>Demasiado fácil.</b> Al principio casi todo entraba. Un imán en cada agujero, ajustado uno a uno, lo hizo más justo.</li>
+        <li><b>La regla mal entendida.</b> La bola que no entraba se perdía. El cliente explicó que en la máquina real ninguna se pierde: se lanzan seguidas y la partida acaba cuando todas están en un agujero.</li>
+        <li><b>La bola flotaba.</b> El imán empujaba hacia arriba más que la gravedad. Ahora solo atrae de lado, la bola pesa y se hunde en el agujero.</li>
+        <li><b>La línea del medio.</b> Los agujeros 8 a 11 llevan tres banderas y dan el premio mayor, 50.000.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec alt" id="producto" data-thread="decision" aria-labelledby="pr-h">
+    <div class="wrap rv">
+      <p class="eyebrow">12 · Creación del producto</p>
+      <h2 id="pr-h">Más que mesas: <em>un juego completo</em></h2>
+      <p class="intro">Un pinball se juega en partidas de minutos. Lo que hace volver es todo lo de alrededor: elegir mesa, saber cómo vas, guardar el récord y poder jugar en el móvil sin cobertura.</p>
+      <div class="two">
+        <figure class="panel"><img src="/assets/flipera/pantallas/selector.webp" width="1200" height="750" loading="lazy" alt="Selector de mesas: la portada de Chile de Punta a Punta grande en el centro con el cóndor y la Costanera, el ranking de la mesa, lo que más paga, los tipos de partida Clásica, Contrarreloj y Lluvia de bolas, y la tira con las 24 miniaturas abajo"><figcaption><b>El selector.</b> Un carrusel de 24 portadas con el ranking de cada mesa y lo que más paga.</figcaption></figure>
+        <figure class="panel"><img src="/assets/flipera/pantallas/pausa.webp" width="1200" height="750" loading="lazy" alt="Pausa de Gorila en la Obra: botón Seguir dorado, sonido, cámara, controles, empezar otra, salir y guardar, salir sin guardar, la multibola y las instrucciones de la mesa en siete pasos"><figcaption><b>La pausa.</b> Seguir, cámara, cómo se juega paso a paso, y salir guardando o sin guardar.</figcaption></figure>
+      </div>
+      <div class="cols" style="margin-top:1.2rem">
+        <div class="col"><p class="k">Tres formas de jugar</p><h3>Clásica, Contrarreloj y Lluvia</h3><p>Tres bolas de siempre, tres minutos o saques múltiples donde todo vale el doble. Cada tipo tiene su propio ranking.</p></div>
+        <div class="col"><p class="k">Ranking compartido</p><h3>Los 20 mejores de cada mesa</h3><p>Se guarda en un servidor propio y rechaza puntuaciones imposibles, nombres ofensivos y duplicados. Sin conexión, guarda hasta 200 partidas y las sube al volver.</p></div>
+        <div class="col"><p class="k">Sin internet</p><h3>«Jugar sin internet», 60 MB</h3><p>Un botón descarga las 24 mesas con su música para jugar en el avión. El último ranking queda guardado.</p></div>
+        <div class="col"><p class="k">Vídeo de entrada</p><h3>17 segundos, solo la primera vez</h3><p>Dos planos de cine generados con Google Flow y 16 mesas filmadas del propio juego, montados al ritmo de la música. Se salta con un toque y se repite con «Ver la intro».</p></div>
+        <div class="col"><p class="k">Música propia</p><h3>Una canción por mesa</h3><p>Cumbia andina con charango en Chile, rumba catalana en Barcelona, eurodance en Zona 90. Generadas en local con ACE-Step y cortadas para que el bucle no se note.</p></div>
+        <div class="col"><p class="k">Apps</p><h3>Android e iPhone</h3><p>Instalable desde el navegador a pantalla completa y empaquetado con Capacitor. Un ordenador Mac de GitHub comprueba que la app de iPhone compila.</p></div>
+      </div>
+      <figure class="panel wide"><img src="/assets/flipera/pantallas/ranking.webp" width="1200" height="750" loading="lazy" alt="Pantalla Quién manda: el récord de cada mesa en partida clásica, con la portada, el nombre del jugador, los puntos con su unidad, como 171.780 de gloria en Lucha Galáctica, y la lista de mesas a la izquierda"><figcaption><b>«Quién manda».</b> El récord de cada mesa, con su unidad: de gloria, vigas, gemas o palomitas.</figcaption></figure>
+      <h3 class="sub">En el móvil</h3>
+      <div class="phones">
+        <figure class="panel phone"><img src="/assets/flipera/pantallas/m-portada.webp" width="390" height="844" loading="lazy" alt="Portada en el móvil: el logo, el lema, el botón Jugar grande y debajo Ranking, Controles, Jugar sin internet y Banderas"><figcaption>Portada</figcaption></figure>
+        <figure class="panel phone"><img src="/assets/flipera/pantallas/m-selector.webp" width="390" height="844" loading="lazy" alt="Selector en el móvil: la portada de Circo Locura grande, el ranking, los tipos de partida y el botón Jugar"><figcaption>Selector</figcaption></figure>
+        <figure class="panel phone"><img src="/assets/flipera/pantallas/m-mesa.webp" width="390" height="844" loading="lazy" alt="Mesa de Circo Locura en el móvil a todo el ancho, con la ayuda de la primera partida: Toca aquí flipper izquierdo, Toca aquí flipper derecho y Desliza hacia abajo y suelta para lanzar"><figcaption>Ayuda de las 3 primeras partidas</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="fallos" data-thread="decision" aria-labelledby="fa-h">
+    <div class="wrap rv">
+      <p class="eyebrow">13 · Fallos iniciales y soluciones</p>
+      <h2 id="fa-h">Lo que salió mal <em>y cómo se arregló</em></h2>
+      <p class="intro">Ninguna primera versión sale bien. Estos son los fallos reales que aparecieron al jugar, al revisar con agentes o al probar en otros navegadores, con la causa y lo que se midió después.</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>Fallos, causas y resultado</caption>
+          <thead><tr><th scope="col">Fallo</th><th scope="col">Por qué pasaba</th><th scope="col">Solución y resultado</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">La mesa se veía diminuta</th><td>Ocupaba menos del 20 % de la pantalla</td><td>Mesa más grande y un panel fijo con el objetivo</td></tr>
+            <tr><th scope="row">Unas mesas daban 19 veces más puntos que otras</th><td>Todas compartían casi las mismas reglas</td><td>Una mecánica propia por mesa y un bot que juega partidas completas para equilibrar a unos 2 millones</td></tr>
+            <tr><th scope="row">La música sonaba antigua y plana</th><td>Estaba sintetizada a mano, con una sola voz</td><td>Una canción por mesa con un modelo de música en local y bucles sin corte</td></tr>
+            <tr><th scope="row">Personajes que recordaban a marcas</th><td>El arte generado se parecía demasiado</td><td>Cuatro mesas rediseñadas: la rana caballero, el autocine zombi, la abuela del cortacésped y la luchadora galáctica</td></tr>
+            <tr><th scope="row">La bola se quedaba pegada</th><td>Rincones en 11 mesas y un rebote infinito en una</td><td>Salidas y un empujón suave. Antes hasta 5 s parada; ahora nunca más de 2,6 s</td></tr>
+            <tr><th scope="row">En iPhone las mesas se quedaban cargando</th><td>El marcador usaba una función que Safari no tiene y el audio, un nombre antiguo</td><td>Marcador sin esa función y audio compatible; probado en 6 mesas con el motor de Safari</td></tr>
+            <tr><th scope="row">Las últimas mesas salían cortadas en el móvil</th><td>Toda la pantalla se desplazaba a un lado</td><td>Selector centrado: las 24 portadas caben</td></tr>
+            <tr><th scope="row">El juego instalado no llenaba la pantalla</th><td>Android encogía la vista junto a la cámara del móvil</td><td>Pantalla completa y márgenes que respetan la muesca</td></tr>
+            <tr><th scope="row">Tirones en el móvil</th><td>La escena se dibujaba varias veces por imagen</td><td>Sombras a 30 por segundo y reflejo espaciado: 23 % menos trabajo</td></tr>
+            <tr><th scope="row">Rampas que atravesaban torres</th><td>Choques entre piezas 3D</td><td>Una prueba que recorre cada rampa cada medio centímetro: 0 choques en las 24 mesas</td></tr>
+            <tr><th scope="row">El icono viejo seguía saliendo</th><td>El servidor y el iPhone lo guardan hasta una semana</td><td>El icono nuevo con otra dirección, para saltar la copia guardada</td></tr>
+            <tr><th scope="row">Volver al menú se colgaba</th><td>Una mesa que no terminaba de cargar</td><td>Salir al menú ya no depende de que la mesa cargue</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="gap">
+        <p class="k">El patrón</p>
+        <p>Casi todos los fallos los encontró alguien jugando, no una prueba. Por eso, después de cada uno, se añadió una prueba automática que lo vigila: de 28 pruebas el primer día a 71 al final.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="accesibilidad" data-thread="resultado" aria-labelledby="ac-h">
+    <div class="wrap rv">
+      <p class="eyebrow">14 · Accesibilidad</p>
+      <h2 id="ac-h">Un juego de luces <em>que avisa antes</em> de encenderlas</h2>
+      <div class="two">
+        <figure class="panel"><img src="/assets/flipera/pantallas/aviso.webp" width="1200" height="750" loading="lazy" alt="Aviso antes de jugar: Aquí hay luces que parpadean. Algunas personas son sensibles a los destellos. Botones Entendido, a jugar y Menos destellos"><figcaption>Antes de la primera partida: aviso de destellos y la opción de jugar con menos.</figcaption></figure>
+        <ul class="cards">
+          <li><b>Menos destellos.</b> Se midió que el juego no pasa de 2 destellos por segundo. Con la opción activa, el vídeo de entrada ni aparece.</li>
+          <li><b>Menos movimiento.</b> Si el sistema lo pide, la cámara no se mueve por su cuenta y se respeta la vista elegida.</li>
+          <li><b>Color con forma.</b> Cada mesa tiene su forma de lámpara (estrella, hexágono, engranaje…) y las pruebas llevan número, no solo color.</li>
+          <li><b>Contraste.</b> Texto crema sobre la sala a 18:1. En Banderas, encendido y apagado se distinguen por el aro y el brillo, no solo por el color.</li>
+        </ul>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>Tres formas de jugar, las mismas acciones</caption>
+          <thead><tr><th scope="col"></th><th scope="col">Flippers</th><th scope="col">Lanzar</th><th scope="col">Sacudir</th><th scope="col">Pausa · cámara · sonido</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Teclado</th><td>← → o Z y /</td><td>Mantener y soltar Espacio</td><td>A y D</td><td>P · C · M (y Esc)</td></tr>
+            <tr><th scope="row">Mando</th><td>Gatillos, botones superiores o cruceta</td><td>Palanca derecha atrás, o A</td><td>Palanca izquierda</td><td>Start · Y · Select</td></tr>
+            <tr><th scope="row">Táctil</th><td>Cada mitad de la pantalla</td><td>Arrastrar abajo y soltar</td><td>Golpe lateral rápido</td><td>Botones en pantalla y gesto Atrás</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note"><b>Lo que falta:</b> no se ha probado con lector de pantalla ni con un modo para daltonismo, y la dificultad no la ha probado ningún grupo de jugadores reales. La pausa salta sola al cambiar de pestaña, así nadie pierde una bola por contestar un mensaje.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="rendimiento" data-thread="resultado" aria-labelledby="re-h">
+    <div class="wrap rv">
+      <p class="eyebrow">15 · Rendimiento</p>
+      <h2 id="re-h">3D en el navegador, <em>medido</em></h2>
+      <p class="intro">Medido con Playwright y la tarjeta gráfica real, y con el procesador frenado para simular un móvil. La meta: que se juegue fluido en un teléfono normal.</p>
+      <div class="stats">
+        <div class="stat"><b>1.200</b><p>pasos de física por segundo: la bola nunca atraviesa una pieza</p></div>
+        <div class="stat"><b>38 → 51</b><p>imágenes por segundo de media en las 24 mesas, simulando un móvil</p></div>
+        <div class="stat"><b>11,1 → 5,9 ms</b><p>por imagen en la mesa más pesada, Lucha Galáctica</p></div>
+        <div class="stat"><b data-count="71">71</b><p>pruebas automáticas que pasan en la última versión</p></div>
+      </div>
+      <div class="bars" aria-label="Imágenes por segundo antes y después, simulando un móvil">
+        <div class="bar"><span>Gorila, antes</span><i style="--v:74"></i><b>44,5</b></div>
+        <div class="bar hi"><span>Gorila, después</span><i style="--v:94"></i><b>56,2</b></div>
+        <div class="bar"><span>Circo, antes</span><i style="--v:65"></i><b>38,9</b></div>
+        <div class="bar hi"><span>Circo, después</span><i style="--v:85"></i><b>50,9</b></div>
+      </div>
+      <ul class="finds" style="margin-top:1.6rem">
+        <li><b>El decorado, fundido.</b> Las piezas que no se mueven se juntan en tres mallas: de 237-543 a 157-265 órdenes de dibujo por mesa.</li>
+        <li><b>La física, más ligera.</b> El peor caso bajó de 6-14 ms a 1-4 ms por imagen.</li>
+        <li><b>La calidad baja sola</b> si el equipo no llega, en lugar de ir a tirones.</li>
+        <li><b>Banderas:</b> 59,9 imágenes por segundo con el procesador frenado cuatro veces.</li>
+      </ul>
+      <p class="note">Pendiente: en 19 mesas las órdenes de dibujo siguen por encima del objetivo de 180, y la primera carga de una mesa tarda unos 6 segundos. Nada de esto se ha medido aún en un teléfono físico.</p>
+    </div>
+  </section>
+
+  <section class="sec alt" id="herramientas" data-thread="resultado" aria-labelledby="he-h">
+    <div class="wrap rv">
+      <p class="eyebrow">16 · Herramientas, agentes y skills</p>
+      <h2 id="he-h">Un estudio de juegos <em>hecho de agentes</em></h2>
+      <p class="intro">El juego lo construyó Claude Code y yo dirigí cada decisión. En cada fase, agentes de IA con un papel distinto investigaron, midieron o revisaron por separado. Solo entraba lo que se podía comprobar en una captura, una prueba o una simulación.</p>
+      <div class="cols">
+        <div class="col"><p class="k">Investigación</p><h3>Competencia y máquinas</h3><p>Un agente estudió Pinball FX, Pinball M y otros; otro, las máquinas físicas y las de 6 bolas. Con fuentes enlazadas.</p></div>
+        <div class="col"><p class="k">Ingeniería</p><h3>Motor y simulación</h3><p>Midió el alcance del flipper y simuló con bots dónde poner la planta alta antes de construirla.</p></div>
+        <div class="col"><p class="k">Revisión</p><h3>Temas, 3D y rendimiento</h3><p>Un revisor de temas puntuó cada mesa; tres revisores de 3D miraron mesas 1-12, 13-24 y Banderas; uno de rendimiento midió todo.</p></div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>Con qué se hizo</caption>
+          <thead><tr><th scope="col">Parte</th><th scope="col">Herramienta</th><th scope="col">Para qué</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Juego</th><td>Vite y Three.js, sin framework</td><td>La escena 3D, la cámara y el juego en el navegador</td></tr>
+            <tr><th scope="row">Física</th><td>Motor propio a 1.200 pasos por segundo</td><td>Rampas en 3D, imanes, flippers con su velocidad. Siempre da el mismo resultado, así los bots pueden probarlo</td></tr>
+            <tr><th scope="row">Arte</th><td>Z-Image Turbo en Pinokio, en local</td><td>7 imágenes por mesa: portada, tablero de cada planta, personaje, fondo, emblema y miniatura</td></tr>
+            <tr><th scope="row">Música</th><td>ACE-Step 1.5 en Pinokio, en local</td><td>Una canción por mesa, con un buscador del punto de bucle</td></tr>
+            <tr><th scope="row">Vídeo</th><td>Google Flow y el propio juego filmado</td><td>El vídeo de entrada de 17 segundos, horizontal y vertical</td></tr>
+            <tr><th scope="row">Ranking</th><td>PHP y SQLite en Hostinger</td><td>El top 20 compartido, con los datos fuera de la carpeta pública</td></tr>
+            <tr><th scope="row">Apps</th><td>Capacitor y GitHub Actions</td><td>Android e iPhone desde el mismo código</td></tr>
+            <tr><th scope="row">Pruebas</th><td>Bots propios, Node y Playwright</td><td>Tiros alcanzables, partidas completas, choques 3D y capturas con la tarjeta gráfica</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Imágenes y música se generaron en mi ordenador, sin pagar por imagen ni subir nada a terceros. El código vive en un repositorio privado de GitHub y el juego se publica en flipera.rodd.es.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="comparativa" data-thread="resultado" aria-labelledby="cm-h">
+    <div class="wrap rv">
+      <p class="eyebrow">17 · Frente a la competencia</p>
+      <h2 id="cm-h">Dónde gana Flipera <em>y dónde todavía no</em></h2>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>Comparación con lo visto en la investigación</caption>
+          <thead><tr><th scope="col"></th><th scope="col">Flipera</th><th scope="col">Pinballs digitales de referencia</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Dónde se juega</th><td class="si">Navegador, móvil y sin instalar</td><td>Consola y ordenador, con descarga</td></tr>
+            <tr><th scope="row">Precio</th><td class="si">Gratis, sin compras ni anuncios</td><td>De pago, a menudo por mesa</td></tr>
+            <tr><th scope="row">Sin internet</th><td class="si">Sí, y el ranking se sube después</td><td>Según el juego</td></tr>
+            <tr><th scope="row">Saber qué hacer</th><td class="si">Luces con el mismo significado en 24 mesas y objetivo en una frase</td><td>Cada mesa con sus propias reglas, explicadas en guías aparte</td></tr>
+            <tr><th scope="row">Cámara</th><td>Sigue la bola sin perder los flippers, cerca o lejos</td><td>Hasta ocho vistas, más elección</td></tr>
+            <tr><th scope="row">Modelos 3D</th><td>Figuras hechas con formas sencillas; se ven como juguetes</td><td class="si">Modelados a mano, mucho más detalle</td></tr>
+            <tr><th scope="row">Probado con jugadores</th><td>No, solo con bots y agentes</td><td class="si">Años de jugadores y torneos</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="sub">Puntos de mejora</h3>
+      <ul class="finds">
+        <li><b>Probarlo en un iPhone y un Android de verdad:</b> fluidez, pantalla completa y el icono.</li>
+        <li><b>Modelos 3D reales</b> para las figuras grandes, empezando por Chile.</li>
+        <li><b>Bajar las órdenes de dibujo</b> en las 19 mesas que pasan de 180.</li>
+        <li><b>Jugadores reales</b> para ajustar la dificultad de cada mesa y de Banderas.</li>
+        <li><b>Tiendas de apps:</b> faltan las cuentas de desarrollador y la firma. Google además pide 12 probadores durante 14 días.</li>
+        <li><b>El ranking</b> aún aceptaría una puntuación falsa creíble enviada a mano.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec alt" id="proceso" data-thread="resultado" aria-labelledby="ps-h">
+    <div class="wrap rv">
+      <p class="eyebrow">18 · Cómo se hizo</p>
+      <h2 id="ps-h">De una frase <em>a flipera.rodd.es</em> en tres días</h2>
+      <ol class="steps">
+        <li><b>Primera mesa</b><p>21 dic, de madrugada. Una mesa jugable, una feria de medianoche, en 17 minutos.</p></li>
+        <li><b>18 mundos</b><p>Ranking top 20, el nombre Flipera y una mecánica distinta por mesa.</p></li>
+        <li><b>Investigación</b><p>Competencia, cámaras y densidad. La planta alta se decide con un bot.</p></li>
+        <li><b>Arte y música</b><p>Personajes originales, 7 imágenes por mesa y una canción por mesa en local.</p></li>
+        <li><b>24 mesas</b><p>Submarinismo, taller, patinete y gamer. Rediseño de las cuatro que recordaban a marcas.</p></li>
+        <li><b>Publicación</b><p>flipera.rodd.es, ranking en Hostinger, aviso legal, vídeo de entrada y apps.</p></li>
+        <li><b>Banderas</b><p>Investigación de las máquinas de 6 bolas, imanes y 1.500 partidas simuladas.</p></li>
+        <li><b>Más 3D y ligero</b><p>Rampas de alambre, figuras animadas, decorado fundido y de 38 a 51 imágenes por segundo.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="resultados" data-thread="resultado" aria-labelledby="rs-h">
+    <div class="wrap rv">
+      <p class="eyebrow">19 · Resultados y aprendizajes</p>
+      <h2 id="rs-h">Lo que <em>salió bien</em> y lo que queda</h2>
+      <div class="cols">
+        <div class="col"><h3>Resultados</h3><ul class="finds"><li>Juego publicado en flipera.rodd.es, gratis y sin anuncios.</li><li>24 mesas de dos plantas y la sección Banderas.</li><li>Arte, música y personajes originales en todas.</li><li>Ranking compartido, tres tipos de partida y juego sin internet.</li><li>Apps de Android e iPhone que compilan desde el mismo código.</li><li>71 pruebas automáticas y 0 choques 3D.</li></ul></div>
+        <div class="col"><h3>Aprendizajes</h3><ul class="finds"><li>Medir antes de construir: una simulación de una hora evitó una planta en el sitio equivocado.</li><li>Un lenguaje común (luces, palabra, pruebas) deja que 24 mesas muy distintas se aprendan una sola vez.</li><li>Cada imagen hay que revisarla a tamaño real: los fallos de arte no los ve una prueba.</li><li>Lo que dice un jugador de verdad, como «en la máquina real ninguna bola se pierde», vale más que cualquier suposición.</li></ul></div>
+        <div class="col"><h3>Lo que queda</h3><ul class="finds"><li>Probarlo en teléfonos físicos y con jugadores.</li><li>Modelos 3D con más detalle.</li><li>Publicar en Google Play y App Store.</li><li>Medir cuánta gente vuelve a jugar al día siguiente.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="vivo" aria-labelledby="li-h">
+    <div class="wrap rv">
+      <p class="eyebrow">20 · Juégalo aquí</p>
+      <h2 id="li-h">Flipera, <em>en vivo</em> dentro del caso</h2>
+      <p class="intro">Elige una mesa y juega sin salir de esta página. Con teclado funciona mejor en pantalla completa: ábrelo en otra pestaña.</p>
+      <div class="live">
+        <div class="live-box" data-live>
+          <img src="/assets/flipera/pantallas/portada.webp" width="1200" height="750" loading="lazy" alt="">
+          <button type="button" class="btn btn-gold live-go">Cargar el juego aquí</button>
+        </div>
+        <div class="deep">
+          <a class="btn btn-gold" href="https://flipera.rodd.es" target="_blank" rel="noopener">Abrir flipera.rodd.es ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="share-sec" id="compartir" aria-labelledby="sh-h">
+    <div class="wrap">
+      <h2 id="sh-h">¿Una más? <em>Compártelo</em></h2>
+      <p>Si conoces a alguien que se pasaba las tardes en un salón de máquinas, pásale este caso o directamente el juego.</p>
+      <div class="share-row">
+        <button type="button" class="btn btn-gold" data-share>Compartir</button>
+        <button type="button" class="btn" data-copy>Copiar enlace</button>
+        <a class="btn" href="https://wa.me/?text=Flipera%3A%20as%C3%AD%20se%20hizo%20un%20sal%C3%B3n%20de%20pinball%203D%20para%20el%20navegador%20https%3A%2F%2Frodrigonegrete.es%2Fflipera%2F" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frodrigonegrete.es%2Fflipera%2F" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://twitter.com/intent/tweet?text=Flipera%3A%2024%20mesas%20de%20pinball%203D%2C%20hecho%20con%20Claude&amp;url=https%3A%2F%2Frodrigonegrete.es%2Fflipera%2F" target="_blank" rel="noopener">X</a>
+        <a class="btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frodrigonegrete.es%2Fflipera%2F" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <p class="copied" role="status" aria-live="polite"></p>
+      <div class="share-row fin">
+        <a href="https://flipera.rodd.es" target="_blank" rel="noopener" class="btn btn-gold">Jugar en flipera.rodd.es ↗</a>
+        <a href="/#contacto" class="btn">Hablemos</a>
+        <a href="/#proyectos" class="btn">Más proyectos</a>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module" src="/src/case-fold.js"></script>
+</body>
+</html>
