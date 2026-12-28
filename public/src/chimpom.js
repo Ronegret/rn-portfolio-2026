@@ -229,6 +229,76 @@
     if (calm) { btn.hidden = false; }
   }
 
+  // ---------- Movimiento ----------
+  // Pausar movimiento: detiene focos, cintas, bailes y el fondo; se recuerda entre visitas
+  const R0 = document.documentElement, BC = $('[data-calma]');
+  const setQ = (q) => { R0.classList.toggle('quieto', q); if (BC) { BC.setAttribute('aria-pressed', String(q)); BC.textContent = q ? 'Reanudar movimiento' : 'Pausar movimiento'; } try { localStorage.setItem('chimpom-quieto', q ? '1' : '0'); } catch {} };
+  let q0 = false; try { q0 = localStorage.getItem('chimpom-quieto') === '1'; } catch {}
+  setQ(q0); BC?.addEventListener('click', () => setQ(!R0.classList.contains('quieto')));
+  // Cintas de personajes y jefes que desfilan entre secciones (copias de las imágenes ya cargadas; se duplican para que el bucle no tenga corte)
+  const cinta = (sel, after, cls) => {
+    const imgs = $$(sel); const sec = $(after); if (!imgs.length || !sec) return;
+    const band = document.createElement('div'); band.className = 'cinta ' + cls; band.setAttribute('aria-hidden', 'true');
+    const row = document.createElement('div');
+    [0, 1].forEach(() => imgs.forEach((im, k) => { const c = im.cloneNode(); c.alt = ''; c.loading = 'lazy'; c.style.setProperty('--k', k); row.append(c); }));
+    band.append(row); sec.after(band);
+  };
+  cinta('.mundos li img', '#mundos', 'pers-c'); cinta('.jefes li img', '#jefes', 'jefes-c');
+
+  // Entradas escalonadas: cada pieza entra por su cuenta, con un pequeño retraso según su orden
+  const PIEZAS = '.cards>li,.cols>.col,.finds>li,.tbl tbody tr,.swatches>.sw,.types>.ty,.steps>li,.stats>.stat,.piezas>.pieza,.muelle>span,.phones>figure,.lecc>li,.caras>.cara,.two>*,.pareja>*,.gap,.quote,.keys>kbd,.facts>div,.toc li,.bars>.bar,.share-row>*';
+  $$(PIEZAS).forEach((el) => { el.classList.add('ri'); el.style.setProperty('--d', Math.min(8, [...el.parentElement.children].indexOf(el))); });
+  const io2 = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io2.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+  $$('.ri').forEach((el) => calm ? el.classList.add('on') : io2.observe(el));
+
+  // Número grande de cada sección, sacado de su antetítulo
+  $$('.sec').forEach((sc) => { const m = ($('.eyebrow', sc)?.textContent || '').match(/^\s*(\d{2})/); if (m) sc.dataset.n = m[1]; });
+
+  // Parallax suave: portada, números de sección e imágenes se desplazan a distinto ritmo que la página
+  if (!calm) {
+    const hero = $('.hero'), secs = $$('.sec[data-n]'), pics = $$('.panel, .phone');
+    let pq = 0;
+    const par = () => { pq = 0; const vh = innerHeight;
+      if (hero) hero.style.setProperty('--hy', Math.min(scrollY, 900).toFixed(0));
+      for (const el of secs) { const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) continue; el.style.setProperty('--p', ((r.top + r.height / 2 - vh / 2) / vh).toFixed(3)); }
+      for (const el of pics) { const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) continue; el.style.setProperty('--pp', Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh)).toFixed(3)); }
+    };
+    addEventListener('scroll', () => { if (!pq) pq = requestAnimationFrame(par); }, { passive: true }); par();
+  }
+
+  // Fondo vivo: focos de escenario que barren y piezas del juego (vinilos, tachuelas, estrellas, notas) flotando a varias profundidades
+  {
+    const c = document.createElement('canvas'); c.className = 'fondo'; c.setAttribute('aria-hidden', 'true'); document.body.prepend(c);
+    const x = c.getContext('2d'); let W = 0, H = 0;
+    const fit = () => { W = c.width = innerWidth; H = c.height = innerHeight; }; fit(); addEventListener('resize', fit);
+    const R = Math.random, TIPOS = ['v', 'v', 'p', 'e', 'n'], COL = ['180,140,255', '255,157,77', '255,92,173'];
+    const items = Array.from({ length: innerWidth < 700 ? 16 : 30 }, () => ({ x: R(), y: R(), z: 0.2 + R() * 0.8, t: TIPOS[(R() * TIPOS.length) | 0], r: R() * 6.28, s: R() - 0.5, ph: R() * 6.28 }));
+    const pinta = (t) => {
+      x.clearRect(0, 0, W, H);
+      COL.forEach((col, i) => { const a = Math.sin(t / 3200 + i * 2.1) * 0.38; x.save(); x.translate(W * (0.18 + 0.32 * i), -30); x.rotate(a);
+        const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, `rgba(${col},.11)`); g.addColorStop(1, `rgba(${col},0)`);
+        x.fillStyle = g; x.beginPath(); x.moveTo(-8, 0); x.lineTo(8, 0); x.lineTo(W * 0.17, H * 1.15); x.lineTo(-W * 0.17, H * 1.15); x.fill(); x.restore(); });
+      const sy = scrollY, span = H * 1.4;
+      for (const o of items) {
+        let y = (o.y * span - sy * o.z * 0.35 - t * 0.012 * o.z) % span; if (y < 0) y += span; y -= H * 0.2;
+        const px = o.x * W + Math.sin(t / 2200 + o.ph) * 24 * o.z, sz = 5 + 12 * o.z;
+        x.save(); x.globalAlpha = 0.08 + 0.22 * o.z; x.translate(px, y); x.rotate(o.r + t * 0.0004 * o.s);
+        if (o.t === 'v') { x.strokeStyle = '#ff5cad'; x.lineWidth = sz * 0.2; x.beginPath(); x.arc(0, 0, sz, 0, 7); x.stroke(); x.beginPath(); x.arc(0, 0, sz * 0.45, 0, 7); x.stroke(); }
+        else if (o.t === 'p') { x.fillStyle = '#c9c2d8'; x.beginPath(); x.arc(0, 0, sz * 0.55, 0, 7); x.fill(); }
+        else if (o.t === 'e') { x.fillStyle = '#ffd76a'; x.beginPath(); for (let k = 0; k < 10; k++) { const rr = k % 2 ? sz * 0.42 : sz, a = -1.571 + k * 0.6283; x.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); } x.closePath(); x.fill(); }
+        else { x.fillStyle = '#b48cff'; x.font = `${(sz * 2) | 0}px serif`; x.fillText('♪', -sz * 0.5, sz * 0.6); }
+        x.restore();
+      }
+    };
+    if (calm) { pinta(0); addEventListener('resize', () => pinta(0)); }
+    else {
+      let last = 0, on = true;
+      const loop = (t) => { if (!on) return; requestAnimationFrame(loop); if (t - last < 33 || R0.classList.contains('quieto')) return; last = t; pinta(t); };   // 30 imágenes por segundo bastan para un fondo
+      requestAnimationFrame(loop);
+      document.addEventListener('visibilitychange', () => { on = !document.hidden; if (on) requestAnimationFrame(loop); });
+    }
+  }
+
   // compartir
   const url = 'https://rodrigonegrete.es/chimpom/';
   const title = 'Chimpom | Caso de estudio: un juego de clavijas con 151 etapas para el navegador';
