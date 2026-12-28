@@ -43,7 +43,14 @@
   });
 
   // antes / ahora: un rango invisible mueve la línea
-  $$('.cmp').forEach((c) => { const r = $('input', c); const set = () => c.style.setProperty('--x', r.value + '%'); r.addEventListener('input', set); set(); });
+  $$('.cmp').forEach((c) => { const r = $('input', c); const set = () => c.style.setProperty('--x', r.value + '%'); r.addEventListener('input', set); set();
+    // Pista: la primera vez que se ve, la línea se mueve un poco sola para enseñar que se arrastra
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    let tocado = false; r.addEventListener('pointerdown', () => { tocado = true; }, { once: true });
+    new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect();
+      const t0 = performance.now(), paso = (t) => { const k = (t - t0) / 1400; if (tocado || k >= 1) { if (!tocado) { r.value = 50; set(); } return; }
+        r.value = 50 + Math.sin(k * Math.PI * 2) * 14; set(); requestAnimationFrame(paso); };
+      setTimeout(() => requestAnimationFrame(paso), 400); }, { threshold: .6 }).observe(c); });
 
   // ---------- Taller: una mini mesa con las reglas de verdad, simplificadas ----------
   const cv = $('#mini-cv');
