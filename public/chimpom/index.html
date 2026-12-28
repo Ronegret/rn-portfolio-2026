@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es" data-cf-thread-only>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Chimpom | Caso UX/UI: un juego de clavijas con 151 etapas para el navegador, hecho con Claude</title>
+<meta name="description" content="Caso de estudio de Chimpom, un juego gratis de lanzar bolas y encender clavijas: análisis de Peggle, 151 etapas en 15 mundos, 16 jefes que avisan antes de atacar, dificultad medida con jugadores automáticos, estudio UX del menú, música generada por código y juego sin internet.">
+<link rel="canonical" href="https://rodrigonegrete.es/chimpom/">
+<meta name="theme-color" content="#0a0714">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Chimpom | 151 etapas, 15 mundos y 16 jefes, hecho con Claude">
+<meta property="og:description" content="Un juego de clavijas para el navegador con una cobaya rockera: análisis de Peggle, jefes que avisan antes de atacar, dificultad medida con bots, estudio UX del menú y 166 canciones generadas por código. Caso de estudio completo.">
+<meta property="og:image" content="https://rodrigonegrete.es/assets/og/chimpom.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logotipo de Chimpom, con la O convertida en un vinilo, junto a Chimpom, una cobaya rockera con chupa de cuero, cascos rojos y dos platillos, sobre un escenario de luces violetas.">
+<meta property="og:url" content="https://rodrigonegrete.es/chimpom/">
+<meta property="og:site_name" content="Rodrigo Negrete">
+<meta property="og:locale" content="es_ES">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Chimpom | 151 etapas, 15 mundos y 16 jefes, hecho con Claude">
+<meta name="twitter:description" content="Así se diseñó un juego de clavijas para el navegador: análisis, jefes, dificultad medida con bots, fallos y soluciones.">
+<meta name="twitter:image" content="https://rodrigonegrete.es/assets/og/chimpom.jpg">
+<link rel="preload" as="font" type="font/woff2" href="/assets/chimpom/fonts/titulo.woff2" crossorigin>
+<link rel="preload" as="image" href="/assets/chimpom/art/portada-h.webp" fetchpriority="high">
+<link rel="stylesheet" href="/src/case-transitions.css">
+<link rel="stylesheet" href="/src/case-fold.css">
+<link rel="stylesheet" href="/src/chimpom.css?v=2">
+<script src="/src/case-transitions.js" async blocking="render"></script>
+<script src="/src/ligero.js?v=1" async></script>
+<link rel="icon" type="image/png" href="/assets/chimpom/icono.png">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Chimpom: caso de estudio UX/UI de un juego de clavijas con 151 etapas para el navegador, hecho con Claude","inLanguage":"es","datePublished":"2026-12-28","image":"https://rodrigonegrete.es/assets/og/chimpom.jpg","url":"https://rodrigonegrete.es/chimpom/","author":{"@id":"https://rodrigonegrete.es/#person"},"about":{"@type":"VideoGame","name":"Chimpom","url":"https://chimpom.rodd.es","genre":"Puzle de clavijas","gamePlatform":["Navegador","Android","iOS"],"inLanguage":"es","isAccessibleForFree":true}}</script>
+<script>document.documentElement.classList.add('js')</script>
+<script src="/src/chimpom.js?v=2" defer></script>
+</head>
+<body>
+<a class="skip" href="#encargo">Saltar al caso</a>
+<div class="prog" aria-hidden="true"></div>
+<nav class="top" aria-label="Caso">
+  <a href="/#proyectos">← Volver al portfolio</a>
+  <div class="top-r">
+    <button type="button" class="btn btn-sm" data-share>Compartir</button>
+    <a href="https://chimpom.rodd.es" target="_blank" rel="noopener" class="btn btn-sm btn-gold">Jugar ↗</a>
+  </div>
+</nav>
+
+<header class="hero" data-vt-hero>
+  <div class="hero-bg" aria-hidden="true"></div>
+  <img class="hero-cob" src="/assets/chimpom/art/cobaya.webp" width="620" height="670" alt="" aria-hidden="true">
+  <div class="wrap hero-in">
+    <p class="kick">Caso de estudio · Proyecto propio · Juego · 2026</p>
+    <h1 class="marca" aria-label="Chimpom"><span aria-hidden="true"><b>CHIM</b></span><span aria-hidden="true"><b>P</b><i class="o"></i><b>M</b></span></h1>
+    <p class="tag">«Apunta bien. O no. A mí me pagan igual.»</p>
+    <p class="lead">Un juego gratis de lanzar una bola y encender clavijas, con una cobaya rockera que comenta cada tiro. 151 etapas en 15 mundos, 16 jefes, una canción en cada etapa y modo sin internet. Partió de una pregunta, «¿por qué engancha tanto Peggle?», y se construyó en cinco días con Claude Code, midiendo cada decisión con jugadores automáticos.</p>
+    <div class="acts">
+      <a href="https://chimpom.rodd.es" target="_blank" rel="noopener" class="btn btn-gold">Jugar en chimpom.rodd.es ↗</a>
+      <a href="#taller" class="btn">Pruébalo aquí ↓</a>
+      <button type="button" class="btn" data-share>Compartir el caso</button>
+    </div>
+    <dl class="facts">
+      <div><dt>Qué es</dt><dd>Juego de clavijas gratis, sin anuncios</dd></div>
+      <div><dt>Contenido</dt><dd>151 etapas · 15 mundos · 16 jefes</dd></div>
+      <div><dt>Dónde</dt><dd>Navegador, móvil y sin internet</dd></div>
+      <div><dt>Hecho en</dt><dd>5 días · 28 versiones · 82 pruebas</dd></div>
+    </dl>
+  </div>
+</header>
+
+<nav class="wrap toc" aria-label="Índice del caso">
+  <p class="eyebrow">Índice</p>
+  <ol>
+    <li><a href="#encargo"><b>01</b> El encargo</a></li>
+    <li><a href="#analisis"><b>02</b> Por qué engancha</a></li>
+    <li><a href="#publico"><b>03</b> Para quién</a></li>
+    <li><a href="#mejoras"><b>04</b> Tomar, mejorar, crear</a></li>
+    <li><a href="#taller"><b>05</b> Pruébalo aquí</a></li>
+    <li><a href="#marca"><b>06</b> Marca y cobaya</a></li>
+    <li><a href="#mundos"><b>07</b> 15 mundos</a></li>
+    <li><a href="#ensenar"><b>08</b> Enseñar sin escribir</a></li>
+    <li><a href="#jefes"><b>09</b> 16 jefes</a></li>
+    <li><a href="#dificultad"><b>10</b> Dificultad medida</a></li>
+    <li><a href="#gira"><b>11</b> Vidas y logros</a></li>
+    <li><a href="#menu"><b>12</b> Estudio del menú</a></li>
+    <li><a href="#producto"><b>13</b> El producto</a></li>
+    <li><a href="#musica"><b>14</b> Música y arte</a></li>
+    <li><a href="#fallos"><b>15</b> Fallos y soluciones</a></li>
+    <li><a href="#accesibilidad"><b>16</b> Accesibilidad</a></li>
+    <li><a href="#confianza"><b>17</b> Privacidad y legal</a></li>
+    <li><a href="#herramientas"><b>18</b> Herramientas</a></li>
+    <li><a href="#comparativa"><b>19</b> Frente a Peggle</a></li>
+    <li><a href="#proceso"><b>20</b> Cómo se hizo</a></li>
+    <li><a href="#resultados"><b>21</b> Resultados</a></li>
+  </ol>
+</nav>
+
+<main>
+  <section class="sec" id="encargo" data-thread="problema" aria-labelledby="en-h">
+    <div class="wrap rv">
+      <p class="eyebrow">01 · El encargo y el problema</p>
+      <h2 id="en-h">Un juego que enganche <em>sin copiar a nadie</em></h2>
+      <p class="intro">La idea era un juego de apuntar y rebotar, del estilo de Peggle (PopCap, 2007), que se jugara en el móvil sin instalar nada. Desde el primer día se fijó la regla: de Peggle solo se toma la idea de las reglas. Nombre, personajes, etapas, arte, sonidos y música, todo original.</p>
+      <div class="two">
+        <ul class="cards">
+          <li><b>Lo que se pedía.</b> Muchas etapas, mundos con personalidad, música por etapa, un protagonista con gracia y personajes «modernos y sarcásticos». Nada de animales tiernos.</li>
+          <li><b>El riesgo legal.</b> PopCap tiene en EE. UU. la patente US 8,128,476 sobre este tipo de juego, activa hasta 2030. No cubre España, pero quedó anotado: consultar con un profesional antes de venderlo o abrirlo a EE. UU.</li>
+          <li><b>El riesgo de parecido.</b> El Himno a la alegría es la seña de Peggle: no se usa. Un jefe llevaba torres de la Sagrada Familia y se quitaron, porque su Junta Constructora ya ganó un juicio por recrearla.</li>
+        </ul>
+        <div class="quote">
+          <p class="k">El reto real</p>
+          <p>Que 151 etapas se sientan distintas, que la dificultad sea justa y se pueda demostrar, y que se aprenda a jugar sin leer. Un juego de rebotes vive de que el jugador crea que el siguiente tiro sí le sale.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="analisis" data-thread="problema" aria-labelledby="an-h">
+    <div class="wrap rv">
+      <p class="eyebrow">02 · Análisis del original</p>
+      <h2 id="an-h">Por qué engancha <em>un juego de clavijas</em></h2>
+      <p class="intro">Antes de diseñar nada, un agente de investigación leyó cómo se hizo Peggle (entrevistas al equipo, reseñas y su patente) para separar qué piezas crean la sensación de «una más».</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>Piezas del original y lo que consiguen</caption>
+          <thead><tr><th scope="col">Pieza</th><th scope="col">Qué consigue</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Una sola decisión: el ángulo</th><td>Se aprende en segundos; dominarlo llega leyendo rebotes</td></tr>
+            <tr><th scope="row">Quitar solo unas 25 clavijas</th><td>El equipo vio que limpiar la mesa entera desesperaba al final. <a href="https://www.pcgamer.com/the-making-of-peggle/2" target="_blank" rel="noopener">PC Gamer</a></td></tr>
+            <tr><th scope="row">Bolas contadas y formas de ganar más</th><td>Cada tiro importa y casi siempre queda esperanza</td></tr>
+            <tr><th scope="row">Multiplicador que sube al final</th><td>Los últimos tiros valen más que los primeros</td></tr>
+            <tr><th scope="row">Celebrar hasta lo pequeño</th><td>Sensación de premio constante. <a href="https://gamedeveloper.com/design/why-is-peggle-so-addictive-" target="_blank" rel="noopener">Game Developer</a></td></tr>
+            <tr><th scope="row">Clavijas quietas</th><td>Probaron piezas giratorias y el rebote parecía puro azar</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="gap">
+        <p class="k">El hueco</p>
+        <p>El original se paga y se instala, tiene 55 etapas de aventura y a su secuela se le criticó traer pocos personajes y ninguna clasificación. No encontramos uno gratis, en español, que se juegue en el móvil, guarde la partida en cada tiro y funcione sin internet.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="publico" data-thread="problema" aria-labelledby="pu-h">
+    <div class="wrap rv">
+      <p class="eyebrow">03 · Para quién</p>
+      <h2 id="pu-h">Tres jugadores <em>y un tiro más</em></h2>
+      <p class="intro">Perfiles de trabajo sacados del análisis y del encargo. No son entrevistas: sirvieron para decidir qué tenía que resolver cada pantalla.</p>
+      <div class="cols">
+        <div class="col"><p class="k">Tres minutos libres</p><h3>El del metro</h3><p>Juega con una mano y a veces sin cobertura. No quiere cuentas ni registros.</p><p><b>Necesita:</b> etapas cortas, guardado en cada tiro y que funcione sin internet.</p></div>
+        <div class="col"><p class="k">Quiere mejorar</p><h3>El que vuelve cada día</h3><p>Busca su estrella número tres y su puesto en la clasificación.</p><p><b>Necesita:</b> reto del día, logros que se ven desde el principio y un ranking al que se entra solo si quiere.</p></div>
+        <div class="col"><p class="k">En compañía</p><h3>El que juega con otro</h3><p>Comparte el móvil en el sofá o enseña su mejor tiro.</p><p><b>Necesita:</b> duelo por turnos en el mismo aparato y una repetición que se pueda grabar.</p></div>
+      </div>
+      <div class="gap">
+        <p class="k">El trabajo que hay que resolver</p>
+        <p>«Cuando tengo unos minutos, quiero un reto corto que se entienda al primer tiro y me haga creer que el siguiente me sale, sin instalar nada.»</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="mejoras" data-thread="decision" aria-labelledby="me-h">
+    <div class="wrap rv">
+      <p class="eyebrow">04 · Qué se toma, qué se mejora y qué es nuevo</p>
+      <h2 id="me-h">Tres listas <em>antes de escribir código</em></h2>
+      <div class="cols">
+        <div class="col"><p class="k">Se toma como regla</p><h3>Lo que funciona</h3><p>Apuntar y lanzar, cuatro tipos de clavija, bolas limitadas, un recogedor que se mueve, multiplicador y premio final.</p></div>
+        <div class="col"><p class="k">Se mejora</p><h3>Lo que molestaba</h3><p><b>Mesa vertical u horizontal</b>, montada para cada pantalla, no encogida. <b>Símbolo además de color</b> en cada pieza. <b>El tiro que no toca nada se devuelve siempre</b>, no por sorteo. El poder actúa al instante.</p></div>
+        <div class="col"><p class="k">Es nuevo</p><h3>Lo que nadie hacía</h3><p><b>A tempo:</b> lanzar al ritmo de la canción da un 25 % más, y un aro lo marca también sin sonido. <b>La música crece</b> con la partida: base, armonía y melodía se abren al encender objetivos. <b>Jefes</b> que avisan antes de atacar.</p></div>
+      </div>
+      <h3 class="sub">Las reglas, en números</h3>
+      <ul class="finds">
+        <li><b>Puntos del tiro</b> = suma de clavijas × multiplicador × clavijas tocadas. Normal 10, vinilo 100, rayo 50, estrella 400.</li>
+        <li><b>Multiplicador</b> ×1, ×2, ×4, ×6 y ×8 según cuántos vinilos llevas.</li>
+        <li><b>7 bolas en vertical y 9 en horizontal</b>, porque esa mesa es más baja y cada tiro dura menos.</li>
+        <li><b>Al encender el último vinilo</b>, el fondo se abre en cinco barriles con premio, a cámara lenta.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec" id="taller" data-thread="decision" data-fold="off" aria-labelledby="ta-h">
+    <div class="wrap rv">
+      <p class="eyebrow">05 · Pruébalo aquí · Taller jugable</p>
+      <h2 id="ta-h">Aprende las reglas <em>en seis tiros</em></h2>
+      <div class="mini">
+        <div class="mini-box">
+          <canvas id="mini-cv" width="400" height="540" tabindex="0" role="img" aria-label="Mini mesa jugable de Chimpom: un lanzador arriba, clavijas grises, doce vinilos magenta, una estrella y un tambor que se mueve abajo. Juega sola en modo demo hasta que la tocas. Con el teclado: flechas para apuntar y espacio para lanzar."></canvas>
+          <button type="button" class="mini-play" hidden><span>Jugar la mini mesa</span></button>
+          <div class="mini-hud" aria-live="polite"><span id="mini-score">0</span><small id="mini-msg"></small><small id="mini-balls">Modo demo</small></div>
+        </div>
+        <div>
+          <p class="narrow">Una versión de bolsillo hecha para este caso, con las reglas del juego simplificadas. Mientras no la tocas, juega sola. Tócala y tienes 7 bolas. La lista se marca a medida que descubres cada regla: así enseña el juego, haciendo, no leyendo.</p>
+          <div class="keys" aria-label="Controles"><kbd>Ratón: apunta y clic</kbd><kbd>Móvil: toca donde apuntas</kbd><kbd>← → y Espacio</kbd><kbd>Mayús: puntería fina</kbd></div>
+          <ol class="lecc">
+            <li><b>Apunta.</b> Los puntos muestran el primer choque, como la guía de las 5 primeras etapas.</li>
+            <li><b>Lanza.</b> La bola rebota sola: tu única decisión es el ángulo.</li>
+            <li><b>Enciende un vinilo.</b> Los magenta son los objetivos. Lo tocado desaparece al acabar el tiro.</li>
+            <li><b>Sube el multiplicador.</b> Con más vinilos encendidos, cada tiro vale ×2, ×4, ×6 y ×8.</li>
+            <li><b>Cae en el tambor.</b> Si la bola acaba dentro, te la devuelve.</li>
+            <li><b>Limpia los vinilos.</b> Cada bola que te sobre vale 12.000.</li>
+          </ol>
+          <p class="note">No es el motor de Chimpom: el juego tiene 15 poderes, piezas que se mueven, bolas con tipo, jefes y el final en barriles.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="marca" data-thread="decision" aria-labelledby="mc-h">
+    <div class="wrap rv">
+      <p class="eyebrow">06 · Marca, protagonista y tono</p>
+      <h2 id="mc-h">Una cobaya rockera <em>que no se calla</em></h2>
+      <p class="intro">El juego se llamó Retumba durante sus primeras horas. El nombre definitivo, Chimpom, suena a platillos: por eso la protagonista es una cobaya con chupa de cuero, cascos rojos y dos platillos, y en el logo la O es un vinilo. Cada personaje tiene frases propias que comentan la partida con sarcasmo, sin dobles sentidos.</p>
+      <div class="pareja">
+        <figure class="cmp" style="--ar:1080/674">
+          <input type="range" min="0" max="100" value="50" aria-label="Comparar la cobaya de antes y la de ahora">
+          <div class="vs"><img src="/assets/chimpom/pantallas/cobaya-antes.webp" width="1080" height="674" loading="lazy" alt="Antes: la cobaya con aspecto de dibujo animado, gafas redondas y vaqueros rotos"><img src="/assets/chimpom/pantallas/cobaya-ahora.webp" width="1080" height="674" loading="lazy" alt="Ahora: la cobaya realista con pelo, chupa de cuero, gafas de sol, cadena con una nota musical y zapatillas rojas"><span class="et a">Antes</span><span class="et b">Ahora</span></div>
+          <figcaption>Desliza para comparar. De un dibujo plano a una cobaya con pelo, cuero y luz de escenario, animada a partir de solo dos poses.</figcaption>
+        </figure>
+        <ul class="cards">
+          <li><b>El logo se enciende.</b> Las letras se iluminan una a una, CHIM choca, POM rebota y la O late como un bombo.</li>
+          <li><b>Tono pedido:</b> «modernos, graciosos y sarcásticos». Vatio, el DJ, «su ego necesita su propio enchufe»; Salitre, «socorrista jubilado, no sabe nadar».</li>
+          <li><b>Frases que se revisan.</b> Una prueba automática vigila los textos de los 15 personajes.</li>
+          <li><b>Gato, perro y serpiente</b> se pidieron como jefes: con mala cara y sin ternura.</li>
+        </ul>
+      </div>
+      <h3 class="sub">La paleta de la marca</h3>
+      <div class="swatches">
+        <div class="sw" style="--c:#0a0714"><span></span><div><b>Noche</b><code>#0A0714</code><p>Fondo de todo el juego.</p></div></div>
+        <div class="sw" style="--c:#fff4e2"><span></span><div><b>Crema</b><code>#FFF4E2</code><p>Texto. Sobre la noche, 18:1.</p></div></div>
+        <div class="sw" style="--c:linear-gradient(180deg,#ffc36b,#ff8a2b)"><span></span><div><b>Naranja de botón</b><code>#FFC36B → #FF8A2B</code><p>Solo la acción principal.</p></div></div>
+        <div class="sw" style="--c:#ff5cad"><span></span><div><b>Vinilo</b><code>#FF5CAD</code><p>Los objetivos, con anillos además de color.</p></div></div>
+        <div class="sw" style="--c:#b48cff"><span></span><div><b>Luz</b><code>#B48CFF</code><p>Acento del primer mundo; cada mundo pone el suyo.</p></div></div>
+      </div>
+      <div class="types">
+        <div class="ty"><p class="k">Títulos y números</p><p class="ty-a" style="font-family:var(--t);font-weight:400">Dela Gothic One</p><p>Gruesa y redonda, aguanta el contorno y la sombra apilada del logo y se lee a 20 píxeles en el marcador.</p></div>
+        <div class="ty"><p class="k">Texto y frases</p><p class="ty-b">Onest</p><p>Limpia y legible en pequeño, para los bocadillos de los personajes y las fichas de etapa. Las dos con licencia OFL y servidas desde el propio juego.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="mundos" data-thread="decision" aria-labelledby="mu-h">
+    <div class="wrap rv">
+      <p class="eyebrow">07 · 15 mundos</p>
+      <h2 id="mu-h">Un mundo, un personaje, <em>un poder y un estilo de música</em></h2>
+      <p class="intro">Cada mundo tiene 10 etapas, su fondo en vertical y en horizontal, un personaje que presta su poder, piezas nuevas y un clásico de dominio público para la última etapa: Guillermo Tell, el Cancán, la Marcha turca…</p>
+      <ul class="mundos">
+        <li style="--bg:url(/assets/chimpom/art/m-azotea.webp);--c:#b48cff"><img src="/assets/chimpom/art/p-vatio.webp" width="157" height="360" loading="lazy" alt=""><span>Azotea Voltio<small>Vatio · Onda · Synthwave</small></span></li>
+        <li style="--bg:url(/assets/chimpom/art/m-fosa.webp);--c:#3fe0c5"><img src="/assets/chimpom/art/p-sifon.webp" width="192" height="360" loading="lazy" alt=""><span>Fosa Abisal<small>Sifón · Eco · Techno</small></span></li>
+        <li style="--bg:url(/assets/chimpom/art/m-cantera.webp);--c:#ff6a3c"><img src="/assets/chimpom/art/p-chispa.webp" width="208" height="360" loading="lazy" alt=""><span>Cantera de Hierro<small>Doña Chispa · Maza · Rock</small></span></li>
+        <li style="--bg:url(/assets/chimpom/art/m-luna.webp);--c:#7fb2ff"><img src="/assets/chimpom/art/p-crater.webp" width="186" height="360" loading="lazy" alt=""><span>Luna Rota<small>Cráter · Órbita · Drum &amp; bass</small></span></li>
+        <li style="--bg:url(/assets/chimpom/art/m-arcade.webp);--c:#4de8ff"><img src="/assets/chimpom/art/p-fichas.webp" width="135" height="360" loading="lazy" alt=""><span>Arcade Cero<small>La Fichas · Vida extra · Chiptune</small></span></li>
+        <li style="--bg:url(/assets/chimpom/art/m-casino.webp);--c:#ffcf6b"><img src="/assets/chimpom/art/p-farol.webp" width="172" height="360" loading="lazy" alt=""><span>Casino Farol<small>Farol · Comodín · Electro swing</small></span></li>
+        <li style="--bg:url(/assets/chimpom/art/m-disco.webp);--c:#ffb347"><img src="/assets/chimpom/art/p-laser.webp" width="151" height="360" loading="lazy" alt=""><span>Disco Brasas<small>Láser · Foco · Disco y funk</small></span></li>
+        <li style="--bg:url(/assets/chimpom/art/m-tormenta.webp);--c:#7fd4ff"><img src="/assets/chimpom/art/p-cable.webp" width="190" height="360" loading="lazy" alt=""><span>Torre Tormenta<small>Doctora Cable · Calambre · Electro</small></span></li>
+        <li style="--bg:url(/assets/chimpom/art/m-jungla.webp);--c:#5ff0b0"><img src="/assets/chimpom/art/p-repelente.webp" width="229" height="360" loading="lazy" alt=""><span>Templo Repelente<small>Repelente · Trampolín · Tribal</small></span></li>
+        <li style="--bg:url(/assets/chimpom/art/m-castillo.webp);--c:#c79bff"><img src="/assets/chimpom/art/p-migrana.webp" width="144" height="360" loading="lazy" alt=""><span>Castillo Migraña<small>Conde Migraña · Vuelo · Rock gótico</small></span></li>
+        <li style="--bg:url(/assets/chimpom/art/m-metro.webp);--c:#ffd23f"><img src="/assets/chimpom/art/p-retraso.webp" width="206" height="360" loading="lazy" alt=""><span>Metro Fantasma<small>Don Demora · Transbordo · Hip hop</small></span></li>
+        <li style="--bg:url(/assets/chimpom/art/m-playa.webp);--c:#ff8fb0"><img src="/assets/chimpom/art/p-salitre.webp" width="217" height="360" loading="lazy" alt=""><span>Playa Resaca<small>Salitre · Marea · Surf rock</small></span></li>
+        <li style="--bg:url(/assets/chimpom/art/m-hielo.webp);--c:#9fe8ff"><img src="/assets/chimpom/art/p-tempano.webp" width="198" height="360" loading="lazy" alt=""><span>Estación Bajo Cero<small>Témpano · Granizo · Trance</small></span></li>
+        <li style="--bg:url(/assets/chimpom/art/m-cocina.webp);--c:#ff8a4c"><img src="/assets/chimpom/art/p-guindilla.webp" width="250" height="360" loading="lazy" alt=""><span>Cocina Infernal<small>Guindilla · Picante · Salsa</small></span></li>
+        <li style="--bg:url(/assets/chimpom/art/m-museo.webp);--c:#ffdf9e"><img src="/assets/chimpom/art/p-copia.webp" width="157" height="360" loading="lazy" alt=""><span>Museo Falso<small>Madame Copia · Falsificación · Barroco pop</small></span></li>
+      </ul>
+      <h3 class="sub">Dos mesas, no una encogida</h3>
+      <div class="two">
+        <figure class="panel"><img src="/assets/chimpom/pantallas/juego-cantera.webp" width="1200" height="750" loading="lazy" alt="Etapa 23, Engranajes, en la Cantera de Hierro, en horizontal: tres anillos de piezas alrededor de altavoces, vinilos magenta, el lanzador arriba y el tambor abajo"><figcaption><b>Horizontal.</b> Etapa 23, «Engranajes»: anillos de piezas alrededor de altavoces que empujan la bola.</figcaption></figure>
+        <figure class="panel phone" style="max-width:300px;justify-self:center"><img src="/assets/chimpom/pantallas/m-juego.webp" width="390" height="844" loading="lazy" alt="Una etapa en vertical en el móvil, con el marcador arriba, los tiros que quedan y las clavijas ocupando toda la pantalla"><figcaption><b>Vertical.</b> La misma etapa se monta otra vez para llenar la pantalla.</figcaption></figure>
+      </div>
+      <p class="note">Cada etapa tiene tres repartos de piezas y dos orientaciones. Una prueba automática juega las 906 mesas resultantes (151 × 3 × 2) y falla si alguna no se puede ganar.</p>
+    </div>
+  </section>
+
+  <section class="sec alt" id="ensenar" data-thread="decision" aria-labelledby="es-h">
+    <div class="wrap rv">
+      <p class="eyebrow">08 · Onboarding</p>
+      <h2 id="es-h">Regla de la casa: <em>se enseña, no se escribe</em></h2>
+      <p class="intro">Cada pieza nueva se explica con un ejemplo en movimiento, hecho con la física de verdad, y dos o tres palabras. Nunca con un párrafo.</p>
+      <div class="two">
+        <figure class="panel"><img src="/assets/chimpom/pantallas/ficha.webp" width="1200" height="750" loading="lazy" alt="Ficha de la etapa 23 antes de empezar: Doña Chispa, el nombre Engranajes, 8 vinilos y 9 bolas, la carga de bolas, el reto de la etapa, un ejemplo animado de la pieza Creces, el poder Maza y el botón Empezar"><figcaption>La ficha de cada etapa: cuántos vinilos, qué bolas llevas, el reto y la pieza nueva con su ejemplo animado.</figcaption></figure>
+        <ul class="cards">
+          <li><b>Una novedad cada vez.</b> Las piezas se estrenan solas: la violeta (la bola crece) en la etapa 12, la dorada en la 22, la roja en la 35, la lima en la 52 y los enchufes en la 72.</li>
+          <li><b>Bolas con tipo, de una en una.</b> Hasta la 13 solo hay acero. Después, como mucho una bola nueva por mundo, en etapa suave: muelle en la 14, fuego en la 26… y bumerán en la 96.</li>
+          <li><b>La guía se retira.</b> En las 5 primeras etapas enseña el choque y el rebote; después solo marca la dirección.</li>
+          <li><b>El cargador a la vista.</b> Arriba se ven los tiros que quedan, uno a uno y con su tipo.</li>
+        </ul>
+      </div>
+      <h3 class="sub">Las piezas, con color y con forma</h3>
+      <div class="piezas">
+        <div class="pieza" style="--bg:radial-gradient(circle,#120a10 0 12%,#ff5cad 16% 40%,#120a10 44% 58%,#ff5cad 62% 80%,#120a10 84%);--g:#ff5cad"><span class="ic"></span><b>Vinilo</b><p>El objetivo. Anillos de disco.</p></div>
+        <div class="pieza" style="--bg:radial-gradient(circle at 35% 30%,#fff,#d9d4e6 35%,#4b4566);--g:#d9d4e6"><span class="ic"></span><b>Tachuela</b><p>Normal y neutra: 10 puntos.</p></div>
+        <div class="pieza" style="--bg:#4de8ff;--g:#4de8ff"><span class="ic">ϟ</span><b>Rayo</b><p>Turquesa con un rayo: activa el poder.</p></div>
+        <div class="pieza" style="--bg:#f6e7c8;--g:#fff4e2"><span class="ic">★</span><b>Estrella</b><p>Crema y con forma de estrella: 400.</p></div>
+      </div>
+      <p class="note">Al principio los objetivos eran naranjas, como en el original. Se cambiaron a vinilos magenta con anillos para que la marca tuviera su propia pieza y para distinguirlos también sin color.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="jefes" data-thread="decision" aria-labelledby="je-h">
+    <div class="wrap rv">
+      <p class="eyebrow">09 · Jefes</p>
+      <h2 id="je-h">16 jefes que <em>avisan antes de atacar</em></h2>
+      <p class="intro">Uno por mundo en la etapa 10, y un bis en la 151. Ocho ataques que se combinan (persigue, grita, sopla, suelta vapor, traga, se cruza, cierra el tambor y congela) y dos propios de los finales: el sombrero y los copihues. Para ganar hay que echarlos: aguantan de 12 a 34 golpes, según la etapa y la orientación.</p>
+      <ul class="jefes">
+        <li><img src="/assets/chimpom/art/j-deudas.webp" width="220" height="242" loading="lazy" alt=""><b>Siete Deudas</b><small>Gato prestamista. Persigue la bola</small></li>
+        <li><img src="/assets/chimpom/art/j-sumidero.webp" width="220" height="259" loading="lazy" alt=""><b>Sumidero</b><small>Se la traga y la escupe</small></li>
+        <li><img src="/assets/chimpom/art/j-decibelio.webp" width="220" height="217" loading="lazy" alt=""><b>Decibelio</b><small>Perro que no ladra: proyecta</small></li>
+        <li><img src="/assets/chimpom/art/j-aduana.webp" width="220" height="228" loading="lazy" alt=""><b>Aduana Lunar</b><small>Cierra el tambor</small></li>
+        <li><img src="/assets/chimpom/art/j-garra.webp" width="220" height="186" loading="lazy" alt=""><b>La Garra</b><small>Nunca ha dado un premio</small></li>
+        <li><img src="/assets/chimpom/art/j-culebron.webp" width="220" height="294" loading="lazy" alt=""><b>Culebrón</b><small>340 capítulos y sigue</small></li>
+        <li><img src="/assets/chimpom/art/j-aspaviento.webp" width="220" height="215" loading="lazy" alt=""><b>Aspaviento</b><small>Sopla y tuerce la bola</small></li>
+        <li><img src="/assets/chimpom/art/j-fusible.webp" width="220" height="228" loading="lazy" alt=""><b>Don Fusible</b><small>Salta por nada</small></li>
+        <li><img src="/assets/chimpom/art/j-idolo.webp" width="220" height="261" loading="lazy" alt=""><b>Ídolo Caído</b><small>Sopla y, si no, grita</small></li>
+        <li><img src="/assets/chimpom/art/j-nadie.webp" width="220" height="316" loading="lazy" alt=""><b>Don Nadie</b><small>Armadura vacía, como su agenda</small></li>
+        <li><img src="/assets/chimpom/art/j-tren.webp" width="220" height="214" loading="lazy" alt=""><b>El Último Tren</b><small>Pasa sin parar</small></li>
+        <li><img src="/assets/chimpom/art/j-bafle.webp" width="220" height="210" loading="lazy" alt=""><b>Bafle Dominguero</b><small>Tu vecino de toalla</small></li>
+        <li><img src="/assets/chimpom/art/j-frigo.webp" width="220" height="248" loading="lazy" alt=""><b>Frigo Rencoroso</b><small>Congela el objetivo</small></li>
+        <li><img src="/assets/chimpom/art/j-olla.webp" width="220" height="208" loading="lazy" alt=""><b>Olla Exprés</b><small>Va a terapia</small></li>
+        <li><img src="/assets/chimpom/art/j-moai.webp" width="220" height="300" loading="lazy" alt=""><b>Moái Huaso</b><small>Lanza el sombrero</small></li>
+        <li><img src="/assets/chimpom/art/j-picaro.webp" width="220" height="252" loading="lazy" alt=""><b>El Pícaro</b><small>Lanza copihues. Etapa 151</small></li>
+      </ul>
+      <h3 class="sub">Siete caras por jefe: así se lee qué va a hacer</h3>
+      <div class="caras">
+        <div class="cara"><i style="--s:url(/assets/chimpom/art/caras-moai.webp)" role="img" aria-label="Las siete caras del Moái Huaso"></i><div><p class="k">Moái Huaso · Mundo 15</p><p>Lanza el sombrero, que busca la bola y vuelve a su cabeza. Mientras no lo lleva, está al descubierto: cada golpe vale el doble.</p><output>Calma</output></div></div>
+        <div class="cara"><i style="--s:url(/assets/chimpom/art/caras-picaro.webp)" role="img" aria-label="Las siete caras del Pícaro"></i><div><p class="k">El Pícaro · Etapa 151</p><p>Una talla de madera de feria que lanza ráfagas de copihues. Con un tercio de vida pasa de 3 a 5 flores.</p><output>Calma</output></div></div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>Qué dicen las fuentes y qué se tomó</caption>
+          <thead><tr><th scope="col">Fuente</th><th scope="col">Qué dice</th><th scope="col">Qué hace Chimpom</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="https://www.gamedeveloper.com/design/enemy-attacks-and-telegraphing" target="_blank" rel="noopener">Game Developer: telegrafiar ataques</a></th><td>Un ataque es justo si se entiende antes de que llegue</td><td>Aviso de 0,75 s con gesto, «!» y sonido, y mientras apuntas se dibuja el alcance del ataque</td></tr>
+            <tr><th scope="row"><a href="https://www.gamedeveloper.com/design/boss-battle-design-and-structure" target="_blank" rel="noopener">Game Developer: diseño de jefes</a></th><td>Un jefe examina lo aprendido; después se espera un respiro</td><td>Jefe al final de cada mundo y etapa suave justo después</td></tr>
+            <tr><th scope="row"><a href="https://arxiv.org/abs/2008.12937" target="_blank" rel="noopener">Estudio con 95.266 jugadores</a></th><td>Los menos hábiles abandonan antes ante niveles duros</td><td>La dificultad sube a tirones, con respiros, no sin parar</td></tr>
+            <tr><th scope="row"><a href="https://www.pcgamer.com/the-making-of-peggle/2" target="_blank" rel="noopener">PC Gamer: making of Peggle</a></th><td>Las piezas giratorias parecían puro azar</td><td>Los jefes no usan azar: el mismo tiro en el mismo momento sale igual</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Con la bola parada no gritan, tragan ni congelan: pensar no cuesta nada. Al golpearlos se quedan atontados 1,4 s y, al echarlos, dejan una bola.</p>
+    </div>
+  </section>
+
+  <section class="sec alt" id="dificultad" data-thread="decision" aria-labelledby="di-h">
+    <div class="wrap rv">
+      <p class="eyebrow">10 · Dificultad medida</p>
+      <h2 id="di-h">«Es muy fácil», «es casi imposible»: <em>se midió las dos veces</em></h2>
+      <p class="intro">La física no tiene azar, así que un jugador automático puede jugar miles de partidas y medir cada etapa. Hay tres: el torpe, el normal (prueba 7 ángulos y elige el mejor) y el que apunta bien (16 ángulos y poco error). Ninguno es una persona; sirven para comparar versiones.</p>
+      <div class="bars" aria-label="Etapas que gana el jugador automático normal en vertical, según la versión">
+        <div class="bar"><span>Antes: 10 bolas en vertical</span><i style="--v:80"></i><b>80 %</b></div>
+        <div class="bar hi"><span>«Son muchas bolas»: 7 y 9</span><i style="--v:57"></i><b>57 %</b></div>
+      </div>
+      <div class="bars" aria-label="Etapas que gana el jugador que apunta bien tras el segundo endurecimiento">
+        <div class="bar"><span>Apunta bien, antes</span><i style="--v:75"></i><b>75 %</b></div>
+        <div class="bar hi"><span>Con jefes que hay que echar, púas y escudos</span><i style="--v:40"></i><b>40 %</b></div>
+        <div class="bar"><span>Etapas de jefe, antes</span><i style="--v:60"></i><b>60 %</b></div>
+        <div class="bar hi"><span>Etapas de jefe, después</span><i style="--v:20"></i><b>20 %</b></div>
+      </div>
+      <ul class="finds" style="margin-top:1.6rem">
+        <li><b>Curva en sierra.</b> Pico en la etapa 5, respiro en la 6 y jefe en la 10. Una herramienta, <code>calibrar</code>, ajusta los objetivos de cada etapa para seguirla (unos 17 minutos para las 151).</li>
+        <li><b>Un error del propio bot.</b> Al llegar al máximo de bolas extra dejaba de apuntar, y unas 30 etapas parecían imposibles. Se corrigió y tiene su prueba.</li>
+        <li><b>Después vino lo contrario.</b> Probando los jefes finales: «es casi imposible ganar». Tambor casi el triple de ancho y a un tercio de velocidad, 10 y 11 bolas, altavoces que devuelven la bola y sin púas. Un jugador normal pasa a ganar entre un 60 y un 80 %.</li>
+        <li><b>Y el tambor devuelve siempre.</b> Agrandarlo no servía porque contaba para el tope de 3 bolas extra. Ahora siempre devuelve la bola: en vertical, de 15 a 26 victorias de cada 100 para un jugador regular, y 50 en el primer mundo.</li>
+      </ul>
+      <div class="gap">
+        <p class="k">Lo descartado a propósito</p>
+        <p>Casi-aciertos trucados, dificultad que sube en secreto, esperas para seguir jugando, rachas diarias que castigan y jefes que quiten bolas. Se puede hacer un juego difícil sin trucos oscuros.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="gira" data-thread="decision" aria-labelledby="gi-h">
+    <div class="wrap rv">
+      <p class="eyebrow">11 · Guardado, vidas y logros</p>
+      <h2 id="gi-h">Perder reinicia el recorrido, <em>no lo conseguido</em></h2>
+      <p class="intro">Se pidió poder guardar, tener vidas y volver al principio al perder, pero «desbloqueando logros». «Jugar» es la gira: las 150 etapas seguidas con 5 vidas. «Elegir etapa» es juego libre, sin vidas.</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>Qué hacen otros juegos y qué se tomó</caption>
+          <thead><tr><th scope="col">Referencia</th><th scope="col">Qué hace</th><th scope="col">En Chimpom</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="https://mynintendonews.com/2017/10/04/super-mario-odyssey-director-states-that-lives-are-not-absolutely-necessary/" target="_blank" rel="noopener">Super Mario Odyssey</a></th><td>Quitó las vidas: según su director, solo hacían el juego más duro para los novatos</td><td>Hay vidas porque se pidieron, pero también juego libre sin ellas y vidas que se ganan jugando</td></tr>
+            <tr><th scope="row"><a href="https://the-pixels.com/?p=17665" target="_blank" rel="noopener">Downwell</a></th><td>Al morir vuelves al principio, pero lo reunido sigue contando</td><td>23 logros a la vista desde el principio; cada 5 dan una vida más al empezar la gira</td></tr>
+            <tr><th scope="row">Slay the Spire</th><td>Según sus jugadores, salir a mitad de un combate lo repite idéntico</td><td>Se guarda en cada tiro, incluso con la bola en el aire, y al volver sale igual: cerrar no salva una vida</td></tr>
+            <tr><th scope="row"><a href="https://www.gamedeveloper.com/design/the-cake-is-not-a-lie-how-to-design-effective-achievements" target="_blank" rel="noopener">Investigación sobre logros</a></th><td>Mejor los que miden avance y se conocen de antemano, con aviso discreto</td><td>Barras de progreso y aviso al acabar la etapa, nunca en mitad del tiro</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="sub">Cuántas vidas: 3.000 giras simuladas de cada tipo</h3>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>Etapa a la que llega la mitad de los jugadores, en vertical</caption>
+          <thead><tr><th scope="col">Vidas y premio</th><th scope="col">Torpe</th><th scope="col">Normal</th><th scope="col">Bueno</th><th scope="col">Acaba el bueno</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">3, +1 cada 10 etapas</th><td>7</td><td>18</td><td>79</td><td>31 %</td></tr>
+            <tr><th scope="row">5, +1 cada 5 (la elegida)</th><td class="si">17</td><td class="si">38</td><td class="si">150</td><td class="si">98 %</td></tr>
+            <tr><th scope="row">5, +1 cada 3</th><td>20</td><td>150</td><td>150</td><td>100 %</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Con la primera opción, la mitad de los jugadores normales no pasa de la etapa 18; con la última, perder deja de importar. Al añadir jefes se volvió a medir y la vida pasó a darla cada jefe superado. Hay copia de seguridad en un archivo o como texto, sin cuentas, porque Safari puede borrar lo guardado.</p>
+    </div>
+  </section>
+
+  <section class="sec alt" id="menu" data-thread="decision" aria-labelledby="mn-h">
+    <div class="wrap rv">
+      <p class="eyebrow">12 · Estudio UX del menú</p>
+      <h2 id="mn-h">Un menú que se medía <em>en píxeles perdidos</em></h2>
+      <p class="intro">Petición: «el menú principal debe mejorar, haz un estudio de UX/UI en los botones». Se midió en un móvil de 390 × 844 antes de tocar nada.</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>Qué fallaba y qué se hizo</caption>
+          <thead><tr><th scope="col">Problema medido</th><th scope="col">Dato</th><th scope="col">Decisión</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">No se sabía qué era importante</th><td>8 botones, 7 con el mismo color, borde y peso</td><td><b>Jugar</b> a todo el ancho con etapa, vidas y una barra de la gira. <a href="https://developer.apple.com/videos/play/wwdc2017/811" target="_blank" rel="noopener">Apple</a></td></tr>
+            <tr><th scope="row">Rejilla irregular</th><td>7 anchos distintos en filas de 1, 2, 3 y 2</td><td>Dos tarjetas del mismo alto para los modos: <b>Reto del día</b> y <b>Duelo</b></td></tr>
+            <tr><th scope="row">Quitaba sitio a la cobaya</th><td>Frase y botones: el 38 % del alto. En 320 × 568 la cobaya medía 124 px</td><td>Barra de cinco abajo, compacta, donde llega el pulgar</td></tr>
+            <tr><th scope="row">Botones pequeños</th><td>42 px de alto en horizontal</td><td>44 px como mínimo en todos. <a href="https://developer.apple.com/design/tips" target="_blank" rel="noopener">Apple</a></td></tr>
+            <tr><th scope="row">Botones que se movían</th><td>«Ranking» aparecía después y desplazaba al resto</td><td>Cinco secciones siempre en el mismo sitio. <a href="https://www.sap.com/design-system/fiori-design-ios/v25-4/components/navigation-and-search/tab-bar/usage" target="_blank" rel="noopener">SAP Fiori</a></td></tr>
+            <tr><th scope="row">Solo palabras</th><td>Ningún icono</td><td>Icono <b>y</b> nombre: con nombre, el 88 % acierta qué hace un icono; sin él, el 60 %. <a href="https://www.nngroup.com/articles/icon-usability/" target="_blank" rel="noopener">NN/g</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="pareja">
+        <figure class="cmp" style="--ar:1200/750">
+          <input type="range" min="0" max="100" value="50" aria-label="Comparar la portada antes y después del estudio del menú">
+          <div class="vs"><img src="/assets/chimpom/pantallas/menu-antes.webp" width="1200" height="750" loading="lazy" alt="Antes: portada con dos botones, Jugar y Elegir etapa, sin iconos"><img src="/assets/chimpom/pantallas/portada.webp" width="1200" height="750" loading="lazy" alt="Ahora: portada con Jugar destacado con un triángulo, las tarjetas Reto del día y Duelo y la barra de cinco secciones con iconos: Etapas, Partidas, Ranking, Logros y Camerino"><span class="et a">Antes</span><span class="et b">Ahora</span></div>
+          <figcaption>Desliza: de dos botones de texto a una jerarquía clara con iconos pintados en local.</figcaption>
+        </figure>
+        <div>
+          <div class="muelle" aria-label="Las cinco secciones de la barra">
+            <span><img src="/assets/chimpom/art/menu-etapas.webp" width="168" height="168" alt="">Etapas</span>
+            <span><img src="/assets/chimpom/art/menu-partidas.webp" width="168" height="168" alt="">Partidas</span>
+            <span><img src="/assets/chimpom/art/menu-ranking.webp" width="168" height="168" alt="">Ranking</span>
+            <span><img src="/assets/chimpom/art/menu-logros.webp" width="168" height="168" alt="">Logros</span>
+            <span><img src="/assets/chimpom/art/menu-camerino.webp" width="168" height="168" alt="">Camerino</span>
+          </div>
+          <p class="note"><b>Sin comprobar todavía:</b> no se ha probado con personas. El siguiente paso es ver a tres o cuatro abrir el juego por primera vez y pedirles que encuentren el ranking y cambien de partida.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="producto" data-thread="decision" aria-labelledby="pr-h">
+    <div class="wrap rv">
+      <p class="eyebrow">13 · Creación del producto</p>
+      <h2 id="pr-h">Más que etapas: <em>motivos para volver</em></h2>
+      <div class="two">
+        <figure class="panel"><img src="/assets/chimpom/pantallas/mapa.webp" width="1200" height="750" loading="lazy" alt="Elige etapa: tarjetas de los mundos Azotea Voltio, Fosa Abisal, Cantera de Hierro, Luna Rota, Arcade Cero y Casino Farol, cada una con su personaje, su estilo de música, sus 10 etapas y el jefe en la última"><figcaption><b>Elige etapa.</b> Cada mundo con su personaje, su música, sus estrellas y el jefe marcado en la etapa 10.</figcaption></figure>
+        <figure class="panel"><img src="/assets/chimpom/pantallas/jefe.webp" width="1200" height="750" loading="lazy" alt="Etapa 150 en el Museo Falso: el Moái Huaso con su sombrero de huaso y su barra de vida en el centro de la mesa, rodeado de vinilos y altavoces, con un tambor dorado ancho abajo"><figcaption><b>Una etapa con jefe.</b> El Moái Huaso, en la 150: barra de vida, altavoces que devuelven la bola y tambor ancho.</figcaption></figure>
+      </div>
+      <div class="cols" style="margin-top:1.2rem">
+        <div class="col"><p class="k">Cada día</p><h3>Reto del día</h3><p>Etapa y reparto salen de la fecha del aparato, sin servidor. Un intento.</p></div>
+        <div class="col"><p class="k">Dos personas</p><h3>Duelo</h3><p>Seis tiros por cabeza, por turnos, en el mismo móvil.</p></div>
+        <div class="col"><p class="k">Presumir</p><h3>Mejor tiro</h3><p>Se vuelve a jugar y se graba en el propio navegador, en vídeo, para compartirlo.</p></div>
+        <div class="col"><p class="k">Ropa</p><h3>Camerino</h3><p>Gorros y estelas ganados con retos, mundos y días. Nada se compra.</p></div>
+        <div class="col"><p class="k">Tres huecos</p><h3>Partidas con nombre</h3><p>Hasta tres partidas separadas, que se borran o reemplazan enseñando lo que se pierde.</p></div>
+        <div class="col"><p class="k">Opcional</p><h3>Clasificación mundial</h3><p>Diez primeros y tu puesto. Nadie aparece sin pulsar «Aparecer».</p></div>
+      </div>
+      <h3 class="sub">Sin internet, de verdad</h3>
+      <p class="narrow">Al abrirlo, el juego entero (unos 12 MB) se guarda en el aparato y comprueba cada archivo con su huella. Las versiones nuevas solo entran desde la portada, nunca a mitad de una partida. Se instala como app desde el navegador.</p>
+      <div class="phones">
+        <figure class="panel phone"><img src="/assets/chimpom/pantallas/m-portada.webp" width="390" height="844" loading="lazy" alt="Portada en el móvil con el logo, la cobaya, Jugar, Reto del día, Duelo y la barra de cinco secciones"><figcaption>Portada</figcaption></figure>
+        <figure class="panel phone"><img src="/assets/chimpom/pantallas/m-mapa.webp" width="390" height="844" loading="lazy" alt="Elige etapa en el móvil: tarjetas de mundo una debajo de otra"><figcaption>Etapas</figcaption></figure>
+        <figure class="panel phone"><img src="/assets/chimpom/pantallas/m-ficha.webp" width="390" height="844" loading="lazy" alt="Ficha de etapa en el móvil con el personaje, los vinilos, las bolas y el botón Empezar"><figcaption>Ficha de etapa</figcaption></figure>
+        <figure class="panel phone"><img src="/assets/chimpom/pantallas/m-jefe.webp" width="390" height="844" loading="lazy" alt="El Moái Huaso en el móvil, con la mesa en vertical ocupando toda la pantalla"><figcaption>Jefe en vertical</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="musica" data-thread="decision" aria-labelledby="mu2-h">
+    <div class="wrap rv">
+      <p class="eyebrow">14 · Música, arte y 3D</p>
+      <h2 id="mu2-h">166 canciones <em>sin un solo archivo de audio</em></h2>
+      <p class="intro">Cada etapa tiene su canción y no hay ni un MP3: cada una es una receta (tempo, tono, acordes, ritmo y motivo) que el navegador toca en tres pistas. Base, armonía y melodía se abren a medida que enciendes vinilos, y los golpes suenan en la escala de la canción.</p>
+      <div class="cols">
+        <div class="col"><p class="k">151 originales</p><h3>Generadas por código</h3><p>Synthwave en la azotea, surf rock en la playa, salsa en la cocina. Una prueba vigila que las notas agudas no chirríen (al principio chirriaban).</p></div>
+        <div class="col"><p class="k">15 finales</p><h3>Clásicos de dominio público</h3><p>Cuando queda un vinilo suena de fondo; al encenderlo, a todo volumen. Arreglo propio, también por código.</p></div>
+        <div class="col"><p class="k">Imágenes</p><h3>Pintadas en local</h3><p>Fondos, personajes, jefes y sus 7 caras con Z-Image Turbo en mi ordenador. Las caras se pintan encima de la imagen elegida para que encajen al píxel.</p></div>
+      </div>
+      <div class="two" style="margin-top:1.4rem">
+        <figure class="panel"><img src="/assets/chimpom/art/canon.webp" width="600" height="400" loading="lazy" alt="Lanzador de la Azotea Voltio modelado en 3D, con casco violeta de purpurina y detalles dorados"><figcaption><b>Un estudio 3D propio.</b> Lanzador, tambor, altavoz y raíl se modelan con Three.js con los materiales de cada mundo (óxido, verdín, purpurina) y se fotografían. El juego no carga 3D: solo las fotos.</figcaption></figure>
+        <ul class="cards">
+          <li><b>La cobaya baila con dos poses.</b> Dos herramientas recortan el pelo y generan los fotogramas intermedios.</li>
+          <li><b>Los jefes actúan.</b> Se encogen al cargar, crecen hasta un 55 % al atacar, salen despedidos al recibir y brincan si fallas. Es solo apariencia: el círculo con el que choca la bola no cambia.</li>
+          <li><b>Final en barriles.</b> Cinco barriles, el del centro de oro; la bola rebota hasta dos veces dentro, a cámara lenta y con zoom. Un toque lo salta.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="fallos" data-thread="decision" aria-labelledby="fa-h">
+    <div class="wrap rv">
+      <p class="eyebrow">15 · Fallos y soluciones</p>
+      <h2 id="fa-h">Lo que salió mal <em>y cómo se arregló</em></h2>
+      <div class="pareja">
+        <figure class="cmp" style="--ar:1200/750">
+          <input type="range" min="0" max="100" value="50" aria-label="Comparar las piezas de antes y las de ahora">
+          <div class="vs"><img src="/assets/chimpom/pantallas/piezas-antes.webp" width="1200" height="750" loading="lazy" alt="Antes: mesa con clavijas naranjas, barras naranjas y grises y un tambor estrecho"><img src="/assets/chimpom/pantallas/juego-cantera.webp" width="1200" height="750" loading="lazy" alt="Ahora: la misma cantera con vinilos magenta, tachuelas neutras, rayos turquesa y altavoces"><span class="et a">Antes</span><span class="et b">Ahora</span></div>
+          <figcaption>Desliza: de naranjas que recordaban al original a vinilos propios.</figcaption>
+        </figure>
+        <div class="gap" style="margin-top:0">
+          <p class="k">El patrón</p>
+          <p>Casi todo lo importante lo dijo alguien jugando: «son muchas bolas», «es casi imposible ganar», «si va a esa velocidad poco se puede hacer». Cada frase se convirtió en una medición, un cambio y una prueba que lo vigila.</p>
+        </div>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>Fallos, causas y resultado</caption>
+          <thead><tr><th scope="col">Fallo</th><th scope="col">Por qué pasaba</th><th scope="col">Solución y resultado</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">«Casi nunca se pierde»</th><td>10 bolas en vertical, 14 en horizontal y 6 extra</td><td>7 y 9 bolas y 3 extra: el bot normal pasa de ganar el 80 % al 57 %</td></tr>
+            <tr><th scope="row">«Sigue siendo muy fácil»</th><td>El jefe era opcional y casi siempre caían las 3 bolas extra</td><td>Jefes que hay que echar, púas, vinilos con escudo y bolas extra más caras: del 75 % al 40 %</td></tr>
+            <tr><th scope="row">«Es casi imposible ganar» a los jefes</th><td>Tambor pequeño y rápido con jefes que atacan</td><td>Tambor ancho y lento y altavoces que devuelven la bola; vida medida con un jugador normal</td></tr>
+            <tr><th scope="row">30 etapas parecían imposibles</th><td>Un fallo del bot: dejaba de apuntar al llegar al tope de bolas extra</td><td>Corregido, con una prueba que lo vigila</td></tr>
+            <tr><th scope="row">La bola se desviaba en el aire</th><td>Un techo invisible y un empujón antiatascos en vuelo</td><td>Fuera los dos: ahora solo empuja al tocar algo. Lo vigila una prueba</td></tr>
+            <tr><th scope="row">Las notas agudas chirriaban</th><td>Sonidos sintetizados sin límite de agudos</td><td>Corregido y vigilado por la prueba de música</td></tr>
+            <tr><th scope="row">El modo sin internet fallaba en Hostinger</th><td>Su red de distribución recomprimía los PNG y la huella ya no coincidía</td><td>Cabecera <code>no-transform</code>: el servidor entrega los archivos tal cual</td></tr>
+            <tr><th scope="row">Textos con doble sentido</th><td>Algunas bromas podían leerse mal</td><td>Reescritas; El Pícaro es una talla de feria, sin el doble sentido de la figura popular</td></tr>
+            <tr><th scope="row">Un jefe con la Sagrada Familia</th><td>Riesgo legal: ya hubo una sentencia por recrearla</td><td>Se probó una catedral inventada y al final un moái con sombrero de huaso</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="accesibilidad" data-thread="decision" aria-labelledby="ac-h">
+    <div class="wrap rv">
+      <p class="eyebrow">16 · Accesibilidad</p>
+      <h2 id="ac-h">Se juega con <em>una mano, sin sonido y sin distinguir colores</em></h2>
+      <ul class="cards">
+        <li><b>Color y forma.</b> Cada pieza lleva su símbolo: anillos, rayo, estrella. La dificultad no depende de distinguir el magenta del naranja.</li>
+        <li><b>A tempo sin oído.</b> El aro del lanzador marca el pulso, así que el bonus de ritmo también vale con el móvil en silencio.</li>
+        <li><b>Menos movimiento.</b> Con «reducir movimiento» en el sistema no hay zoom en el final, y la cámara lenta se salta con un toque.</li>
+        <li><b>Teclado completo.</b> Flechas para apuntar, Mayúsculas para la puntería fina y Espacio para lanzar. El foco se ve siempre en naranja.</li>
+        <li><b>Botones de 44 px</b> como mínimo y lo más usado abajo, donde llega el pulgar.</li>
+        <li><b>Pensar no cuesta.</b> Sin cronómetro para apuntar, y los jefes no atacan con la bola parada.</li>
+      </ul>
+      <p class="note"><b>Lo que falta:</b> no se ha probado con lector de pantalla (la mesa es un lienzo y solo se describe de forma general) ni con jugadores con daltonismo.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="confianza" data-thread="decision" aria-labelledby="co-h">
+    <div class="wrap rv">
+      <p class="eyebrow">17 · Privacidad, seguridad y legal</p>
+      <h2 id="co-h">Un ranking <em>al que se entra solo si quieres</em></h2>
+      <div class="cols">
+        <div class="col"><p class="k">Datos mínimos</p><h3>Nombre, puntos y etapas</h3><p>Nada más. Quitarse, borrar o reemplazar una partida borra también su fila, aunque en ese momento no haya conexión.</p></div>
+        <div class="col"><p class="k">Seguridad</p><h3>Id secreto y huella con clave</h3><p>Cada partida tiene un id que el servidor nunca devuelve. La IP se usa un minuto, resumida con una clave secreta, solo para frenar envíos en masa.</p></div>
+        <div class="col"><p class="k">Cabeceras</p><h3>Política de contenido estricta</h3><p>El juego solo carga lo suyo y no se puede incrustar en otras webs. Página de privacidad y créditos enlazada desde el ranking.</p></div>
+      </div>
+      <p class="note"><b>Límite conocido:</b> los puntos los dice el navegador. Se rechaza lo imposible, pero alguien que sepa podría enviar una marca falsa creíble. Como la física es determinista, el arreglo está claro: enviar la lista de tiros y repetirlos en el servidor.</p>
+    </div>
+  </section>
+
+  <section class="sec alt" id="herramientas" data-thread="decision" aria-labelledby="he-h">
+    <div class="wrap rv">
+      <p class="eyebrow">18 · Herramientas, agentes y skills</p>
+      <h2 id="he-h">Dirigir a la IA <em>con mediciones, no con opiniones</em></h2>
+      <p class="intro">El juego lo escribió Claude Code y yo dirigí cada decisión. Los agentes investigaron, calibraron y revisaron por separado, y cada cambio de diseño quedó escrito con su porqué en la documentación del propio proyecto.</p>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>Con qué se hizo</caption>
+          <thead><tr><th scope="col">Parte</th><th scope="col">Herramienta</th><th scope="col">Para qué</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Juego</th><td>JavaScript y Canvas, sin dependencias ni compilación</td><td>Mesa, pantallas y controles. Abrir el archivo y jugar</td></tr>
+            <tr><th scope="row">Física y reglas</th><td>Motor propio, determinista</td><td>Rebotes, tambor y jefes sin azar: el mismo tiro sale igual, y por eso los bots pueden medirlo</td></tr>
+            <tr><th scope="row">Calibración</th><td>Jugadores automáticos en Node</td><td>Objetivos de cada etapa, vida de cada jefe y número de vidas</td></tr>
+            <tr><th scope="row">Música</th><td>Web Audio, generada por código</td><td>151 canciones y 15 clásicos en tres capas</td></tr>
+            <tr><th scope="row">Arte</th><td>Z-Image Turbo en Pinokio, en local</td><td>Fondos, personajes, jefes, caras e iconos del menú</td></tr>
+            <tr><th scope="row">3D</th><td>Three.js en un estudio aparte</td><td>Fotografiar lanzadores, tambores y altavoces de cada mundo</td></tr>
+            <tr><th scope="row">Ranking</th><td>Función en Vercel con Redis de Upstash</td><td>La clasificación; sin base de datos el juego funciona igual</td></tr>
+            <tr><th scope="row">Sin internet</th><td>Service worker con huellas</td><td>Guardar el juego entero y cambiar de versión solo en la portada</td></tr>
+            <tr><th scope="row">Pruebas</th><td>82 pruebas con el runner de Node</td><td>Física, reglas, jefes, bolas, gira, partidas, música, textos y las 906 mesas ganables</td></tr>
+            <tr><th scope="row">Publicación</th><td>Hostinger y Vercel</td><td>chimpom.rodd.es, con un paquete que se genera solo</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Imágenes y música se crearon en mi ordenador, sin pagar por imagen ni subir nada a terceros. El juego se publica en chimpom.rodd.es.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="comparativa" data-thread="resultado" aria-labelledby="cm-h">
+    <div class="wrap rv">
+      <p class="eyebrow">19 · Frente a la referencia</p>
+      <h2 id="cm-h">Dónde gana Chimpom <em>y dónde todavía no</em></h2>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <caption>Comparación con Peggle, según el análisis</caption>
+          <thead><tr><th scope="col"></th><th scope="col">Chimpom</th><th scope="col">Peggle (2007)</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Dónde se juega</th><td class="si">Navegador y móvil, sin instalar y sin internet</td><td>Ordenador y consolas, con descarga</td></tr>
+            <tr><th scope="row">Precio</th><td class="si">Gratis, sin compras ni anuncios</td><td>De pago</td></tr>
+            <tr><th scope="row">Contenido</th><td class="si">151 etapas, 15 mundos, 16 jefes</td><td>55 etapas de aventura y 10 maestros</td></tr>
+            <tr><th scope="row">Pantalla</th><td class="si">Mesa propia en vertical y en horizontal</td><td>Una sola mesa</td></tr>
+            <tr><th scope="row">Música</th><td class="si">Una canción por etapa que crece con la partida, y bonus por tirar a tempo</td><td>Banda sonora fija</td></tr>
+            <tr><th scope="row">Pulido y sensación</th><td>Cinco días de trabajo</td><td class="si">Años de un estudio con mucha experiencia</td></tr>
+            <tr><th scope="row">Probado con jugadores</th><td>Pocos todavía</td><td class="si">Millones de partidas y años de comunidad</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <h3 class="sub">Puntos de mejora</h3>
+      <ul class="finds">
+        <li><b>Pruebas con personas</b> del menú y de la dificultad, y medir cuánta gente vuelve al día siguiente.</li>
+        <li><b>Ranking a prueba de trampas,</b> repitiendo los tiros en el servidor.</li>
+        <li><b>Lector de pantalla:</b> describir el estado de la mesa, no solo el lienzo.</li>
+        <li><b>Revisar la patente</b> con un profesional antes de venderlo o abrirlo a Estados Unidos.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec alt" id="proceso" data-thread="resultado" aria-labelledby="ps-h">
+    <div class="wrap rv">
+      <p class="eyebrow">20 · Cómo se hizo</p>
+      <h2 id="ps-h">De una pregunta <em>a chimpom.rodd.es</em> en cinco días</h2>
+      <ol class="steps">
+        <li><b>Retumba</b><p>24 dic, 03:25. Versión jugable: cuatro mundos, doce etapas y música por etapa.</p></li>
+        <li><b>Chimpom</b><p>Esa mañana: la cobaya, el reparto sarcástico, el logo animado y 100 etapas en 10 mundos.</p></li>
+        <li><b>150 etapas</b><p>Esa tarde: cinco mundos más, la cobaya realista, el modo sin internet y la gira con vidas.</p></li>
+        <li><b>Jefes y modos</b><p>26 dic: quince jefes, bolas de colores, reto del día, duelo, camerino y ranking.</p></li>
+        <li><b>Estudio del menú</b><p>Jugar destacado, dos modos y la barra de cinco secciones con iconos.</p></li>
+        <li><b>Más difícil</b><p>28 dic, madrugada: jefes que hay que echar, púas y escudos. 150 etapas recalibradas.</p></li>
+        <li><b>Publicación</b><p>chimpom.rodd.es, privacidad, cabeceras de seguridad y el bis de la etapa 151.</p></li>
+        <li><b>Jefes justos</b><p>28 dic, noche: tambor ancho y lento y altavoces. El tambor devuelve siempre.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="resultados" data-thread="resultado" aria-labelledby="rs-h">
+    <div class="wrap rv">
+      <p class="eyebrow">21 · Resultados y aprendizajes</p>
+      <h2 id="rs-h">Lo que <em>salió bien</em> y lo que queda</h2>
+      <div class="stats">
+        <div class="stat"><b data-count="151">151</b><p>etapas, cada una con su canción</p></div>
+        <div class="stat"><b data-count="906">906</b><p>mesas que una prueba comprueba que se pueden ganar</p></div>
+        <div class="stat"><b data-count="82">82</b><p>pruebas automáticas en la última versión</p></div>
+        <div class="stat"><b data-count="0">0</b><p>archivos de audio: toda la música es código</p></div>
+      </div>
+      <div class="cols" style="margin-top:1.2rem">
+        <div class="col"><h3>Resultados</h3><ul class="finds"><li>Publicado en chimpom.rodd.es, gratis y sin anuncios.</li><li>151 etapas, 15 mundos, 16 jefes y 15 personajes originales.</li><li>Gira con vidas, juego libre, reto del día, duelo, logros, camerino y ranking.</li><li>Juego entero sin internet e instalable.</li></ul></div>
+        <div class="col"><h3>Aprendizajes</h3><ul class="finds"><li>Si la física es determinista, se puede medir: cada «es fácil» se convirtió en un número.</li><li>Medir dos veces: el segundo endurecimiento se pasó y hubo que dar marcha atrás en los jefes.</li><li>Enseñar haciendo: una pieza nueva por etapa, con su ejemplo en movimiento.</li><li>Lo legal se decide al principio: patente, himno y monumentos.</li></ul></div>
+        <div class="col"><h3>Lo que queda</h3><ul class="finds"><li>Probar el menú y la dificultad con personas.</li><li>Ranking que repita los tiros en el servidor.</li><li>Lector de pantalla y prueba con daltonismo.</li><li>Medir cuánta gente vuelve al día siguiente.</li></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="share-sec" id="compartir" aria-labelledby="sh-h">
+    <div class="wrap">
+      <h2 id="sh-h">¿Un tiro más? <em>Compártelo</em></h2>
+      <p>Si conoces a alguien que no puede dejar un juego de rebotes, pásale este caso o directamente el juego.</p>
+      <div class="share-row">
+        <button type="button" class="btn btn-gold" data-share>Compartir</button>
+        <button type="button" class="btn" data-copy>Copiar enlace</button>
+        <a class="btn" href="https://wa.me/?text=Chimpom%3A%20as%C3%AD%20se%20hizo%20un%20juego%20de%20clavijas%20con%20151%20etapas%20https%3A%2F%2Frodrigonegrete.es%2Fchimpom%2F" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Frodrigonegrete.es%2Fchimpom%2F" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://twitter.com/intent/tweet?text=Chimpom%3A%20151%20etapas%2C%2015%20mundos%20y%2016%20jefes%2C%20hecho%20con%20Claude&amp;url=https%3A%2F%2Frodrigonegrete.es%2Fchimpom%2F" target="_blank" rel="noopener">X</a>
+        <a class="btn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Frodrigonegrete.es%2Fchimpom%2F" target="_blank" rel="noopener">Facebook</a>
+      </div>
+      <p class="copied" role="status" aria-live="polite"></p>
+      <div class="share-row fin">
+        <a href="https://chimpom.rodd.es" target="_blank" rel="noopener" class="btn btn-gold">Jugar en chimpom.rodd.es ↗</a>
+        <a href="/#contacto" class="btn">Hablemos</a>
+        <a href="/#proyectos" class="btn">Más proyectos</a>
+      </div>
+    </div>
+  </section>
+</main>
+<script type="module" src="/src/case-fold.js"></script>
+</body>
+</html>
