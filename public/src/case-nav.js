@@ -90,28 +90,36 @@
   up.type = 'button'; up.className = 'parriba'; up.setAttribute('aria-label', FL.top); up.title = FL.top;
   up.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   d.body.append(up);
-  const subir = (e) => { e?.preventDefault(); const rm = matchMedia('(prefers-reduced-motion: reduce)').matches; scrollTo({ top: 0, behavior: rm ? 'auto' : 'smooth' }); nav.querySelector('.pnav-logo').focus({ preventScroll: true }); };
+  // Al subir, el foco va al título del caso (no al logo, que saca a la portada con un Enter de más)
+  const subir = (e) => { e?.preventDefault(); const rm = matchMedia('(prefers-reduced-motion: reduce)').matches; scrollTo({ top: 0, behavior: rm ? 'auto' : 'smooth' });
+    const t = d.querySelector('main h1, h1') || nav.querySelector('.pnav-logo'); if (!t.hasAttribute('tabindex') && !t.matches('a,button')) t.tabIndex = -1; t.focus({ preventScroll: true }); };
   up.addEventListener('click', subir); foot.querySelector('[data-arriba]').addEventListener('click', subir);
-  // Si en la esquina ya hay otro botón fijo del caso (índice, chat), el de subir se coloca encima
+  // Copeteo ya marca la lectura con su copa: ahí el botón va sin anillo
+  up.classList.toggle('sin-anillo', here === '/copeteo/');
+  // Si en la esquina ya hay otro botón fijo del caso (índice, chat, barra), el de subir se coloca encima
   const sitio = () => {
-    let b = 20; up.style.visibility = 'hidden';
+    let b = 20;
     for (const el of d.querySelectorAll('body *')) {
-      if (el === up || up.contains(el)) continue;
-      const cs = getComputedStyle(el); if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden') continue;
+      if (el === up || up.contains(el) || nav.contains(el)) continue;
+      const cs = getComputedStyle(el); if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity === 0) continue;
       const r = el.getBoundingClientRect(); if (r.width < 8 || r.height < 8 || r.height > innerHeight / 2) continue;
       if (r.right > innerWidth - 90 && r.bottom > innerHeight - 140) b = Math.max(b, innerHeight - r.top + 12);
     }
-    up.style.visibility = ''; up.style.bottom = b + 'px';
+    up.style.bottom = `calc(${b}px + env(safe-area-inset-bottom, 0px))`;
   };
-  let pend = 0;
+  // Aparece tras bajar dos pantallas, solo en páginas largas, y se va cuando el pie (con su propio «Volver arriba») entra en pantalla
+  let pend = 0, pie = false;
   const mira = () => { pend = 0; const h = root.scrollHeight - innerHeight, y = scrollY;
-    up.classList.toggle('visible', y > innerHeight * 0.9); up.style.setProperty('--pr', h > 0 ? (y / h).toFixed(3) : 0); };
+    const ver = !pie && root.scrollHeight > innerHeight * 3 && y > innerHeight * 2;
+    if (ver && !up.classList.contains('visible')) sitio();
+    up.classList.toggle('visible', ver); up.style.setProperty('--pr', h > 0 ? (y / h).toFixed(3) : 0); };
+  new IntersectionObserver(([e]) => { pie = e.isIntersecting; mira(); }).observe(foot);
   addEventListener('scroll', () => { if (!pend) pend = requestAnimationFrame(mira); }, { passive: true });
   addEventListener('resize', sitio); mira();
 
   baja();
   setTimeout(sitio, 1600);
-  addEventListener('load', baja);
+  addEventListener('load', () => { baja(); sitio(); });
   setTimeout(baja, 1500);   // lo que el caso crea tarde (índices, barras de progreso)
   addEventListener('resize', () => root.style.setProperty('--pnav-h', H() + 'px'));
 })();
