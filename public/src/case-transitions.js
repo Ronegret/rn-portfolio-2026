@@ -191,6 +191,7 @@
 // Se salta en los casos que ya enlazan al contacto, como Capsule Corp.
 (() => {
   const add = () => {
+    if (document.getElementById('contacto')) return; // la portada ya tiene su sección de contacto
     if (document.querySelector('a[href="/#contacto"], .rn-cta')) return;
     let en = false;
     try { en = localStorage.getItem('rn-lang') === 'en'; } catch (e) { /* modo privado */ }

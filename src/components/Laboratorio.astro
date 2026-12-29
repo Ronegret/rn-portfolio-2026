@@ -1,6 +1,6 @@
 ---
 import '../sx-lab.css';
-// Registro del laboratorio. Fecha: no hay fecha fiable por pieza; se usa el año del commit que la añadió al portfolio (fe9e145, 2026-06-07).
+// Registro del laboratorio. Sin fechas por pieza (no hay una fiable): la cabecera dice que están publicadas.
 const TYPES = [
   { k: 'all', i: 'lx_f_all', t: 'Todo' },
   { k: 'ia', i: 'lx_f_ia', t: 'IA' },
@@ -10,12 +10,12 @@ const TYPES = [
 ];
 const label = Object.fromEntries(TYPES.map((x) => [x.k, x]));
 const items = [
-  { name: 'Ink Madrid', href: 'https://inkmadrid.rodd.es', dom: 'inkmadrid.rodd.es', img: '/assets/legacy/inkmadrid.webp', type: 'web', meta: { t: 'Urban · Ink Network' }, d: { i: 'l2_d', t: 'Estilo urbano, diseño orientado a conversión con CTA de booking prominente.' } },
+  { name: 'Ink Madrid', href: 'https://inkmadrid.rodd.es', dom: 'inkmadrid.rodd.es', img: '/assets/legacy/inkmadrid.webp', type: 'web', meta: { i: 'lab_m1', t: 'Urbano · Ink Network' }, d: { i: 'l2_d', t: 'Estilo urbano, diseño orientado a conversión con CTA de booking prominente.' } },
   { name: 'Ink BCN', href: 'https://inkbcn.rodd.es', dom: 'inkbcn.rodd.es', img: '/assets/legacy/inkbcn.webp', type: 'web', meta: { i: 'lab_t3', t: 'Minimalista · Ink Network' }, d: { i: 'l3_d', t: 'Estética minimalista barcelonesa. Layout limpio y alta legibilidad.' } },
   { name: 'Alto Foco Studio', href: 'https://altofoco.rodd.es', dom: 'altofoco.rodd.es', img: '/assets/legacy/altofoco.webp', type: 'ia', meta: { i: 'lab_t4', t: 'Agencia · Lead Gen IA' }, d: { i: 'l4_d', t: 'Plataforma minimalista con IA que captura leads cualificados.' } },
   { name: 'Vortex Immersive', href: 'https://vortex.rodd.es', dom: 'vortex.rodd.es', img: '/assets/legacy/vortex.webp', type: 'proto', meta: { t: 'UX Lab · WebGL' }, d: { i: 'l5_d', t: 'Experimento 3D interactivo con WPO extremo para 60fps fluidos.' } },
   { name: 'La Óptica Online', href: 'https://laopticaonline.rodd.es', dom: 'laopticaonline.rodd.es', img: '/assets/legacy/laoptinaonline.jpg', type: 'proto', meta: { t: 'E-commerce · CRO' }, d: { i: 'l6_d', t: 'Prototipo e-commerce orientado a conversión bruta. Checkout optimizado.' } },
-  { name: 'CV Digital', href: '/cv/', dom: '/cv', img: '/assets/profile/ver-cv.jpg', pos: 'center top', type: 'marca', meta: { t: 'Marca personal · ATS' }, d: { i: 'l7_d', t: 'Currículum web optimizado para reclutadores: lectura rápida, PDF descargable, SEO profesional y estructura compatible con ATS.' } },
+  { name: 'CV Digital', href: '/cv/', dom: '/cv', img: '/assets/profile/ver-cv.jpg', pos: 'center top', type: 'marca', meta: { i: 'lab_m7', t: 'Marca personal · ATS' }, d: { i: 'l7_d', t: 'Currículum web optimizado para reclutadores: lectura rápida, PDF descargable, SEO profesional y estructura compatible con ATS.' } },
 ];
 const count = (k) => (k === 'all' ? items.length : items.filter((x) => x.type === k).length);
 const pad = (n) => String(n).padStart(2, '0');
@@ -40,7 +40,7 @@ const pad = (n) => String(n).padStart(2, '0');
         </div>
       </div>
 
-      <div class="lx-year" aria-hidden="true"><span>2026</span><i></i><span class="lx-dim" data-i="lx_src">año del commit que añadió cada pieza</span></div>
+      <div class="lx-year" aria-hidden="true"><span data-i="lx_now">En línea</span><i></i><span class="lx-dim" data-i="lx_src">webs, prototipos y experimentos publicados</span></div>
       <ul class="lx-list" role="list">
         {items.map((x, n) => (
           <li class="lx-row" data-type={x.type} data-img={x.img} style={`--n:${n}`}>
@@ -48,6 +48,7 @@ const pad = (n) => String(n).padStart(2, '0');
               <summary class="lx-s">
                 <span class="lx-no">{pad(n + 1)}</span>
                 <span class="lx-name">{x.name}{x.active && <span class="lx-live"><i aria-hidden="true"></i><span data-i="lab_ai_act">Proyecto activo</span></span>}</span>
+                <span class="lx-rm" data-i={x.meta.i}>{x.meta.t}</span>
                 <span class="lx-type" data-i={label[x.type].i}>{label[x.type].t}</span>
                 <span class="lx-dom">{x.dom}</span>
                 <span class="lx-plus" aria-hidden="true"></span>

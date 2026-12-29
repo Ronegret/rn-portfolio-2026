@@ -97,3 +97,7 @@ html.mm-lock { overscroll-behavior: none; } /* el overflow:hidden del body ya lo
   .mm-bg i, #mob a.mm-cta::after { animation: none; }
   #nav #ham .hl { transition: none; }
 }
+
+/* Revisión 29-dic: el latido del CTA crece sobre todo en vertical para no salirse de la pantalla; flechas legibles */
+@keyframes mm-ring { 0% { transform: scale(1); opacity: .7; } 70%, 100% { transform: scale(1.04, 1.45); opacity: 0; } }
+#mob.open .mm-ar { opacity: .6; }

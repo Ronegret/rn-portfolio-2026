@@ -3,6 +3,8 @@ import { useLang } from './store.js';
 import { T } from '../content.js';
 
 const KEEP = 7; // tarjetas visibles en movil antes del "Ver N mas" (las 4 destacadas y las 3 primeras de Más proyectos)
+const KEEP_D = 10; // en escritorio: las 4 destacadas y dos filas de Más proyectos; el resto tras «Ver N más»
+const DESK = '(min-width: 641px)';
 const IDS = ['all', 'ux', 'ia', 'ecom', 'saas']; // data-cats reales de las tarjetas (ecom = e-commerce)
 const EASE = 'cubic-bezier(.22,1,.36,1)'; // --ease-pulse (pulse-line.css)
 const LABELS = {
@@ -31,6 +33,8 @@ export default function ProjectFilter({ children }) {
   const [menu, setMenu] = useState(false); // listbox del hueco
   const [act, setAct] = useState(0); // opcion activa del listbox (aria-activedescendant)
   const [extra, setExtra] = useState(0);
+  const [extraD, setExtraD] = useState(0);
+  const [desk, setDesk] = useState(false);
   const [counts, setCounts] = useState(null);
   const [word, setWord] = useState(null); // texto visible del hueco mientras se reescribe (null = el definitivo)
   const [live, setLive] = useState('');
@@ -40,15 +44,33 @@ export default function ProjectFilter({ children }) {
   const bento = () => root.current.querySelector('.bento');
   const cards = () => [...bento().querySelectorAll(':scope > [data-cats]')];
   const label = (id) => t['qf_o_' + id];
+  // Rótulos: «Destacados» solo si queda alguna destacada visible; «Más proyectos» va siempre sobre la primera no destacada visible
+  const labels = () => {
+    const b = bento(), cs = cards(), vis = (c) => !c.classList.contains('fhid');
+    const anyFeat = cs.some((c) => c.classList.contains('bfeat') && vis(c));
+    const feat = b.parentElement.querySelector(':scope > .bento-h:not(.bento-h--more)');
+    if (feat) feat.hidden = !anyFeat;
+    const more = b.querySelector('.bento-h--more');
+    const first = cs.find((c) => !c.classList.contains('bfeat') && vis(c));
+    if (!more) return;
+    if (first && more.parentElement !== first) first.prepend(more);
+    more.hidden = !first || !anyFeat;
+  };
   const noun = (n) => `${n} ${n === 1 ? t.qf_n1 : t.qf_nn}`;
 
   useEffect(() => {
     const kids = [...bento().children];
     kids.slice(KEEP).forEach((el) => el.classList.add('m-extra'));
+    kids.slice(KEEP_D).forEach((el) => el.classList.add('d-extra'));
     setExtra(Math.max(0, kids.length - KEEP));
+    setExtraD(Math.max(0, kids.length - KEEP_D));
+    const mq = matchMedia(DESK), sync = () => setDesk(mq.matches);
+    sync(); mq.addEventListener('change', sync);
     const cs = cards();
     setCounts({ ...Object.fromEntries(IDS.map((id) => [id, cs.filter((c) => shows(c, id)).length])), feat: cs.filter((c) => c.classList.contains('bfeat')).length });
     setF(saved()); // el script inline de Proyectos.astro ya aplicó .fhid antes del primer pintado; aquí solo se sincroniza el estado
+    labels();
+    return () => mq.removeEventListener('change', sync);
   }, []);
 
   // Traza Problema → Decisión → Resultado: sin hover (táctil), el pulso la recorre una vez al entrar en vista
@@ -70,6 +92,7 @@ export default function ProjectFilter({ children }) {
   const apply = (id) => {
     const b = bento();
     cards().forEach((c) => c.classList.toggle('fhid', !shows(c, id)));
+    labels();
     if (extra) b.classList.toggle('m-collapsed', !(open || id !== 'all'));
   };
   const filterTo = (id) => {
@@ -212,9 +235,9 @@ export default function ProjectFilter({ children }) {
         <span className="qf-sr" role="status">{live}</span>
       </div>
       {children}
-      {extra > 0 && (
+      {(desk ? extraD : extra) > 0 && (
         <button type="button" className="m-more" aria-expanded={expanded} hidden={forced} onClick={toggle}>
-          <span>{expanded ? l.less : l.more(extra)}</span>
+          <span>{expanded ? l.less : l.more(desk ? extraD : extra)}</span>
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
         </button>
       )}

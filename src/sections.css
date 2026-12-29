@@ -123,18 +123,16 @@ footer.fx-footer { padding-bottom: 0; }
   @keyframes sx-upthru { 0% { translate: 0 0; } 49% { translate: 0 -28px; } 50% { translate: 0 28px; } 100% { translate: 0 0; } }
 }
 
-/* ───── (B6) Contacto: email que se copia al clic ───── */
-#contacto a.cc-v[href^="mailto:"] { display: block; }
-.sx-copy { display: flex; width: fit-content; align-items: center; gap: .35rem; margin: .5rem auto 0; padding: 3px 9px; border: 1px solid var(--bord2); border-radius: var(--rb, 100px); font-size: 11px; font-weight: 700; letter-spacing: .04em; color: var(--t2); white-space: nowrap; transition: background-color .16s, color .16s, border-color .16s; }
-.sx-copy b { font-weight: 700; }
-a.cc-v:hover .sx-copy, a.cc-v:focus-visible .sx-copy { border-color: var(--a1); color: var(--t1); }
-a.cc-v.sx-ok .sx-copy { background: var(--a1); border-color: var(--a1); color: var(--bg); }
+/* Texto solo para lectores de pantalla (aviso de «Copiado» en Contacto) */
 .sx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@media (prefers-reduced-motion: no-preference) {
-  a.cc-v.sx-ok .sx-copy { animation-name: sx-pop; animation-duration: .3s; animation-timing-function: cubic-bezier(.34, 1.56, .64, 1); }
-  @keyframes sx-pop { from { scale: .85; } }
-}
 /* Mismos degradados completos en los temas claros (antes se desvanecían a transparente por abajo) */
 [data-theme="editorial"] .fx-wordmark span, [data-theme="diario"] .fx-wordmark span {
   background-image: linear-gradient(180deg, color-mix(in srgb, var(--t1) 24%, transparent), color-mix(in srgb, var(--t1) 12%, transparent));
+}
+
+/* Revisión 29-dic: en móvil la cortinilla termina antes de que el texto se pueda leer (nunca corta letras) */
+@media (prefers-reduced-motion: no-preference) and (max-width: 760px) {
+  @supports (animation-timeline: view()) {
+    .sec.sec:not(#proyectos) > .wrap { animation-range: entry 0% entry 18%; }
+  }
 }

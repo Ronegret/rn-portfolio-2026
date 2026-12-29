@@ -19,40 +19,40 @@ import ThemeSwitch from '../islands/ThemeSwitch.jsx';
   </ul>
   <div class="nav-r">
     <div class="cur-switch" id="cur-switch">
-      <button type="button" class="cur-trigger" id="cur-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Cambiar tipo de cursor">
+      <button type="button" class="cur-trigger" id="cur-trigger" aria-haspopup="listbox" aria-expanded="false" aria-label="Cambiar tipo de cursor" data-ia="cur_label" title="Cambiar tipo de cursor">
         <svg class="cur-ic" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51z"/>
         </svg>
         <svg class="lang-chev" width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4l4 4 4-4"/></svg>
       </button>
-      <div class="cur-panel" id="cur-panel" role="listbox" aria-label="Estilos de cursor">
+      <div class="cur-panel" id="cur-panel" role="listbox" aria-label="Estilos de cursor" data-ia="cur_panel">
         <p class="lang-panel-h">Cursor <span class="lang-dot"></span></p>
         <button type="button" class="cur-opt on" data-cur="fluido" role="option" aria-selected="true">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3.2 3.9 5.5 7 5.5 9.9a5.5 5.5 0 0 1-11 0c0-2.9 2.3-6 5.5-9.9z"/><path d="M9.5 14.5a2.6 2.6 0 0 0 2.5 2.2"/></svg>
-          <span class="cur-opt-name">Fluido</span>
+          <span class="cur-opt-name" data-i="cur_fluido">Fluido</span>
           <span class="cur-opt-check"></span>
         </button>
         <button type="button" class="cur-opt" data-cur="normal" role="option" aria-selected="false">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51z"/></svg>
-          <span class="cur-opt-name">Normal</span>
+          <span class="cur-opt-name" data-i="cur_normal">Normal</span>
           <span class="cur-opt-check"></span>
         </button>
         <button type="button" class="cur-opt" data-cur="mira" role="option" aria-selected="false">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
-          <span class="cur-opt-name">Mira</span>
+          <span class="cur-opt-name" data-i="cur_mira">Mira</span>
           <span class="cur-opt-check"></span>
         </button>
         <button type="button" class="cur-opt" data-cur="target" role="option" aria-selected="false">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg>
-          <span class="cur-opt-name">Target</span>
+          <span class="cur-opt-name" data-i="cur_target">Target</span>
           <span class="cur-opt-check"></span>
         </button>
       </div>
     </div>
     <LangSwitch client:load />
-    <a href="mailto:rodrigo.negrete.aros@gmail.com" class="nav-cta trigger-flash" data-i="nav_cta">Hablemos →</a>
+    <a href="#contacto" class="nav-cta trigger-flash" data-i="nav_cta">Hablemos →</a>
   </div>
-  <button id="ham" aria-label="Abrir menú" aria-expanded="false">
+  <button id="ham" aria-label="Abrir menú" data-ia="menu_open" aria-expanded="false">
     <span class="hl"></span><span class="hl"></span><span class="hl"></span>
   </button>
 </nav>
@@ -60,7 +60,7 @@ import ThemeSwitch from '../islands/ThemeSwitch.jsx';
 <!-- MENÚ MÓVIL -->
 <div id="mob" role="dialog" aria-modal="true" aria-label="Menú">
   <div class="mm-bg" aria-hidden="true"><i></i><i></i><i></i></div>
-  <button id="mob-x" aria-label="Cerrar">✕</button>
+  <button id="mob-x" aria-label="Cerrar" data-ia="close">✕</button>
   <a href="#proyectos" class="mm-l" style="--i:0"><span class="mm-n" aria-hidden="true">01</span><span class="mm-m"><span class="mm-t" data-i="nav_projects">Proyectos</span></span><span class="mm-ar" aria-hidden="true">→</span></a>
   <a href="#sobre-mi" class="mm-l" style="--i:1"><span class="mm-n" aria-hidden="true">02</span><span class="mm-m"><span class="mm-t" data-i="nav_about">Sobre mí</span></span><span class="mm-ar" aria-hidden="true">→</span></a>
   <a href="#stack" class="mm-l" style="--i:2"><span class="mm-n" aria-hidden="true">03</span><span class="mm-m"><span class="mm-t" data-i="nav_stack">Stack</span></span><span class="mm-ar" aria-hidden="true">→</span></a>
@@ -74,7 +74,7 @@ import ThemeSwitch from '../islands/ThemeSwitch.jsx';
   </div>
   <ThemeSwitch client:load variant="mob" />
   <div class="mm-foot">
-    <a href="mailto:rodrigo.negrete.aros@gmail.com" class="mm-cta" data-i="nav_cta">Hablemos →</a>
+    <a href="#contacto" class="mm-cta" data-i="nav_cta">Hablemos →</a>
     <a href="https://linkedin.com/in/rodrigonegretearos" class="mm-so" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     <a href="https://github.com/Ronegret" class="mm-so" target="_blank" rel="noopener noreferrer">GitHub</a>
   </div>

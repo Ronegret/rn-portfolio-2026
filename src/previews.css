@@ -111,9 +111,9 @@
 .pv.is-on .pv-exit { background: #ffcf2e; color: #07050f; }
 @media (max-width: 860px) { .pv--live { width: min(100%, 210px); } }
 /* Baraja movil: el movil vivo necesita alto; su caja deja el 4/3 y crece hasta que caben cristal y boton sin recorte */
-#proyectos.tj-deck-on .db-card .bc-img.pv-host { aspect-ratio: auto; padding: 58px 12px 12px; }
+#proyectos.tj-deck-on .db-card .bc-img.pv-host { aspect-ratio: auto; padding: 18px 12px 12px; } /* «Abrir la web» ya va abajo */
 /* Más compacto: título, etiqueta y «Ver caso completo» entran en la misma pantalla que el móvil */
-#proyectos.tj-deck-on .bc-img .pv--live { width: min(100%, 124px); }
+#proyectos.tj-deck-on .bc-img .pv--phone.pv--live { width: min(100%, 124px); } /* gana a touch.css (150 px), que se carga después */
 #proyectos.tj-deck-on .bc-img .pv-ctl { margin-top: 10px; }
 @media (prefers-reduced-motion: reduce) { .pv--live .pv-dev { transform: none; } }
 .pv.is-on .pv-dev { transform: none; } /* jugando, el cristal quieto: los toques caen donde se ve */

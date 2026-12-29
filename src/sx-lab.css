@@ -119,3 +119,14 @@
   .lx *, .lx *::before, .lx *::after, .lx-pv, .lx-d::details-content { animation: none !important; transition: none !important; }
   .lx-s:hover .lx-name { translate: none; }
 }
+
+/* Revisión 29-dic: en escritorio la fila enseña también de qué va cada pieza (antes, un hueco vacío en el centro) */
+.lx-rm { display: none; }
+@media (min-width: 901px) {
+  .lx-s { grid-template-columns: 3ch minmax(0, 1fr) minmax(0, 15rem) 9.5rem minmax(0, 13rem) 18px; }
+  .lx-rm { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; color: var(--t2); }
+}
+.lx-type, .lx-dom { font-size: 12px; color: var(--t2); }
+@media (hover: hover) and (pointer: fine) {
+  .lx-list:has(.lx-s:hover) .lx-row:not(:has(.lx-s:hover)) { opacity: .6; } /* atenuar menos: los textos grises seguían legibles */
+}

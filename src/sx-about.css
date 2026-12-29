@@ -104,7 +104,7 @@
 .ab-por.lens { --ab-r: 0px; transition: --ab-r .52s var(--ab-ease); }
 .ab-por.lens.on { --ab-r: var(--ab-R); }
 .ab-por:not(.lens) .ab-ring, .ab-por.lens.on .ab-ring { opacity: 1; }
-.ab-por.full { --ab-r: 150%; transition: --ab-r .9s var(--ab-ease); }
+.ab-por.full, .ab-por.lens.full { --ab-r: 150%; transition: --ab-r .9s var(--ab-ease); } /* con el ratón encima la foto lleva lens y on: el modo completo debe pesar más */
 .ab-por.full .ab-ring { opacity: 0 !important; }
 @media (prefers-reduced-motion: reduce) { .ab-por, .ab-por.full { transition: none; } }
 @media (prefers-reduced-motion: no-preference) {
@@ -112,10 +112,10 @@
     /* tactil: la lente cruza el retrato en diagonal mientras se hace scroll (solo propiedades registradas, sin JS) */
     .ab-por.scan:not(.full) { animation-name: ab-scan; animation-timing-function: linear; animation-fill-mode: both; animation-timeline: view(); animation-range: cover 12% cover 88%; }
     @keyframes ab-scan {
-      0% { --ab-r: 0px; --ab-x: 18%; --ab-y: 12%; }
+      0% { --ab-r: 0px; --ab-x: 38%; --ab-y: 22%; }
       22% { --ab-r: 92px; }
       78% { --ab-r: 92px; }
-      100% { --ab-r: 0px; --ab-x: 78%; --ab-y: 72%; }
+      100% { --ab-r: 0px; --ab-x: 62%; --ab-y: 46%; } /* el recorrido pasa por la cara, no por el fondo negro */
     }
   }
 }
@@ -141,6 +141,8 @@
 .ab-kv dt { font: 400 10.5px/1.3 var(--fm); letter-spacing: .1em; text-transform: uppercase; color: var(--t2); margin-bottom: .3rem; }
 .ab-kv dd { margin: 0; font-size: 14px; font-weight: 600; color: var(--t1); }
 .ab-kv .ab-hi { color: var(--a2); }
+[data-theme="editorial"] .ab-kv .ab-hi { color: var(--a1); } /* en editorial --a2 es el color del texto: el dato no destacaba */
+#sobre-mi .ab-p strong, #sobre-mi .about p strong { color: var(--t1); }
 [data-theme="diario"] .ab-kv .ab-hi { color: var(--a3); filter: brightness(.8); }
 
 .ab-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 1.4rem 1.6rem; }
@@ -163,7 +165,7 @@
   .ab-mem.go .ab-pulse::after { animation: ab-run 1.5s var(--ab-ease) both; }
   .ab-mem.go .ab-led { animation: ab-blink .3s steps(2, jump-none) 5 both; }
   .ab-mem.go .ab-st-a { animation: ab-st-out 1.6s linear both; }
-  .ab-mem.go .ab-st-b { animation: ab-ok .24s var(--ab-ease) 1.5s both; }
+  .ab-mem.go .ab-st-b { animation: ab-ok .24s var(--ab-ease) 1.6s both; } /* entra cuando el primer estado ya se ha ido: nunca dos textos a la vez */
   /* El borde de color al cargar es una capa (::before) que se apaga con opacity: no repinta el borde de cada chip */
   .ab-mem.go .ab-chip { position: relative; }
   .ab-mem.go .ab-chip::before { content: ''; position: absolute; inset: -1px; border: 1px solid var(--ab-acc); border-radius: inherit; pointer-events: none; opacity: 0;

@@ -1,12 +1,9 @@
 /* Contacto (traspaso a humano: intenciones + borrador listo para enviar) y footer (system card con métricas del build). */
 .hx, .sys { --hx-e: cubic-bezier(.22,1,.36,1); --hx-line: color-mix(in srgb, var(--t1) 12%, transparent); --hx-acc: var(--a2, var(--a1)); }
-.hx { max-width: 640px; margin: 0 auto 2rem; text-align: left; }
+.hx { text-align: left; padding-top: 1rem; }
 .hx[hidden] { display: none; }
 .hx-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
-.hx-step { display: flex; align-items: center; justify-content: center; gap: 10px; font-family: var(--fm); font-size: 12px; letter-spacing: .02em; color: var(--t2); margin-bottom: 1.4rem; }
-.hx-tick { position: relative; width: 16px; height: 16px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--hx-acc) 60%, transparent); flex: none; }
-.hx-tick::after { content: ''; position: absolute; left: 5px; top: 2.5px; width: 4px; height: 7px; border: solid var(--hx-acc); border-width: 0 1.5px 1.5px 0; rotate: 45deg; }
 .hx-q { font-family: var(--fm); font-size: 11px; text-transform: uppercase; letter-spacing: .14em; color: var(--t2); margin-bottom: .7rem; }
 
 /* Tres intenciones */
@@ -53,7 +50,7 @@
 @keyframes hx-type { from { clip-path: inset(0 100% 0 0); opacity: .3; } to { clip-path: inset(0); opacity: 1; } }
 
 /* Los botones de envío ya llevan el borrador: anillo que se enciende una vez */
-.c-links .hx-armed { box-shadow: 0 0 0 1px var(--hx-acc, var(--a2)); }
+.c-ch.hx-armed { border-color: var(--hx-acc, var(--a2)); }
 .c-links .btn-p.hx-armed { box-shadow: 0 0 0 3px color-mix(in srgb, var(--a1) 30%, transparent); animation: hx-ring .9s var(--ease) both; }
 @keyframes hx-ring { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--a1) 55%, transparent); } }
 
@@ -62,8 +59,97 @@
   .hx-i { grid-template-columns: auto 1fr; column-gap: 12px; padding: 14px 44px 14px 14px; }
   .hx-n { grid-row: span 2; padding-top: 3px; }
   .hx-i::after { top: 50%; margin-top: -7px; }
-  .hx-step { justify-content: flex-start; text-align: left; }
   .hx-body { min-height: 0; }
+}
+
+/* ───── Contacto: rejilla 5/7 (lateral fijo al bajar) ───── */
+.c-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(2rem, 4.5vw, 4rem); align-items: start; }
+.c-side { position: sticky; top: 96px; min-width: 0; }
+.c-main { display: grid; gap: 14px; min-width: 0; }
+.c-h.sh { margin-bottom: 1.2rem; }
+.c-avail { margin: 0 0 1.2rem; line-height: 1.45; }
+.c-s { font-size: 14px; color: var(--t2); line-height: 1.7; max-width: 46ch; margin: 0 0 1.8rem; }
+.c-k { font-family: var(--fm); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--t2); margin-bottom: .9rem; }
+.c-offer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.c-offer li { display: flex; align-items: center; gap: .85rem; font-family: var(--fb); font-size: 14.5px; line-height: 1.45; color: var(--t1); }
+.c-oic { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: var(--rs, 10px); border: 1px solid var(--bord2); background: color-mix(in srgb, var(--a1) 9%, transparent); color: var(--a1); }
+.c-meta { order: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.4rem; margin: 6px 0 0; padding: 4px 4px 0; font-size: 13px; color: var(--t2); }
+.c-meta .sx-clock { margin: 0; min-height: 44px; }
+.c-pdf-x { margin-right: .35em; }
+.c-mi { display: inline-flex; align-items: center; gap: .45rem; min-height: 44px; color: var(--t2); font-variant-numeric: tabular-nums; }
+.c-mi svg { color: var(--a1); flex: none; }
+a.c-mi { transition: color .2s; }
+a.c-mi:hover { color: var(--t1); }
+
+/* Acción principal: una sola llamada rellena (mismo degradado que el CTA del footer) + copiar email */
+.c-links { display: flex; flex-wrap: wrap; gap: 10px; }
+.c-cta.btn-p { flex: 1 1 220px; height: 56px; justify-content: flex-start; gap: .75rem; padding-inline: 1.3rem 8px; font-family: var(--fd); font-size: 16px; font-weight: 700; letter-spacing: .01em; border-radius: var(--rb, 100px); background: linear-gradient(135deg, var(--a1), color-mix(in srgb, var(--a1) 55%, var(--a2, #00d4ff))); color: var(--bg); box-shadow: 0 10px 32px color-mix(in srgb, var(--a1) 30%, transparent); }
+.c-cta.btn-p:hover { box-shadow: 0 16px 44px color-mix(in srgb, var(--a1) 45%, transparent); }
+.c-cta-ic { margin-left: auto; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--rb, 100px); background: rgba(255, 255, 255, .2); transition: transform .35s var(--ease), background-color .3s; }
+.c-cta:hover .c-cta-ic, .c-cta:focus-visible .c-cta-ic { transform: rotate(45deg); background: rgba(255, 255, 255, .34); }
+.c-copy { flex: 1 1 220px; display: flex; align-items: center; gap: .75rem; min-height: 56px; padding: 8px 16px; text-align: left; font: inherit; color: var(--t1); border: 1px solid var(--bord2); border-radius: var(--rb, 100px); background: color-mix(in srgb, var(--bg2) 70%, transparent); cursor: pointer; transition: border-color .2s, background-color .2s; -webkit-tap-highlight-color: transparent; }
+.c-copy svg { flex: none; color: var(--a1); }
+.c-copy-t { display: grid; min-width: 0; line-height: 1.25; }
+.c-copy-t b { font-size: 14px; font-weight: 700; }
+.c-copy-t small { font-family: var(--fb); font-size: 12.5px; color: var(--t2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c-copy:hover { border-color: var(--a1); }
+.c-copy:active { transform: scale(.98); }
+.c-copy.c-ok { border-color: var(--a1); background: color-mix(in srgb, var(--a1) 14%, var(--bg2)); }
+/* el «pop» al copiar del diseño anterior, ahora en el botón nuevo */
+@media (prefers-reduced-motion: no-preference) { .c-copy.c-ok svg { animation: c-copy-pop .3s cubic-bezier(.34, 1.56, .64, 1); } @keyframes c-copy-pop { from { scale: .7; } } }
+.c-copy:focus-visible, .c-ch:focus-visible, .c-ch-a:focus-visible, .c-pdf a:focus-visible, .c-prep-btn:focus-visible, a.c-mi:focus-visible { outline: 2px solid var(--a1); outline-offset: 3px; }
+
+/* Canales: tres filas iguales de 64 px */
+.c-chs { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.c-ch { position: relative; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 10px 16px 10px 12px; border-radius: var(--rs, 10px); border: 1px solid var(--bord); background: color-mix(in srgb, var(--bg2) 72%, transparent); color: var(--t1); text-decoration: none; transition: border-color .2s, background-color .2s, transform .25s var(--ease); }
+.c-ch:hover { border-color: color-mix(in srgb, var(--a1) 70%, transparent); background: color-mix(in srgb, var(--a1) 6%, var(--bg2)); }
+.c-chi { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--rs, 10px); background: color-mix(in srgb, var(--a1) 12%, transparent); color: var(--a1); }
+.c-cht { display: grid; min-width: 0; flex: 1; line-height: 1.3; }
+.c-cht b { font-size: 15px; font-weight: 700; }
+.c-cht small { font-family: var(--fm); font-size: 11.5px; color: var(--t2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c-cha { flex: none; color: var(--t2); transition: transform .3s var(--ease), color .2s; }
+.c-ch:hover .c-cha { color: var(--a1); transform: translate(3px, -3px); }
+/* CV: toda la fila lleva a /cv/; las dos pastillas descargan el PDF */
+.c-ch-a { color: inherit; text-decoration: none; }
+.c-ch-a::after { content: ''; position: absolute; inset: 0; border-radius: inherit; }
+.c-pdf { position: relative; z-index: 1; display: flex; gap: 6px; flex: none; }
+.c-pdf a { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 12px; border-radius: var(--rb, 100px); border: 1px solid var(--bord2); font-family: var(--fm); font-size: 11px; font-weight: 700; letter-spacing: .06em; color: var(--t1); text-decoration: none; white-space: nowrap; transition: border-color .2s, background-color .2s, color .2s; }
+.c-pdf a:hover { border-color: var(--a1); background: var(--a1); color: var(--bg); }
+
+/* Asistente plegado */
+.c-prep[hidden], .c-prep-p[hidden] { display: none; }
+.c-prep-btn { width: 100%; display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 16px; font: inherit; font-size: 14px; font-weight: 600; text-align: left; color: var(--t1); border: 1px dashed color-mix(in srgb, var(--t1) 22%, transparent); border-radius: var(--rs, 10px); background: transparent; cursor: pointer; transition: border-color .2s, background-color .2s; -webkit-tap-highlight-color: transparent; }
+.c-prep-btn > svg:first-child { color: var(--a1); flex: none; }
+.c-prep-btn span { flex: 1; }
+.c-prep-btn:hover { border-color: var(--a1); background: color-mix(in srgb, var(--a1) 5%, transparent); }
+.c-prep-chev { flex: none; color: var(--t2); transition: rotate .3s var(--hx-e, ease); }
+.c-prep-btn[aria-expanded="true"] { border-style: solid; border-color: color-mix(in srgb, var(--a1) 60%, transparent); }
+.c-prep-btn[aria-expanded="true"] .c-prep-chev { rotate: 180deg; }
+.c-prep-p:not([hidden]) { animation: c-open .42s var(--ease, ease) both; }
+@keyframes c-open { from { opacity: 0; translate: 0 -6px; } }
+
+@media (max-width: 1023px) {
+  /* Una columna: título, disponibilidad, Escríbeme, copiar, canales, qué aporto y el asistente */
+  .c-grid { display: flex; flex-direction: column; gap: 0; }
+  .c-side, .c-main { display: contents; }
+  .c-ey, .c-h, .c-avail, .c-s { order: 1; }
+  .c-links { order: 2; margin-bottom: 10px; }
+  .c-chs { order: 3; }
+  .c-offer { order: 4; margin-top: 2rem; }
+  .c-meta { order: 5; margin-top: 1.4rem; padding-top: .6rem; border-top: 1px solid var(--bord); }
+  .c-prep { order: 6; margin-top: 1rem; }
+  .c-s { margin-bottom: 1.4rem; }
+}
+@media (max-width: 640px) {
+  .c-avail { font-size: 10.5px; letter-spacing: .03em; }
+  .c-cta.btn-p, .c-copy { flex-basis: 100%; }
+  .c-ch { min-height: 56px; padding-block: 8px; gap: 12px; }
+  .c-chi { width: 36px; height: 36px; }
+  .c-pdf a { padding: 0 12px; }
+  .c-pdf-x { display: none; }
+  .c-ch-cv .c-cht small { white-space: normal; }
+  .c-meta { gap: 0 1rem; }
+  .c-meta .sx-clock { flex-basis: 100%; }
 }
 
 /* ───── Footer: system card ───── */
@@ -94,5 +180,36 @@
 @media (max-width: 340px) { .sys-grid { grid-template-columns: 1fr; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .hx *, .hx *::before, .hx *::after, .hx-draft::before, .sys::before, .sys .sys-m, .c-links .hx-armed { animation: none !important; transition: none !important; }
+  .c-prep-p, .c-prep-chev, .c-cta-ic, .c-cha, .c-ch { animation: none !important; transition: none !important; }
+  .hx *, .hx *::before, .hx *::after, .hx-draft::before, .sys::before, .sys .sys-m, .c-links .hx-armed, .c-ch.hx-armed { animation: none !important; transition: none !important; }
 }
+
+/* Escritorio: la pastilla de disponibilidad ocupa dos líneas en la columna estrecha; esquinas suaves y punto alineado con la primera línea */
+@media (min-width: 1024px) {
+  .c-avail.fx-status { align-items: flex-start; border-radius: 12px; padding: .5rem .85rem .5rem .7rem; }
+  .c-avail .fx-status-dot { margin-top: 4px; }
+}
+
+/* Móvil (revisión visual): pastillas de dos líneas sin huérfanas, CV en dos líneas y algo más de aire a 360 px */
+@media (max-width: 640px) {
+  .c-avail.fx-status { align-items: flex-start; border-radius: 14px; padding: .55rem .9rem .55rem .7rem; text-wrap: balance; }
+  .c-avail .fx-status-dot { margin-top: 3px; }
+  .c-ch-cv .c-cht small { font-family: var(--fb); font-size: 12.5px; line-height: 1.35; }
+  .fx-status-txt { text-wrap: balance; }
+}
+@media (max-width: 400px) {
+  .contact-box { padding-inline: 18px; }
+  .c-ch { padding-inline: 10px 12px; }
+  .fx-status-txt { letter-spacing: .01em; }
+}
+/* Móvil: el botón «Escríbeme» queda muy arriba del borrador; dos accesos para enviar justo debajo, solo cuando el borrador está listo */
+.hx-go { display: none; }
+@media (max-width: 1023px) {
+  .hx-draft[data-state="ready"] .hx-go { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 16px 16px; animation: c-open .42s var(--ease, ease) both; }
+  .hx-go-a { flex: 1 1 140px; display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; padding: 0 14px; border-radius: var(--rb, 100px); border: 1px solid var(--bord2); font-family: var(--fb); font-size: 14px; font-weight: 700; color: var(--t1); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .hx-go-m { border-color: transparent; background: linear-gradient(135deg, var(--a1), color-mix(in srgb, var(--a1) 55%, var(--a2, #00d4ff))); color: var(--bg); }
+  .hx-go-w svg { color: var(--a1); }
+  .hx-go-a:active { transform: scale(.98); }
+  .hx-go-a:focus-visible { outline: 2px solid var(--a1); outline-offset: 3px; }
+}
+@media (max-width: 1023px) and (prefers-reduced-motion: reduce) { .hx-draft[data-state="ready"] .hx-go { animation: none; } }

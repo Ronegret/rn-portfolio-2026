@@ -26,7 +26,7 @@ img { display: block; max-width: 100%; height: auto; }
 * { min-width: 0; }
 img, video, iframe, canvas { max-width: 100%; }
 /* Long words / URLs break instead of pushing layout */
-p, li, h1, h2, h3, h4, h5, h6, span, a, blockquote { overflow-wrap: anywhere; word-break: normal; }
+p, li, h1, h2, h3, h4, h5, h6, span, a, blockquote { overflow-wrap: break-word; word-break: normal; } /* solo parte una palabra si no cabe entera en la línea */
 :focus-visible { outline: 2px solid var(--a1); outline-offset: 3px; border-radius: 4px; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--a1); outline-offset: 3px; }
 @media(prefers-reduced-motion: reduce) { * { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; } }
@@ -36,14 +36,14 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--a1); outline-of
 
 /* Skip link — a11y quick nav for keyboard/screen-reader users */
 .skip-link {
-  position: absolute; top: -100px; left: 12px; z-index: 1000;
+  position: absolute; top: -100px; left: 12px; z-index: 10001; /* por encima de la barra (9000) */
   padding: .7rem 1.1rem; border-radius: 100px;
   background: var(--a1); color: var(--bg);
   font-size: 13px; font-weight: 800; letter-spacing: .04em;
   text-decoration: none;
   transition: top .25s var(--ease);
 }
-.skip-link:focus { top: 12px; outline: 2px solid var(--t1); outline-offset: 3px; }
+.skip-link:focus { top: calc(12px + env(safe-area-inset-top)); outline: 2px solid var(--t1); outline-offset: 3px; }
 
 /* Shiny text — rodd.es inspired ShinyText for the hero eyebrow */
 .shiny-text {
@@ -101,7 +101,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--a1); outline-of
 /* ═══════════════════════════════════════
    FONDOS POR TEMA (Animaciones Ambientales)
 ═══════════════════════════════════════ */
-#bg-cv { position: fixed; inset: 0; z-index: -3; pointer-events: none; opacity: .82; transition: opacity .6s; }
+#bg-cv { position: fixed; inset: 0; z-index: -3; pointer-events: none; opacity: .82; transition: opacity .8s; }
 
 [data-theme="saas"] body::before {
   content: ''; position: fixed; inset: 0; z-index: -2; pointer-events: none;
@@ -150,7 +150,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid var(--a1); outline-of
 @keyframes float-bg-diario { 0% { transform: scale(1) translate(0, 0); } 50% { transform: scale(1.1) translate(2%, 3%); } 100% { transform: scale(1.2) translate(-2%, -3%); } }
 
 body.is-scrolling #bg-cv {
-  opacity: 0.18 !important;
+  opacity: 0.18 !important; transition: opacity .25s; /* baja una vez al empezar a bajar y vuelve despacio al parar: sin parpadeo */
 }
 
 body.is-scrolling .mq-i,
@@ -162,10 +162,10 @@ body.is-scrolling .neon-line {
 
 /* Efecto Flash */
 #camera-flash {
-  position: fixed; inset: 0; background: #ffffff; z-index: 999999;
+  position: fixed; inset: 0; background: color-mix(in srgb, var(--a1) 35%, transparent); z-index: 999999; /* destello del color del tema, no un fogonazo blanco */
   opacity: 0; pointer-events: none; transition: opacity 0.8s ease-out;
 }
-body.flashing #camera-flash { opacity: 1; transition: opacity 0.05s ease-in; }
+body.flashing #camera-flash { opacity: .5; transition: opacity 0.05s ease-in; }
 
 /* ═══════════════════════════════════════
    CURSORES (Invisibles en Móvil)
@@ -250,7 +250,7 @@ body.has-custom-cursor [role="button"], body.has-custom-cursor label { cursor: n
 /* ═══════════════════════════════════════
    COMPORTAMIENTO DE TARJETAS POR TEMA
 ═══════════════════════════════════════ */
-.bc, .lab-card, .pcard, .sc, .lab-feat, .edu, .tl { transition: all 0.4s var(--ease); }
+.bc, .lab-card, .pcard, .sc, .lab-feat, .edu, .tl { transition: transform .4s var(--ease), border-color .4s var(--ease), box-shadow .4s var(--ease), background-color .4s var(--ease), opacity .4s var(--ease); } /* solo lo que se mueve: sin recalcular maqueta al cambiar de tema */
 
 /* TEMA 1 (SaaS): Viewfinder y Glassmorphism */
 [data-theme="saas"] .bc, [data-theme="saas"] .lab-card, [data-theme="saas"] .pcard, [data-theme="saas"] .sc, [data-theme="saas"] .lab-feat {
@@ -305,7 +305,7 @@ body.has-custom-cursor [role="button"], body.has-custom-cursor label { cursor: n
 }
 
 /* TRATAMIENTO DE IMÁGENES */
-.bc-img img, .lab-card-img img, .lab-img img, .av { transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+.bc-img img, .lab-card-img img, .lab-img img, .av { transition: transform .6s cubic-bezier(0.16, 1, 0.3, 1), scale .6s cubic-bezier(0.16, 1, 0.3, 1), filter .6s cubic-bezier(0.16, 1, 0.3, 1), opacity .6s cubic-bezier(0.16, 1, 0.3, 1); }
 
 /* Tema 1: Blanco y Negro -> Color Neon */
 [data-theme="saas"] .bc-img img, [data-theme="saas"] .lab-card-img img, [data-theme="saas"] .lab-img img { filter: grayscale(100%) contrast(1.2) brightness(0.8); }
@@ -1056,8 +1056,7 @@ body[data-cursor="mira"]::after {
   .vp .vp-ic { font-size: 11px; margin-right: 4px; }
   .trust { justify-content: center; text-align: center; }
   .trust .tdot { display: inline-block; }
-  /* En móviles muy pequeños ocultamos el 3er CTA (CV) — deja el WhatsApp visible */
-  .cta-row .btn-s:nth-of-type(2) { display: none; }
+  /* Los tres CTA caben: WhatsApp pasa a botón de icono (hero-polish.css) */
 }
 
 /* Refuerzo: solo mostrar los 2 primeros tags en móviles muy pequeños */
@@ -2101,25 +2100,18 @@ body[data-cursor="mira"]::after {
 .style-note { margin-top: 2rem; padding: 1.3rem 1.6rem; background: var(--surf); border: 1px solid var(--bord2); border-radius: var(--rs); font-size: 13.5px; color: var(--t2); line-height: 1.75; }
 .style-note strong { color: var(--t1); font-weight: 600; }
 
-.contact-box { position: relative; overflow: hidden; border-radius: var(--r); background: var(--surf); border: 1px solid var(--bord2); padding: clamp(2.5rem, 7vw, 5.5rem) clamp(1.3rem, 5vw, 3.5rem); max-width: 860px; margin-inline: auto; text-align: center; transition: border-radius 0.5s; }
+/* Contacto: tarjeta de dos columnas (rejilla y piezas en sx-contacto.css). overflow: clip no crea contenedor de scroll, así el lateral puede ser sticky */
+.contact-box { position: relative; overflow: hidden; overflow: clip; border-radius: var(--r); background: var(--surf); border: 1px solid var(--bord2); padding: clamp(1.6rem, 5vw, 4rem); max-width: 1080px; margin-inline: auto; transition: border-radius 0.5s; }
+/* Entre 1024 y 1300 px el dock de temas (fijo a la derecha) no debe rozar la tarjeta */
+@media (min-width: 1024px) and (max-width: 1300px) { .contact-box { max-width: min(1080px, 100vw - 176px); } }
 .c-aurora { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
-.c-aurora::before, .c-aurora::after { content: ''; position: absolute; border-radius: 50%; filter: blur(65px); animation: caur 9s ease-in-out infinite alternate; opacity: 0.18; }
+.c-aurora::before, .c-aurora::after { content: ''; position: absolute; border-radius: 50%; filter: blur(65px); animation: caur 9s ease-in-out infinite alternate; opacity: 0.3; }
 .c-aurora::before { width: 360px; height: 360px; background: var(--a1); top: -110px; left: -90px; }
 .c-aurora::after { width: 280px; height: 280px; background: var(--a2); bottom: -110px; right: -70px; animation-delay: 2.2s; }
+.c-off .c-aurora::before, .c-off .c-aurora::after { animation-play-state: paused; }
 @keyframes caur { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(55px,28px) scale(1.08); } }
 [data-theme="editorial"] .c-aurora::before, [data-theme="editorial"] .c-aurora::after, [data-theme="diario"] .c-aurora::before, [data-theme="diario"] .c-aurora::after { opacity: 0.04; }
 .c-inner { position: relative; z-index: 1; }
-.c-h { font-family: var(--fd); font-size: clamp(1.8rem, 4.5vw, 3.5rem); font-weight: 400; line-height: 1.08; margin-bottom: 0.9rem; transition: font-family 0.5s; font-weight: 700; }
-.c-h em { font-style: italic; color: var(--a1); }
-.c-s { font-size: clamp(13.5px, 0.95rem, 15.5px); color: var(--t2); max-width: 44ch; margin: 0 auto 2rem; line-height: 1.8; }
-.c-links { display: flex; gap: 0.7rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2.2rem; }
-@media(max-width: 560px) { .c-links { flex-direction: column; align-items: center; } .c-links .btn-p, .c-links .btn-s { width: 100%; max-width: 300px; justify-content: center; } }
-.c-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.9rem; max-width: 600px; margin: 0 auto; }
-.cc { background: var(--bg2); border: 1px solid var(--bord); border-radius: var(--rs); padding: 1.3rem; text-align: center; transition: all 0.32s var(--ease); }
-.cc:hover { border-color: var(--a1); transform: translateY(-4px); }
-.cc-ic { width: 38px; height: 38px; border-radius: 50%; background: var(--a1g); display: flex; align-items: center; justify-content: center; color: var(--a1); margin: 0 auto 0.7rem; font-size: 15px; }
-.cc-l { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--t3); margin-bottom: 0.35rem; }
-.cc-v { font-size: 12px; font-weight: 600; color: var(--t1); word-break: break-word; line-height: 1.4; }
 
 #prog { position: fixed; top: 0; left: 0; height: 2px; z-index: 99999; background: linear-gradient(90deg, var(--a1), var(--a2), var(--a3)); width: 0; pointer-events: none; transition: width 0.1s linear; }
 
@@ -2195,17 +2187,24 @@ footer.fx-footer {
   backdrop-filter: blur(8px);
 }
 .fx-status-dot {
+  position: relative;
   width: 8px; height: 8px; border-radius: 50%;
   background: #22c55e;
-  box-shadow: 0 0 0 0 rgba(34, 197, 94, .6);
-  animation: fx-status-pulse 2s cubic-bezier(0,0,.2,1) infinite;
   flex-shrink: 0;
 }
-@keyframes fx-status-pulse {
-  0%   { box-shadow: 0 0 0 0 rgba(34,197,94,.55); }
-  70%  { box-shadow: 0 0 0 10px rgba(34,197,94,0); }
-  100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+/* El latido va en un ::after con scale y opacity (antes box-shadow animado: repintaba en cada fotograma) */
+.fx-status-dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: rgba(34, 197, 94, .55);
+  animation: fx-status-pulse 2s cubic-bezier(0,0,.2,1) infinite;
 }
+@keyframes fx-status-pulse {
+  0%   { transform: scale(1); opacity: 1; }
+  70%  { transform: scale(3.5); opacity: 0; }
+  100% { transform: scale(3.5); opacity: 0; }
+}
+/* Fuera de pantalla (sx-contacto.js pone .c-off) las animaciones infinitas se pausan */
+.c-off .fx-glow, .c-off .fx-status-dot::after, .c-off .fx-arw-new { animation-play-state: paused; }
 
 .fx-brand {
   font-family: var(--fd);
@@ -2247,28 +2246,29 @@ footer.fx-footer {
   display: inline-flex; align-items: center; gap: .8rem;
   padding: .95rem 1.1rem .95rem 1.4rem;
   border-radius: 100px;
-  background: linear-gradient(135deg, var(--a1), color-mix(in srgb, var(--a1) 55%, var(--a2, #00d4ff)));
-  color: var(--bg);
+  /* Secundaria: la llamada rellena ya está en Contacto, justo encima */
+  background: color-mix(in srgb, var(--surf) 70%, transparent);
+  color: var(--t1);
   font-family: var(--fd);
-  font-weight: 800;
+  font-weight: 700;
   font-size: clamp(.85rem, 1.15vw, .98rem);
   letter-spacing: .01em;
-  border: 0;
+  border: 1px solid var(--bord2);
   cursor: pointer;
   text-decoration: none;
-  transition: transform .3s var(--ease), box-shadow .3s;
-  box-shadow: 0 10px 32px color-mix(in srgb, var(--a1) 32%, transparent);
+  transition: transform .3s var(--ease), border-color .3s, background-color .3s;
   flex-shrink: 0;
   align-self: flex-end;
 }
-.fx-cta:hover { transform: translateY(-2px); box-shadow: 0 16px 44px color-mix(in srgb, var(--a1) 45%, transparent); }
+.fx-cta:hover { transform: translateY(-2px); border-color: var(--a1); background: color-mix(in srgb, var(--a1) 8%, var(--surf)); }
 .fx-cta-icon {
   display: inline-flex; align-items: center; justify-content: center;
   width: 30px; height: 30px; border-radius: 50%;
-  background: rgba(255,255,255,.18);
+  background: color-mix(in srgb, var(--a1) 16%, transparent);
+  color: var(--a1);
   transition: transform .35s var(--ease), background .3s;
 }
-.fx-cta:hover .fx-cta-icon { transform: rotate(45deg); background: rgba(255,255,255,.32); }
+.fx-cta:hover .fx-cta-icon { transform: rotate(45deg); background: color-mix(in srgb, var(--a1) 28%, transparent); }
 
 /* COLUMNS */
 .fx-cols {
@@ -2467,7 +2467,9 @@ footer.fx-footer:hover .fx-wordmark span { transform: translateY(-6px); }
   }
   .fx-brand-block { flex: 1 1 auto; }
   .fx-tag { max-width: none; }
-  .fx-social { justify-content: flex-start; }
+  .fx-social { justify-content: flex-start; margin-top: .75rem; }
+  /* Sin líneas dobles entre bloques en móvil */
+  .fx-brand-row, .fx-cols { border-bottom: 0; }
 }
 @media (max-width: 520px) {
   .fx-brand { font-size: clamp(1.9rem, 9vw, 2.8rem); }
@@ -2494,7 +2496,7 @@ footer.fx-footer:hover .fx-wordmark span { transform: translateY(-6px); }
 [data-theme="hud"] .fx-brand-snd { background: linear-gradient(120deg, var(--a1), color-mix(in srgb, var(--a1) 65%, #fff)); -webkit-background-clip: text; background-clip: text; }
 
 @media (prefers-reduced-motion: reduce) {
-  .fx-glow, .fx-status-dot, .fx-arw-new, .fx-wordmark span { animation: none !important; transition: none !important; }
+  .fx-glow, .fx-status-dot, .fx-status-dot::after, .fx-arw-new, .fx-wordmark span { animation: none !important; transition: none !important; }
 }
 
 /* ─── Music ─── */
@@ -2685,7 +2687,8 @@ footer.fx-footer:hover .fx-wordmark span { transform: translateY(-6px); }
 }
 
 /* ═══ MENÚ — barra limpia: marca, enlaces en sans, una acción ═══ */
-#nav { backdrop-filter: none; -webkit-backdrop-filter: none; background: color-mix(in srgb, var(--bg) 92%, transparent); }
+/* Barra opaca: sin desenfoque (pesa) y sin transparencia, para que el texto que pasa por debajo no asome */
+#nav { backdrop-filter: none; -webkit-backdrop-filter: none; background: var(--bg); }
 #nav.scrolled .nav-links { border-color: transparent; background: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: none; }
 .nav-links a { font-family: Inter, system-ui, sans-serif; font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; }
 .nav-links a.act { font-weight: 600; }
@@ -2776,7 +2779,6 @@ html.rv-on .h3d.h3d-zoom.vis  { animation: h3d-zoom  1.3s cubic-bezier(.2,.9,.25
   .dk { width: 40px; height: 40px; }
   .fb { min-height: 44px; }
   .edu-cert { min-height: 40px; display: inline-flex; align-items: center; }
-  .cc-v { display: inline-flex; align-items: center; min-height: 40px; }
   .fx-lnk { min-height: 44px; }
   .fx-soc { width: 44px; height: 44px; }
   .fx-lang-btn { min-width: 44px; min-height: 40px; }
@@ -2987,12 +2989,12 @@ html.rv-on .h3d.h3d-zoom.vis  { animation: h3d-zoom  1.3s cubic-bezier(.2,.9,.25
 }
 /* Dianas táctiles de 44px (móvil/tablet o puntero táctil); en escritorio con ratón no cambia nada */
 @media (max-width: 844px), (pointer: coarse) {
-  .fb, .edu-cert, .cc-v, .fx-lnk, .nav-logo, .tag-row .tag, .btn-p, .btn-s, .btn-s.btn-dl, .btn-music, .fx-lang-btn { min-height: 44px; }
+  .fb, .edu-cert, .fx-lnk, .nav-logo, .tag-row .tag, .btn-p, .btn-s, .btn-s.btn-dl, .btn-music, .fx-lang-btn { min-height: 44px; }
   .fx-soc, .fx-lang-btn { min-width: 44px; }
   .fx-soc { height: 44px; }
   .btn-p, .btn-s, .btn-s.btn-dl, .btn-music { height: 44px; }
   .test-cta-btns .btn-s { height: auto; padding-block: .5rem; } /* texto de 2 líneas sin recorte */
-  .edu-cert, .cc-v, .tag-row .tag { display: inline-flex; align-items: center; }
+  .edu-cert, .tag-row .tag { display: inline-flex; align-items: center; }
   .fx-col-h { min-height: 44px; margin-bottom: 0; }
   /* el punto de tema mide 30-34px: el halo invisible llega a 44px (antes quedaba recortado por overflow:hidden) */
   .dk { overflow: visible !important; }
@@ -3040,7 +3042,7 @@ main > section.sec { content-visibility: auto; contain-intrinsic-size: auto calc
 #trayectoria { contain-intrinsic-size: auto calc(1370px - 2 * var(--sec-y)); }
 #testimonios { contain-intrinsic-size: auto calc(1320px - 2 * var(--sec-y)); }
 #estilos { contain-intrinsic-size: auto calc(820px - 2 * var(--sec-y)); }
-#contacto { contain-intrinsic-size: auto calc(1000px - 2 * var(--sec-y)); }
+#contacto { contain-intrinsic-size: auto calc(900px - 2 * var(--sec-y)); }
 @media (max-width: 640px) {
   #sobre-mi { contain-intrinsic-size: auto calc(2020px - 2 * var(--sec-y)); }
   #stack { contain-intrinsic-size: auto calc(1390px - 2 * var(--sec-y)); }
@@ -3101,3 +3103,15 @@ html.ligero :is(.ambient, .orb, .neon-line, .fx-glow, .av-wrap, .cin-mesh i) { a
   body .qf-btn { position: relative; }
   body .qf-btn::after { content: ''; position: absolute; inset: -8px -4px; }
 }
+
+/* ═══ Revisión de la portada (29-dic): global ═══ */
+/* Botón flotante «Hablemos» en móvil: se encoge mientras se baja (la misma señal que el dock), para no tapar texto ni botones */
+@media (max-width: 640px) {
+  #fcta { transition: scale 320ms var(--ease), opacity 320ms var(--ease), box-shadow .3s; }
+  html.tj-down #fab:not(.open) #fcta { scale: .78; opacity: .72; }
+  html { scroll-padding-bottom: 88px; } /* el foco del teclado nunca queda debajo del botón */
+  .thm-g > .tc:last-child:nth-child(odd) { grid-column: 1 / -1; } /* Estilos: la quinta tarjeta no queda huérfana */
+}
+/* Estilos: el levantado solo con ratón (en táctil se quedaba pegado) y sin animar todas las propiedades */
+.tc { transition: transform .35s var(--ease), box-shadow .35s var(--ease), border-color .35s var(--ease); }
+@media (hover: none) { .tc:hover { transform: none; } }

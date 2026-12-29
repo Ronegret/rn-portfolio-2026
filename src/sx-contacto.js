@@ -16,7 +16,6 @@ if (hx && mail && wa) {
   const draft = hx.querySelector('.hx-draft'), st = hx.querySelector('.hx-st'), subj = hx.querySelector('.hx-subj');
   const body = hx.querySelector('.hx-body'), live = hx.querySelector('.hx-sr'), btns = [...hx.querySelectorAll('.hx-i')];
   hx.querySelector('.hx-addr').textContent = addr;
-  hx.hidden = false;
 
   const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const marks = (s) => esc(s).replace(/\[([^\]]+)\]/g, '<mark>[$1]</mark>'); // huecos a rellenar
@@ -33,6 +32,8 @@ if (hx && mail && wa) {
     const s = L[`hx_${k}_s`], b = L[`hx_${k}_b`], w = L[`hx_${k}_w`];
     mail.href = mailto(s, b);
     wa.href = waLink(w);
+    hx.querySelectorAll('.hx-go-m').forEach((a) => { a.href = mail.href; });
+    hx.querySelectorAll('.hx-go-w').forEach((a) => { a.href = wa.href; });
     subj.innerHTML = marks(s);
     body.innerHTML = b.split('\n').map((ln) => `<span class="hx-ln">${ln ? marks(ln) : '&nbsp;'}</span>`).join('');
     body.querySelectorAll('.hx-ln').forEach((el, i) => el.style.setProperty('--i', i));
@@ -61,6 +62,50 @@ if (hx && mail && wa) {
   new MutationObserver(() => { if (cur) render(cur, false); else render('', false); })
     .observe(doc, { attributes: true, attributeFilter: ['lang'] });
   render('', false);
+
+  // Desplegable «¿Prefieres que te prepare el mensaje?»: empieza cerrado; al abrir se repite la escritura si ya había intención
+  const prep = document.querySelector('[data-prep]');
+  const pBtn = prep?.querySelector('.c-prep-btn'), pPanel = prep && document.getElementById(pBtn.getAttribute('aria-controls'));
+  if (prep && pBtn && pPanel) {
+    prep.hidden = false;
+    pBtn.addEventListener('click', () => {
+      const open = pBtn.getAttribute('aria-expanded') !== 'true';
+      pBtn.setAttribute('aria-expanded', String(open));
+      pPanel.hidden = !open;
+      if (open) { if (cur) render(cur, true); btns[0]?.focus({ preventScroll: true }); }
+    });
+  }
+}
+
+/* Contacto: «Copiar email». Si el portapapeles falla, se abre el mailto de siempre */
+const copyBtn = document.querySelector('[data-copy]');
+if (copyBtn) {
+  const addr = copyBtn.dataset.copy, lbl = copyBtn.querySelector('[data-copy-l]'), live = document.querySelector('[data-copy-live]');
+  let tm = 0;
+  const ok = () => {
+    copyBtn.classList.add('c-ok'); lbl.textContent = t().contact_copied;
+    if (live) { live.textContent = ''; setTimeout(() => { live.textContent = t().contact_copied_live; }, 40); } // se vacía antes para que repetir el clic se anuncie otra vez
+    clearTimeout(tm);
+    tm = setTimeout(() => { copyBtn.classList.remove('c-ok'); lbl.textContent = t().contact_copy; }, 2000);
+  };
+  const legacy = () => {
+    const ta = document.createElement('textarea');
+    ta.value = addr; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0;top:0';
+    document.body.append(ta); ta.select();
+    let done = false; try { done = document.execCommand('copy'); } catch (e) { /* sin permiso */ }
+    ta.remove(); return done;
+  };
+  copyBtn.addEventListener('click', () => {
+    const fail = () => { if (legacy()) ok(); else location.href = `mailto:${addr}`; };
+    if (navigator.clipboard?.writeText) navigator.clipboard.writeText(addr).then(ok, fail);
+    else fail();
+  });
+}
+
+/* Contacto y footer: las animaciones infinitas (aurora, punto de estado, estrellas, brillo) se pausan fuera de pantalla */
+if ('IntersectionObserver' in window) {
+  const off = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('c-off', !e.isIntersecting)), { rootMargin: '120px' });
+  document.querySelectorAll('#contacto, footer.fx-footer').forEach((el) => { el.classList.add('c-off'); off.observe(el); });
 }
 
 /* Footer: system card. Un pulso recorre la tarjeta una vez y las cifras cuentan hasta su valor real (ya escrito en el HTML) */

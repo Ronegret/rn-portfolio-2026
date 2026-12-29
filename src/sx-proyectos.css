@@ -122,3 +122,42 @@
 @media (min-width: 901px) {
   #proyectos .bento > .rv:not(.bfeat) { content-visibility: auto; contain-intrinsic-block-size: auto 640px; }
 }
+
+/* ═══ Revisión de la portada (29-dic): Proyectos ═══ */
+/* El rótulo «Más proyectos» cuelga por encima de su tarjeta: esa tarjeta no puede recortar lo que se sale de su caja */
+@media (min-width: 901px) {
+  #proyectos .bento > .rv:not(.bfeat):has(> .bento-h--more) { content-visibility: visible; }
+}
+@media (min-width: 641px) {
+  /* Descripciones de Más proyectos: tres líneas con puntos suspensivos, nunca a media frase sin aviso */
+  #proyectos .bento > :not(.bfeat) .bc-d { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; max-height: none; flex: none; overflow: hidden; }
+  /* Los móviles de la rejilla asoman a propósito: arrancan arriba y se funden abajo (antes salían cortados por los dos lados) */
+  #proyectos .bento > :not(.bfeat) .bc-img:has(> .pv--phone) { align-items: flex-start; padding-top: 18px; -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
+  /* Datos y etiquetas que ocupan dos líneas: esquinas suaves en vez de una píldora deformada */
+  #proyectos .bento > :not(.bfeat) :is(.bc-m, .bc-tag) { border-radius: 10px; }
+  /* Plegado también en escritorio: 4 destacadas + 2 filas, el resto tras «Ver N más» */
+  #proyectos .m-collapsed > .d-extra { display: none !important; }
+  #proyectos .m-more {
+    display: flex; align-items: center; justify-content: center; gap: 8px; width: fit-content; min-height: 48px; margin: 1.6rem auto 0; padding: 0 1.6rem;
+    font: inherit; font-size: 14px; font-weight: 700; color: var(--t1); background: var(--surf); border: 1px solid var(--bord2); border-radius: 100px; cursor: pointer;
+    transition: transform .16s var(--ease), background-color .2s var(--ease), border-color .2s var(--ease);
+  }
+  #proyectos .m-more[hidden] { display: none; }
+  #proyectos .m-more svg { transition: transform .3s var(--ease); }
+  #proyectos .m-more[aria-expanded="true"] svg { transform: rotate(180deg); }
+  @media (hover: hover) and (pointer: fine) { #proyectos .m-more:hover { border-color: var(--a1); transform: translateY(-2px); } }
+}
+/* Destacadas con la misma base visual (Capsule puede seguir algo más alta) */
+@media (min-width: 861px) {
+  #proyectos .bfeat .bc-img { min-height: clamp(300px, 30vw, 400px); }
+}
+/* ZODI ya no es destacada: título del mismo tamaño que sus vecinas */
+#proyectos .bento > .zodi-feature .bc-h { font-size: clamp(1.15rem, 1.5vw, 1.5rem); }
+#proyectos .bento > .zodi-feature .bc-d { font-size: 13px; }
+/* Logotipos sobre el fondo crema de .bc-img-logo, con margen (antes llenaban un bloque blanco de borde a borde) */
+#proyectos .bc-img-logo img { width: min(56%, 220px); max-height: 62%; object-fit: contain; }
+
+/* Móvil: el contador va en su propia línea y sin el punto inicial suelto */
+@media (max-width: 480px) {
+  .qf-n { display: block; margin: .35em 0 0 -2ch; vertical-align: baseline; clip-path: inset(0 0 0 2ch); }
+}

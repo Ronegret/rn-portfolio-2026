@@ -89,6 +89,7 @@ function applyLang(l){
   if(TITLES[l]) document.title=TITLES[l];
   // Re-split hero title chars after translation (preserves char animation)
   if(typeof window.__splitAll === 'function') window.__splitAll();
+  document.dispatchEvent(new Event('rn:lang')); // textos que pinta el JS (música, cursor) se rehacen en el idioma nuevo
 }
 
 const LANG_NAMES = { es:'Español', ca:'Català', en:'English' };
@@ -456,6 +457,7 @@ try {
 ═══════════════════════════════════════ */
 (()=>{
   const cv=document.getElementById('bg-cv');
+  if(!cv) return;
   const ctx=cv.getContext('2d');
   let W,H;
   function rsz(){W=cv.width=innerWidth;H=cv.height=innerHeight;initAll()}
@@ -600,7 +602,7 @@ try {
     if(btn) setState('cur-btn');
     else if(card){
       const isSite = card.classList.contains('lab-feat');
-      setState('cur-card', isSite ? 'Visitar →' : 'Ver →');
+      setState('cur-card', (T[LANG]||T.es)[isSite ? 'cur_visit' : 'cur_view']);
     } else setState('');
   });
 
@@ -626,18 +628,7 @@ try {
   document.addEventListener('mousedown',()=>document.body.classList.add('c-click'));
   document.addEventListener('mouseup',()=>document.body.classList.remove('c-click'));
 
-  // Efecto magnético en botones primarios
-  document.querySelectorAll('.btn-p,.nav-cta,#fcta').forEach(btn=>{
-    const R=72, S=0.3;
-    btn.addEventListener('mousemove',e=>{
-      const rect=btn.getBoundingClientRect();
-      const dx=e.clientX-(rect.left+rect.width/2);
-      const dy=e.clientY-(rect.top+rect.height/2);
-      const d=Math.sqrt(dx*dx+dy*dy);
-      if(d<R){ const p=(R-d)/R; btn.style.transform=`translate(${dx*S*p}px,${dy*S*p}px)`; btn.style.transition='transform 0.1s'; }
-    });
-    btn.addEventListener('mouseleave',()=>{ btn.style.transform=''; btn.style.transition='transform 0.5s var(--ease)'; });
-  });
+  // Efecto magnético: vive en motion.js (un único rAF con la propiedad translate)
 
   // Ripple en clicks de botones
   document.querySelectorAll('.btn-p,.btn-s,.nav-cta,#fcta').forEach(btn=>{
@@ -655,7 +646,11 @@ try {
 
 // Las tarjetas de proyecto no: su destello es el del color de cada caso (public/src/case-transitions.js)
 document.querySelectorAll('.trigger-flash:not(.bc), .lab-card').forEach(el => {
-  el.addEventListener('click', () => { document.body.classList.add('flashing'); setTimeout(() => document.body.classList.remove('flashing'), 100); });
+  el.addEventListener('click', () => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const href = el.getAttribute('href') || '';
+    if (/^(mailto:|tel:|https:\/\/wa\.me)/.test(href) || el.target === '_blank') return;
+    document.body.classList.add('flashing'); setTimeout(() => document.body.classList.remove('flashing'), 100); });
 });
 
 /* ═══════════════════════════════════════
@@ -664,17 +659,18 @@ document.querySelectorAll('.trigger-flash:not(.bc), .lab-card').forEach(el => {
 const prog=document.getElementById('prog');
 const nav=document.getElementById('nav');
 let scrollIdleTimer;
+const SCROLL_TL = window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()');
 let scrollTicking=false;
 window.addEventListener('scroll',()=>{
   document.body.classList.add('is-scrolling');
   clearTimeout(scrollIdleTimer);
-  scrollIdleTimer=setTimeout(()=>document.body.classList.remove('is-scrolling'),90);
+  scrollIdleTimer=setTimeout(()=>document.body.classList.remove('is-scrolling'),250);
   if(scrollTicking) return;
   scrollTicking=true;
   requestAnimationFrame(()=>{
     const s=document.documentElement;
     const pct=(s.scrollTop/(s.scrollHeight-s.clientHeight))*100;
-    if(prog)prog.style.width=Math.min(pct,100)+'%';
+    if(prog && !SCROLL_TL)prog.style.width=Math.min(pct,100)+'%';
     if(nav)nav.classList.toggle('compact',scrollY>80);
     scrollTicking=false;
   });
@@ -685,17 +681,13 @@ const rvIO=new IntersectionObserver(entries=>{
 },{threshold:.055,rootMargin:'0px 0px -18px 0px'});
 document.querySelectorAll('.rv,.rv-l,.rv-s,.eyebrow').forEach(el=>rvIO.observe(el));
 
-const navAs=document.querySelectorAll('.nav-links a');
-document.querySelectorAll('section[id]').forEach(sec=>{
-  new IntersectionObserver(entries=>{
-    entries.forEach(e=>{ if(e.isIntersecting) navAs.forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+e.target.id)); });
-  },{threshold:.38}).observe(sec);
-});
 
 /* ═══════════════════════════════════════
    CONTADORES
 ═══════════════════════════════════════ */
 const _counted = new WeakSet();
+const _introGone = () => { const pl = document.getElementById('preloader'); return !pl || !pl.isConnected || pl.classList.contains('pl-out'); };
+const _watchCounters = () => { if(!_introGone()) return setTimeout(_watchCounters, 200);
 document.querySelectorAll('[data-target]').forEach(el=>{
   new IntersectionObserver(entries=>{
     entries.forEach(e=>{
@@ -708,6 +700,8 @@ document.querySelectorAll('[data-target]').forEach(el=>{
     });
   },{threshold:.5}).observe(el);
 });
+};
+_watchCounters();
 
 /* ═══════════════════════════════════════
    MARQUEE (Tools)
@@ -736,7 +730,7 @@ window.addEventListener('pageshow',()=>{ if(!mob || !mob.classList.contains('ope
 window.addEventListener('resize',()=>{ if(window.innerWidth >= 980 && mob && mob.classList.contains('open')) closeMob(); },{passive:true});
 window.addEventListener('hashchange',()=>{ if(!mob || !mob.classList.contains('open')) document.body.style.overflow=''; });
 
-document.querySelectorAll('.sc-hd').forEach(hd=>hd.addEventListener('click',()=>hd.closest('.sc').classList.toggle('open')));
+document.querySelectorAll('.sc-hd').forEach(hd=>hd.addEventListener('click',()=>hd.setAttribute('aria-expanded', hd.closest('.sc').classList.toggle('open'))));
 document.querySelectorAll('.tl-hd').forEach(hd=>hd.addEventListener('click',()=>{ const tl=hd.closest('.tl'); const wasOpen=tl.classList.contains('open'); document.querySelectorAll('.tl.open').forEach(o=>o.classList.remove('open')); if(!wasOpen)tl.classList.add('open'); }));
 document.querySelectorAll('.edu-hd').forEach(hd=>hd.addEventListener('click',()=>hd.closest('.edu').classList.toggle('open')));
 
@@ -772,7 +766,7 @@ tiltCards.forEach(card => {
 
 /* Temas, avatar por tema y filtro/plegado de proyectos viven en las islas React (src/islands/).
    Aqui solo se cierra el menu movil cuando una isla cambia el tema. */
-window.addEventListener('rn-theme',()=>{ if(mob.classList.contains('open')) closeMob(); });
+window.addEventListener('rn-theme',()=>{ if(mob?.classList.contains('open')) closeMob(); });
 
 /* ═══════════════════════════════════════
    MUSIC PLAYER
@@ -799,18 +793,13 @@ window.addEventListener('rn-theme',()=>{ if(mob.classList.contains('open')) clos
   const SVG_MUTE  = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>';
   const SVG_NOTE  = '<svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>';
 
+  const tx = k => (T[LANG] && T[LANG][k]) || T.es[k];
   function setHeroState(s){
     heroBtn.dataset.state = s;
-    if(s==='idle'){
-      heroBtn.innerHTML = SVG_NOTE+' Activar música';
-      heroBtn.setAttribute('aria-label','Activar música de fondo');
-    } else if(s==='playing'){
-      heroBtn.innerHTML = SVG_PAUSE+' Pausar';
-      heroBtn.setAttribute('aria-label','Pausar música');
-    } else {
-      heroBtn.innerHTML = SVG_PLAY+' Reanudar';
-      heroBtn.setAttribute('aria-label','Reanudar música');
-    }
+    const [svg, k] = s==='idle' ? [SVG_NOTE,'music_on'] : s==='playing' ? [SVG_PAUSE,'music_pause'] : [SVG_PLAY,'music_resume'];
+    heroBtn.innerHTML = svg+' '+tx(k);
+    heroBtn.setAttribute('aria-label', tx(k+'_a'));
+    heroBtn.title = tx(k+'_a');
   }
 
   function showPlayer(){
@@ -820,12 +809,12 @@ window.addEventListener('rn-theme',()=>{ if(mob.classList.contains('open')) clos
 
   function syncPlay(){
     playBtn.innerHTML = audio.paused ? SVG_PLAY : SVG_PAUSE;
-    playBtn.setAttribute('aria-label', audio.paused ? 'Reanudar' : 'Pausar');
+    playBtn.setAttribute('aria-label', tx(audio.paused ? 'music_resume' : 'music_pause'));
   }
 
   function syncMute(){
     muteBtn.innerHTML = audio.muted ? SVG_MUTE : SVG_VOL;
-    muteBtn.setAttribute('aria-label', audio.muted ? 'Activar sonido' : 'Silenciar');
+    muteBtn.setAttribute('aria-label', tx(audio.muted ? 'mp_unmute' : 'mp_mute'));
   }
 
   heroBtn.addEventListener('click', ()=>{
@@ -873,6 +862,7 @@ window.addEventListener('rn-theme',()=>{ if(mob.classList.contains('open')) clos
 
   syncMute();
   setHeroState('idle');
+  document.addEventListener('rn:lang', () => { setHeroState(heroBtn.dataset.state || 'idle'); syncMute(); if(!player.hidden) syncPlay(); });
 })();
 /* El entorno del retrato (flujo de agentes y halo) vive en agent-graph.js; la tarjeta solo inclina, contenida (tiltCards) */
 import('./cinema.js'); // capa cinematográfica: al final para que el DOM generado (pills, hero) ya exista

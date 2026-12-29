@@ -116,3 +116,7 @@
   .sx-ts-cur span { display: none; }
   .sx-ts[data-cur="1"] .sx-ts-cur span:nth-child(1), .sx-ts[data-cur="2"] .sx-ts-cur span:nth-child(2), .sx-ts[data-cur="3"] .sx-ts-cur span:nth-child(3) { display: inline; }
 }
+
+/* Revisión 29-dic: las fuentes no seleccionadas se leen (antes 3,8:1); el estado inactivo lo marcan el borde y la foto */
+.sx-ts-tab { opacity: 1; }
+.sx-ts-tab:not([aria-selected="true"]) .sx-ts-av { opacity: .66; }

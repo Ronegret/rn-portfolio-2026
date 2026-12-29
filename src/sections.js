@@ -8,13 +8,10 @@ const pad = n => String(n).padStart(2, '0');
 
 const I = {
   es: { names: ['Proyectos', 'Sobre mí', 'Stack', 'Laboratorio', 'Trayectoria', 'Testimonios', 'Estilos', 'Contacto'],
-    copy: 'Copiar', copied: 'Copiado', live: 'Email copiado al portapapeles',
     clock: 'Hora en Barcelona' },
   ca: { names: ['Projectes', 'Sobre mi', 'Stack', 'Laboratori', 'Trajectòria', 'Testimonis', 'Estils', 'Contacte'],
-    copy: 'Copiar', copied: 'Copiat', live: 'Email copiat al porta-retalls',
     clock: 'Hora a Barcelona' },
   en: { names: ['Projects', 'About', 'Stack', 'Lab', 'Career', 'Testimonials', 'Styles', 'Contact'],
-    copy: 'Copy', copied: 'Copied', live: 'Email copied to clipboard',
     clock: 'Local time in Barcelona' },
 };
 const tr = () => I[doc.lang] || I.es;
@@ -74,11 +71,12 @@ window.__vt = fn => {
   vt.finished.finally(() => doc.classList.remove('sx-vt'));
 };
 
-/* ───── (B5) Footer: reloj local de Barcelona (sin aria-live) ───── */
-const tag = $('.fx-tag');
-if (tag) {
-  tag.insertAdjacentHTML('afterend', '<p class="sx-clock"><i aria-hidden="true"></i><span></span> <time></time></p>');
-  const lbl = tag.nextElementSibling.querySelector('span'), tm = tag.nextElementSibling.querySelector('time');
+/* ───── (B5) Contacto: reloj local de Barcelona (sin aria-live) ───── */
+const clk = $('[data-clock]');
+if (clk) {
+  clk.classList.add('sx-clock');
+  clk.innerHTML = '<i aria-hidden="true"></i><span></span> <time></time>';
+  const lbl = $('span', clk), tm = $('time', clk);
   const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit', hour12: false });
   let last = '';
   const tick = () => { const s = fmt.format(new Date()); if (s !== last) { last = s; tm.textContent = s; tm.dateTime = s; } };
@@ -88,35 +86,4 @@ if (tag) {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) tick(); });
 }
 
-/* ───── (B6) Contacto: el email se copia al clic (mailto real si el portapapeles falla) ───── */
-const mail = $('#contacto a.cc-v[href^="mailto:"]');
-if (mail) {
-  const addr = mail.textContent.trim();
-  mail.insertAdjacentHTML('beforeend', '<span class="sx-copy"><svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg><b></b></span>');
-  const hint = $('.sx-copy b', mail);
-  const live = document.createElement('span');
-  live.className = 'sx-sr'; live.setAttribute('role', 'status'); live.setAttribute('aria-live', 'polite');
-  mail.after(live);
-  const text = () => { hint.textContent = mail.classList.contains('sx-ok') ? tr().copied : tr().copy; };
-  text(); onLang.push(text);
-  const ok = () => {
-    mail.classList.add('sx-ok'); text();
-    live.textContent = ''; setTimeout(() => { live.textContent = tr().live; }, 40); // se vacía antes para que repetir el clic se anuncie otra vez
-    clearTimeout(mail._t);
-    mail._t = setTimeout(() => { mail.classList.remove('sx-ok'); text(); }, 2000);
-  };
-  const legacy = () => {
-    const ta = document.createElement('textarea');
-    ta.value = addr; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;opacity:0;top:0';
-    document.body.append(ta); ta.select();
-    let done = false; try { done = document.execCommand('copy'); } catch (e) { /* sin permiso */ }
-    ta.remove(); return done;
-  };
-  mail.addEventListener('click', e => {
-    if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return; // abrir en otra pestaña/app: comportamiento nativo
-    if (navigator.clipboard?.writeText) {
-      e.preventDefault();
-      navigator.clipboard.writeText(addr).then(ok, () => { if (legacy()) ok(); else location.href = mail.href; });
-    } else if (legacy()) { e.preventDefault(); ok(); } // si no, el mailto sigue su curso
-  });
-}
+/* (B6) Contacto: el «Copiar email» vive en sx-contacto.js */
