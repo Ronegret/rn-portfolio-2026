@@ -229,6 +229,8 @@
 
   <script>
     const bubbleHost = document.querySelector('.bubbles');
+    // las burbujas se paran cuando la pestaña no se ve
+    document.addEventListener('visibilitychange', () => bubbleHost.classList.toggle('is-paused', document.hidden));
     const bubbleCount = window.matchMedia('(max-width: 640px)').matches ? 26 : 58;
     for (let i = 0; i < bubbleCount; i += 1) {
       const bubble = document.createElement('span');
@@ -251,10 +253,11 @@
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
+        entry.target.addEventListener('transitionend', () => entry.target.classList.add('reveal-done'), { once: true });
         entry.target.classList.add('in-view');
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px 10% 0px' });
 
     revealTargets.forEach((el) => observer.observe(el));
   </script>

@@ -350,3 +350,7 @@ html.quieto *,html.quieto *::before,html.quieto *::after{animation-play-state:pa
 html.quieto .fondo{opacity:.5}
 .btn-calma[aria-pressed="true"]{background:rgb(255 255 255/.14)}
 .fondo{opacity:.85}
+
+/* móvil: enlaces de referencia con zona táctil de 44 px y cuerpo de tabla a 16 px */
+.tbl td a,.tbl th a{display:inline-flex;align-items:center;min-height:44px}
+@media (max-width:720px){.tbl td,.tbl th{font-size:1rem}}

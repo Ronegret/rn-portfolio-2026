@@ -179,7 +179,7 @@ h3 { margin: 0; font-size: clamp(1.08rem, 1.5vw, 1.35rem); line-height: 1.2; }
   content: "";
   position: absolute;
   inset: 0;
-  width: 58%;
+  transform-origin: left; /* crece con scaleX: mismo vaivén, sin recalcular la maqueta */
   background: linear-gradient(90deg, var(--red), var(--gold));
   animation: answerFill 2.8s ease-in-out infinite;
 }
@@ -188,8 +188,8 @@ h3 { margin: 0; font-size: clamp(1.08rem, 1.5vw, 1.35rem); line-height: 1.2; }
   50% { transform: rotateY(-3deg) rotateX(2deg) translateY(-10px); }
 }
 @keyframes answerFill {
-  0%, 100% { width: 42%; }
-  50% { width: 78%; }
+  0%, 100% { transform: scaleX(.42); }
+  50% { transform: scaleX(.78); }
 }
 
 .metrics-strip {
@@ -498,3 +498,6 @@ body {
 }
 /* En móvil el contenedor mide menos que 100vw - 28px y el texto quedaba pegado al borde: margen fijo */
 @media (max-width: 640px) { .ccse-hero, .ccse-footer, .simulator-section, .section:not(.dark-band) { width: auto; margin-inline: 14px; } }
+
+/* móvil: enlaces de código con zona táctil de 44 px */
+.facts dd a, .ccse-footer span a { display: inline-flex; align-items: center; min-height: 44px; }

@@ -1,3 +1,9 @@
+/* Sustitutas con medidas parecidas a las fuentes web: así la cabecera no salta cuando terminan de cargar */
+@font-face { font-family: "Geist Fallback"; src: local("Arial"); font-weight: 100 500; size-adjust: 101%; }
+@font-face { font-family: "Geist Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 600 900; size-adjust: 100%; }
+@font-face { font-family: "Instrument Serif Fallback"; src: local("Georgia Italic"), local("Georgia-Italic"); font-style: italic; size-adjust: 75.6%; }
+@font-face { font-family: "Instrument Serif Fallback"; src: local("Georgia"); font-style: normal; size-adjust: 75.6%; }
+
 /* RODD · caso de estudio. Colores y tipos de la propia marca (rodd.es/marca). */
 :root {
   --tinta: #07070A;
@@ -9,8 +15,8 @@
   --line: rgba(237, 237, 234, .1);
   --line-2: rgba(237, 237, 234, .18);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --ui: "Geist", system-ui, sans-serif;
-  --serif: "Instrument Serif", Georgia, serif;
+  --ui: "Geist", "Geist Fallback", system-ui, sans-serif;
+  --serif: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
   --mono: "Geist Mono", ui-monospace, monospace;
 }
 
@@ -65,7 +71,7 @@ figcaption { margin-top: .7rem; font-size: 14px; color: var(--niebla); line-heig
 .grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
 .grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
 .card .k { display: block; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--violeta); margin-bottom: .6rem; }
-.card p { font-size: 15px; }
+.card p { font-size: 16px; }
 .split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
 .stack { display: grid; gap: 1.2rem; }
 
@@ -93,7 +99,7 @@ figcaption { margin-top: .7rem; font-size: 14px; color: var(--niebla); line-heig
 .check li::before { content: ""; position: absolute; left: 0; top: .62em; width: 8px; height: 8px; border-radius: 50%; background: var(--violeta); }
 .check b { color: var(--hueso); font-weight: 500; }
 
-.honest { margin-top: 1.2rem; padding: .9rem 1.1rem; border-radius: 14px; border: 1px dashed var(--line-2); color: rgba(237, 237, 234, .82); font-size: 15px; }
+.honest { margin-top: 1.2rem; padding: .9rem 1.1rem; border-radius: 14px; border: 1px dashed var(--line-2); color: rgba(237, 237, 234, .82); font-size: 16px; }
 .cmd { display: block; margin-top: .8rem; padding: .8rem 1rem; border-radius: 12px; background: #000; border: 1px solid var(--line); font-family: var(--mono); font-size: 13px; color: var(--cian); overflow-wrap: anywhere; }
 
 .mobiles { display: flex; gap: 1rem; justify-content: center; }
@@ -146,12 +152,12 @@ button.btn { font: inherit; font-weight: 600; cursor: pointer; }
 .gap b, .card p b { color: var(--hueso); font-weight: 500; }
 .card p + p { margin-top: .6rem; }
 .card .check { margin-top: .8rem; }
-.card .check li { font-size: 15px; }
+.card .check li { font-size: 16px; }
 .steps { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem; counter-reset: st; }
 .steps li { counter-increment: st; border: 1px solid var(--line); border-radius: 16px; background: var(--grafito); padding: 1.1rem; }
 .steps li::before { content: counter(st, decimal-leading-zero); display: block; font-family: var(--mono); font-size: 13px; color: var(--violeta); margin-bottom: .4rem; }
 .steps b { display: block; font-weight: 500; margin-bottom: .3rem; }
-.steps p { font-size: 15px; }
+.steps p { font-size: 16px; }
 .live-shot { max-width: 900px; margin: 0 auto; }
 .share h2 em { font-family: var(--serif); }
 @media (max-width: 900px) { .toc ol, .steps { grid-template-columns: 1fr 1fr; } }

@@ -89,7 +89,13 @@
       animation-name: tj-txt; animation-timing-function: linear; animation-fill-mode: both;
       animation-timeline: --tj-c; animation-range: cover 0% cover 100%;
     }
-    @keyframes tj-card { 0% { scale: .92; opacity: .7; } 50% { scale: 1; opacity: 1; } 100% { scale: .92; opacity: .7; } }
+    /* Coverflow: las vecinas giran hacia dentro y se hunden; la central queda de frente (solo transform y opacity, sin JS) */
+    #proyectos.tj-deck-on .bento { perspective: 1000px; }
+    @keyframes tj-card {
+      0% { scale: .92; opacity: .7; rotate: y 24deg; translate: 0 0 -70px; }
+      50% { scale: 1; opacity: 1; rotate: y 0deg; translate: 0 0 0; }
+      100% { scale: .92; opacity: .7; rotate: y -24deg; translate: 0 0 -70px; }
+    }
     @keyframes tj-par { from { translate: 16% 0; } to { translate: -16% 0; } }
     @keyframes tj-txt { from { translate: 26px 0; } to { translate: -26px 0; } }
   }

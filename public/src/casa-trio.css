@@ -32,7 +32,7 @@ code { font-size: .9em; padding: .05em .35em; border-radius: 6px; background: rg
 .btn-ghost { background: transparent; color: var(--crema); border-color: rgb(243 236 224 / .4); }
 .btn-ghost:hover { background: rgb(243 236 224 / .1); }
 .pill { min-height: 44px; font-size: .9rem; }
-.mag { will-change: transform; }
+@media (hover: hover) { .mag:hover { will-change: transform; } } /* el imán solo se mueve con ratón */
 
 /* ── portada: tríptico a sangre ── */
 .hero { position: relative; min-height: 100svh; display: grid; align-items: end; overflow: hidden; background: #000; }
@@ -270,7 +270,8 @@ html.fx .pin-stage { position: sticky; top: 0; height: 100vh; height: 100svh; ov
 /* ═════ capa de movimiento (html.fx) ═════ */
 .split-w { display: inline-block; white-space: nowrap; }
 html.fx .split-w { overflow: clip; overflow-clip-margin: .25em; vertical-align: bottom; }
-.split-c { display: inline-block; will-change: transform; }
+.split-c { display: inline-block; }
+html.fx [data-split]:not(.in) .split-c { will-change: transform; } /* solo hasta que entra: luego se libera la capa de GPU */
 html.fx [data-split]:not(.in) .split-c { transform: translateY(105%) rotate(4deg); opacity: 0; }
 html.fx [data-split] .split-c { transition: transform .9s var(--ease), opacity .6s var(--ease); transition-delay: calc(var(--i, 0) * 22ms); }
 html.fx .prox .split-c { transition-delay: calc(var(--i, 0) * 40ms + 200ms); }
@@ -310,3 +311,6 @@ html.fine.fx .stickers .ph-in::after, html.fine.fx .plates .ph-in::after { displ
   html { scroll-behavior: auto; }
   .tri-p, .tri-p img, .nm-fuoco, .btn, .pill { transition: none; }
 }
+
+/* el botón «Leer más» de las secciones a sangre se alinea con el texto */
+#idea > .cf-btn, #nami > .cf-btn, #smash > .cf-btn { margin-left: var(--gutter); }

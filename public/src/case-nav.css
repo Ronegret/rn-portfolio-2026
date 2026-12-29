@@ -1,6 +1,8 @@
 /* Menú del portfolio sobre cada caso de estudio (lo crea case-nav.js). Mismo aspecto en todos los casos, sea cual sea su tema. */
-html.con-pnav{--pnav-h:56px;scroll-padding-top:calc(var(--pnav-h) + 80px)}
-html.con-pnav body{padding-top:var(--pnav-h)}
+/* El hueco del menú se reserva desde el primer pintado (antes dependía de html.con-pnav, que llega tarde, y la página saltaba 56 px).
+   case-nav.js pone .sin-pnav cuando no crea el menú (dentro de un iframe). */
+html:not(.sin-pnav){--pnav-h:56px;scroll-padding-top:calc(var(--pnav-h) + 80px)}
+html:not(.sin-pnav) body{padding-top:var(--pnav-h)}
 .pnav{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:center;gap:1.2rem;min-height:56px;padding:0 max(1rem,calc((100% - 1240px)/2));box-sizing:border-box;
   background:rgb(10 10 14/.86);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid rgb(255 255 255/.1);
   font:600 15px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#f4f1ea;letter-spacing:0;text-transform:none}
@@ -9,9 +11,10 @@ html.con-pnav body{padding-top:var(--pnav-h)}
 .pnav-logo{display:inline-flex;align-items:center;gap:.45rem;font-weight:800;font-size:17px;white-space:nowrap;min-height:44px}
 .pnav-dot{width:9px;height:9px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 0 3px rgb(255 59 59/.22)}
 .pnav-links{display:flex;gap:.2rem;list-style:none;margin:0 auto;padding:0}
-.pnav-links a{display:flex;align-items:center;min-height:40px;padding:0 .85rem;border-radius:99px;color:#cfcbd8;transition:background-color .2s ease,color .2s ease}
+.pnav-links a{display:flex;align-items:center;min-height:44px;padding:0 .85rem;border-radius:99px;color:#cfcbd8;transition:background-color .2s ease,color .2s ease}
 .pnav-links a[aria-current="page"]{color:#fff;background:rgb(255 255 255/.1)}
-.pnav-cta{display:inline-flex;align-items:center;min-height:40px;padding:0 1.1rem;border-radius:99px;background:#a733ff;color:#fff!important;white-space:nowrap;font-weight:700}
+.pnav-cta{display:inline-flex;align-items:center;min-height:44px;padding:0 1.1rem;border-radius:99px;background:#a733ff;color:#fff!important;white-space:nowrap;font-weight:700}
+.pnav-m{display:none}
 .pnav-ham{display:none;margin-left:auto;min-height:44px;padding:0 1rem;border-radius:99px;border:1px solid rgb(255 255 255/.22);background:transparent;color:inherit;font:inherit;cursor:pointer}
 .pnav a:focus-visible,.pnav-ham:focus-visible{outline:3px solid #ffb347;outline-offset:2px}
 @media (hover:hover) and (pointer:fine){.pnav-links a:hover{background:rgb(255 255 255/.08);color:#fff}.pnav-cta:hover{background:#9020e6}}
@@ -19,11 +22,18 @@ html.con-pnav body{padding-top:var(--pnav-h)}
   .pnav{gap:.6rem}
   .pnav-cta{display:none}
   .pnav-ham{display:inline-flex;align-items:center}
-  .pnav-links{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;gap:.2rem;margin:0;padding:.6rem max(1rem,4vw) 1rem;background:rgb(10 10 14/.97);border-bottom:1px solid rgb(255 255 255/.1)}
+  /* Panel opaco: el titular y los botones del caso ya no se leen a través de los enlaces */
+  .pnav-links{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;gap:.2rem;margin:0;padding:.6rem max(1rem,4vw) 1rem;background:#0a0a0e;border-bottom:1px solid rgb(255 255 255/.1);box-shadow:0 24px 40px -12px rgb(0 0 0/.6)}
   .pnav.abierto .pnav-links{display:flex}
   .pnav-links a{min-height:48px;font-size:17px;border-radius:12px}
+  .pnav-m{display:block;margin-top:.5rem}
+  .pnav-links .pnav-cta{display:flex;justify-content:center;min-height:52px;border-radius:99px;color:#fff}
 }
-@media print{.pnav{display:none}html.con-pnav body{padding-top:0}}
+/* Móvil: al bajar, el menú sube y deja asomando la barra de lectura; al subir vuelve (case-nav.js pone .pnav-fuera) */
+.pnav{transition:translate .25s cubic-bezier(.23,1,.32,1)}
+.pnav.pnav-fuera{translate:0 calc(-100% + 2px)}
+@media (prefers-reduced-motion:reduce){.pnav{transition:none}}
+@media print{.pnav{display:none}html:not(.sin-pnav) body{padding-top:0}}
 
 /* Pie del portfolio */
 .pfoot{position:relative;z-index:2;margin-top:0;background:radial-gradient(60% 80% at 85% 0%,rgb(167 51 255/.18),transparent 70%),#08080c;color:#f4f1ea;border-top:1px solid rgb(255 255 255/.1);
@@ -44,7 +54,7 @@ html.con-pnav body{padding-top:var(--pnav-h)}
 .pfoot ul{list-style:none;margin:0;padding:0;display:grid}
 .pfoot a{color:#e6e2ee;text-decoration:none}
 .pfoot-l{gap:.1rem}
-.pfoot-l a{display:inline-flex;align-items:center;gap:.65rem;min-height:40px}
+.pfoot-l a{display:inline-flex;align-items:center;gap:.65rem;min-height:44px}
 .pfoot-l .pfoot-i{color:#9e98ab;transition:color .2s ease,translate .2s ease}
 .pfoot a[aria-current="page"]{color:#c58bff}
 /* Destacados y contacto: filas con icono en cuadro y una línea que explica */
@@ -58,7 +68,7 @@ html.con-pnav body{padding-top:var(--pnav-h)}
 .pfoot-con .pfoot-ico{--c:#c58bff}
 .pfoot-bot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;padding-top:1.4rem;border-top:1px solid rgb(255 255 255/.1);color:#9e98ab;font-size:14px}
 .pfoot-soc{display:flex;align-items:center;gap:.5rem}
-.pfoot-soc a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;border:1px solid rgb(255 255 255/.12);color:#d8d3e2}
+.pfoot-soc a{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgb(255 255 255/.12);color:#d8d3e2}
 .pfoot-soc .pfoot-up{display:inline-flex;gap:.45rem;width:auto;padding:0 1rem;border-radius:99px;font-weight:600;margin-left:.4rem}
 .pfoot a:focus-visible,.parriba:focus-visible{outline:3px solid #ffb347;outline-offset:3px}
 @media (hover:hover) and (pointer:fine){
@@ -85,7 +95,9 @@ html.con-pnav body{padding-top:var(--pnav-h)}
 .pleer{position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,#a733ff,#ff5cad);transform-origin:0 50%;transform:scaleX(0);pointer-events:none}
 
 /* Fondo vivo: encima del fondo del caso, sin tapar nada ni recibir clics */
-.pfondo{position:fixed;inset:0;width:100vw;height:100vh;z-index:5;pointer-events:none}
+.pfondo{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;z-index:5;pointer-events:none}
+/* Casos de fondo claro: detrás del contenido (sigue viéndose en el fondo y los márgenes; las motas ya no caen sobre textos ni tarjetas) */
+.pfondo.pfondo-detras{z-index:-1}
 @media print{.pfondo,.pleer{display:none}}
 
 /* Efectos al bajar: cada bloque entra con el scroll (solo navegadores que lo soportan; los demás lo ven quieto y completo) */
@@ -97,4 +109,9 @@ html.con-pnav body{padding-top:var(--pnav-h)}
   }
 }
 @keyframes pv-entra{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
-@keyframes pv-imagen{from{opacity:0;scale:1.06;translate:0 24px}to{opacity:1;scale:1;translate:0 0}}
+/* Las capturas entran con profundidad: se incorporan desde una inclinación hacia atrás. El transform no lleva fotograma final,
+   así que termina en el transform propio de cada caso (no lo pisa). Menos ángulo en móvil; un caso puede apagarlo con data-fx3d="off" en <html>. */
+:root{--rn-3d:12deg}
+@media (max-width:640px){:root{--rn-3d:7deg}}
+html[data-fx3d="off"]{--rn-3d:0deg}
+@keyframes pv-imagen{from{opacity:0;scale:1.06;translate:0 24px;transform:perspective(1200px) rotateX(var(--rn-3d))}to{opacity:1;scale:1;translate:0 0}}

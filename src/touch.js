@@ -44,7 +44,7 @@ const buzz = ms => { if (!reduced() && navigator.vibrate && navigator.userActiva
 /* ═════════ rAF compartido: velocidad de scroll → marquesinas, flotantes y baraja ═════════ */
 let raf = 0, lastY = scrollY, vel = 0, rate = 1, down = false, tMove = 0, lastDeckIdx = -1;
 const hooks = { deck: null };
-let marquees = [];
+let marquees = [], tCol = -1e9;
 const collectMarquees = () => { marquees = document.getAnimations().filter(a => /^(sx-run|mqroll)$/.test(a.animationName || '')); };
 const wake = () => { if (!raf) raf = requestAnimationFrame(frame); };
 function frame() {
@@ -54,11 +54,12 @@ function frame() {
   vel += ((y - lastY) - vel) * .2;
   lastY = y;
   if (!reduced()) {
-    if (!marquees.length) collectMarquees();
+    if (!marquees.length && performance.now() - tCol > 2000) { tCol = performance.now(); collectMarquees(); }   // getAnimations() es caro: como mucho cada 2 s
     const target = 1 + Math.min(Math.abs(vel) / 10, 5);
     rate += (target - rate) * .12;
     if (Math.abs(rate - 1) < .01 && Math.abs(vel) < .05) rate = 1;
-    marquees.forEach(a => { if (a.playbackRate !== rate) a.playbackRate = rate; });
+    const q = Math.round(rate * 4) / 4;   // pasos de 0,25: solo se toca playbackRate cuando cambia de verdad
+    marquees.forEach(a => { if (a.playbackRate !== q) a.playbackRate = q; });
     const nd = vel > 3 && y > 200 ? true : vel < -1.5 || y < 200 || performance.now() - tMove > 900 ? false : down; // el dock vuelve solo al quedarse quieto
     if (nd !== down) { down = nd; doc.classList.toggle('tj-down', down); }
   }
@@ -127,6 +128,8 @@ let sl0 = 0, vx = 0, tilt = 0;
 const keepIdx = i => { try { sessionStorage.setItem('rn-deck-i', String(i)); } catch { /* privado */ } };
 function deckFrame() {
   if (!deckOn) return false;
+  // Al bajar la página en vertical la baraja no se mueve: no se mide nada (leer offsetLeft de 28 tarjetas en cada fotograma forzaba la maqueta)
+  if (lastDeckIdx !== -1 && bento.scrollLeft === sl0 && !tilt && Math.abs(vx) < .1) return false;
   const cs = cardsOf(), mid = bento.scrollLeft + bento.clientWidth / 2;
   let best = 0, bd = 1e9;
   cs.forEach((c, i) => { const d = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } if (!nativeTL) c.style.setProperty('--tj-p', clamp((c.offsetLeft + c.offsetWidth / 2 - mid) / (bento.clientWidth * .6), -1, 1).toFixed(3)); });

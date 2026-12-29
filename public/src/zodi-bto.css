@@ -562,3 +562,6 @@ dl.metric-strip { margin-block: 0; }
   .metric-strip > div { min-height: auto; }
   .z-toc ol { grid-template-columns: 1fr; }
 }
+
+/* Móvil: el texto de lectura no baja de 16px */
+@media (max-width: 640px) { .note, .honest { font-size: 16px; } }

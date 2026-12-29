@@ -164,11 +164,16 @@
   .ab-mem.go .ab-led { animation: ab-blink .3s steps(2, jump-none) 5 both; }
   .ab-mem.go .ab-st-a { animation: ab-st-out 1.6s linear both; }
   .ab-mem.go .ab-st-b { animation: ab-ok .24s var(--ab-ease) 1.5s both; }
+  /* El borde de color al cargar es una capa (::before) que se apaga con opacity: no repinta el borde de cada chip */
+  .ab-mem.go .ab-chip { position: relative; }
+  .ab-mem.go .ab-chip::before { content: ''; position: absolute; inset: -1px; border: 1px solid var(--ab-acc); border-radius: inherit; pointer-events: none; opacity: 0;
+    animation: ab-edge .52s var(--ab-ease) both; animation-delay: calc(var(--g) * 260ms + var(--i) * 55ms + 160ms); }
   @keyframes ab-load {
-    0% { opacity: 0; translate: 0 6px; border-color: var(--ab-acc); }
-    55% { opacity: 1; border-color: var(--ab-acc); }
+    0% { opacity: 0; translate: 0 6px; }
+    55% { opacity: 1; }
     100% { opacity: 1; translate: 0 0; }
   }
+  @keyframes ab-edge { 0%, 55% { opacity: 1; } 100% { opacity: 0; } }
   @keyframes ab-ok { from { opacity: 0; scale: .5; } }
   @keyframes ab-run { from { translate: -140px 0; } to { translate: 100% 0; } }
   @keyframes ab-blink { from { opacity: .25; } }

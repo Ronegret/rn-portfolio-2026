@@ -166,7 +166,9 @@ try {
   const loadFluid = e => {
     if(e.pointerType !== 'mouse' || mode !== 'fluido' || document.documentElement.classList.contains('ligero')) return;
     document.removeEventListener('pointermove', loadFluid);
-    import('./cursor-fluid.js').catch(()=>{});
+    // en un hueco libre: no compite con la entrada del hero
+    const load = () => import('./cursor-fluid.js').catch(()=>{});
+    'requestIdleCallback' in window ? requestIdleCallback(load, { timeout: 3000 }) : setTimeout(load, 300);
   };
   if(fluidOk) document.addEventListener('pointermove', loadFluid, { passive: true });
   // «target»: mismas condiciones que el cursor 2.0 (raton fino, >1024px, sin reduced-motion); se carga al elegirlo
@@ -275,13 +277,16 @@ try {
     .map(l => ({ link: l, sec: document.querySelector(l.getAttribute('href')) }))
     .filter(x => x.sec);
 
+  // Posición de cada sección guardada en memoria (se mide al cargar y al cambiar el tamaño, nunca en mitad del scroll)
+  let tops = [];
+  const measureTops = () => { tops = sections.map(s => s.sec.getBoundingClientRect().top + window.scrollY); };
+  measureTops();
+  if('ResizeObserver' in window) new ResizeObserver(() => measureTops()).observe(document.body);
+  addEventListener('load', measureTops, { once: true });
   function updateActive(){
     const y = window.scrollY + window.innerHeight * 0.35;
     let curr = null;
-    for(const s of sections){
-      const top = s.sec.getBoundingClientRect().top + window.scrollY;
-      if(top <= y) curr = s;
-    }
+    sections.forEach((s, i) => { if(tops[i] <= y) curr = s; });
     const newActive = curr ? curr.link : null;
     if(newActive === activeEl) return;
     if(activeEl) activeEl.classList.remove('act');
@@ -301,7 +306,8 @@ try {
     }
     updateActive();
   }
-  window.addEventListener('scroll', onScroll, { passive: true });
+  let tick = 0;   // un solo cálculo por fotograma
+  window.addEventListener('scroll', () => { if(!tick) tick = requestAnimationFrame(() => { tick = 0; onScroll(); }); }, { passive: true });
   window.addEventListener('resize', ()=>{
     const t = hoveredOrActive();
     if(t) moveTo(t, true);
@@ -435,7 +441,12 @@ try {
   let graph=0; const runGraph=()=>{ if(graph++) return; import('./agent-graph.js').catch(()=>{}); };
   const afterIntro=()=>{ const pl=document.getElementById('preloader'); if(pl&&pl.isConnected&&!pl.classList.contains('pl-out')) return setTimeout(afterIntro,250); 'requestIdleCallback' in window?requestIdleCallback(runGraph,{timeout:900}):setTimeout(runGraph,300); };
   const run=()=>{ if(!calm) import('./webgl-hero.js').catch(()=>{}); runGraph(); }; let fired=0;
-  const go=()=>{ if(fired++) return; ['pointermove','touchstart','scroll','keydown'].forEach(e=>removeEventListener(e,go)); 'requestIdleCallback' in window?requestIdleCallback(run,{timeout:2000}):setTimeout(run,300); };
+  // Si el disparo fue el scroll y el hero ya no se ve, el shader se compila cuando el hero vuelve a la vista (no mientras se baja por los proyectos)
+  const idle=()=>'requestIdleCallback' in window?requestIdleCallback(run):setTimeout(run,300);
+  const go=e=>{ if(fired++) return; ['pointermove','touchstart','scroll','keydown'].forEach(n=>removeEventListener(n,go));
+    const hero=document.getElementById('hero');
+    if(e?.type==='scroll'&&hero&&'IntersectionObserver' in window){ const io=new IntersectionObserver(([x])=>{ if(x.isIntersecting){ io.disconnect(); idle(); } }); io.observe(hero); return; }
+    idle(); };
   const arm=()=>{ afterIntro(); if(calm) return go(); setTimeout(go,5000); ['pointermove','touchstart','scroll','keydown'].forEach(e=>addEventListener(e,go,{once:true,passive:true})); };
   document.readyState==='complete'?arm():addEventListener('load',arm,{once:true});
 })();

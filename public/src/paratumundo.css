@@ -735,3 +735,18 @@ body {
   .ptm-live-box { aspect-ratio: 3 / 4; }
   .ptm-live-go { width: auto; white-space: nowrap; }
 }
+
+/* Entrada al bajar: mismo desenfoque y subida, ahora con un leve giro 3D.
+   Mientras espera, la pieza va en su propia capa para que el desenfoque lo pinte la tarjeta gráfica. */
+.reveal {
+  transform: perspective(1100px) translate3d(0, 30px, 0) rotateX(7deg);
+  transform-origin: 50% 100%;
+}
+.reveal:not(.reveal-done) { will-change: opacity, transform, filter; }
+.reveal.in-view { transform: none; }
+@media (max-width: 640px) {
+  .reveal { transition-duration: .5s; transition-delay: 0s !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; filter: none; will-change: auto; }
+}

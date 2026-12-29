@@ -34,6 +34,8 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0a'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='800' text-anchor='middle' fill='%23fff'%3ERN%3C/text%3E%3Ccircle cx='51' cy='13' r='5' fill='%23ff2d2d'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/src/case-nav.css">
 <script src="/src/case-nav.js" defer></script>
+<link rel="stylesheet" href="/src/case-fold.css">
+<script type="module" src="/src/case-fold.js"></script>
 </head>
 <body>
   <div class="cur" aria-hidden="true"><span class="cur-l"></span></div>
@@ -206,7 +208,7 @@
     </section>
 
     <!-- ═════════ FUOCO ═════════ -->
-    <section class="ch ch-fuoco" id="fuoco" data-brand="fuoco" aria-labelledby="fuoco-h">
+    <section class="ch ch-fuoco" id="fuoco" data-fold="off" data-brand="fuoco" aria-labelledby="fuoco-h">
       <figure class="ch-open ch-open-dark">
         <span class="ch-open-in" data-par><img src="/assets/casa-trio/photo/fuoco-oven.webp" width="1024" height="1024" loading="lazy" decoding="async" alt="El horno de leña de ladrillo con las llamas al fondo y una pizza cociéndose" srcset="/assets/casa-trio/photo/fuoco-oven-480.webp 480w, /assets/casa-trio/photo/fuoco-oven.webp 1024w" sizes="100vw"></span>
         <canvas class="embers" aria-hidden="true"></canvas>

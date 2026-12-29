@@ -79,7 +79,9 @@
   .sx-trk { animation-name: sx-run; animation-duration: 48s; animation-timing-function: linear; animation-iteration-count: infinite; }
   .sx-mq[data-dir="r"] .sx-trk { animation-direction: reverse; }
   @keyframes sx-run { to { translate: -50% 0; } }
-  body.is-scrolling .sx-trk, .sx-off .sx-trk { animation-play-state: paused; }
+  /* Fuera de pantalla se para; al bajar no: touch.js le sube la velocidad con el scroll */
+  .sx-off .sx-trk { animation-play-state: paused; }
+  .sx-trk { will-change: translate; }
 }
 
 /* (B1) Sobre mi: vive en sx-about.css */

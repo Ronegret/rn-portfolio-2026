@@ -37,7 +37,8 @@ body {
   background:
     radial-gradient(ellipse at 20% 20%, rgba(255,255,255,.08), transparent 26rem),
     radial-gradient(ellipse at 82% 72%, rgba(255,255,255,.05), transparent 30rem);
-  filter: blur(18px);
+  filter: blur(21px);
+  will-change: transform, opacity;
   animation: slowSmoke 16s ease-in-out infinite alternate;
 }
 
@@ -55,8 +56,9 @@ body {
 }
 
 @keyframes slowSmoke {
-  from { opacity: .72; filter: blur(18px); }
-  to { opacity: 1; filter: blur(24px); }
+  /* el desenfoque queda fijo; solo respira escala y opacidad, en la tarjeta gráfica */
+  from { opacity: .72; transform: scale(1); }
+  to { opacity: 1; transform: scale(1.08); }
 }
 
 a { color: inherit; }
@@ -947,3 +949,18 @@ body {
 }
 /* En móvil el contenedor mide menos que 100vw - 28px y el texto quedaba pegado al borde: margen fijo */
 @media (max-width: 640px) { .vapers-hero, .section:not(.dark-band):not(.gallery-band) { width: auto; margin-inline: 14px; } }
+
+/* Entrada al bajar: mismo desenfoque y subida, ahora con un leve giro 3D.
+   Mientras espera, la pieza va en su propia capa para que el desenfoque lo pinte la tarjeta gráfica. */
+.reveal {
+  transform: perspective(1100px) translate3d(0, 30px, 0) rotateX(7deg);
+  transform-origin: 50% 100%;
+}
+.reveal:not(.reveal-done) { will-change: opacity, transform, filter; }
+.reveal.in-view { transform: none; }
+@media (max-width: 640px) {
+  .reveal { transition-duration: .5s; transition-delay: 0s !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; filter: none; will-change: auto; }
+}

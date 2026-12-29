@@ -2,7 +2,7 @@
    Mejora progresiva: sin JS no se aplica nada de esto (salvo el carrusel, que sigue siendo una tira con scroll). */
 
 .cf-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; max-width: 1100px; margin: 0 auto; padding: 24px 20px 0; color: var(--cf-fg); box-sizing: border-box; }
-.cf-bar p { margin: 0; font-size: 14px; line-height: 1.4; opacity: .85; max-width: 46ch; }
+.cf-bar p { margin: 0; font-size: 16px; line-height: 1.4; opacity: .85; max-width: 46ch; }
 
 /* Conmutador segmentado */
 .cf-sw { display: inline-flex; align-items: center; padding: 4px; min-height: 48px; font: inherit; color: inherit; background: transparent; border: 1.5px solid currentColor; border-radius: 999px; cursor: pointer; }
@@ -73,7 +73,9 @@ section.cf-sec[data-num]::before { display: none; content: attr(data-num) / ""; 
   /* Índice: solo icono (44 px) y hueco inferior para que no tape el final del texto */
   .cf-fab { min-height: 44px; min-width: 44px; padding: 0; justify-content: center; }
   .cf-fab span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  body:has(.cf-fab) { padding-bottom: 72px; }
+  /* Con el pie del portfolio, el hueco lo da el pie (antes quedaba una franja del fondo del caso debajo del pie) */
+  body:has(.cf-fab):not(:has(.pfoot)) { padding-bottom: 72px; }
+  body:has(.cf-fab) .pfoot { padding-bottom: 72px; }
   .cf-idx { bottom: calc(max(16px, env(safe-area-inset-bottom)) + 52px); }
 }
 @media (prefers-reduced-motion: reduce) {

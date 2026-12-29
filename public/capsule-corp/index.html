@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-cf-thread-only data-vivo="122,72,255;76,195,255;224,56,59">
+<html lang="es" data-vivo="122,72,255;76,195,255;224,56,59">
 <head>
 <meta charset="utf-8"><style>@view-transition{navigation:auto}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -223,6 +223,12 @@ ul.l li{margin-bottom:8px}
 .demo[data-on="1"] .dbs-ball{animation:bob 3.6s ease-in-out infinite}
 @keyframes bob{50%{translate:0 -8px}}
 .dbs-ball[hidden]{display:none}
+.demo[data-fuera][data-on] *{animation-play-state:paused} /* fuera de pantalla las demos se paran; al volver siguen igual */
+/* 3D al bajar: la pieza entra inclinada hacia atrás y se endereza con el scroll (lo mueve el navegador, sin JS; fill backwards deja libre el hover) */
+@supports (animation-timeline: view()){@media (prefers-reduced-motion:no-preference){
+  .phone-f,.demo{transform-origin:50% 100%;animation:rn-prof linear backwards;animation-timeline:view();animation-range:entry 0% cover 35%}
+}}
+@keyframes rn-prof{from{transform:perspective(1200px) rotateX(18deg) translateZ(-80px);opacity:.35}to{transform:perspective(1200px) rotateX(0) translateZ(0);opacity:1}}
 .dbs-hud{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
 .dbs-slots{display:flex;gap:6px;padding:7px 12px;border:1px solid var(--seam);border-radius:999px;background:var(--night-2)}
 .dbs-slots span{width:24px;height:24px;border-radius:50%;border:1px dashed var(--seam);display:grid;place-items:center}
@@ -253,6 +259,8 @@ footer{padding:40px 20px 64px;text-align:center;color:var(--paper-mute);font-siz
   .bar .back span.long{display:none}
   .evo{grid-template-columns:1fr}
   .dbs-map{--bs:40px}
+  .dbs-ball::before{content:"";position:absolute;inset:-2px;border-radius:50%} /* zona táctil de 44 px sin cambiar el dibujo */
+  .dcap{font-size:1rem}
   .evo-stage{max-width:220px;margin:0 auto}
   .demo{padding:14px}
 }
@@ -825,7 +833,7 @@ button.btn-ghost{border:1px solid var(--seam)}
     <p class="eyebrow">16 · Resultados y aprendizajes</p>
     <h2 class="disp">Lo que salió bien, <em>lo aprendido y lo que queda.</em></h2>
     <div class="cols">
-      <article class="card"><h3>Resultados</h3><ul class="l"><li>Publicada en db.rodrigonegrete.es, hecha en 3 días (25 commits) y al día después: 49 commits a 5 de diciembre.</li><li>22 proyectos guardados en cápsulas, cada uno con su ficha.</li><li>Lighthouse móvil: accesibilidad, buenas prácticas y SEO en 100, en el README y en mis dos pasadas.</li><li>Rendimiento entre 50 y 65: el punto débil, contado tal cual.</li><li>0 fallos en mi pasada de axe-core 4.14, en escritorio y móvil.</li><li>Un teaser de 14 s que pesa 0,6 MB en la versión de este caso.</li></ul></article>
+      <article class="card"><h3>Resultados</h3><ul class="l"><li>Publicada en db.rodrigonegrete.es, hecha en 3 días (25 commits) y al día después: 49 commits a 5 de diciembre.</li><li>Proyectos guardados en cápsulas, cada uno con su ficha. Desde el 29 de diciembre cada cápsula es una tarjeta con la captura real del proyecto, los destacados van en su propia fila (en móvil, un carrusel 3D) y los proyectos salen justo después del inicio.</li><li>Lighthouse móvil: accesibilidad, buenas prácticas y SEO en 100, en el README y en mis dos pasadas.</li><li>Rendimiento entre 50 y 65: el punto débil, contado tal cual.</li><li>0 fallos en mi pasada de axe-core 4.14, en escritorio y móvil.</li><li>Un teaser de 14 s que pesa 0,6 MB en la versión de este caso.</li></ul></article>
       <article class="card"><h3>Aprendizajes</h3><ul class="l"><li>Atar cada forma a una etapa real: así el juego dice algo del trabajo.</li><li>Dar una salida clara a quien tiene prisa: Modo Reclutador y contacto en la barra y en el dock.</li><li>Recortar a tiempo: la escena de la mirada y los siete universos del pie salieron el mismo día que entraron.</li><li>Un README honesto que recoge los límites, incluido el rendimiento.</li></ul></article>
       <article class="card"><h3>Siguiente ronda</h3><ul class="l"><li><strong>Rendimiento:</strong> repetir Lighthouse tras pasar los fotogramas a WebP, y probar el modo ligero en ordenadores modestos reales.</li><li><strong>Coherencia:</strong> unificar las etapas del hero (seis) con las de Poderes (cinco).</li><li><strong>Modo sin juego:</strong> que el Modo Reclutador también apague movimiento, sonido y esferas.</li><li><strong>Pausa del fondo</strong> para cumplir WCAG 2.2.2.</li><li><strong>Probarlo con 5 o 6 personas</strong> que seleccionan perfiles o lideran producto, con una tarea simple («encuentra cómo contactarme»). Hoy no hay datos.</li><li><strong>Definir qué es éxito</strong> antes de añadir analítica, auditar con lectores de pantalla y revisar los derechos del audio y las imágenes inspirados en la serie.</li></ul></article>
     </div>
@@ -910,6 +918,9 @@ button.btn-ghost{border:1px solid var(--seam)}
     dm.addEventListener('demo-toggle',function(){label(dm)});
   });
   RM.addEventListener('change',function(){Object.keys(demos).forEach(function(k){var dm=demos[k];dm.dataset.on=RM.matches?'0':'1';label(dm);dm.dispatchEvent(new CustomEvent('demo-toggle'))})});
+  /* fuera de pantalla: se pausan las animaciones CSS de cada demo (no toca el botón de pausa del usuario) */
+  var fuera=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)delete e.target.dataset.fuera;else e.target.dataset.fuera=''})},{rootMargin:'10% 0px'});
+  d.querySelectorAll('.demo').forEach(function(dm){fuera.observe(dm)});
   function on(dm){return dm.dataset.on==='1'}
   function visible(el){return !!(el.offsetParent||el.getClientRects().length)}
 

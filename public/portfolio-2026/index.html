@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" data-cf-thread-only>
+<html lang="es">
 <head>
 <meta charset="utf-8"><style>@view-transition{navigation:auto}</style>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -48,6 +48,8 @@
 
 <style>
 @font-face{font-family:"Inter Fallback";src:local("Arial");size-adjust:107%;ascent-override:90%}
+/* negrita propia en la sustituta: si no, el navegador inventa una más estrecha y los botones saltan de línea al cargar Inter */
+@font-face{font-family:"Inter Fallback";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:600 900;size-adjust:102.7%;ascent-override:90%}
 :root{
   color-scheme:dark;
   --bg:#090b10; --bg2:#0f1219; --bg3:#161a24; --line:#2a3142;
@@ -323,6 +325,8 @@ button.btn-ghost{border:1px solid var(--line)}
 .copied{min-height:1.6em;margin:14px auto 0!important;font-weight:700;color:var(--acc)!important}
 .share-row.fin{margin-top:22px}
 @media(max-width:860px){.idx ol{grid-template-columns:repeat(2,minmax(0,1fr))}.idx{padding:40px 16px 0}.cols,.steps,.vivo,.mob{grid-template-columns:minmax(0,1fr)}.mob figure{max-width:280px;margin:0 auto}}
+/* Móvil: el texto de lectura no baja de 16px */
+@media (max-width:640px){.note,.piece .file,.dcap,.coarse-note,.steps p,.pf dd{font-size:16px}}
 </style>
 <link rel="stylesheet" href="/src/case-type.css">
 <link rel="stylesheet" href="/src/case-fold.css">
@@ -869,7 +873,7 @@ button.btn-ghost{border:1px solid var(--line)}
   <div class="wrap rv">
     <p class="eyebrow">13 &middot; Cómo se hizo</p>
     <h2>Seis meses, <em>336 commits.</em></h2>
-    <p class="intro">El orden sale del historial de git, del 7 de junio al 5 de diciembre de 2026.</p>
+    <p class="intro">El orden sale del historial de git, del 7 de junio al 29 de diciembre de 2026.</p>
     <ol class="steps">
       <li><b>Primera versión · junio</b><p>Portfolio inicial con React y Vite, traducciones, CV y el editor PDF.</p></li>
       <li><b>Entrada y cursor · 27 a 29 sep</b><p>Preloader, cursor propio y un cursor fluido con WebGL que acabó retirado.</p></li>
@@ -877,6 +881,7 @@ button.btn-ghost{border:1px solid var(--line)}
       <li><b>Capa de cine y QA · 23 oct</b><p>Menú móvil, clips de proyectos, separadores, islas React y la revisión con Playwright.</p></li>
       <li><b>Móvil y SEO · noviembre</b><p>Arreglos táctiles, transiciones hacia cada caso, página 404 real e idioma según el navegador.</p></li>
       <li><b>Casos al nivel · diciembre</b><p>Casos nuevos (ISA, Mariani, Jukaa), auditoría de todos y portada ordenada por calidad.</p></li>
+      <li><b>Proyectos primero y scroll en 3D · 29 dic</b><p>Un equipo de agentes de UX revisó la web en móvil. Los proyectos pasan justo después del inicio, con cuatro destacados (Capsule Corp, Invitoo, Rodd.es y Flipera). Las tarjetas giran en profundidad en la baraja móvil, todas llevan el brillo que sigue al ratón o al dedo y lo que tiraba del scroll se optimizó sin quitar ningún efecto.</p></li>
     </ol>
   </div>
 </section>

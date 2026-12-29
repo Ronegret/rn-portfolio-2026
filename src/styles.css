@@ -336,15 +336,21 @@ body.has-custom-cursor [role="button"], body.has-custom-cursor label { cursor: n
 .rec-badge { display: inline-flex; align-items: center; margin-left: 8px;}
 .logo-dot { 
   width: 10px !important; height: 10px !important; border-radius: 50% !important; 
-  background: #ff0000 !important; flex-shrink: 0; 
-  animation: recpulse 1.5s infinite cubic-bezier(0.66, 0, 0, 1) !important;
+  background: #ff0000 !important; flex-shrink: 0; position: relative;
   box-shadow: 0 0 8px #ff0000 !important;
 }
-@keyframes recpulse { 
-  0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.8); } 
-  70% { box-shadow: 0 0 0 8px rgba(255, 0, 0, 0); } 
-  100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); } 
+/* El latido es un anillo propio (::after) que crece y se desvanece: solo scale y opacity, sin repintar sombras */
+.logo-dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; background: rgba(255, 0, 0, .8); pointer-events: none;
+  animation: recpulse 1.5s infinite cubic-bezier(0.66, 0, 0, 1);
 }
+.status-available .logo-dot::after { content: none; }
+@keyframes recpulse {
+  0% { scale: 1; opacity: .8; }
+  70% { scale: 2.6; opacity: 0; }
+  100% { scale: 1; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .logo-dot::after { animation: none; opacity: 0; } }
 
 /* PillNav inspirado en rodd.es: contenedor glass + píldora que se desliza */
 .nav-links {
@@ -921,6 +927,8 @@ body[data-cursor="mira"]::after {
   overflow: hidden;
   animation: status-pop .9s var(--ease) both, status-glow 2.8s ease-in-out infinite;
 }
+/* Con el hero fuera de pantalla (cinema.js pone .cin-off) el brillo y el reflejo se paran */
+.cin-off .status-available, .cin-off .status-available::after, .cin-off .status-available .logo-dot { animation-play-state: paused; }
 .status-available::after {
   content: "";
   position: absolute;
@@ -1317,14 +1325,19 @@ body[data-cursor="mira"]::after {
 .bento .bc .bc-bd > * { position: relative; z-index: 1; }
 
 /* Aurora shimmer on featured tags — subtle senior touch */
-.bc-tag-hi {
-  position: relative; overflow: hidden;
-  background-size: 200% 100%;
-  animation: bc-tag-shimmer 6s ease-in-out infinite;
+.bc-tag-hi { position: relative; overflow: hidden; isolation: isolate; }
+/* El brillo es una capa (::after) que cruza la etiqueta con translate: lo mueve la GPU, sin repintar el fondo */
+.bc-tag-hi::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, rgba(255,255,255,.26) 50%, transparent 70%);
+  translate: -100% 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .bc-tag-hi::after { animation: bc-tag-shimmer 6s ease-in-out infinite; }
 }
 @keyframes bc-tag-shimmer {
-  0%, 100% { background-position: 0% 50%; }
-  50%      { background-position: 100% 50%; }
+  0%, 35% { translate: -100% 0; }
+  65%, 100% { translate: 100% 0; }
 }
 
 /* Aurora shine sweep across certificate buttons — signals value */
@@ -2721,9 +2734,11 @@ html.rv-on .h3d.h3d-rise.vis  { animation: h3d-rise  1.1s cubic-bezier(.2,.9,.25
 html.rv-on .h3d.h3d-swing.vis { animation: h3d-swing 1.1s cubic-bezier(.2,.9,.25,1.15) backwards; }
 html.rv-on .h3d.h3d-zoom.vis  { animation: h3d-zoom  1.3s cubic-bezier(.2,.9,.25,1.15) backwards; }
 @keyframes h3d-flip  { from { opacity: 0; transform: perspective(1200px) rotateY(-85deg) translateX(-40px); } }
-@keyframes h3d-tilt  { from { opacity: 0; transform: perspective(1200px) rotateX(-75deg) translateY(40px); transform-origin: 50% 100%; } }
-@keyframes h3d-rise  { from { opacity: 0; transform: perspective(1200px) rotateX(55deg) translateY(80px); transform-origin: 50% 0%; } }
-@keyframes h3d-swing { from { opacity: 0; transform: perspective(1200px) rotateY(70deg) translateX(60px); transform-origin: 100% 50%; } }
+/* El punto de giro va fijo en la regla (no en el fotograma): animar transform-origin obliga a recalcular en cada fotograma */
+.h3d.h3d-tilt { transform-origin: 50% 100%; } .h3d.h3d-rise { transform-origin: 50% 0%; } .h3d.h3d-swing { transform-origin: 100% 50%; }
+@keyframes h3d-tilt  { from { opacity: 0; transform: perspective(1200px) rotateX(-75deg) translateY(40px); } }
+@keyframes h3d-rise  { from { opacity: 0; transform: perspective(1200px) rotateX(55deg) translateY(80px); } }
+@keyframes h3d-swing { from { opacity: 0; transform: perspective(1200px) rotateY(70deg) translateX(60px); } }
 @keyframes h3d-zoom  { from { opacity: 0; transform: perspective(1200px) translateZ(-420px) rotateX(20deg); } }
 @media (prefers-reduced-motion: reduce) {
   html.rv-on .h3d.vis { animation: none; }
@@ -3072,4 +3087,17 @@ html.ligero :is(.ambient, .orb, .neon-line, .fx-glow, .av-wrap, .cin-mesh i) { a
 @media (max-width: 860px) { /* columna: el botón de la web va debajo de «Ver caso» */
   #proyectos .bfeat:has(> .bc-ext) .bc-bd { padding-bottom: calc(clamp(1.25rem, 2.4vw, 2rem) + 54px); }
   #proyectos .bfeat .bc-ext { right: auto; left: clamp(1.25rem, 2.4vw, 2rem); }
+}
+
+/* ═══ Móvil (revisión 29-dic): textos legibles y botones de 44 px como mínimo ═══ */
+@media (max-width: 640px) {
+  body .hero-sub { font-size: 16px; line-height: 1.55; -webkit-line-clamp: 5; line-clamp: 5; }
+  body .pt { font-size: 14px; line-height: 1.5; }
+  body .pt dt, body .pt-src, body .pt-h { font-size: 12px; }
+  body :is(.lx-meta, .lx-dom, .skp-lb) { font-size: 13px; }
+  body :is(.lx-f, .lx-go, .sx-ts-play, .ab-mode, .tj-seg button) { min-height: 44px; }
+  body .sx-ts-play { height: auto; }
+  /* El filtro «todo tipo» se ve como texto subrayado: la zona de toque crece por fuera sin cambiar su aspecto */
+  body .qf-btn { position: relative; }
+  body .qf-btn::after { content: ''; position: absolute; inset: -8px -4px; }
 }

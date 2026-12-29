@@ -117,3 +117,8 @@
   :is(.bc:hover, .bc:focus-visible) .pt-row::before, .pt.pt-on .pt-row::before { animation: none; background: var(--pt-hot); border-color: var(--pt-hot); }
   #proyectos .bc-bd > .pt:not(.pt--rich) { translate: none; transition: opacity var(--pl-fast) linear; }
 }
+
+/* Escritorio: las tarjetas no destacadas lejos de la pantalla no calculan estilos ni se pintan hasta acercarse (mismo aspecto, menos trabajo al bajar) */
+@media (min-width: 901px) {
+  #proyectos .bento > .rv:not(.bfeat) { content-visibility: auto; contain-intrinsic-block-size: auto 640px; }
+}

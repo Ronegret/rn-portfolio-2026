@@ -456,3 +456,13 @@ html{scroll-behavior:smooth}
 .logo .pic{display:flex;align-items:center;justify-content:center}
 .logo .pic img{height:100%;width:auto;max-width:100%;object-fit:contain}
 .sign{text-decoration:none;color:var(--ink)}
+
+/* móvil: cuerpo de tarjetas, listas y datos a 16 px; enlace en vivo con zona táctil de 44 px */
+.facts dd a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:760px){
+  .card p,.lab-feats .card p,.hidden-g .card p,.learn .card p,.facts dd,.rival dd,
+  .loop p,.drinks p,.card li,.pipe li,.next li,.rules li,.rules-mini li,.law li,p.better,p.honest{font-size:1rem}
+}
+
+/* el botón «Leer más» de la portada de capítulos se alinea con el texto */
+#pregunta > .cf-btn{margin-left:16px}

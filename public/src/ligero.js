@@ -32,7 +32,7 @@
   function pausar() {
     if (!('IntersectionObserver' in window)) return;
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle('fuera', !e.isIntersecting); }); }, { rootMargin: '200px' });
-    document.querySelectorAll('section,footer').forEach(function (s) { if (!s.parentElement.closest('section,footer')) io.observe(s); });
+    document.querySelectorAll('section,header,footer').forEach(function (s) { if (!s.parentElement.closest('section,header,footer')) io.observe(s); });
   }
 
   if (q === '0') { try { sessionStorage.removeItem(K); } catch (e) {} }

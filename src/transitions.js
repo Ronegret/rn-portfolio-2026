@@ -32,10 +32,16 @@ if (secs.length > 1) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) show(secs.indexOf(e.target), true); }), { rootMargin: '-45% 0px -50% 0px' });
   secs.forEach(s => io.observe(s));
   // Saltos instantaneos (End, scrollTo, anclas): el observer puede no entregar el cruce; se recalcula por posicion al terminar el scroll y tras un salto grande
+  // Posiciones guardadas (se miden al cargar y al cambiar el tamaño): leerlas no obliga a recalcular la maqueta
+  let tops = [];
+  const measure = () => { tops = secs.map(s => s.getBoundingClientRect().top + scrollY); };
+  measure();
+  if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.body);
+  addEventListener('load', measure, { once: true });
   const sync = () => {
-    const y = innerHeight * .5;
+    const y = scrollY + innerHeight * .5;
     let k = 0;
-    secs.forEach((s, i) => { if (s.getBoundingClientRect().top <= y) k = i; });
+    tops.forEach((t, i) => { if (t <= y) k = i; });
     if (k !== cur) show(k, false);
   };
   let lastY = scrollY, sr = 0, idle = 0;

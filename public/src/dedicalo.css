@@ -48,9 +48,12 @@ img { display: block; width: 100%; height: auto; object-fit: contain; }
 
 .sound-bg span {
   flex: 1;
-  height: 18%;
+  height: 92%;
   border-radius: 999px 999px 0 0;
   background: linear-gradient(180deg, var(--blue), var(--pink));
+  transform: scaleY(.196);
+  transform-origin: 50% 100%;
+  will-change: transform;
   animation: equalizer 3.8s ease-in-out infinite;
 }
 
@@ -252,8 +255,9 @@ h2 {
 
 .wave i {
   width: 7px;
-  height: 18px;
+  height: 38px;
   border-radius: 999px;
+  transform: scaleY(.47);
   background: linear-gradient(180deg, var(--blue), var(--pink));
   animation: audioWave 1.1s ease-in-out infinite;
 }
@@ -749,8 +753,9 @@ audio {
 }
 
 @keyframes equalizer {
-  0%, 100% { height: 18%; }
-  50% { height: 92%; }
+  /* scaleY en vez de height: la misma barra que sube y baja, sin recalcular la página */
+  0%, 100% { transform: scaleY(.196); }
+  50% { transform: scaleY(1); }
 }
 
 @keyframes blink {
@@ -759,8 +764,8 @@ audio {
 }
 
 @keyframes audioWave {
-  0%, 100% { height: 12px; }
-  50% { height: 38px; }
+  0%, 100% { transform: scaleY(.316); }
+  50% { transform: scaleY(1); }
 }
 
 @keyframes hotPulse {
@@ -899,3 +904,25 @@ body {
 }
 /* En móvil el contenedor mide menos que 100vw - 28px y el texto quedaba pegado al borde: margen fijo */
 @media (max-width: 640px) { .hero, .section:not(.band):not(.dark-section):not(.heat-section) { width: auto; margin-inline: 14px; } }
+
+/* Móvil: el texto de lectura no baja de 16 px (toma el tamaño de su bloque) y los pies de foto tampoco. Las etiquetas en mayúsculas mantienen su tamaño. */
+@media (max-width: 640px) {
+  body :is(p, li, td, dd):not(.eyebrow,.kick,.k,.gap-k,.kind,.age,.tag-a,.lomo,.iv-eyebrow,.iv-kicker,.iv-col,.iv-market-t,.iv-pick,.num,.t-disp,.t-num,.tag,[class*=lead],.intro,[class*=ty-],.spec,.iv-amount,.iv-type-d,.ono):not(:is(.quote,.je-quote,.gap,.je-gap,.jtbd,.iv-catalog,tfoot) *):not(:is(.pnav, .pfoot, footer, .cf-bar) *) { font-size: max(1rem, 1em) !important; }
+  body figcaption:not(:is(.pnav, .pfoot, footer) *) { font-size: max(.9375rem, min(1em, 1rem)) !important; }
+}
+
+/* Profundidad al bajar: las capturas se levantan un poco en 3D mientras entran (solo transform y opacidad, sin recalcular la página).
+   Se suma a la entrada común de case-nav.css (pv-imagen); con «menos movimiento» o sin soporte se ven quietas. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html.con-vivo main :is(section, article) img:not(.rv, .ri, .reveal, [data-reveal]):not(:is(.vineta, .abanico, .gallery, .screen-card, .source-card, .cf-car, .live-box, .pnav, .pfoot) img) {
+      animation-name: pv-imagen, caso-3d;
+      animation-timing-function: linear, cubic-bezier(.2, .7, .2, 1);
+      animation-fill-mode: both, both;
+      animation-timeline: view(), view();
+      animation-range: entry 0% entry 70%, entry 0% cover 42%;
+      transform-origin: 50% 100%;
+    }
+  }
+}
+@keyframes caso-3d { from { transform: perspective(1200px) rotateX(11deg) translateZ(-36px); } to { transform: none; } }

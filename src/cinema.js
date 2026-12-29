@@ -17,9 +17,16 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
 
     if (fine) {
       const L = [...hero.querySelectorAll('[data-z]')].map(el => ({ el, z: +el.dataset.z, x: 0, y: 0 }));
-      let tx = 0, ty = 0, raf = 0;
+      let tx = 0, ty = 0, raf = 0, cx = 0, cy = 0, r = null;
+      // El rect del hero se guarda (se invalida con el scroll y el tamaño) y solo se mide dentro del fotograma
+      const stale = () => { r = null; };
+      addEventListener('scroll', stale, { passive: true });
+      if ('ResizeObserver' in window) new ResizeObserver(stale).observe(hero);
       const tick = () => {
         raf = 0; let moving = false;
+        if (!r) r = hero.getBoundingClientRect();
+        tx = clamp((cx - r.left) / r.width - .5, .5) * 2;
+        ty = clamp((cy - r.top) / r.height - .5, .5) * 2;
         for (const l of L) {
           const gx = tx * l.z, gy = ty * l.z;
           l.x += (gx - l.x) * .08; l.y += (gy - l.y) * .08;
@@ -30,9 +37,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
       };
       addEventListener('pointermove', e => {
         if (!inView || e.pointerType !== 'mouse') return;
-        const r = hero.getBoundingClientRect();
-        tx = clamp((e.clientX - r.left) / r.width - .5, .5) * 2;
-        ty = clamp((e.clientY - r.top) / r.height - .5, .5) * 2;
+        cx = e.clientX; cy = e.clientY;
         if (!raf) raf = requestAnimationFrame(tick);
       }, { passive: true });
     }

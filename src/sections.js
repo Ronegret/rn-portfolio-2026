@@ -43,7 +43,7 @@ IDS.forEach((id, i) => {
 const names = () => document.querySelectorAll('.sx-nm').forEach(e => { e.dataset.t = tr().names[e.dataset.k]; });
 names(); onLang.push(names);
 
-// La marquesina solo corre mientras es visible (y se pausa con body.is-scrolling desde el CSS)
+// La marquesina solo corre mientras es visible; al bajar, touch.js la acelera
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('sx-off', !e.isIntersecting)));
   document.querySelectorAll('.sx-mq').forEach(m => { m.classList.add('sx-off'); io.observe(m); });

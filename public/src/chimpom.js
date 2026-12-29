@@ -267,8 +267,10 @@
     let pq = 0;
     const par = () => { pq = 0; const vh = innerHeight;
       if (hero) hero.style.setProperty('--hy', Math.min(scrollY, 900).toFixed(0));
-      for (const el of secs) { const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) continue; el.style.setProperty('--p', ((r.top + r.height / 2 - vh / 2) / vh).toFixed(3)); }
-      for (const el of pics) { const r = el.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) continue; el.style.setProperty('--pp', Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh)).toFixed(3)); }
+      // primero se leen todas las posiciones y después se escribe: así el navegador no recalcula la maqueta en cada pieza
+      const rs = secs.map((el) => el.getBoundingClientRect()), rp = pics.map((el) => el.getBoundingClientRect());
+      secs.forEach((el, i) => { const r = rs[i]; if (r.bottom < 0 || r.top > vh) return; el.style.setProperty('--p', ((r.top + r.height / 2 - vh / 2) / vh).toFixed(3)); });
+      pics.forEach((el, i) => { const r = rp[i]; if (r.bottom < 0 || r.top > vh) return; el.style.setProperty('--pp', Math.max(-1, Math.min(1, (r.top + r.height / 2 - vh / 2) / vh)).toFixed(3)); });
     };
     addEventListener('scroll', () => { if (!pq) pq = requestAnimationFrame(par); }, { passive: true }); par();
   }
@@ -277,13 +279,15 @@
   {
     const c = document.createElement('canvas'); c.className = 'fondo'; c.setAttribute('aria-hidden', 'true'); document.body.prepend(c);
     const x = c.getContext('2d'); let W = 0, H = 0;
-    const fit = () => { W = c.width = innerWidth; H = c.height = innerHeight; }; fit(); addEventListener('resize', fit);
+    let GR = [];
+    // en móvil la barra de direcciones cambia la altura al bajar: si el ancho no cambia y la altura apenas se mueve, el lienzo no se vuelve a reservar
+    const fit = () => { if (innerWidth === W && Math.abs(innerHeight - H) < 160) return; W = c.width = innerWidth; H = c.height = innerHeight; GR = []; }; fit(); addEventListener('resize', fit);
     const R = Math.random, TIPOS = ['v', 'v', 'p', 'e', 'n'], COL = ['180,140,255', '255,157,77', '255,92,173'];
     const items = Array.from({ length: innerWidth < 700 ? 16 : 30 }, () => ({ x: R(), y: R(), z: 0.2 + R() * 0.8, t: TIPOS[(R() * TIPOS.length) | 0], r: R() * 6.28, s: R() - 0.5, ph: R() * 6.28 }));
     const pinta = (t) => {
       x.clearRect(0, 0, W, H);
       COL.forEach((col, i) => { const a = Math.sin(t / 3200 + i * 2.1) * 0.38; x.save(); x.translate(W * (0.18 + 0.32 * i), -30); x.rotate(a);
-        const g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, `rgba(${col},.11)`); g.addColorStop(1, `rgba(${col},0)`);
+        let g = GR[i]; if (!g) { g = GR[i] = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, `rgba(${col},.11)`); g.addColorStop(1, `rgba(${col},0)`); }
         x.fillStyle = g; x.beginPath(); x.moveTo(-8, 0); x.lineTo(8, 0); x.lineTo(W * 0.17, H * 1.15); x.lineTo(-W * 0.17, H * 1.15); x.fill(); x.restore(); });
       const sy = scrollY, span = H * 1.4;
       for (const o of items) {

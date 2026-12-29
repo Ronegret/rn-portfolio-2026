@@ -255,7 +255,8 @@ addEventListener('scroll', () => {
   pgDirty = true; wake();
   if (!scActive) { scActive = true; c2.classList.add('sc'); }
   clearTimeout(scT);
-  scT = setTimeout(() => { scActive = false; c2.classList.remove('sc'); if (started && !dg) { hit = resolve(D.elementFromPoint(px, py)); apply(); } }, 140);
+  // elementFromPoint dentro del siguiente fotograma: se lee con la maqueta ya calculada, sin forzarla
+  scT = setTimeout(() => { scActive = false; c2.classList.remove('sc'); if (started && !dg) requestAnimationFrame(() => { if (dg) return; hit = resolve(D.elementFromPoint(px, py)); apply(); }); }, 140);
 }, { passive: true });
 addEventListener('resize', () => { pgDirty = true; wake(); }, { passive: true });
 D.addEventListener('visibilitychange', () => { if (D.hidden) { cancelAnimationFrame(raf); raf = 0; } else wake(); });

@@ -147,4 +147,12 @@
       burst(e.clientX, e.clientY);
     });
   }
+
+  /* ---- el pulso de ki de los botones solo corre cuando se ven ---- */
+  if (!rm && 'IntersectionObserver' in window) {
+    var ko = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { e.target.classList.toggle('ki-off', !e.isIntersecting); });
+    });
+    $$('.btn.primary, .live-link').forEach(function (el) { ko.observe(el); });
+  }
 })();

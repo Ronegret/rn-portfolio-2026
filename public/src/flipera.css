@@ -261,3 +261,28 @@ html.ligero .top{backdrop-filter:none;-webkit-backdrop-filter:none;background:va
   .mesas span{font-size:.6rem;overflow-wrap:anywhere}
 }
 @media (max-width:420px){.toc ol{grid-template-columns:1fr}.phones{grid-template-columns:1fr;max-width:280px;margin-inline:auto}}
+
+/* Móvil: el texto de lectura no baja de 16 px (toma el tamaño de su bloque) y los pies de foto tampoco. Las etiquetas en mayúsculas mantienen su tamaño. */
+@media (max-width: 640px) {
+  body :is(p, li, td, dd):not(.eyebrow,.kick,.k,.gap-k,.kind,.age,.tag-a,.lomo,.iv-eyebrow,.iv-kicker,.iv-col,.iv-market-t,.iv-pick,.num,.t-disp,.t-num,.tag,[class*=lead],.intro,[class*=ty-],.spec,.iv-amount,.iv-type-d,.ono):not(:is(.quote,.je-quote,.gap,.je-gap,.jtbd,.iv-catalog,tfoot) *):not(:is(.pnav, .pfoot, footer, .cf-bar) *) { font-size: max(1rem, 1em) !important; }
+  body figcaption:not(:is(.pnav, .pfoot, footer) *) { font-size: max(.9375rem, min(1em, 1rem)) !important; }
+  /* «Reseña», «Steam», «Foro»: el enlace sigue igual, la zona que se puede tocar crece */
+  td a, th a { position: relative; }
+  td a::after, th a::after { content: ""; position: absolute; inset: -12px -6px; }
+}
+
+/* Profundidad al bajar: las capturas se levantan un poco en 3D mientras entran (solo transform y opacidad, sin recalcular la página).
+   Se suma a la entrada común de case-nav.css (pv-imagen); con «menos movimiento» o sin soporte se ven quietas. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    html.con-vivo main :is(section, article) img:not(.rv, .ri, .reveal, [data-reveal]):not(:is(.vineta, .abanico, .gallery, .screen-card, .source-card, .cf-car, .live-box, .pnav, .pfoot) img) {
+      animation-name: pv-imagen, caso-3d;
+      animation-timing-function: linear, cubic-bezier(.2, .7, .2, 1);
+      animation-fill-mode: both, both;
+      animation-timeline: view(), view();
+      animation-range: entry 0% entry 70%, entry 0% cover 42%;
+      transform-origin: 50% 100%;
+    }
+  }
+}
+@keyframes caso-3d { from { transform: perspective(1200px) rotateX(11deg) translateZ(-36px); } to { transform: none; } }

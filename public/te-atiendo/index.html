@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es" data-cf-thread-only>
+<html lang="es">
 <head>
   <meta charset="UTF-8"><style>@view-transition{navigation:auto}</style>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -385,10 +385,11 @@
     const observer = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
+        entry.target.addEventListener('transitionend', () => entry.target.classList.add('reveal-done'), { once: true });
         entry.target.classList.add('in-view');
         observer.unobserve(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px 10% 0px' });
 
     revealTargets.forEach((el) => observer.observe(el));
 
