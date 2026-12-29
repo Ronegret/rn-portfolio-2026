@@ -14,7 +14,7 @@
     /* Color de fondo por seccion visible: capa con alfa (deja ver el fondo vivo) cuya opacidad sigue el paso por pantalla.
        Tonos del tema: bg2 y un velo del acento; se solapan en las juntas y funden entre si. */
     .sec { --sx-tint: color-mix(in srgb, var(--bg2) 62%, transparent); }
-    :is(#stack, #laboratorio, #testimonios, #contacto) { --sx-tint: color-mix(in srgb, var(--a1) 7%, transparent); }
+    :is(#sobre-mi, #laboratorio, #testimonios, #contacto) { --sx-tint: color-mix(in srgb, var(--a1) 7%, transparent); }
     .sec::before {
       background: var(--sx-tint);
       animation-name: sx-tint; animation-timing-function: linear; animation-fill-mode: both;

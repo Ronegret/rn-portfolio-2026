@@ -117,7 +117,7 @@
 .tj-glow { position: absolute; inset: 0; z-index: 4; pointer-events: none; opacity: 0; transition: opacity .4s var(--tj-out);
   background: radial-gradient(240px circle at var(--tx, 50%) var(--ty, 50%), color-mix(in srgb, var(--a1) 34%, transparent), transparent 62%); }
 .bc.tj-lit .tj-glow { opacity: 1; }
-.bfeat .bc.tj-lit .bc-bd::before { opacity: 1; }
+.bento .bc.tj-lit .bc-bd::before { opacity: 1; }
 
 /* ───────────── (2) Hoja inferior ───────────── */
 html.tj-lock, html.tj-lock body { overflow: hidden; }

@@ -17,7 +17,7 @@ const { width = phone ? 390 : 960, height = phone ? 844 : 600 } = Astro.props;
   </div>
   {live && (
     <div class="pv-ctl">
-      <button type="button" class="pv-btn pv-play" aria-label="Toca para jugar con la web real dentro del móvil">Toca para jugar</button>
+      <button type="button" class="pv-btn pv-play" data-i="pv_play" data-ia="pv_play_a" aria-label="Toca para jugar con la web real dentro del móvil">Toca para jugar</button>
       <button type="button" class="pv-btn pv-load" aria-label="Ver animación: carga la web real dentro del móvil">Ver animación</button>
       <button type="button" class="pv-btn pv-exit" aria-label="Salir del modo juego (Esc)">Salir <kbd aria-hidden="true">Esc</kbd></button>
     </div>

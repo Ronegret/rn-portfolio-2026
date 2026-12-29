@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useLang } from './store.js';
 import { T } from '../content.js';
 
-const KEEP = 7; // tarjetas visibles en movil antes del "Ver N mas" (las 7 destacadas con clip o caso propio)
+const KEEP = 7; // tarjetas visibles en movil antes del "Ver N mas" (las 4 destacadas y las 3 primeras de Más proyectos)
 const IDS = ['all', 'ux', 'ia', 'ecom', 'saas']; // data-cats reales de las tarjetas (ecom = e-commerce)
 const EASE = 'cubic-bezier(.22,1,.36,1)'; // --ease-pulse (pulse-line.css)
 const LABELS = {
@@ -47,7 +47,7 @@ export default function ProjectFilter({ children }) {
     kids.slice(KEEP).forEach((el) => el.classList.add('m-extra'));
     setExtra(Math.max(0, kids.length - KEEP));
     const cs = cards();
-    setCounts(Object.fromEntries(IDS.map((id) => [id, cs.filter((c) => shows(c, id)).length])));
+    setCounts({ ...Object.fromEntries(IDS.map((id) => [id, cs.filter((c) => shows(c, id)).length])), feat: cs.filter((c) => c.classList.contains('bfeat')).length });
     setF(saved()); // el script inline de Proyectos.astro ya aplicó .fhid antes del primer pintado; aquí solo se sincroniza el estado
   }, []);
 
@@ -196,7 +196,7 @@ export default function ProjectFilter({ children }) {
             <span className={'qf-w' + (word !== null ? ' is-typing' : '')} aria-hidden="true">{word ?? cur}</span>
             <svg className="qf-chev" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg>
           </button>
-          <span className="qf-n" aria-hidden="true">{counts ? `· ${noun(counts[f])}` : ''}</span>
+          <span className="qf-n" aria-hidden="true">{counts ? `· ${f === 'all' ? `${counts.feat} ${t.qf_feat} · ` : ''}${noun(counts[f])}` : ''}</span>
         </p>
         <ul ref={list} className="qf-list" id="qf-list" role="listbox" tabIndex={-1} aria-label={t.qf_lbl}
           aria-activedescendant={menu ? 'qf-o-' + IDS[act] : undefined} onKeyDown={onListKey} hidden={!menu}>

@@ -6,9 +6,9 @@ const $ = s => document.querySelector(s);
 const pad = n => String(n).padStart(2, '0');
 const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 
-/* (A) Capítulos: 00/08 + título de la sección actual. Misma numeración que los separadores de sections.js (01/08 = Sobre mí); el hero es el 00.
+/* (A) Capítulos: 00/08 + título de la sección actual. Misma numeración que los separadores de sections.js (01/08 = Proyectos); el hero es el 00.
    Los títulos salen del eyebrow de cada sección (ya traducido por data-i). */
-const secs = ['hero', 'sobre-mi', 'stack', 'proyectos', 'laboratorio', 'trayectoria', 'testimonios', 'estilos', 'contacto'].map(id => document.getElementById(id)).filter(Boolean);
+const secs = ['hero', 'proyectos', 'sobre-mi', 'stack', 'laboratorio', 'trayectoria', 'testimonios', 'estilos', 'contacto'].map(id => document.getElementById(id)).filter(Boolean);
 if (secs.length > 1) {
   const HOME = { es: 'Inicio', ca: 'Inici', en: 'Home' };
   const titleOf = i => (i ? (e => e?.dataset.txt || e?.textContent)(secs[i].querySelector('.eyebrow')) : HOME[document.documentElement.lang.slice(0, 2)] || HOME.es)?.trim() || '';

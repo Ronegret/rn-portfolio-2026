@@ -151,6 +151,7 @@
     const tonos = [];
     for (const el of cand) { const cs = getComputedStyle(el); for (const c of [cs.backgroundColor, cs.color]) { const v = rgb(c); if (v.length < 3 || v[3] === 0) continue;
       const mx = Math.max(...v.slice(0, 3)), mn = Math.min(...v.slice(0, 3)); if (mx - mn > 60) tonos.push(v.slice(0, 3)); } if (tonos.length >= 2) break; }
+    if (root.dataset.vivo) tonos.splice(0, tonos.length, ...root.dataset.vivo.split(';').map((t) => t.split(',').map(Number))); // el caso puede fijar sus colores (data-vivo="r,g,b;r,g,b")
     if (!tonos.length) tonos.push([167, 51, 255]); if (tonos.length < 2) tonos.push([255, 92, 173]);
     const cv = d.createElement('canvas'); cv.className = 'pfondo'; cv.setAttribute('aria-hidden', 'true'); d.body.prepend(cv);
     const cx = cv.getContext('2d'); let W = 0, H = 0, dpr = 1;

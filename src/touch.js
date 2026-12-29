@@ -437,7 +437,7 @@ function initQuickView() {
     const b = document.createElement('button');
     b.type = 'button'; b.className = 'tj-qv'; b.innerHTML = ICON.qv;
     $('a.bc', c).after(b);
-    if (c.classList.contains('bfeat')) $('a.bc', c).append(Object.assign(document.createElement('i'), { className: 'tj-glow' }));
+    $('a.bc', c).append(Object.assign(document.createElement('i'), { className: 'tj-glow' }));
   });
   const cardsOfAll = () => [...bento.children].filter(c => !c.classList.contains('m-more'));
   add();
@@ -510,7 +510,7 @@ function initFeel() {
       timers.set(el, setTimeout(() => pressIn(el), 70));
       const rip = e.target.closest(RIPPLE); if (rip) ripple(rip, e);
     }
-    const card = e.target.closest('.bfeat > a.bc');
+    const card = e.target.closest('#proyectos .bento > * > a.bc');
     if (card) { lit = card; lx = e.clientX; ly = e.clientY; card.classList.add('tj-lit'); litMove(); }
   }, { passive: true });
   const end = e => {

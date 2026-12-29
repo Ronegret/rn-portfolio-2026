@@ -7,13 +7,13 @@ const $ = (s, r = document) => r.querySelector(s);
 const pad = n => String(n).padStart(2, '0');
 
 const I = {
-  es: { names: ['Sobre mí', 'Stack', 'Proyectos', 'Laboratorio', 'Trayectoria', 'Testimonios', 'Estilos', 'Contacto'],
+  es: { names: ['Proyectos', 'Sobre mí', 'Stack', 'Laboratorio', 'Trayectoria', 'Testimonios', 'Estilos', 'Contacto'],
     copy: 'Copiar', copied: 'Copiado', live: 'Email copiado al portapapeles',
     clock: 'Hora en Barcelona' },
-  ca: { names: ['Sobre mi', 'Stack', 'Projectes', 'Laboratori', 'Trajectòria', 'Testimonis', 'Estils', 'Contacte'],
+  ca: { names: ['Projectes', 'Sobre mi', 'Stack', 'Laboratori', 'Trajectòria', 'Testimonis', 'Estils', 'Contacte'],
     copy: 'Copiar', copied: 'Copiat', live: 'Email copiat al porta-retalls',
     clock: 'Hora a Barcelona' },
-  en: { names: ['About', 'Stack', 'Projects', 'Lab', 'Career', 'Testimonials', 'Styles', 'Contact'],
+  en: { names: ['Projects', 'About', 'Stack', 'Lab', 'Career', 'Testimonials', 'Styles', 'Contact'],
     copy: 'Copy', copied: 'Copied', live: 'Email copied to clipboard',
     clock: 'Local time in Barcelona' },
 };
@@ -22,7 +22,7 @@ const onLang = [];
 new MutationObserver(() => onLang.forEach(f => f())).observe(doc, { attributes: true, attributeFilter: ['lang'] });
 
 /* ───── (A) Separadores: regla técnica numerada y marquesina, alternados ───── */
-const IDS = ['sobre-mi', 'stack', 'proyectos', 'laboratorio', 'trayectoria', 'testimonios', 'estilos', 'contacto'];
+const IDS = ['proyectos', 'sobre-mi', 'stack', 'laboratorio', 'trayectoria', 'testimonios', 'estilos', 'contacto'];
 IDS.forEach((id, i) => {
   const sec = document.getElementById(id);
   if (!sec) return;

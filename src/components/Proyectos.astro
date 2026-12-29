@@ -10,11 +10,12 @@ import invitooHero from '../assets/cards/invitoo-hero.webp';
 ---
 <section class="sec" id="proyectos">
   <div class="wrap">
-    <span class="sec-n" data-n="03" aria-hidden="true"></span>
+    <span class="sec-n" data-n="01" aria-hidden="true"></span>
     <p class="eyebrow rv" data-i="proj_ey">Casos de estudio</p>
     <h2 class="sh rv h3d h3d-rise" data-i="proj_h">Proceso, decisiones <em>y aprendizajes.</em></h2>
     <p class="sb rv" data-i="proj_sub">Proyectos propios, trabajos del máster y productos lanzados donde muestro research, arquitectura, UI, automatización, validación y criterio de negocio.</p>
     <ProjectFilter client:load>
+    <p class="bento-h" data-i="proj_feat">Destacados</p>
     <div class="bento">
       <div class="bfeat rv db-card" data-cats="ux ia">
         <a href="/capsule-corp/" class="bc trigger-flash">
@@ -32,21 +33,6 @@ import invitooHero from '../assets/cards/invitoo-hero.webp';
         </a>
         <a href="https://db.rodrigonegrete.es/" target="_blank" rel="noopener" class="bc-ext" data-cursor="web" data-i="cc_web">Abrir la web ↗</a>
       </div>
-      <div class="bfeat rv aem-card" data-cats="ux saas ia">
-        <a href="/aem/" class="bc trigger-flash">
-          <div class="bc-img pv-host aem-img">
-            <ProjectPreview video="/assets/previews/events-planner.webm" poster="/assets/previews/events-planner-poster.webp" alt="Events Planner — Portal web para wedding planners: pantalla de acceso con boda real en la playa, monograma EP y logotipo Events Planner · Wedding + Events" width={1280} height={720} />
-          </div>
-          <div class="bc-bd">
-            <div class="bc-tags"><span class="bc-tag bc-tag-hi aem-tag-hi" data-i="ep_t1">★ Producto propio · 2026 · En producción</span><span class="bc-tag aem-tag" data-i="ep_t2">Product design · PWA offline · Sistema visual · Desarrollo end-to-end</span></div>
-            <h3 class="bc-h" data-i="ep_h">Events Planner — El sistema operativo para wedding planners que trabajan sin cobertura</h3>
-            <p class="bc-d" data-i="ep_d">Las wedding planners trabajan de pie, en fincas sin cobertura, y necesitan herramientas que funcionen sin internet. Diseñé y construí yo solo una web para planificar bodas entre la planner y las parejas: panel de inicio, espacio de trabajo por boda, invitados y plano de mesas, proveedores y rincones, presupuesto, contrato imprimible, portal privado para cada pareja y dossieres. Funciona en móvil, tablet y escritorio, se instala como app y abre sin conexión.</p>
-            <div class="bc-m" data-i="ep_m">Panel · Portal novios · Mesas · Proveedores · Contrato · Presupuesto · PWA offline · Supabase · events.rodd.es</div>
-            <PlanTrace k="ep" />
-            <span class="bc-link" data-i="see_case">Ver caso completo →</span>
-          </div>
-        </a>
-      </div>
       <div class="bfeat rv invitoo-card" data-cats="ia">
         <a href="/invitoo/" class="bc invitoo-project-card trigger-flash">
           <div class="bc-img">
@@ -61,6 +47,23 @@ import invitooHero from '../assets/cards/invitoo-hero.webp';
             <span class="bc-link" data-i="see_proj">Ver proyecto →</span>
           </div>
         </a>
+        <a href="https://invitoo.es/" target="_blank" rel="noopener" class="bc-ext" data-cursor="web" data-i="iv_web">Abrir la web ↗</a>
+      </div>
+      <div class="bfeat rv rodd-es-card" data-cats="ux saas ia">
+        <a href="/rodd-es/" class="bc trigger-flash">
+          <div class="bc-img pv-host">
+            <ProjectPreview video="/assets/previews/rodd-es.webm" poster="/assets/previews/rodd-es-poster.webp" alt="Rodd.es — Biblioteca open source multilingüe de 287 recursos web: hero editorial con composición visual de la marca RODD" />
+          </div>
+          <div class="bc-bd">
+            <div class="bc-tags"><span class="bc-tag bc-tag-hi" data-i="rd_t1">★ Open source · 2026</span><span class="bc-tag" data-i="rd_t2">Open source · 287 recursos · 7 idiomas · React · WebGL · 3D</span></div>
+            <h3 class="bc-h" data-i="p11_h">Rodd.es — 287 recursos web que se prueban en vivo, no se describen</h3>
+            <p class="bc-d" data-i="p11_d">Ves el efecto funcionando antes de copiar el código: 287 recursos — animaciones, componentes React, microinteracciones, fondos animados, escenas 3D — en 7 idiomas, con preview en vivo y código listo para editar. Lo llevé de principio a fin: investigación, arquitectura UX/UI y publicación.</p>
+            <div class="bc-m" data-i="rd_m">287 recursos · 7 idiomas · open source</div>
+            <PlanTrace k="rd" />
+            <span class="bc-link" data-i="see_case">Ver caso completo →</span>
+          </div>
+        </a>
+        <a href="https://rodd.es/" target="_blank" rel="noopener" class="bc-ext" data-cursor="web" data-i="rd_web">Abrir la web ↗</a>
       </div>
       <div class="bfeat rv fl-card" data-cats="ux ia">
         <a href="/flipera/" class="bc trigger-flash">
@@ -76,8 +79,10 @@ import invitooHero from '../assets/cards/invitoo-hero.webp';
             <span class="bc-link" data-i="see_case">Ver caso completo →</span>
           </div>
         </a>
+        <a href="https://flipera.rodd.es/" target="_blank" rel="noopener" class="bc-ext" data-cursor="web" data-i="fl_web">Jugar gratis ↗</a>
       </div>
-      <div class="bfeat rv cm-card" data-cats="ux ia">
+      <div class="rv cm-card" data-cats="ux ia">
+        <p class="bento-h bento-h--more" data-i="proj_more">Más proyectos</p>
         <a href="/chimpom/" class="bc trigger-flash">
           <div class="bc-img pv-host">
             <ProjectPreview video="/assets/previews/chimpom-v1.webm" poster="/assets/previews/chimpom-v1-poster.webp" alt="Logotipo de Chimpom, con la O convertida en un vinilo, junto a la cobaya rockera con sus platillos, y después una etapa real jugándose: anillos de clavijas, vinilos magenta y el tambor abajo" width={960} height={600} />
@@ -92,7 +97,7 @@ import invitooHero from '../assets/cards/invitoo-hero.webp';
           </div>
         </a>
       </div>
-      <div class="bfeat rv cp-card" data-cats="ux ia">
+      <div class="rv cp-card" data-cats="ux ia">
         <a href="/copeteo/" class="bc trigger-flash">
           <div class="bc-img pv-host">
             <ProjectPreview video="/assets/previews/copeteo.webm" poster="/assets/previews/copeteo-poster.webp" alt="Copeteo: la insignia con la coctelera aparece sobre la barra y da paso a la portada con el vídeo del bartender" width={960} height={600} />
@@ -107,7 +112,22 @@ import invitooHero from '../assets/cards/invitoo-hero.webp';
           </div>
         </a>
       </div>
-      <div class="bfeat rv is-card" data-cats="ux ia">
+      <div class="rv aem-card" data-cats="ux saas ia">
+        <a href="/aem/" class="bc trigger-flash">
+          <div class="bc-img pv-host aem-img">
+            <ProjectPreview video="/assets/previews/events-planner.webm" poster="/assets/previews/events-planner-poster.webp" alt="Events Planner — Portal web para wedding planners: pantalla de acceso con boda real en la playa, monograma EP y logotipo Events Planner · Wedding + Events" width={1280} height={720} />
+          </div>
+          <div class="bc-bd">
+            <div class="bc-tags"><span class="bc-tag bc-tag-hi aem-tag-hi" data-i="ep_t1">★ Producto propio · 2026 · En producción</span><span class="bc-tag aem-tag" data-i="ep_t2">Product design · PWA offline · Sistema visual · Desarrollo end-to-end</span></div>
+            <h3 class="bc-h" data-i="ep_h">Events Planner — El sistema operativo para wedding planners que trabajan sin cobertura</h3>
+            <p class="bc-d" data-i="ep_d">Las wedding planners trabajan de pie, en fincas sin cobertura, y necesitan herramientas que funcionen sin internet. Diseñé y construí yo solo una web para planificar bodas entre la planner y las parejas: panel de inicio, espacio de trabajo por boda, invitados y plano de mesas, proveedores y rincones, presupuesto, contrato imprimible, portal privado para cada pareja y dossieres. Funciona en móvil, tablet y escritorio, se instala como app y abre sin conexión.</p>
+            <div class="bc-m" data-i="ep_m">Panel · Portal novios · Mesas · Proveedores · Contrato · Presupuesto · PWA offline · Supabase · events.rodd.es</div>
+            <PlanTrace k="ep" />
+            <span class="bc-link" data-i="see_case">Ver caso completo →</span>
+          </div>
+        </a>
+      </div>
+      <div class="rv is-card" data-cats="ux ia">
         <a href="/isa/" class="bc trigger-flash">
           <div class="bc-img pv-host">
             <ProjectPreview video="/assets/previews/isa.webm" poster="/assets/previews/isa-poster.webp" alt="ISA: el cursor recorre la portada de lotos y los pétalos de loto giran a su alrededor" width={960} height={600} />
@@ -122,7 +142,7 @@ import invitooHero from '../assets/cards/invitoo-hero.webp';
           </div>
         </a>
       </div>
-      <div class="bfeat rv ct-card" data-cats="ux ia">
+      <div class="rv ct-card" data-cats="ux ia">
         <a href="/casa-trio/" class="bc trigger-flash">
           <div class="bc-img pv-host ct-img">
             <ProjectPreview video="/assets/previews/casa-trio.webm" poster="/assets/previews/casa-trio-poster.webp" alt="Casa Trío: la portada de tres paneles, los ingredientes en el aire de Nami, Smash Club y Fuoco, y la ficha de una pizza en la carta" width={960} height={600} />
@@ -137,7 +157,7 @@ import invitooHero from '../assets/cards/invitoo-hero.webp';
           </div>
         </a>
       </div>
-      <div class="bfeat rv ma-card" data-cats="ux ia">
+      <div class="rv ma-card" data-cats="ux ia">
         <a href="/mariani/" class="bc trigger-flash">
           <div class="bc-img pv-host">
             <ProjectPreview video="/assets/previews/mariani.webm" poster="/assets/previews/mariani-poster.webp" alt="Mariani Tasty’s: el muro infinito de tortas se mueve junto al titular Tortas que saben a familia" width={960} height={600} />
@@ -152,7 +172,7 @@ import invitooHero from '../assets/cards/invitoo-hero.webp';
           </div>
         </a>
       </div>
-      <div class="bfeat rv jk-card" data-cats="ux ia">
+      <div class="rv jk-card" data-cats="ux ia">
         <a href="/jukaa/" class="bc trigger-flash">
           <div class="bc-img pv-host">
             <ProjectPreview video="/assets/previews/jukaa-v2.webm" poster="/assets/previews/jukaa-v2-poster.webp" alt="Jukaa Tattoo: la intro dibuja el logo JUKAA en rojo con el sello BZZZZ! y luego la aguja pone color a tres viñetas de manga" width={960} height={600} />
@@ -167,7 +187,7 @@ import invitooHero from '../assets/cards/invitoo-hero.webp';
           </div>
         </a>
       </div>
-      <div class="bfeat rv pf-card" data-cats="ux ia">
+      <div class="rv pf-card" data-cats="ux ia">
         <a href="/portfolio-2026/" class="bc trigger-flash">
           <div class="bc-img pf-img">
             <CardImg defer src={portfolioHero} alt="Cada animación es una decisión: titular del caso de estudio de este portfolio sobre fondo oscuro, con miniaturas de los cinco temas visuales del sitio" />
@@ -182,7 +202,7 @@ import invitooHero from '../assets/cards/invitoo-hero.webp';
           </div>
         </a>
       </div>
-      <div class="bfeat rv just-enjoy-project-card" data-cats="ia ux saas">
+      <div class="rv just-enjoy-project-card" data-cats="ia ux saas">
         <a href="/just-enjoy/" class="bc trigger-flash">
           <div class="bc-img bc-img-logo"><img src="/assets/just-enjoy/je-logo-trim.webp" alt="Logo de Just Enjoy" loading="lazy"></div>
           <div class="bc-bd">
@@ -195,7 +215,7 @@ import invitooHero from '../assets/cards/invitoo-hero.webp';
           </div>
         </a>
       </div>
-      <div class="bfeat rv torre-z-card" data-cats="saas ux">
+      <div class="rv torre-z-card" data-cats="saas ux">
         <a href="/torre-z/" class="bc trigger-flash">
           <div class="bc-img pv-host pv-host--phone">
             <ProjectPreview device="phone" video="/assets/previews/torre-z.webm" poster="/assets/previews/torre-z-poster.webp" alt="TorreZ, juego móvil de apilar bloques con estética Dragon Ball: menú principal con botón Jugar, reto del día y accesos a Duelo, Amigos, Sala, Ranking, Tienda y Misiones" />
@@ -209,7 +229,7 @@ import invitooHero from '../assets/cards/invitoo-hero.webp';
           </div>
         </a>
       </div>
-      <div class="bfeat rv dedicalo-play-card" data-cats="ia saas">
+      <div class="rv dedicalo-play-card" data-cats="ia saas">
         <a href="/dedicalo-play/" class="bc trigger-flash">
           <div class="bc-img pv-host pv-host--phone dedicalo-play-img">
             <ProjectPreview device="phone" video="/assets/previews/dedicalo-play.webm" poster="/assets/previews/dedicalo-play-poster.webp" alt="Dedícalo Play, party game musical: pantalla de inicio con disco de vinilo, titular Junta a tu gente y que suene la fiesta, y la pantalla Cómo se juega" />
@@ -224,22 +244,7 @@ import invitooHero from '../assets/cards/invitoo-hero.webp';
           </div>
         </a>
       </div>
-      <div class="bfeat rv rodd-es-card" data-cats="ux saas ia">
-        <a href="/rodd-es/" class="bc trigger-flash">
-          <div class="bc-img pv-host">
-            <ProjectPreview video="/assets/previews/rodd-es.webm" poster="/assets/previews/rodd-es-poster.webp" alt="Rodd.es — Biblioteca open source multilingüe de 287 recursos web: hero editorial con composición visual de la marca RODD" />
-          </div>
-          <div class="bc-bd">
-            <div class="bc-tags"><span class="bc-tag bc-tag-hi" data-i="rd_t1">★ Open source · 2026</span><span class="bc-tag" data-i="rd_t2">Open source · 287 recursos · 7 idiomas · React · WebGL · 3D</span></div>
-            <h3 class="bc-h" data-i="p11_h">Rodd.es — 287 recursos web que se prueban en vivo, no se describen</h3>
-            <p class="bc-d" data-i="p11_d">Ves el efecto funcionando antes de copiar el código: 287 recursos — animaciones, componentes React, microinteracciones, fondos animados, escenas 3D — en 7 idiomas, con preview en vivo y código listo para editar. Lo llevé de principio a fin: investigación, arquitectura UX/UI y publicación.</p>
-            <div class="bc-m" data-i="rd_m">287 efectos · 6 familias · 7 idiomas · Preview en vivo · React · rodd.es</div>
-            <PlanTrace k="rd" />
-            <span class="bc-link" data-i="see_case">Ver caso completo →</span>
-          </div>
-        </a>
-      </div>
-      <div class="bfeat rv zodi-feature" data-cats="ia saas ux">
+      <div class="rv zodi-feature" data-cats="ia saas ux">
         <a href="/zodi/" class="bc trigger-flash">
           <div class="bc-img pv-host pv-host--phone">
             <ProjectPreview device="phone" video="/assets/previews/zodi.webm" poster="/assets/previews/zodi-poster.webp" alt="ZODI, app web de astrología con IA: pieza de marca animada con el personaje encapuchado de máscara verde neón, cartas de póker y el lema Tu futuro. Sin filtro." />
@@ -286,7 +291,7 @@ import invitooHero from '../assets/cards/invitoo-hero.webp';
           <div class="bc-img" style="background:#fff"><img src="/assets/tomapoly/logotomapoly.png" alt="Tomapoly — Juego físico con UX y gamificación" loading="lazy"></div>
           <div class="bc-bd">
             <div class="bc-tags"><span class="bc-tag" data-i="p9_tag">UX físico · Branding · Packaging</span></div>
-            <h3 class="bc-h">Tomapoly — UX aplicado a un juego físico</h3>
+            <h3 class="bc-h" data-i="p9_h">Tomapoly — UX aplicado a un juego físico</h3>
             <p class="bc-d" data-i="p9_d">Proyecto propio de gamificación física: diseñé mecánicas sociales, tablero de 113 casillas, packaging waterproof, preprensa, testing y producción audiovisual.</p>
             <div class="bc-m">113 casillas · PVC · Photoshop · Premiere</div>
             <PlanTrace k="tp" />

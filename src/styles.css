@@ -1272,10 +1272,10 @@ body[data-cursor="mira"]::after {
 @media(max-width: 860px) { .bfeat .bc { flex-direction: column; } .bfeat .bc-img { width: 100%; aspect-ratio: 16/9; min-height: auto; } }
 
 /* Aurora hover glow on featured cards — inspired by rodd.es */
-.bfeat .bc {
+.bento .bc {
   --mx: 50%; --my: 50%;
 }
-.bfeat .bc::before {
+.bento .bc::before {
   content: "";
   position: absolute; inset: -1px;
   border-radius: inherit;
@@ -1298,11 +1298,11 @@ body[data-cursor="mira"]::after {
   pointer-events: none;
   z-index: 2;
 }
-.bfeat .bc:hover::before { opacity: 1; }
+.bento .bc:hover::before { opacity: 1; }
 
 /* Spotlight follow behind card content — soft glow that tracks cursor */
-.bfeat .bc .bc-bd { position: relative; }
-.bfeat .bc .bc-bd::before {
+.bento .bc .bc-bd { position: relative; }
+.bento .bc .bc-bd::before {
   content: "";
   position: absolute; inset: 0;
   background: radial-gradient(280px circle at var(--mx) var(--my),
@@ -1313,8 +1313,8 @@ body[data-cursor="mira"]::after {
   pointer-events: none;
   z-index: 0;
 }
-.bfeat .bc:hover .bc-bd::before { opacity: 1; }
-.bfeat .bc .bc-bd > * { position: relative; z-index: 1; }
+.bento .bc:hover .bc-bd::before { opacity: 1; }
+.bento .bc .bc-bd > * { position: relative; z-index: 1; }
 
 /* Aurora shimmer on featured tags — subtle senior touch */
 .bc-tag-hi {
@@ -1347,7 +1347,7 @@ body[data-cursor="mira"]::after {
 }
 @media (prefers-reduced-motion: reduce) {
   .bc-tag-hi, .edu-cert::after { animation: none; }
-  .bfeat .bc::before { transition: none; }
+  .bento .bc::before { transition: none; }
 }
 .zodi-feature .bc-img {
   background:
@@ -1568,6 +1568,7 @@ body[data-cursor="mira"]::after {
 @media(max-width: 860px) {
   .aem-card .bc-img { min-height: 240px; aspect-ratio: 1200/900; }
 }
+.aem-card:not(.bfeat) .bc-img { min-height: 0; aspect-ratio: 16/9; } /* en «Más proyectos», misma altura que sus vecinas */
 
 /* Capsule Corp — portfolio gamificado Dragon Ball Z (db.rodrigonegrete.es) */
 .db-card .bc-img {
@@ -3049,3 +3050,26 @@ html.ligero .cert-lb-head { background: #08090f; }
 html.ligero :is(body, .ambient, .orb, .neon-line, .fx-glow, .c-aurora, .av-wrap, .pv, .cin-mesh i, .bc-tag-hi)::before,
 html.ligero :is(.ambient, .orb, .neon-line, .fx-glow, .c-aurora, .cin-mesh i, .bc-tag-hi)::after,
 html.ligero :is(.ambient, .orb, .neon-line, .fx-glow, .av-wrap, .cin-mesh i) { animation: none !important; }
+
+/* ═══ Destacados frente a Más proyectos ═══
+   Las 4 destacadas (.bfeat) ocupan todo el ancho; el resto pasa a la cuadrícula pequeña y solo enseña póster, título, una línea y el enlace */
+.bento-h { margin: 0 0 .9rem; font: 800 12px/1.2 var(--fb); letter-spacing: .14em; text-transform: uppercase; color: var(--t2); }
+#proyectos .bento > .bfeat, #proyectos .bento > :has(> .bento-h--more) { position: relative; } /* ancla del botón de la web y del rótulo (en escritorio touch.css no se carga) */
+.bento-h--more { position: absolute; left: 0; bottom: calc(100% + .9rem); margin: 0; white-space: nowrap; }
+.bento > .bfeat:has(+ * > .bento-h--more) { margin-bottom: 2.6rem; } /* hueco para el rótulo «Más proyectos» sobre la fila siguiente */
+#proyectos.tj-deck-on .bento-h { display: none; }
+#proyectos.tj-deck-on .bento > .bfeat { margin-bottom: 0; }
+#proyectos .bento > :not(.bfeat) :is(.pt, .bc-d-more) { display: none; }
+/* Botones juntos: «Ver caso» relleno (principal) y «Abrir web ↗» con borde al lado */
+#proyectos .bfeat .bc-link { min-height: 44px; padding: 0 18px; border-radius: 999px; background: var(--a1); color: var(--bg); width: fit-content; }
+[data-theme="cyber"] #proyectos .bfeat .bc-link { color: #fff; }
+#proyectos .bfeat .bc-ext { position: absolute; z-index: 6; right: clamp(1.25rem, 2.4vw, 2rem); bottom: clamp(1.25rem, 2.4vw, 2rem); top: auto; left: auto; margin: 0; translate: none;
+  display: flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px; font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
+#proyectos .bfeat:not(.db-card) .bc-ext { border: 1.5px solid var(--a1); background: color-mix(in srgb, var(--bg) 86%, transparent); color: var(--t1); transition: background .2s, color .2s; }
+@media (hover:hover) and (pointer:fine) { #proyectos .bfeat:not(.db-card) .bc-ext:hover { background: var(--a1); color: var(--bg); } }
+#proyectos .bfeat .bc-ext:focus-visible { outline: 3px solid var(--a1); outline-offset: 3px; }
+@media (min-width: 861px) { #proyectos .bfeat:has(> .bc-ext) .bc-bd { justify-content: flex-end; } } /* «Ver caso» abajo, a la misma altura que «Abrir la web» */
+@media (max-width: 860px) { /* columna: el botón de la web va debajo de «Ver caso» */
+  #proyectos .bfeat:has(> .bc-ext) .bc-bd { padding-bottom: calc(clamp(1.25rem, 2.4vw, 2rem) + 54px); }
+  #proyectos .bfeat .bc-ext { right: auto; left: clamp(1.25rem, 2.4vw, 2rem); }
+}

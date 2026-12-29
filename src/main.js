@@ -80,6 +80,7 @@ function applyLang(l){
     const k=el.dataset.i;
     if(t[k]!==undefined) el.innerHTML=t[k];
   });
+  document.querySelectorAll('[data-ia]').forEach(el=>{ const v=t[el.dataset.ia]; if(v!==undefined) el.setAttribute('aria-label',v); }); // aria-label traducido
   document.querySelectorAll('[data-lang]:not(.lang-opt)').forEach(b=>{
     b.classList.toggle('on',b.dataset.lang===l);
   });
@@ -593,7 +594,7 @@ try {
   });
 
   // Cursor-follow spotlight en tarjetas destacadas — usa delegación
-  const spotlightCards = document.querySelectorAll('.bfeat .bc, .lab-feat');
+  const spotlightCards = document.querySelectorAll('.bento .bc, .lab-feat');
   spotlightCards.forEach(el => {
     let raf = 0;
     el.addEventListener('mousemove', ev => {
